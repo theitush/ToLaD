@@ -1,8 +1,8 @@
 // A chip in the bar that opens its choices (ToLaD#537): it shows its name and current value; a tap opens a small menu
 // under it, every choice listed and the current one marked; a tap on one applies it, a tap outside or Escape closes it
 // with no change. One component for every choice the bar offers: a chip is its choices, the address's `?param=` it
-// keeps in step, and what a pick does in place (or `reload`, a data switch). Fork names, forks and fossils use it;
-// fossil order (ToLaD#538) and mammals or amniotes (ToLaD#539) will.
+// keeps in step, and what a pick does in place (or `reload`, a data switch). The tree, fork names, forks and fossils
+// use it, among others.
 import { useLayoutEffect, useRef, useState, type KeyboardEvent as RKeyboardEvent } from 'react';
 
 export type Choice<T extends string> = {
