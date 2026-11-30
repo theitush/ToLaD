@@ -1076,7 +1076,8 @@
   background: #e8604f;
 }
 .fan .card-sp .status.iucn-ew,
-.fan .card-sp .status.iucn-ex {
+.fan .card-sp .status.iucn-ex,
+.fan .card-sp .status.lost {
   background: #7c6c8c;
   color: var(--ink);
 }

@@ -255,9 +255,11 @@ def assign(root: Node, rl: dict[str, dict], rev: dict[str, list[str]], ctx: dict
 
 
 def match_all(root: Node, rl: dict[str, dict], rev: dict[str, list[str]], ctx: dict,
-              rl_syn: dict[str, str] | None = None) -> tuple[Counter, Counter, list[str]]:
+              rl_syn: dict[str, str] | None = None, ended: tuple[str, ...] = ("EX", "EW")
+              ) -> tuple[Counter, Counter, list[str]]:
     """Every species leaf under `root` its n.data["red_list"] (attach's rule); returns how many matched how, each Red
-    List taxon's leaf count, and the living leaves whose match is an EX record not taken (lost_not_ours)."""
+    List taxon's leaf count, and the living leaves whose match is an EX record not taken (lost_not_ours). A leaf that
+    ended takes a record of the `ended` categories only (the birds and reptiles add CR, amniotes.ENDED_KEEPS)."""
     phy, phy_syn = ctx["phy"], ctx["phy_syn"]
     by = Counter()
     used: Counter = Counter()
@@ -274,7 +276,7 @@ def match_all(root: Node, rl: dict[str, dict], rev: dict[str, list[str]], ctx: d
             # niger is the Floreana tortoise alone on the Red List, ours the counted Galapagos tortoise, ToLaD#592)
             lost_not_ours.append(nd.name)
             hit = None
-        if hit is not None and (living or hit["category"] in ("EX", "EW")):
+        if hit is not None and (living or hit["category"] in ended):
             nd.data["red_list"] = {**hit, "source": SRC_IUCN, "via": via}
             used[(hit["taxon"])] += 1
             by["iucn:" + via] += 1

@@ -52,6 +52,16 @@ describe('Red List status from the data (ToLaD#48)', () => {
     expect(statusOf(fake('Panthera spelaea', true, rec('LC', 2020)))!.kind).toBe('prehistoric');
   });
 
+  it('a species a list of those alive since 1500 marks lost is Extinct, never prehistoric (ToLaD#607)', () => {
+    const ioc = { label: 'IOC World Bird List 15.2', says: 'marks it extinct', cite: 'Gill et al. 2026', url: 'https://doi.org/10.14344/IOC.ML.15.2' };
+    const lost = (redList: RedListRec | null) => ({ ...fake('Rhodonessa caryophyllacea', true, redList), lost: [ioc] }) as SpeciesRec;
+    // the Red List still holds it at Critically Endangered (not yet declared extinct): Extinct, with the CR beside it
+    expect(statusOf(lost(rec('CR', 2016)))).toMatchObject({ kind: 'lost', label: 'Extinct', by: [ioc], status: { category: 'CR' } });
+    expect(statusOf(lost(null))).toMatchObject({ kind: 'lost', label: 'Extinct', status: null });
+    // the Red List's EX stays the chip
+    expect(statusOf(lost(rec('EX', 2016)))).toMatchObject({ kind: 'iucn', code: 'EX' });
+  });
+
   it('the extract reads any clade: every living cat has a status', () => {
     const cats = loadClade((rel) => new Uint8Array(readFileSync(resolve(DATA, rel))), 'Felidae');
     const living = cats.species.filter((s) => !s.extinct && s.redList);

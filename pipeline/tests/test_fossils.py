@@ -129,6 +129,32 @@ class TestPath(unittest.TestCase):
         self.assertEqual([n.name for n in self.mroot.preorder() if n.is_leaf], ["Homo sapiens", "Mus musculus"])
 
 
+class TestListedAs(unittest.TestCase):
+    def test_synonym_of_a_listed_species(self):
+        # ToLaD#607: a PBDB name is a listed species by its own name, or by an established synonym that renames it (a
+        # genus move, a gender ending): OTT's or the Red List's (PBDB's Alexandrinus exsul is the lists' Psittacula
+        # exsul); never a synonym with another epithet, nor one of two listed species
+        from tolad_pipeline.amniotes import Lists
+        listed = {n: leaf(n, list="clements") for n in ("Psittacula exsul", "Porphyrio mantelli", "Antigone canadensis",
+                                                         "Alopochen mauritiana", "Aus bus", "Aus ba")}
+        sp = {n: {"ott": None} for n in listed}
+        # OTT: Notornis mantelli is a synonym of uid 7 (Porphyrio mantelli); Grus proavus of uid 8 (the sandhill crane)
+        lists = Lists(sp, {}, {}, {"Porphyrio mantelli": {7}, "Notornis mantelli": {7}, "Antigone canadensis": {8},
+                                   "Grus proavus": {8}})
+        rl = {"Alexandrinus exsul": {"synonyms": ["Psittacula exsul"]},
+              "Alopochen mauritiana": {"synonyms": ["Alopochen mauritianus"]},
+              "Cus bus": {"synonyms": ["Aus bus", "Aus ba"]}}
+        rl_syn = {"Psittacula exsul": "Alexandrinus exsul", "Alopochen mauritianus": "Alopochen mauritiana",
+                  "Aus bus": "Cus bus", "Aus ba": "Cus bus"}
+        got = {n: (fossils.listed_as(n, listed, lists, rl, rl_syn) or Node(name=None)).name
+               for n in ("Alexandrinus exsul", "Notornis mantelli", "Alopochen mauritianus", "Grus proavus",
+                         "Cus bus", "Psittacula exsul", "Dus eus")}
+        self.assertEqual(got, {"Alexandrinus exsul": "Psittacula exsul", "Notornis mantelli": "Porphyrio mantelli",
+                               "Alopochen mauritianus": "Alopochen mauritiana", "Grus proavus": None,
+                               "Cus bus": None,  # (two listed species share its Red List species)
+                               "Psittacula exsul": "Psittacula exsul", "Dus eus": None})
+
+
 class TestMinima(unittest.TestCase):
     def test_backbone_raised_by_a_fossil_inside(self):
         aves, croc, test = DNode(age=99.0), DNode(age=93.0), DNode(age=176.7)

@@ -167,6 +167,20 @@ class TestRules(unittest.TestCase):
         self.assertEqual(log["Squamata: name"], 1)
         self.assertEqual((log["Squamata: Red List synonym"], log["Squamata: Open Tree synonym"]), (2, 1))
 
+    def test_lost_species_method_names_its_source(self):
+        # ToLaD#607: a lost bird's method line says who says it was lost (IOC's dagger, the Red List's EX), not "OTT"
+        rows = clade("Aves", leaf("Aus bus", group="Aves"), leaf("Aus cus", group="Aves"))
+        for n, src in zip(rows.children, ([0], [0, 1])):
+            n.t0, n.t1, n.extinct = 1.0, 1e-4, True
+            n.data["lost_src"] = src
+        log = {}
+        amniotes.count_leaves(rows, {}, (11.0, "T t"), log)
+        a, c = (n.data["meth"][0] for n in rows.children)
+        self.assertIn("lost since 1500 CE (the IOC World Bird List 15.2 marks it extinct)", a)
+        self.assertIn("(the IOC World Bird List 15.2 marks it extinct; the IUCN Red List 2026-1 assesses it Extinct)", c)
+        self.assertNotIn("OTT", a + c)
+        self.assertEqual(log["counts"]["by_kind"], {"bird: extinct, unknown": 2})
+
     def test_grafted_lost_species_ends(self):
         # ToLaD#600: a list species Open Tree lacks (grafted on its genus) that the Red List calls EX is lost since
         # 1500, as a tip is (Bolyeria multocarinata was drawn living); unless a count today has it
@@ -188,6 +202,7 @@ class TestRules(unittest.TestCase):
         self.assertTrue(seen["Aus dus"].data.get("list_graft"))
         self.assertEqual((seen["Aus dus"].extinct, seen["Aus dus"].lad), (True, LAD_RECENT_EX))
         self.assertEqual(seen["Aus dus"].data["lost_since_1500"], ["Red List 2026-1 EX"])
+        self.assertEqual(seen["Aus dus"].data["lost_src"], [amniotes.LOST_KEYS.index("Red List 2026-1 EX")])
         self.assertFalse(seen["Aus eus"].extinct)  # counted today: it lives
         self.assertFalse(seen["Aus fus"].extinct or seen["Aus bus"].extinct)
         self.assertEqual(log["rows"]["lost_since_1500_grafted_on_genus"]["names"], ["Aus dus"])
@@ -195,37 +210,41 @@ class TestRules(unittest.TestCase):
     def test_red_list_status(self):
         # ToLaD#600: a bird's or reptile's Red List status by the mammals' rule (redlist.match_all): its name, alt name,
         # Open Tree synonym, the Red List's own synonym, a gender ending; never a name another leaf has; a living leaf
-        # never takes an EX record; one lost since 1500 only EX/EW; a fossil none; not listed: NE. The record carries no
-        # English name (the lists' names stay).
+        # never takes an EX record; one lost since 1500 only EX/EW or CR (ToLaD#607: not yet declared extinct); a
+        # fossil none; not listed: NE. The record carries no English name (the lists' names stay).
         def rec(cat, taxon, syn=(), cls="REPTILIA", order="SQUAMATA"):
             return {"category": cat, "year": 2020, "taxon": taxon, "assessment": taxon * 10, "class": cls, "order": order,
                     "synonyms": list(syn), "common": "Red List Name"}
         rl = {"Aus bus": rec("LC", 1, cls="AVES", order="PASSERIFORMES"), "Eus dus": rec("VU", 2, syn=["Cus dus"]),
               "Hus ius": rec("EN", 3, syn=["Fus gus"]), "Pus nus": rec("CR", 4), "Qus rus": rec("EX", 5),
-              "Tus vus": rec("EX", 6), "Wus xa": rec("NT", 7), "Yus za": rec("DD", 8)}
+              "Tus vus": rec("EX", 6), "Wus xa": rec("NT", 7), "Yus za": rec("DD", 8), "Rus sus": rec("CR", 9),
+              "Uus vus": rec("LC", 10)}
         names = {"Aus bus": dict(group="Aves", order="Passeriformes"), "Cus dus": {}, "Fus gus": {}, "Hus ius": {},
-                 "Mus nus": {}, "Qus rus": {}, "Tus vus": {}, "Wus xus": {}, "Kus lus": {}}
+                 "Mus nus": {}, "Qus rus": {}, "Tus vus": {}, "Wus xus": {}, "Kus lus": {}, "Rus sus": {}, "Uus vus": {}}
         top = clade("Sauropsida")
         for n, d in names.items():
             top.add(leaf(n, ott=50 if n == "Mus nus" else None,
                          **{"group": "Squamata", "order": "Sauria", "list": "rdb", **d}))
         by = {n.name: n for n in top.preorder() if n.is_leaf}
-        by["Tus vus"].t1 = 1e-4  # lost since 1500
+        for n in ("Tus vus", "Rus sus", "Uus vus"):
+            by[n].t1 = 1e-4  # lost since 1500
         top.add(Node(name="Yus za", kind="graft", t1=50.0))  # a fossil of a listed name
         rep = amniotes.red_list_status(top, rl, {50: ["Pus nus"]})
+        self.assertNotIn("red_list", by.pop("Uus vus").data)  # lost: the list's living LC taxon is not it
         got = {n: (x.data["red_list"]["category"], x.data["red_list"]["via"]) for n, x in by.items()}
         self.assertEqual(got, {"Aus bus": ("LC", "name"), "Cus dus": ("VU", "Red List synonym"),
                                "Fus gus": ("NE", None),  # its Red List species is another leaf's own name: a lump
                                "Hus ius": ("EN", "name"), "Mus nus": ("CR", "Open Tree synonym"),
                                "Qus rus": ("NE", None),  # lives here, the list's taxon lost
-                               "Tus vus": ("EX", "name"), "Wus xus": ("NT", "spelling variant"), "Kus lus": ("NE", None)})
+                               "Tus vus": ("EX", "name"), "Wus xus": ("NT", "spelling variant"), "Kus lus": ("NE", None),
+                               "Rus sus": ("CR", "name")})  # lost, the Red List's CR: not yet declared extinct
         self.assertNotIn("common", by["Aus bus"].data["red_list"])
         self.assertNotIn("red_list", top.children[-1].data)
         self.assertEqual(rep["living_but_red_list_ex_not_taken"], ["Qus rus"])
-        self.assertEqual(rep["ended_with_status"], {"Tus vus": "EX"})
+        self.assertEqual(rep["ended_with_status"], {"Rus sus": "CR", "Tus vus": "EX"})
         self.assertEqual(rep["living_matched_by"]["Aves"], {"name": 1})
-        self.assertEqual(rep["redlist_not_taken"]["Squamata"]["n"], 2)  # Qus rus (EX, not taken) and Yus za
-        self.assertEqual(rep["redlist_not_taken"]["Squamata"]["examples"], ["Yus za"])
+        self.assertEqual(rep["redlist_not_taken"]["Squamata"]["n"], 3)  # Qus rus (EX, not taken), Uus vus, Yus za
+        self.assertEqual(rep["redlist_not_taken"]["Squamata"]["examples"], ["Uus vus", "Yus za"])
 
     def test_reptile_count_table(self):
         """pipeline/reptile_counts.toml: every number has its source, what it counts, its year and a quote; a range's
@@ -467,7 +486,8 @@ class TestOutput(unittest.TestCase):
         self.assertEqual([r["NAME"] for r in living if not cat(r)], [])
         self.assertTrue(all(cat(r) == "" for r in sau if r["FLAG"] & (1 << 9)))  # PBDB fossils: none
         lost = [r for r in sau if r["FLAG"] & (1 << 2) and not r["FLAG"] & (1 << 9)]
-        self.assertEqual(Counter(cat(r) for r in lost if cat(r)), {"EX": len(self.s["red_list"]["ended_with_status"])})
+        self.assertEqual(Counter(cat(r) for r in lost if cat(r)), Counter(self.s["red_list"]["ended_with_status"].values()))
+        self.assertLessEqual(set(self.s["red_list"]["ended_with_status"].values()), {"EX", "EW", "CR"})
         by = Counter(cat(r) for r in living)
         self.assertNotIn("EX", by)  # a living row never carries EX
         self.assertGreater(by["LC"], 14000)

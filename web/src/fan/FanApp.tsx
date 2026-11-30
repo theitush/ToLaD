@@ -8,7 +8,7 @@ import { type Measure } from './layout';
 import { drawOutline, drawStub, outlineRec, picLook, setPicLook, wikiOf, type Outline, type PicLook, type WikiRec } from './wiki';
 import { RangeGlobe } from './Globe';
 import { Alone, AloneImg, useAlone } from './Alone';
-import { mammaliaClade, NATURAL_META, type HistEvent, type SpeciesRec } from './panthera';
+import { mammaliaClade, NATURAL_META, type HistEvent, type LostBy, type SpeciesRec } from './panthera';
 import { mammaliaTree } from './splits';
 import { fossilsAll, loadMammalCard, loadMammals, mammalCardLoaded, mammalsLoaded, treeName, type TreeName } from './mammals-data';
 import { synthLoader } from './synthetic-level';
@@ -24,7 +24,7 @@ import { foldNamesIdle } from './search';
 import { SourcesPanel } from './SourcesPanel';
 import { GRADE_MEANS, METHOD_IDS, MethodLink, OpenMethods, WORD_IDS } from './Methods';
 import { aliveSource, aliveStep, CountLine, LossLine, SOURCE_WORD, useMethodsPage } from './cardwords';
-import { statusOf, wildPartSentence } from './status';
+import { CATEGORY_NAME, statusOf, wildPartSentence, type RedListStatus } from './status';
 import { cardTapper, onControl } from './cardtap';
 import { sheetSwipe, useBackCloses } from './sheet';
 import { flipOn, forkQuiet, setForkQuiet } from './flip';
@@ -485,6 +485,12 @@ export function StatusChip({ sp }: { sp: SpeciesRec }) {
   const s = statusOf(sp);
   if (!s) return null;
   if (s.kind === 'prehistoric') return <span className="status prehistoric">{s.label}</span>;
+  if (s.kind === 'lost')
+    return (
+      <span className="status lost" title={`Lost since 1500 CE: ${s.by.map((b) => `${b.label} ${b.says}`).join('; ')}`}>
+        {s.label}
+      </span>
+    );
   if (s.kind === 'domestic') return <span className="status domestic">{s.label}</span>;
   return (
     <>
@@ -495,6 +501,45 @@ export function StatusChip({ sp }: { sp: SpeciesRec }) {
         <span className="status-note" data-range-ex="">
           {RANGE_EX_PE_WORDS}
         </span>
+      )}
+    </>
+  );
+}
+
+/**
+ * The status line of a species lost since 1500 CE that the Red List has not declared Extinct (ToLaD#607): who says it
+ * was lost (the IOC World Bird List's dagger), and the Red List's own category where it has one (Critically Endangered:
+ * not yet declared extinct).
+ */
+function LostStatus({ by, status }: { by: LostBy[]; status: RedListStatus | null }) {
+  return (
+    <>
+      Lost since 1500 CE:{' '}
+      {by.map((b, k) => (
+        <span key={b.label}>
+          {k > 0 && '; '}
+          the{' '}
+          <a href={b.url} target="_blank" rel="noopener noreferrer">
+            {b.label}
+          </a>{' '}
+          {b.says}
+        </span>
+      ))}
+      .{' '}
+      {status ? (
+        <>
+          IUCN Red List: {CATEGORY_NAME[status.category]} ({status.category}), {status.year} assessment ·{' '}
+          {status.url ? (
+            <a href={status.url} target="_blank" rel="noopener noreferrer">
+              {status.cite}
+            </a>
+          ) : (
+            status.cite
+          )}
+          , not yet declared extinct.
+        </>
+      ) : (
+        'The IUCN Red List does not list it as Extinct.'
       )}
     </>
   );
@@ -1169,6 +1214,8 @@ export function SpeciesCard({ sp, onClose, onUp, onBox, open, ageMa, startMa, ev
               </>
             ) : st?.kind === 'domestic' ? (
               'Domesticated: the IUCN Red List does not assess domestic forms (Not Evaluated).'
+            ) : st?.kind === 'lost' ? (
+              <LostStatus by={st.by} status={st.status} />
             ) : st?.kind === 'prehistoric' ? (
               'Known from fossils; died out before the Red List’s scope (extinctions since 1500 CE), so no IUCN category.'
             ) : (

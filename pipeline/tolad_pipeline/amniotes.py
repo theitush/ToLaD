@@ -38,7 +38,9 @@ generation length, so births use an assumed one (`ASSUMED_GEN_YR`, the page's ow
 
 **Red List status (ToLaD#600).** Every bird and reptile its IUCN Red List 2026-1 category by the mammals' rule and
 code (redlist.match_all): its list name, alt names, Open Tree synonyms, the Red List's own synonyms, a gender ending;
-a living one the list does not have is Not Evaluated, a fossil has none, one lost since 1500 keeps the list's EX/EW.
+a living one the list does not have is Not Evaluated, a fossil has none, one lost since 1500 keeps the list's EX/EW,
+or its CR (ToLaD#607: lost by IOC's dagger, not yet declared extinct by the Red List). Who says a species was lost
+(LOST_BY) goes into its method line and the dated sidecars' `lost`; the card calls it "Extinct", never prehistoric.
 Histories, ranges, natural baselines and traits stay "none" until their steps.
 """
 
@@ -72,6 +74,18 @@ GROUPS = ("Aves", "Squamata", "Testudines", "Crocodylia", "Rhynchocephalia")
 RDB_GROUP = {"Sauria": "Squamata", "Serpentes": "Squamata", "Testudines": "Testudines", "Crocodylia": "Crocodylia",
              "Rhynchocephalia": "Rhynchocephalia"}
 EXTINCT_FLAGS = {"extinct", "extinct_inherited"}
+# Who says a list species was lost since 1500 CE (load_lost's keys, in its order): the card's words for each and its
+# source (the dated sidecars' `lost`, indices into the dated skeleton's `lost_by`; ToLaD#607). Each list's scope is
+# the species alive in 1500 CE and since, so its extinct ones were lost in historical times, never prehistoric.
+LOST_BY = [
+    {"key": "IOC 15.2 dagger", "label": "IOC World Bird List 15.2", "says": "marks it extinct",
+     "cite": "Gill, F., Donsker, D. & Rasmussen, P. (eds) (2026). IOC World Bird List (v15.2). "
+             "doi:10.14344/IOC.ML.15.2", "url": "https://doi.org/10.14344/IOC.ML.15.2"},
+    {"key": "Red List 2026-1 EX", "label": "IUCN Red List 2026-1", "says": "assesses it Extinct",
+     "cite": "IUCN (2026). The IUCN Red List of Threatened Species. Version 2026-1. Accessed via GBIF.org, "
+             "doi:10.15468/0qnb58", "url": "https://doi.org/10.15468/0qnb58"},
+]
+LOST_KEYS = [e["key"] for e in LOST_BY]
 
 # The one place a bird's or reptile's generation length comes from until step 7 (Bird et al. 2020 for birds, a
 # mass-based estimate from ReptTraits for reptiles): the page's own fallback for a species with none
@@ -452,7 +466,8 @@ def _mark_lost(n: Node, sp: str, lost: dict[str, set[str]]) -> bool:
     if by:
         n.extinct = True
         n.lad = LAD_RECENT_EX
-        n.data.update(lad_default=True, red_list_ex=True, lost_since_1500=by)
+        n.data.update(lad_default=True, red_list_ex=True, lost_since_1500=by,
+                      lost_src=sorted(LOST_KEYS.index(w) for w in by))
     return bool(by)
 
 
@@ -952,9 +967,14 @@ def count_leaves(rows: Node, birds_n: dict[str, dict], thin: tuple[float, str], 
         elif n.extinct:
             N = thin[0]
             D.update(alive=0.0, lo=0.0, hi=0.0, sd=0.0, grade=3, count_unknown={"N": N, "thinnest": thin[1]})
-            D["meth"] = ["N:unknown: a species lost in historical times (OTT flags it extinct); how many there were is "
-                         f"not known: drawn at the thinnest a living species is ({N:.3g}, {thin[1]}), a width, not a "
-                         "figure", ASSUMED_GEN_NOTE, t_how]
+            # (who says it was lost: the IOC list's dagger, the Red List's EX; _mark_lost, ToLaD#607)
+            who = "; ".join(f"the {LOST_BY[k]['label']} {LOST_BY[k]['says']}" for k in D.get("lost_src", ()))
+            if not who:
+                who = "no source says so"
+                rep["extinct, no source"] += 1
+            D["meth"] = [f"N:unknown: a species lost since 1500 CE ({who}); how many there were is not known: drawn "
+                         f"at the thinnest a living species is ({N:.3g}, {thin[1]}), a width, not a figure",
+                         ASSUMED_GEN_NOTE, t_how]
             rep[("bird" if D.get("group") == "Aves" else "reptile") + ": extinct, unknown"] += 1
         elif c is not None and c["N"] > 0:
             N = c["N"]
@@ -1008,6 +1028,8 @@ def count_leaves(rows: Node, birds_n: dict[str, dict], thin: tuple[float, str], 
                      "assumed_generation_yr": ASSUMED_GEN_YR}
 
 
+# the Red List categories a bird or reptile lost since 1500 CE keeps (red_list_status): the mammals' EX and EW, and CR
+ENDED_KEEPS = ("EX", "EW", "CR")
 SAUROPSID_RL = {"AVES": "Aves", "SQUAMATA": "Squamata", "TESTUDINES": "Testudines", "CROCODYLIA": "Crocodylia",
                 "RHYNCHOCEPHALIA": "Rhynchocephalia"}
 
@@ -1021,7 +1043,9 @@ def red_list_status(top: Node, rl: dict[str, dict], syn: dict[int, list[str]]) -
     species no leaf took."""
     status = {n: {k: r[k] for k in ("category", "year", "taxon", "assessment")} for n, r in rl.items()}
     ctx = {"phy": {}, "phy_syn": {}, "ott_syn": syn}
-    by, used, lost_not_ours = redlist.match_all(top, status, {}, ctx, redlist.synonym_index(rl))
+    # a lost bird or reptile keeps the Red List's CR too: a species a checklist marks lost that the Red List has not
+    # declared extinct (its Possibly Extinct tag sits only on CR; the GBIF copy does not carry it) (ToLaD#607)
+    by, used, lost_not_ours = redlist.match_all(top, status, {}, ctx, redlist.synonym_index(rl), ended=ENDED_KEEPS)
 
     def grp(n: Node) -> str:
         g = n.data.get("group") or "?"
@@ -1043,7 +1067,8 @@ def red_list_status(top: Node, rl: dict[str, dict], syn: dict[int, list[str]]) -
     return {
         "note": "IUCN Red List 2026-1 category of every bird and reptile leaf (ToLaD#600), the mammals' rule "
                 "(redlist.match_all): list name, alt names, Open Tree synonyms, the Red List's own synonyms, a gender "
-                "ending; not listed: NE. Fossils none; a leaf lost since 1500 only the list's EX/EW.",
+                "ending; not listed: NE. Fossils none; a leaf lost since 1500 only the list's EX/EW, or CR (not yet "
+                "declared extinct, ToLaD#607).",
         "living_leaves": len(living),
         "living_matched_by": {g: dict(sorted(c.items())) for g, c in sorted(how.items())},
         "living_by_category": {g: dict(sorted(c.items())) for g, c in sorted(cats.items())},
@@ -1214,7 +1239,7 @@ def build_amniotes(raw: Path, work: Path, log: dict, alog: dict, t_start: float)
     root.add(mroot)
     root.add(srows)
     ttop, stop = fossils.graft(root, mroot, srows, lists, raw, Overrides(version=1),
-                               list(GROUPS) + [e["name"] for e in backbone] + ["Mammalia"], alog)
+                               list(GROUPS) + [e["name"] for e in backbone] + ["Mammalia"], alog, rl=rl)
     for n in srows.preorder():  # a listed species PBDB also has keeps the list's end (graft_pbdb gave it PBDB's)
         if n.is_leaf and n.extinct and n.data.get("list"):
             n.lad = LAD_RECENT_EX
@@ -1358,6 +1383,7 @@ def main(argv: list[str] | None = None) -> int:
     alog: dict = {}
     root, adroot, mdroot = build_amniotes(a.raw, a.work, log, alog, t_start)
     sk = {**dated.skeleton_meta(mdroot), "sources": SRC_NAMES + AMNIOTE_SRC, "overrides": adroot.data_notes,
+          "lost_by": [{k: e[k] for k in ("label", "says", "cite", "url")} for e in LOST_BY],
           **{k: CITES[k] for k in AMNIOTE_SRC},
           "common_source": "IUCN Red List 2026-1 (GBIF checklist doi:10.15468/0qnb58), preferred English name "
                            "(mammals, reptiles); eBird/Clements v2025 English name (birds)"}

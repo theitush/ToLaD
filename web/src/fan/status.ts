@@ -3,7 +3,10 @@
 // RLST, ToLaD#48: the Red List 2026-1 via GBIF, else PHYLACINE 1.2's IUCN
 // 2016-3 status, else NE), which every living species has. Fossil species get
 // no IUCN category (the Red List's EX is for extinctions since 1500 CE); the
-// card calls them prehistoric extinctions.
+// card calls them prehistoric extinctions. A bird or reptile a list of the
+// species alive since 1500 marks extinct (the IOC World Bird List's dagger,
+// ToLaD#607) was lost in historical times, whatever the Red List says (it may
+// still hold it at Critically Endangered, not yet declared extinct): "Extinct".
 //
 // RED_LIST below is the hand-curated status of the five living Panthera,
 // checked 2026-10-10 against the assessments' own citations (authors, year,
@@ -11,7 +14,7 @@
 // refuses automated reads, HTTP 403). It overrides the data only where it is
 // the newer assessment, and stands in when the data carries no status.
 
-import type { SpeciesRec } from './panthera';
+import type { LostBy, SpeciesRec } from './panthera';
 
 export type RedListCategory = 'LC' | 'NT' | 'VU' | 'EN' | 'CR' | 'EW' | 'EX' | 'DD' | 'NE';
 
@@ -72,9 +75,10 @@ export const RED_LIST: Record<string, RedListStatus> = {
   },
 };
 
-/** The card's status chip: a Red List category, prehistoric extinction, a domestic form, or none known. */
+/** The card's status chip: a Red List category, a loss since 1500 the Red List has not declared, prehistoric extinction, a domestic form, or none known. */
 export type StatusChip =
   | { kind: 'iucn'; label: string; code: RedListCategory; status: RedListStatus }
+  | { kind: 'lost'; label: string; by: LostBy[]; status: RedListStatus | null }
   | { kind: 'prehistoric'; label: string }
   | { kind: 'domestic'; label: string }
   | null;
@@ -106,8 +110,12 @@ export function redListOf(sp: SpeciesRec): RedListStatus | null {
 
 export function statusOf(sp: SpeciesRec): StatusChip {
   const s = redListOf(sp);
-  // a fossil has no Red List status; one that ended since 1500 CE keeps the list's EX/EW
-  if (sp.extinct && !(s && (s.category === 'EX' || s.category === 'EW'))) return { kind: 'prehistoric', label: 'Extinct (prehistoric)' };
+  // a fossil has no Red List status; one that ended since 1500 CE keeps the list's EX/EW; one a list of the species
+  // alive since 1500 marks lost is extinct, with the Red List's CR beside it where it has one (ToLaD#607)
+  if (sp.extinct && !(s && (s.category === 'EX' || s.category === 'EW'))) {
+    if (sp.lost?.length) return { kind: 'lost', label: 'Extinct', by: sp.lost, status: s };
+    return { kind: 'prehistoric', label: 'Extinct (prehistoric)' };
+  }
   // a domestic form is not assessed (IUCN lists wild species): "Domesticated" on the card (ToLaD#98), NE in the data or,
   // where the leaf's name is the wild form's too, the category of that wild form, which is not this stock's (ToLaD#435).
   // A leaf that also holds a wild part says so under the chip (wildPartSentence).
