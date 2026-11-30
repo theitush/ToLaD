@@ -161,8 +161,8 @@ function globeJson(): string {
 
 /**
  * globe-reptiles.json (ToLaD#601): data/amniotes/ranges.json's ranges alone (pipeline `make globe-amniotes`: GARD 1.7's
- * reptiles, each `[current]`, today's range only), on globe.json's grid (checked: a different grid is an error). Without
- * the file, no ranges: a reptile's card falls back to the Wikimedia map.
+ * reptiles, each `[current]`, today's range only, or `[current, "Parent"]` borrowed, ToLaD#606), on globe.json's grid
+ * (checked: a different grid is an error). Without the file, no ranges: a reptile's card falls back to the Wikimedia map.
  */
 function reptilesJson(): string {
   const p = join(dataOf('amniotes'), 'ranges.json');

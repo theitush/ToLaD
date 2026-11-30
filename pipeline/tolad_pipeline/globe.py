@@ -41,7 +41,10 @@ its interior and a polygon's share some area (a polygon that only touches its ed
 WGS 84 lon/lat boxes of the grid (the ellipsoidal Behrmann inverted: geodetic_row_edges, as ToLaD#594's iucn_codes.py),
 tested polygon by polygon of each species' map (shapely). GARD maps where a reptile lives today, and no one has mapped
 where it would live without people, so each is `ranges[name] = [current]`: one element, nothing to draw as lost. A
-species is matched by its Reptile Database name, else an established synonym (gard_match).
+species is matched by its Reptile Database name, else an established synonym (gard_match). By the same synonyms
+(gard_parts, ToLaD#606), a species we take as one that GARD maps as several (the Galapagos tortoises, our one Chelonoidis
+niger) is their maps together, and a reptile GARD does not map that was split from one it does borrows that one's map,
+`[current, "Parent"]`, as a mammal does (ToLaD#486).
 """
 from __future__ import annotations
 
@@ -514,6 +517,74 @@ def gard_match(reptiles: set[str], gard: set[str], former: dict[str, str], ott_n
     return out, how
 
 
+_BI = re.compile(r"[A-Z][a-z]+ [a-z]+")
+_TRI = re.compile(r"[A-Z][a-z]+ [a-z]+ [a-z]+")
+
+
+def _gender(e: str) -> str:
+    """An epithet's stem, a Latin gender ending aside: -us/-a/-um (redlist._stem), and an -er adjective's -ra/-rum
+    (niger, nigra)."""
+    from .redlist import _stem
+
+    return e[:-2] + "r" if e.endswith("er") else _stem(e)
+
+
+def gard_parts(reptiles: set[str], gard: set[str], m: dict[str, str], names: dict[str, set[str]]
+               ) -> tuple[dict[str, tuple[str, str]], dict[str, tuple[str, str]]]:
+    """ToLaD#606: the GARD maps a species of ours is made of beyond its own, and the species a reptile with no map was
+    split from, both by the established synonyms (`names`: a binomial -> the names its synonym sources give it: the Open
+    Tree taxa of that name with their synonyms, trinomials included; the Red List's; the Reptile Database's former
+    genus).
+
+    A name is "part of" one of ours, S, when the synonyms give it as S under any name S goes by (S, or a synonym of
+    S's with S's epithet: a genus move or a Latin ending), either whole (a binomial: Chelonoidis vicina, Open Tree's
+    synonym Geochelone nigra) or as its subspecies (a trinomial ending in the name's own epithet: Chelonoidis becki as
+    Chelonoidis nigra becki), and as no other of ours.
+
+    Lumps: a GARD map no species of ours takes (`m`) whose name is no species of ours and is part of exactly one of
+    ours: that species' range includes it (the Galapagos tortoises GARD maps apart, our one Chelonoidis niger).
+    Splits: a reptile of ours with no map, own or lumped, that is part of exactly one other of ours that has one, in its
+    own genus (a split leaves the new species in its parent's genus; a synonym across genera is a homonym or a
+    misfiled name: Myriopholis blanfordii is no Afrotyphlops blanfordii): it was in that species until the split, so it
+    borrows that species' map, as a mammal does (ToLaD#486).
+
+    Returns ({GARD name: (ours, the synonym)}, {ours with no map: (the ours it was split from, the synonym)})."""
+    key = lambda b: (b.split(" ", 1)[0], _gender(b.split(" ", 1)[1]))  # noqa: E731
+    alias: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for sp in reptiles:
+        alias[key(sp)].add(sp)
+        for n in names.get(sp, ()):
+            if _BI.fullmatch(n) and key(n)[1] == key(sp)[1]:
+                alias[key(n)].add(sp)
+
+    def part_of(n: str) -> dict[str, str]:
+        ep, out = key(n)[1], {}
+        for s in sorted(names.get(n, ()), key=lambda s: (s.count(" ") != 2, s)):  # a trinomial the evidence first
+            if _TRI.fullmatch(s) and _gender(s.rsplit(" ", 1)[1]) == ep:
+                whole = s.rsplit(" ", 1)[0]
+            elif _BI.fullmatch(s):
+                whole = s
+            else:
+                continue
+            for sp in alias.get(key(whole), ()):
+                out.setdefault(sp, s)
+        out.pop(n, None)
+        return out
+
+    lumps = {}
+    for g in sorted(gard - set(m.values()) - reptiles):
+        p = part_of(g)
+        if len(p) == 1:
+            lumps[g] = next(iter(p.items()))
+    mapped = set(m) | {sp for sp, _ in lumps.values()}
+    splits = {}
+    for sp in sorted(reptiles - mapped):
+        p = {s: v for s, v in part_of(sp).items() if s in mapped and s.split(" ")[0] == sp.split(" ")[0]}
+        if len(p) == 1:
+            splits[sp] = next(iter(p.items()))
+    return lumps, splits
+
+
 def build_reptiles(raw: Path, amniotes: Path, log=None) -> tuple[dict, dict]:
     """data/amniotes/ranges.json: every reptile of the amniotes' tree GARD 1.7 maps, `[current]`."""
     from .amniotes import load_ott_cut, load_rdb
@@ -530,9 +601,31 @@ def build_reptiles(raw: Path, amniotes: Path, log=None) -> tuple[dict, dict]:
         group = {n, *r.get("synonyms", ())}
         for s in group:
             rl_syn[s] |= group - {s}
-    m, how = gard_match(reptiles, set(gard), rdb_former(raw), ott_names, rl_syn)
+    former = rdb_former(raw)
+    m, how = gard_match(reptiles, set(gard), former, ott_names, rl_syn)
+    # ToLaD#606: lumps and splits, by the same sources' names for each reptile and each GARD name, the Open Tree
+    # trinomials too (Chelonoidis nigra microphyes: C. microphyes as a subspecies of C. nigra), wherever Open Tree
+    # files them (a trinomial is the name of its own last epithet's species: indexed by that binomial)
+    tri: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for s in {s for v in syn.values() for s in v if _TRI.fullmatch(s)}:
+        g, _, e = s.split(" ")
+        tri[(g, _gender(e))].add(s)
+    names: dict[str, set[str]] = {}
+    for b in reptiles | set(gard):
+        ns = {nm for u in uids.get(b, ()) for nm in (tax[u]["name"], *syn.get(u, ()))} | rl_syn.get(b, set())
+        ns |= {former[b]} if b in former else set()
+        ns |= {t for n in ns | {b} if _BI.fullmatch(n) for t in tri.get((n.split(" ")[0], _gender(n.split(" ")[1])), ())}
+        names[b] = ns - {b}
+    lumps, splits = gard_parts(reptiles, set(gard), m, names)
     tally: Counter = Counter()
-    cells = gard_ranges(raw, set(m.values()), log=log, tally=tally)
+    cells = gard_ranges(raw, set(m.values()) | set(lumps), log=log, tally=tally)
+    parts: dict[str, list[str]] = defaultdict(list)
+    for g, (sp, _) in lumps.items():
+        parts[sp].append(g)
+    own = {sp: cells[g] for sp, g in m.items()}
+    union = {sp: np.union1d(own.get(sp, np.zeros(0, dtype=np.int64)), np.concatenate([cells[g] for g in gs]))
+             for sp, gs in parts.items()}
+    mine = own | union
     flat = np.zeros(ROWS * COLS, dtype=bool)
 
     def packed(c: np.ndarray) -> list[int]:
@@ -540,13 +633,23 @@ def build_reptiles(raw: Path, amniotes: Path, log=None) -> tuple[dict, dict]:
         flat[c] = True
         return pack(flat)
 
-    out = {"grid": {"rows": ROWS, "cols": COLS, "lon0": -180, "lat": row_edges()},
-           "ranges": {sp: [packed(cells[g])] for sp, g in sorted(m.items()) if len(cells[g])}}
+    # A species' own cells, `[current]`; a split one's are its parent's, credited: `[current, "Parent"]` (FORMAT.md).
+    ranges_ = {sp: [packed(c)] for sp, c in mine.items() if len(c)}
+    ranges_ |= {sp: [packed(mine[p]), p] for sp, (p, _) in splits.items() if len(mine[p])}
+    out = {"grid": {"rows": ROWS, "cols": COLS, "lon0": -180, "lat": row_edges()}, "ranges": dict(sorted(ranges_.items()))}
+    gained = {sp: int(len(union[sp]) - len(own.get(sp, ()))) for sp in union}
     stats = {"reptiles": len(reptiles), "gard": len(gard), "matched": len(m), "drawn": len(out["ranges"]),
+             "lumped_maps": len(lumps), "lump_species": len(parts), "lump_species_new": sum(sp not in m for sp in parts),
+             "lump_cells_gained": int(sum(gained.values())), "lump_species_gaining_cells": sum(v > 0 for v in gained.values()),
+             "split_borrowers": sum(sp in out["ranges"] for sp in splits),
+             "lumps": {sp: {"maps": sorted(gs), "cells_gained": gained[sp],
+                            "via": {g: lumps[g][1] for g in sorted(gs)}} for sp, gs in sorted(parts.items())},
+             "splits": {sp: list(v) for sp, v in sorted(splits.items())},
              "how": dict(Counter(how.get(sp, "unmatched") for sp in reptiles).most_common()),
-             "gard_unused": len(set(gard) - set(m.values())), "invalid_maps": tally["invalid"],
+             "gard_unused": len(set(gard) - set(m.values()) - set(lumps)), "invalid_maps": tally["invalid"],
              "touch_only_cells": tally["touch_only"], "cells": int(sum(len(c) for c in cells.values())),
              "unmatched_by_group": dict(Counter(rdb[sp]["group"] for sp in reptiles if sp not in m).most_common()),
+             "undrawn_by_group": dict(Counter(rdb[sp]["group"] for sp in reptiles if sp not in out["ranges"]).most_common()),
              "by_synonym": {sp: [g, how[sp]] for sp, g in sorted(m.items()) if g != sp}}
     return out, stats
 
@@ -591,7 +694,10 @@ def main_reptiles(raw: Path, amniotes: Path) -> int:
     work.mkdir(exist_ok=True)
     (work / "globe_amniotes.json").write_text(json.dumps(stats, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"[globe] ToLaD#601: {stats['matched']}/{stats['reptiles']} reptiles matched to GARD 1.7's "
-          f"{stats['gard']} maps ({', '.join(f'{v} {k}' for k, v in stats['how'].items())}); {stats['drawn']} drawn; "
+          f"{stats['gard']} maps ({', '.join(f'{v} {k}' for k, v in stats['how'].items())}); ToLaD#606: "
+          f"{stats['lumped_maps']} more GARD maps lumped into {stats['lump_species']} of ours ({stats['lump_species_new']} "
+          f"had none; {stats['lump_species_gaining_cells']} gain {stats['lump_cells_gained']} cells), "
+          f"{stats['split_borrowers']} split reptiles borrow their parent's map; {stats['drawn']} drawn; "
           f"{stats['gard_unused']} GARD maps no species of ours takes; {stats['invalid_maps']} maps with an invalid "
           f"polygon made valid, {stats['touch_only_cells']} cells only touched left out; ranges.json "
           f"{n / 1e6:.2f} MB, gzip {gz / 1e6:.2f} MB ({time.time() - t0:.0f}s)", file=sys.stderr)

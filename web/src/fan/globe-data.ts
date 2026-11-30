@@ -27,13 +27,14 @@ export interface GlobeData {
 
 /**
  * One species' cells: `[current, present_natural]` (PHYLACINE), with the borrowed range's species third (ToLaD#486); or
- * `[current]`, today's range alone with no present-natural map (GARD 1.7's reptiles, ToLaD#601).
+ * `[current]`, today's range alone with no present-natural map (GARD 1.7's reptiles, ToLaD#601), with a borrowed one's
+ * species second (`[current, "Parent"]`, ToLaD#606).
  */
-export type GlobeRange = [number[]] | [number[], number[]] | [number[], number[], string];
+export type GlobeRange = [number[]] | [number[], string] | [number[], number[]] | [number[], number[], string];
 
 /** The sibling file's name (vite.config.ts emits it; pages.yml stages it next to index.html). */
 export const GLOBE_FILE = 'globe.json';
-/** The reptiles' sibling file (ToLaD#601): `{ ranges }` alone, every range `[current]`, on globe.json's grid. */
+/** The reptiles' sibling file (ToLaD#601): `{ ranges }` alone, every range `[current]` (or `[current, "Parent"]`), on globe.json's grid. */
 export const REPTILES_FILE = 'globe-reptiles.json';
 
 let data: GlobeData | null = null;
@@ -164,7 +165,8 @@ export function speciesRange(sci: string, d: GlobeData | null = data): SpeciesRa
   if (!d || !r) return null;
   const cur = unpackRuns(r[0]);
   const curSet = new Set(cur);
-  const nat = r.length === 1 ? [] : unpackRuns(r[1]);
+  const today = r.length === 1 || typeof r[1] === 'string';
+  const nat = typeof r[1] === 'object' ? unpackRuns(r[1]) : [];
   const lost = nat.filter((i) => !curSet.has(i));
   // The centre: the mean of the cells' unit vectors (equal-area cells, so a plain mean).
   let x = 0,
@@ -187,7 +189,8 @@ export function speciesRange(sci: string, d: GlobeData | null = data): SpeciesRa
   const centre: [number, number] = h + Math.abs(z) < 1e-9 ? [0, 0] : [Math.atan2(y, x) / rad, (Math.atan2(z, h) / rad) * spread];
   const out: SpeciesRange = { cur: cur.length, lost: lost.length, curShape: shape(cur, d.grid), lostShape: shape(lost, d.grid), centre };
   if (r.length === 3) out.from = r[2];
-  if (r.length === 1) out.today = true;
+  if (typeof r[1] === 'string') out.from = r[1];
+  if (today) out.today = true;
   return out;
 }
 
