@@ -63,7 +63,7 @@ describe('range globe data (ToLaD#267)', () => {
     expect(r.cur).toBe(496);
     const raw = globeData()!.ranges['Panthera leo'];
     const cur = new Set(unpackRuns(raw[0]));
-    expect(r.lost).toBe(unpackRuns(raw[1]!).filter((i) => !cur.has(i)).length);
+    expect(r.lost).toBe(unpackRuns(raw[1] as number[]).filter((i) => !cur.has(i)).length);
     expect(r.lost).toBeGreaterThan(2000);
     expect(r.centre[0]).toBeGreaterThan(0);
     expect(r.centre[0]).toBeLessThan(60);
@@ -238,5 +238,18 @@ describe('the reptiles: GARD 1.7, today only (ToLaD#601)', () => {
     const turtle = renderToStaticMarkup(<RangeGlobe sci="Lepidochelys olivacea" tree="amniotes" fallback={(none) => <RangeMap w={w} none={none} />} />);
     expect(turtle).toContain('class="range loading"');
     for (const sci of ['Aldabrachelys gigantea', 'Varanus komodoensis', 'Sphenodon punctatus']) expect(speciesRange(sci)?.today, sci).toBe(true);
+  });
+
+  it("a reptile split from one GARD maps: that one's range today, credited as its range before the split (ToLaD#606)", () => {
+    const sci = 'Pseudemys floridana';
+    expect(globeData()!.ranges[sci]).toEqual([globeData()!.ranges['Pseudemys concinna'][0], 'Pseudemys concinna']);
+    const r = speciesRange(sci)!;
+    expect(r.today).toBe(true);
+    expect(r.from).toBe('Pseudemys concinna');
+    expect(r.lost).toBe(0);
+    expect(r.cur).toBe(speciesRange('Pseudemys concinna')!.cur);
+    const html = renderToStaticMarkup(<RangeGlobe sci={sci} tree="amniotes" />);
+    expect(html).toContain('>Range of <i>Pseudemys concinna</i> before the split · GARD 1.7</a>');
+    expect(html).toContain('href="https://doi.org/10.1038/s41559-017-0332-2"');
   });
 });
