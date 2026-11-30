@@ -7,32 +7,89 @@
 // With neither, or the map failing, the globe bare, captioned 'Range not known' (ToLaD#492), and so for a species PHYLACINE
 // lists with no cells to draw (ToLaD#507: its present-natural map a placeholder). A reptile (ToLaD#601, the amniotes' page)
 // draws GARD 1.7's map of where it lives today, green alone: no map of its range without people exists, so nothing is
-// grey. Its cells are a file of their own (globe-reptiles.json), fetched the first time a card's species has none in
-// globe.json, so a mammal's card never waits on them.
+// grey. Its cells are a file of their own (globe-reptiles.json), only ever asked for on the amniotes' page: a card whose
+// species is not a mammal asks for it at once, beside globe.json and the drawing code (ToLaD#605: the three in one round
+// trip, not three in a row); a mammal's card only if globe.json has no range for it, so a mammal's card never waits on
+// it. A range too small to find at the globe's size is ringed (globe-draw.ts rangeRings, ToLaD#605).
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { GlobeData, SpeciesRange } from './globe-data';
+import { GLOBE_FILE, REPTILES_FILE } from './globe-files';
 import { Alone, useAlone } from './Alone';
-import { treeName, type TreeName } from './mammals-data';
+import { mammalsLoaded, treeName, type TreeName } from './mammals-data';
+import { mammaliaTree, speciesUnder, taxonKey, type Split } from './splits';
 
 // The drawing and the data (globe-draw.ts with d3-geo, ~25 kB; globe.json) load when a card first shows a range.
 type Draw = typeof import('./globe-draw');
 let draw: Draw | null = null;
 let pendingDraw: Promise<Draw> | null = null;
 
-/** The drawing code and globe.json, once (later calls share the first; after a failure the next card tries again). */
+/** A sibling file's JSON, asked for now (a failure is its reader's; none reads it, none is reported). */
+function requestJson<T>(name: string): Promise<T> {
+  const p = new Promise<Response>((ok) => ok(fetch(new URL(name, document.baseURI)))).then(async (r) => {
+    if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+    return (await r.json()) as T;
+  });
+  p.catch(() => {});
+  return p;
+}
+
+/**
+ * The drawing code and globe.json, once (later calls share the first; after a failure the next card tries again): the
+ * two asked for together (ToLaD#605), not the data once the code is in.
+ */
 export function loadGlobeCode(): Promise<Draw> {
   if (draw) return Promise.resolve(draw);
-  pendingDraw ??= import('./globe-draw')
-    .then(async (m) => {
-      await m.loadGlobe();
-      return (draw = m);
-    })
-    .catch((e) => {
-      pendingDraw = null;
-      throw e;
-    });
+  if (!pendingDraw) {
+    const globe = requestJson<GlobeData>(GLOBE_FILE);
+    pendingDraw = import('./globe-draw')
+      .then(async (m) => {
+        await m.loadGlobe(() => globe);
+        return (draw = m);
+      })
+      .catch((e) => {
+        pendingDraw = null;
+        throw e;
+      });
+  }
   return pendingDraw;
+}
+
+type Reptiles = { ranges: GlobeData['ranges'] };
+let reptileRequest: Promise<Reptiles> | null = null;
+
+/** globe-reptiles.json (ToLaD#601): asked for once, the request kept for its reader; after a failure the next asks again. */
+function reptilesJson(): Promise<Reptiles> {
+  if (!reptileRequest) {
+    const p = requestJson<Reptiles>(REPTILES_FILE);
+    reptileRequest = p;
+    p.catch(() => {
+      if (reptileRequest === p) reptileRequest = null;
+    });
+  }
+  return reptileRequest;
+}
+
+let mammals: Set<string> | false | null = null;
+
+/**
+ * Whether the amniotes' tree has `sci` under its Mammalia split (ToLaD#605: the card of anything else asks for the
+ * reptiles' file at once). True when that cannot be told (the tree not in, or no Mammalia in it): the card then asks
+ * only if globe.json has no range for it, as a mammal's does.
+ */
+function isMammal(sci: string): boolean {
+  if (!mammalsLoaded()) return true;
+  if (mammals === null) {
+    // (Mammalia is a few splits below the root: breadth first finds it at once.)
+    const todo: Split[] = [mammaliaTree()];
+    let t: Split | undefined;
+    for (let i = 0; i < todo.length && !t; i++) {
+      if (taxonKey(todo[i].taxon ?? '') === 'Mammalia') t = todo[i];
+      else for (const k of todo[i].kids) if (typeof k !== 'string') todo.push(k);
+    }
+    mammals = t ? new Set(speciesUnder(t)) : false;
+  }
+  return mammals === false || mammals.has(sci);
 }
 
 /** No range: nothing drawn on the land, faced the same for every species (ToLaD#492). */
@@ -64,7 +121,8 @@ function GlobeCanvas({ m, d, r, onTap, start, onTurn }: { m: Draw; d: GlobeData;
     if (c.width !== px) c.width = c.height = px;
     const ctx = c.getContext('2d');
     if (!ctx) return;
-    m.drawGlobe(ctx, d, r, px, rot.current);
+    // (Its px per CSS px: the rings round a tiny range are sized on screen, ToLaD#605.)
+    m.drawGlobe(ctx, d, r, px, rot.current, px / css);
   };
   const ask = () => {
     if (!frame.current) frame.current = requestAnimationFrame(paint);
@@ -123,6 +181,10 @@ export function RangeGlobe({ sci, fallback, tree = treeName }: { sci: string; fa
   const [more, setMore] = useState<'in' | 'failed' | null>(null);
   // (The card's globe as turned: the one alone starts there.)
   const turned = useRef<Rot | null>(null);
+  // Not a mammal on the amniotes' page (ToLaD#605): the reptiles' file asked for now, beside the drawing code and globe.json.
+  useEffect(() => {
+    if (tree === 'amniotes' && !draw?.reptilesIn() && !isMammal(sci)) reptilesJson();
+  }, [tree, sci]);
   useEffect(() => {
     if (m) return;
     let live = true;
@@ -141,7 +203,7 @@ export function RangeGlobe({ sci, fallback, tree = treeName }: { sci: string; fa
   useEffect(() => {
     if (!asking || !ok) return;
     let live = true;
-    ok.loadReptiles().then(
+    ok.loadReptiles(reptilesJson).then(
       () => live && setMore('in'),
       () => live && setMore('failed'),
     );

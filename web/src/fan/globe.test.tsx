@@ -8,7 +8,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { Alone, AloneView } from './Alone';
 import { loadGlobeCode, RangeGlobe } from './Globe';
 import { hookHarness } from './hookharness';
-import { drawGlobe, GLOBE_COLORS } from './globe-draw';
+import { drawGlobe, GLOBE_COLORS, MARK_PX } from './globe-draw';
 import { globeData, loadGlobe, loadReptiles, reptilesIn, speciesRange, unpackRuns, type GlobeData } from './globe-data';
 import { FELIDAE } from './panthera';
 
@@ -26,26 +26,39 @@ beforeAll(async () => {
   await loadGlobeCode(); // what a card does first: the drawing chunk, the data (already in, here)
 });
 
-/** A 2D context that records what is filled: per fill, its colour and how many rings were drawn into it. */
+/**
+ * A 2D context that records what is filled: per fill, its colour and how many rings were drawn into it; and per stroke
+ * of circles (arcs: the rings round a tiny range, ToLaD#605), its colour and the circles [x, y, radius].
+ */
 function recorder() {
   const fills: { color: string; rings: number }[] = [];
+  const circles: { color: string; at: number[][] }[] = [];
   let rings = 0;
+  let arcs: number[][] = [];
   const ctx = {
     fillStyle: '',
     strokeStyle: '',
     lineWidth: 1,
     clearRect() {},
-    beginPath: () => (rings = 0),
+    beginPath: () => {
+      rings = 0;
+      arcs = [];
+    },
     moveTo: () => rings++,
     lineTo() {},
     closePath() {},
-    arc: () => rings++,
+    arc: (x: number, y: number, r: number) => {
+      rings++;
+      arcs.push([x, y, r]);
+    },
     fill() {
       fills.push({ color: ctx.fillStyle, rings });
     },
-    stroke() {},
+    stroke() {
+      if (arcs.length) circles.push({ color: ctx.strokeStyle, at: arcs });
+    },
   };
-  return { ctx: ctx as unknown as CanvasRenderingContext2D, fills };
+  return { ctx: ctx as unknown as CanvasRenderingContext2D, fills, circles };
 }
 
 // The living cats only the Mammal Diversity Database gives (ToLaD#278: split or described since Upham 2019): COMBINE has no
@@ -238,5 +251,46 @@ describe('the reptiles: GARD 1.7, today only (ToLaD#601)', () => {
     const turtle = renderToStaticMarkup(<RangeGlobe sci="Lepidochelys olivacea" tree="amniotes" fallback={(none) => <RangeMap w={w} none={none} />} />);
     expect(turtle).toContain('class="range loading"');
     for (const sci of ['Aldabrachelys gigantea', 'Varanus komodoensis', 'Sphenodon punctatus']) expect(speciesRange(sci)?.today, sci).toBe(true);
+  });
+});
+
+describe('a range too small to find is ringed (ToLaD#605)', () => {
+  /** The rings drawn round `sci`'s range on a globe `css` CSS px across, at 2 px per CSS px, facing `rot` (else the range). */
+  const ringsOf = (sci: string, css: number, rot?: [number, number]) => {
+    const r = speciesRange(sci)!;
+    const { ctx, circles } = recorder();
+    drawGlobe(ctx, globeData()!, r, 2 * css, rot ?? r.centre, 2);
+    return circles.filter((c) => c.color === GLOBE_COLORS.ring).flatMap((c) => c.at);
+  };
+
+  it('one rule from the size drawn: the specks ringed on the card, the big ranges never', async () => {
+    await loadReptiles(async () => ({ ranges: JSON.parse(readFileSync(join(AMNIOTES, 'ranges.json'), 'utf8')).ranges }));
+    // On the card's globe (120 CSS px): the Aldabra tortoise (one cell), the Komodo dragon (two), the pygmy sloth (one).
+    for (const sci of ['Aldabrachelys gigantea', 'Varanus komodoensis', 'Bradypus pygmaeus']) {
+      const at = ringsOf(sci, 120);
+      expect(at, sci).toHaveLength(1);
+      // Round the range: the globe faces it, so the ring is at the centre, at least the smallest ring (7 CSS px) wide.
+      expect(Math.hypot(at[0][0] - 120, at[0][1] - 120), sci).toBeLessThan(8);
+      expect(at[0][2], sci).toBeGreaterThanOrEqual(14);
+      expect(at[0][2], sci).toBeLessThan(30);
+    }
+    for (const sci of ['Panthera leo', 'Panthera tigris', 'Crocodylus niloticus', 'Dasyurus hallucatus']) expect(ringsOf(sci, 120), sci).toEqual([]);
+  });
+
+  it('the same rule at every size: the one alone (390 CSS px) rings only what is a speck there too', () => {
+    // Aotus zonalis, 20 cells: under the mark on the card, over it alone (the cells' area facing, MARK_PX across).
+    expect(ringsOf('Aotus zonalis', 120)).toHaveLength(1);
+    expect(ringsOf('Aotus zonalis', 390)).toEqual([]);
+    expect(ringsOf('Aldabrachelys gigantea', 390)).toHaveLength(1);
+    // Twice the px per CSS px, twice the ring: sized on screen, not in the canvas's px.
+    const r = speciesRange('Aldabrachelys gigantea')!;
+    const one = recorder();
+    drawGlobe(one.ctx, globeData()!, r, 120, r.centre, 1);
+    expect(ringsOf('Aldabrachelys gigantea', 120)[0][2]).toBeCloseTo(2 * one.circles[0].at[0][2], 6);
+    expect(MARK_PX).toBeGreaterThan(0);
+  });
+
+  it('turned away, no ring: the far side shows none of it', () => {
+    expect(ringsOf('Aldabrachelys gigantea', 120, [-120, 0])).toEqual([]);
   });
 });

@@ -11,10 +11,12 @@
 // empty pair is a species PHYLACINE lists but draws no range for (no current map, its present-natural one a placeholder).
 //
 // The reptiles (ToLaD#601) are a sibling file of their own (globe-reptiles.json: data/amniotes/ranges.json, pipeline
-// `make globe-amniotes`), fetched on the amniotes' page the first time a card's species has no range in globe.json, so
-// a mammal's card never waits on them. Their cells are GARD 1.7's polygons on the same grid, and only today's: no map of
-// where a reptile would live without people exists, so a reptile's range is one element, `[current]`, and nothing of it
-// is drawn as lost.
+// `make globe-amniotes`), fetched on the amniotes' page only, so a mammal's card never waits on them. Their cells are
+// GARD 1.7's polygons on the same grid, and only today's: no map of where a reptile would live without people exists,
+// so a reptile's range is one element, `[current]`, and nothing of it is drawn as lost.
+//
+// The page makes the requests and hands them in (Globe.tsx, ToLaD#605: a reptile's card asks for both files and this
+// code at once).
 
 import type { MultiPolygon } from 'geojson';
 
@@ -31,11 +33,6 @@ export interface GlobeData {
  */
 export type GlobeRange = [number[]] | [number[], number[]] | [number[], number[], string];
 
-/** The sibling file's name (vite.config.ts emits it; pages.yml stages it next to index.html). */
-export const GLOBE_FILE = 'globe.json';
-/** The reptiles' sibling file (ToLaD#601): `{ ranges }` alone, every range `[current]`, on globe.json's grid. */
-export const REPTILES_FILE = 'globe-reptiles.json';
-
 let data: GlobeData | null = null;
 let pending: Promise<GlobeData> | null = null;
 
@@ -44,14 +41,8 @@ export function globeData(): GlobeData | null {
   return data;
 }
 
-async function fetchGlobe(): Promise<GlobeData> {
-  const r = await fetch(new URL(GLOBE_FILE, document.baseURI));
-  if (!r.ok) throw new Error(`${GLOBE_FILE}: HTTP ${r.status}`);
-  return (await r.json()) as GlobeData;
-}
-
-/** Load the globe data once (later calls share the first); `get` replaces the fetch (tests). */
-export function loadGlobe(get: () => Promise<GlobeData> = fetchGlobe): Promise<GlobeData> {
+/** Load the globe data once from `get` (globe.json, globe-files.ts; later calls share the first). */
+export function loadGlobe(get: () => Promise<GlobeData>): Promise<GlobeData> {
   if (data) return Promise.resolve(data);
   pending ??= get().then(
     (d) => (data = reptiles ? { ...d, ranges: { ...reptiles, ...d.ranges } } : d),
@@ -67,23 +58,17 @@ type Ranges = GlobeData['ranges'];
 let reptiles: Ranges | null = null;
 let pendingReptiles: Promise<void> | null = null;
 
-async function fetchReptiles(): Promise<{ ranges: Ranges }> {
-  const r = await fetch(new URL(REPTILES_FILE, document.baseURI));
-  if (!r.ok) throw new Error(`${REPTILES_FILE}: HTTP ${r.status}`);
-  return (await r.json()) as { ranges: Ranges };
-}
-
 /** Whether the reptiles' cells are in (loadReptiles has resolved). */
 export function reptilesIn(): boolean {
   return reptiles !== null;
 }
 
 /**
- * Load the reptiles' cells once (ToLaD#601; later calls share the first, a failure lets the next try again): once in,
- * globeData() is a new object holding them beside the mammals', so a card that had no range looks again. `get`
- * replaces the fetch (tests).
+ * Load the reptiles' cells once from `get` (globe-reptiles.json, ToLaD#601; later calls share the first, a failure lets
+ * the next try again): once in, globeData() is a new object holding them beside the mammals', so a card that had no
+ * range looks again.
  */
-export function loadReptiles(get: () => Promise<{ ranges: Ranges }> = fetchReptiles): Promise<void> {
+export function loadReptiles(get: () => Promise<{ ranges: Ranges }>): Promise<void> {
   if (reptiles) return Promise.resolve();
   pendingReptiles ??= get().then(
     (f) => {
