@@ -45,6 +45,7 @@ from pathlib import Path
 from .dated import S_FLOOR, S_FOSSIL, DNode, _sub
 from .load import norm_name, one_per_taxon
 from .merge import EPS, _is_desc, _mrca, graft_pbdb, pbdb_range, rehome_stem_fossils
+from .redlist import _stem, synonym_index
 from .tree import D_UPHAM, Node
 
 # What each fossil is called in the checks (the research's per-group table, §4 and §10): the first group whose PBDB
@@ -279,35 +280,76 @@ def _label(n: Node) -> str:
 # ------------------------------------------------------------------ the rows
 
 
-def graft(root: Node, mroot: Node, srows: Node, lists, raw: Path, ov, anchors: list[str], log: dict
-          ) -> tuple[Node, Node]:
+def listed_as(nm: str, listed: dict[str, Node], lists, rl: dict[str, dict] | None = None,
+              rl_syn: dict[str, str] | None = None) -> Node | None:
+    """The listed leaf (`listed`: name -> leaf) a PBDB species name is: its own; else the one listed species an
+    established synonymy makes it, renamed by a genus move or a Latin gender ending (the epithet's stem the same,
+    amniotes.name_reptiles' rule): OTT 3.7.3's (the name is a name or synonym of an OTT species a list name is,
+    Lists.uids/name_of_uid) or the Red List 2026-1's (`rl`, load_redlist(synonyms=True): both are names of one Red
+    List species; `rl_syn`, redlist.synonym_index(rl)). ToLaD#607: PBDB's Alexandrinus exsul is Newton's parakeet,
+    the lists' Psittacula exsul (the Red List's synonymy), and was grafted beside it as a second leaf."""
+    if nm in listed:
+        return listed[nm]
+    if " " not in nm:
+        return None
+    hits = {s for u in lists.uids.get(nm, ()) for s in lists.name_of_uid.get(u, ())}
+    if rl:
+        a = nm if nm in rl else (rl_syn or {}).get(nm)
+        if a is not None:
+            hits |= {a, *rl[a].get("synonyms", ())}
+    stem = _stem(nm.split()[-1])
+    hits = {s for s in hits if s != nm and s in listed and _stem(s.split()[-1]) == stem}
+    return listed[hits.pop()] if len(hits) == 1 else None
+
+
+def graft(root: Node, mroot: Node, srows: Node, lists, raw: Path, ov, anchors: list[str], log: dict,
+          rl: dict[str, dict] | None = None) -> tuple[Node, Node]:
     """Graft the fossils into the rows (Amniota root -> [mroot, srows], calibrated, before date_tree). Returns the
     outermost node of each side (the mammals' stems, the sauropsids' stems), as they now hang from the root."""
     from .merge import build_leaf_index
     pb = PBDB.load(raw)
-    # a PBDB species of a listed species' own name, in the same group, is that species (its first appearance is
-    # PBDB's; its end the list's): matched before graft_pbdb, whose family/order check fails where OTT's Sauria,
-    # ranked an order, is the nearest "order" above a leaf (the great auk, under Neognathae)
+    # a PBDB species of a listed species' own name, or of a synonym of it (listed_as), in the same group, is that
+    # species (its first appearance is PBDB's; its end the list's): matched before graft_pbdb, whose family/order check
+    # fails where OTT's Sauria, ranked an order, is the nearest "order" above a leaf (the great auk, under Neognathae)
     listed = {n.name: n for n in srows.preorder() if n.is_leaf and n.data.get("list")}
-    pre, rest = 0, []
+    rl_syn = synonym_index(rl) if rl else {}
+    pre, by_syn, other, rest = 0, {}, {}, []
+    hits: dict[int, tuple[Node, list[dict]]] = {}
     for r in pb.species:
-        L = listed.get(norm_name(r["taxon_name"]))
+        nm = norm_name(r["taxon_name"])
+        L = listed_as(nm, listed, lists, rl, rl_syn)
         if L is not None and research_group(group_of(pb.path_names(r))) == research_group(LIST_GROUP.get(
                 L.data.get("group"), "")):
-            L.pbdb = int(r["taxon_no"]) if r.get("taxon_no") else None
-            rng = pbdb_range(r)
-            if rng:
-                L.fad = rng[0]
+            hits.setdefault(id(L), (L, []))[1].append(r)
             pre += 1
+            if L.name != nm:
+                by_syn[nm] = L.name
             continue
+        if L is not None:
+            other[nm] = L.name
         rest.append(r)
     pb.species = rest
+    # a species PBDB has under two names (Apalone ferox and Platypeltis ferox) first appears at the older one's first
+    # appearance; its PBDB id is its own name's record's, else that one's
+    for L, rs in hits.values():
+        rngs = [(pbdb_range(r), r) for r in rs]
+        dated_rs = [(g, r) for g, r in rngs if g]
+        own = [r for r in rs if norm_name(r["taxon_name"]) == L.name]
+        first = max(dated_rs, key=lambda x: x[0][0]) if dated_rs else None
+        r = own[0] if own else (first[1] if first else rs[0])
+        L.pbdb = int(r["taxon_no"]) if r.get("taxon_no") else None
+        if first:
+            L.fad = first[0][0]
     exact, syn = build_leaf_index(srows, lists.syn, {})
     hook = Path_(pb, [srows], mroot, root, anchors, log)
     glog: dict = {}
     graft_pbdb(srows, pb.species, exact, syn, glog, ov, bucket_name="Amniota incertae sedis (fossil)", path=hook)
     rep = {"pbdb": {"species_outside_the_mammals": len(pb.species) + pre, "in_the_mammal_build": pb.n_mammal,
-                    "a listed species by name": pre},
+                    "a listed species by name": pre - len(by_syn),
+                    "a listed species by a synonym": {"n": len(by_syn), "names": dict(sorted(by_syn.items()))},
+                    # (a synonym of a listed species in another group is another species: Aelurosaurus felinus, a
+                    # Permian synapsid, is an OTT synonym of the gecko Aeluroscalabotes felinus)
+                    "a listed species' name in another group, kept": dict(sorted(other.items()))},
            "graft": glog["pbdb_graft"], "match": glog["pbdb_match"]}
     first_min = {norm_name(r["taxon_name"]): float(r["firstapp_min_ma"]) for r in pb.species
                  if r.get("firstapp_min_ma") is not None}

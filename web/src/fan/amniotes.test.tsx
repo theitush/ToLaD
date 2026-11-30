@@ -213,4 +213,25 @@ describe('the amniotes (ToLaD#539)', () => {
     expect(card('Chelodina longicollis').sp.redList).toMatchObject({ category: 'NE', source: 'not-listed' });
     expect(text(card('Chelonoidis niger').html)).toMatch(/IUCN Red List: Not Evaluated \(NE\)/);
   });
+
+  it('a bird lost since 1500 is Extinct, never prehistoric, and stands once (ToLaD#607)', () => {
+    const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+    const card = (sci: string) => {
+      const sp = mammaliaClade().species.find((s) => s.sci === sci)!;
+      return { sp, html: renderToStaticMarkup(<SpeciesCard sp={sp} onClose={() => {}} />) };
+    };
+    // The pink-headed duck: IOC's dagger, the Red List's CR (not yet declared extinct)
+    const duck = card('Rhodonessa caryophyllacea');
+    expect(duck.html).toMatch(/class="status lost"[^>]*>Extinct</);
+    expect(text(duck.html)).toMatch(/Lost since 1500 CE: the IOC World Bird List 15\.2 marks it extinct ?\. IUCN Red List: Critically Endangered \(CR\), \d{4} assessment .* not yet declared extinct/);
+    expect(text(duck.html)).not.toMatch(/prehistoric/);
+    // No bird or reptile the lists hold reads prehistoric
+    const lost = mammaliaClade().species.filter((s) => s.lost?.length);
+    expect(lost.length).toBeGreaterThan(150);
+    expect(lost.filter((s) => !/class="status (lost|iucn-ex|iucn-ew)"/.test(card(s.sci).html)).map((s) => s.sci)).toEqual([]);
+    // Newton's parakeet: one leaf (PBDB's Alexandrinus exsul is it), the Red List's EX by its synonym
+    expect(mammaliaClade().species.some((s) => s.sci === 'Alexandrinus exsul')).toBe(false);
+    const parakeet = card('Psittacula exsul');
+    expect(parakeet.html).toMatch(/class="status iucn-ex"/);
+  });
 });
