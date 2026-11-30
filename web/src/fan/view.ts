@@ -6,7 +6,7 @@
 
 import { CLASS_TAXA } from './amniote-names';
 import { drawPic, hasPic, livePic, PIC_TRIES, prefetchPics } from './wiki';
-import { AXIS_ROOM, chainFit, CHAIN_ROOM, flipOn, forkQuiet, FORK_PX as FLIP_FORK_PX, gapLabelsOn, gapNamesOn, LABELS_MA, NOW_PX, turnCanvas, upright } from './flip';
+import { AXIS_ROOM, chainFit, CHAIN_ROOM, flipOn, forkQuiet, FORK_PX as FLIP_FORK_PX, gapLabelsOn, gapNamesOn, LABELS_MA, NOW_PX, toView, turnCanvas, upright } from './flip';
 import { CLADE_FONT, CLADE_PX, GapNames, SPECIES_FONT, SPECIES_PX, type WrittenName } from './gapnames';
 import { columnGaps, gapCut, gapHands, gapOpens, ownLanes, picAt, picRanges, tier, tipOrder, type Guest, type Member, type PicCand, type PicRange, type Tier } from './gaplabels';
 import { GROUP_D, LABEL_AXIS_X, labelMode, PIC_D, PIC_LIFT, PIC_ROOM, PIC_S, picBox, type PicSpot } from './pics';
@@ -145,6 +145,35 @@ type TipGroup = { v: FanNode; f: number; l: number; young: number; c: number; r:
 type TipNamed = { k: number; s: LabelSpot; top: number; start: number; under: boolean; one: TipGroup | null; d: number; px: number };
 /** Two boxes [x0, y0, x1, y1] share some area (touching is not meeting). */
 const boxesMeet = (p: readonly number[], q: readonly number[]): boolean => p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1];
+
+/** Keeps the items of `a` that `keep` holds, in place (a frame's lists are shared: picSpots is its pictures'). */
+function keepIn<T>(a: T[], keep: (t: T, i: number) => boolean): void {
+  let n = 0;
+  for (let i = 0; i < a.length; i++) if (keep(a[i], i)) a[n++] = a[i];
+  a.length = n;
+}
+
+/**
+ * A fixed overlay is occupied space (ToLaD#608; map labelling's rule for what stands on the map, as the buttons are here, labelTop): a label meeting one of
+ * `over` gives way while they meet, as a name a picture meets does (#469). One label of the cut (spots[i], pics[i], items[i], ToLaD#358) goes whole; the
+ * others' names, pills and pictures each on their own.
+ */
+export function giveWay(cut: CutLabels, over: readonly (readonly number[])[]): void {
+  if (!over.length) return;
+  const meets = (b: readonly number[]) => over.some((q) => boxesMeet(q, b));
+  const n = cut.items.length;
+  if (n && cut.spots.length === n && cut.pics.length === n) {
+    const go = cut.spots.map((s, i) => meets(s.box) || meets(picBox(cut.pics[i])));
+    keepIn(cut.items, (_, i) => !go[i]);
+    keepIn(cut.spots, (_, i) => !go[i]);
+    keepIn(cut.pics, (_, i) => !go[i]);
+  } else {
+    keepIn(cut.spots, (s) => !meets(s.box));
+    keepIn(cut.pics, (p) => !meets(picBox(p)));
+  }
+  keepIn(cut.names, (s) => !meets(s.box));
+  cut.pics.forEach((p, i) => (p.i = i));
+}
 /**
  * The longest name pill (px, ToLaD#373): a label's height never depends on its name, a longer one is cut short. About
  * the 90th percentile of the mammals' names and clades (10.5 % cut), past all but 1 % of the carnivores', all the cats'.
@@ -3260,18 +3289,46 @@ export class FanView implements InputHandlers {
     const br = this.layoutBrackets();
     const row = this.heldRow();
     const cut = (this.cutLast = labelMode() !== 'groups' ? this.cutLabels(T, row) : gapLabelsOn() ? this.gapLabels(T, row) : this.groupLabels(T, row));
+    // (What stands over the tree on the page is occupied space, ToLaD#608: the labels meeting it give way.)
+    const over = this.overlayBoxes();
+    giveWay(cut, over);
     this.rowLast = row;
     // (The names at their forks clear of the labels and the axis's labels as last drawn; its origin note reaches past the gutter.)
     const onGaps = this.flip && gapNamesOn();
     if (br && !onGaps && this.flip && forkQuiet()) br.noForks();
     else if (onGaps || (br && forkNames())) {
-      const covers = [...[...cut.spots, ...cut.names].filter((s) => s.fit > 0.3).map((s) => s.box), ...cut.pics.map(picBox), ...this.axisBoxes];
+      const covers = [...[...cut.spots, ...cut.names].filter((s) => s.fit > 0.3).map((s) => s.box), ...cut.pics.map(picBox), ...this.axisBoxes, ...over];
       if (onGaps) this.gapNames().place(this.cam, this.w, this.h, covers, this.gapLast);
       else br!.placeForks(covers, forkLeaders() ? this.forkLinesNow() : null);
     }
     this.labelMs.push(performance.now() - t0);
     if (this.labelMs.length > 600) this.labelMs.shift();
     return { br, cut };
+  }
+  /**
+   * What stands over the tree, fixed on the page (ToLaD#608), in the view's px [x0, y0, x1, y1]: the foot's parts, the width scale bar and the card, key or
+   * sources under it, each its own box (not the foot's scrim between them). A card carries the scale bar up over the tree; on the tree on its side the foot is
+   * otherwise under the canvas and nothing here meets a label. Occupied space, as the buttons are (labelTop): the labels keep clear of it (giveWay).
+   */
+  overlayBoxes(): number[][] {
+    const foot = this.scaleEl?.parentElement;
+    const c = this.canvas.getBoundingClientRect?.();
+    if (!foot || !c || !(c.width > 0)) return [];
+    const out: number[][] = [];
+    for (const el of Array.from(foot.children)) {
+      const r = el.getBoundingClientRect();
+      if (!(r.width > 0 && r.height > 0)) continue;
+      const [x0, y0, x1, y1] = [r.left - c.left, r.top - c.top, r.right - c.left, r.bottom - c.top];
+      if (!this.flip) {
+        out.push([x0, y0, x1, y1]);
+        continue;
+      }
+      // (Turned, flip.ts: the phone's y is the view's x, its x from the right the view's y.)
+      const [a, b] = toView(x0, y0, c.width);
+      const [p, q] = toView(x1, y1, c.width);
+      out.push([Math.min(a, p), Math.min(b, q), Math.max(a, p), Math.max(b, q)]);
+    }
+    return out;
   }
   /** This frame's names on the gaps and in the branches (ToLaD#455). */
   readonly gapLast: WrittenName[] = [];
