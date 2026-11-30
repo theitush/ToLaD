@@ -268,6 +268,30 @@ class ReptileCells(unittest.TestCase):
         self.assertEqual((how["Lycodon septentrionalis"], how["Oligodon septentrionalis"]), ("lump", "lump"))
         self.assertNotIn("Dinodon c", m)
 
+    def test_lumps_and_splits(self):
+        """ToLaD#606: GARD's maps of the species we take as one are its map together; a reptile split from one GARD
+        maps borrows that map."""
+        ours = {"Chelonoidis niger", "Pseudemys concinna", "Pseudemys floridana", "Darevskia raddei",
+                "Darevskia nairensis", "Anolis a", "Anolis b", "Anolis c", "Anolis d", "Myriopholis blanfordii",
+                "Afrotyphlops blanfordii"}
+        gard = {"Chelonoidis niger", "Chelonoidis becki", "Chelonoidis vicina", "Chelonoidis donfaustoi",
+                "Pseudemys concinna", "Afrotyphlops blanfordii", "Darevskia raddei", "Anolis a", "Anolis b", "Anolis x"}
+        m = {sp: sp for sp in ours & gard}
+        names = {
+            "Chelonoidis niger": {"Geochelone nigra", "Testudo nigra"},     # its own, an -er adjective's feminine
+            "Chelonoidis becki": {"Chelonoidis nigra becki"},               # a subspecies of ours
+            "Chelonoidis vicina": {"Geochelone nigra", "Testudo vicina"},   # filed under a name of ours
+            "Pseudemys floridana": {"Pseudemys concinna floridana"},        # ours, once a subspecies of ours
+            "Darevskia nairensis": {"Lacerta raddei nairensis"},            # ... under a name ours does not go by
+            "Anolis x": {"Anolis a", "Anolis b"},                           # part of two of ours: neither
+            "Anolis c": {"Anolis d"},                                       # part of one of ours with no map either
+            "Myriopholis blanfordii": {"Afrotyphlops blanfordii"},          # a homonym in another genus: no split
+        }
+        lumps, splits = globe.gard_parts(ours, gard, m, names)
+        self.assertEqual(lumps, {"Chelonoidis becki": ("Chelonoidis niger", "Chelonoidis nigra becki"),
+                                 "Chelonoidis vicina": ("Chelonoidis niger", "Geochelone nigra")})
+        self.assertEqual(splits, {"Pseudemys floridana": ("Pseudemys concinna", "Pseudemys concinna floridana")})
+
 
 REPTILES = ROOT / "data" / "amniotes" / "ranges.json"
 
@@ -291,7 +315,8 @@ class KnownReptileRanges(unittest.TestCase):
     def test_the_mammals_grid_and_today_only(self):
         self.assertEqual(self.grid, json.loads(SIDECAR.read_text())["grid"])
         self.assertGreater(len(self.r), 10000)
-        self.assertTrue(all(len(v) == 1 and v[0] for v in self.r.values()))  # [current], never empty
+        # [current], never empty; a split one's [current, "Parent"], its parent's own (ToLaD#606)
+        self.assertTrue(all(v[0] and (len(v) == 1 or (len(v) == 2 and self.r[v[1]] == v[:1])) for v in self.r.values()))
 
     def test_known_ranges(self):
         self.assertTrue(self.at("Crocodylus niloticus", 0.0, 32.0, pad=1))      # Lake Victoria
@@ -301,6 +326,15 @@ class KnownReptileRanges(unittest.TestCase):
         self.assertTrue(self.at("Aldabrachelys gigantea", -9.4, 46.4, pad=1))   # Aldabra
         self.assertTrue(self.at("Sphenodon punctatus", -36.0, 175.5, pad=1))    # New Zealand's northern islands
         self.assertNotIn("Lepidochelys olivacea", self.r)                       # GARD maps no sea turtle
+
+    def test_lumped_galapagos_tortoises(self):
+        # ToLaD#606: our one Chelonoidis niger is GARD's Galapagos tortoises together: Isabela's volcanoes (C. vicina,
+        # C. guntheri, ...), Santa Cruz (C. porteri), Espanola (C. hoodensis), and Pinta (C. abingdonii), a cell GARD's
+        # own C. niger map lacks
+        for lat, lon in ((-0.95, -91.3), (-0.65, -90.4), (-1.38, -89.65), (0.58, -90.75)):
+            self.assertTrue(self.at("Chelonoidis niger", lat, lon), (lat, lon))
+        # a split reptile: its parent's cells (Pseudemys floridana, once P. concinna floridana)
+        self.assertEqual(self.r["Pseudemys floridana"], [self.r["Pseudemys concinna"][0], "Pseudemys concinna"])
 
 
 if __name__ == "__main__":

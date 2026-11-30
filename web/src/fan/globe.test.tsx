@@ -76,7 +76,7 @@ describe('range globe data (ToLaD#267)', () => {
     expect(r.cur).toBe(496);
     const raw = globeData()!.ranges['Panthera leo'];
     const cur = new Set(unpackRuns(raw[0]));
-    expect(r.lost).toBe(unpackRuns(raw[1]!).filter((i) => !cur.has(i)).length);
+    expect(r.lost).toBe(unpackRuns(raw[1] as number[]).filter((i) => !cur.has(i)).length);
     expect(r.lost).toBeGreaterThan(2000);
     expect(r.centre[0]).toBeGreaterThan(0);
     expect(r.centre[0]).toBeLessThan(60);
@@ -252,6 +252,19 @@ describe('the reptiles: GARD 1.7, today only (ToLaD#601)', () => {
     expect(turtle).toContain('class="range loading"');
     for (const sci of ['Aldabrachelys gigantea', 'Varanus komodoensis', 'Sphenodon punctatus']) expect(speciesRange(sci)?.today, sci).toBe(true);
   });
+
+  it("a reptile split from one GARD maps: that one's range today, credited as its range before the split (ToLaD#606)", () => {
+    const sci = 'Pseudemys floridana';
+    expect(globeData()!.ranges[sci]).toEqual([globeData()!.ranges['Pseudemys concinna'][0], 'Pseudemys concinna']);
+    const r = speciesRange(sci)!;
+    expect(r.today).toBe(true);
+    expect(r.from).toBe('Pseudemys concinna');
+    expect(r.lost).toBe(0);
+    expect(r.cur).toBe(speciesRange('Pseudemys concinna')!.cur);
+    const html = renderToStaticMarkup(<RangeGlobe sci={sci} tree="amniotes" />);
+    expect(html).toContain('>Range of <i>Pseudemys concinna</i> before the split · GARD 1.7</a>');
+    expect(html).toContain('href="https://doi.org/10.1038/s41559-017-0332-2"');
+  });
 });
 
 describe('a range too small to find is ringed (ToLaD#605)', () => {
@@ -275,6 +288,9 @@ describe('a range too small to find is ringed (ToLaD#605)', () => {
       expect(at[0][2], sci).toBeLessThan(30);
     }
     for (const sci of ['Panthera leo', 'Panthera tigris', 'Crocodylus niloticus', 'Dasyurus hallucatus']) expect(ringsOf(sci, 120), sci).toEqual([]);
+    // A borrowed range (ToLaD#606: a skink split from one GARD maps, its one cell) is ringed the same way.
+    expect(speciesRange('Gongylomorphus borbonicus')!.from).toBe('Gongylomorphus bojerii');
+    expect(ringsOf('Gongylomorphus borbonicus', 120)).toHaveLength(1);
   });
 
   it('the same rule at every size: the one alone (390 CSS px) rings only what is a speck there too', () => {

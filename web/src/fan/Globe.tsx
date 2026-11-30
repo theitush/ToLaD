@@ -221,7 +221,13 @@ export function RangeGlobe({ sci, fallback, tree = treeName }: { sci: string; fa
   const credit = r?.today ? (
     // GARD 1.7 (Roll et al. 2017, Caetano et al. 2022): where it lives today, nothing drawn lost.
     <a href="https://doi.org/10.1038/s41559-017-0332-2" target="_blank" rel="noopener">
-      Range today · GARD{'\u00a0'}1.7
+      {r.from ? (
+        <>
+          Range of <i>{r.from}</i> before the split · GARD{'\u00a0'}1.7
+        </>
+      ) : (
+        <>Range today · GARD{'\u00a0'}1.7</>
+      )}
     </a>
   ) : (
     <a href="https://doi.org/10.1002/ecy.2443" target="_blank" rel="noopener">

@@ -4,5 +4,5 @@
 
 /** Every species' range cells and the land (globe-data.ts GlobeData). */
 export const GLOBE_FILE = 'globe.json';
-/** The reptiles' cells (ToLaD#601): `{ ranges }` alone, every range `[current]`, on globe.json's grid. */
+/** The reptiles' cells (ToLaD#601): `{ ranges }` alone, every range `[current]` (or `[current, "Parent"]`, ToLaD#606), on globe.json's grid. */
 export const REPTILES_FILE = 'globe-reptiles.json';
