@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createServer, defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { packMammals, treeFiles, TREES, type MammalCardFile, type MammalFile, type TreeName } from './src/fan/mammals-data';
-import { GLOBE_FILE, REPTILES_FILE } from './src/fan/globe-data';
+import { GLOBE_FILE, REPTILES_FILE } from './src/fan/globe-files';
 import { loadAll, loadClade, trimToFan, type Fossils } from './src/fan/panthera-extract';
 
 const here = dirname(fileURLToPath(import.meta.url));

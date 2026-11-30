@@ -2,7 +2,8 @@
 // touch, the CPU throttled 4x), the page built and served gzipped as Pages serves it. Per scene, a fresh browser context
 // (nothing cached): the page opened and its cards' file in, then the network throttled (NET Mbit/s, 40 ms latency) and one
 // species' card opened. Timed: from the card's open to its globe drawn (or the Wikimedia map's box, where nothing maps
-// it), with the globe files fetched on the way and their bytes over the wire.
+// it), with the globe files fetched on the way in the order asked, their bytes over the wire and when each was asked and
+// in (ToLaD#605: a reptile's three at once).
 //
 //   npm run build:single && flock /tmp/tolad-browser.lock node scripts/globeperf.mjs
 //
@@ -33,11 +34,15 @@ try {
     page.on('pageerror', (e) => console.log('pageerror', String(e)));
     const cdp = await ctx.newCDPSession(page);
     await cdp.send('Network.enable');
+    // Per request (in the order asked): its path, when it was asked and when it was in (CDP seconds), its bytes.
     const bytes = new Map();
-    cdp.on('Network.responseReceived', (e) => bytes.set(e.requestId, { url: new URL(e.response.url).pathname, n: 0 }));
+    cdp.on('Network.requestWillBeSent', (e) => bytes.set(e.requestId, { url: new URL(e.request.url).pathname, n: 0, t0: e.timestamp, t1: 0 }));
     cdp.on('Network.loadingFinished', (e) => {
       const b = bytes.get(e.requestId);
-      if (b) b.n = e.encodedDataLength;
+      if (b) {
+        b.n = e.encodedDataLength;
+        b.t1 = e.timestamp;
+      }
     });
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: THROTTLE });
     await page.goto(served.url.replace(/\/\?$|\/$/, '/') + `?${q}`);
@@ -62,7 +67,11 @@ try {
       .then((h) => h.jsonValue());
     const ms = (await page.evaluate(() => performance.now())) - t0;
     const credit = await page.evaluate(() => document.querySelector('.card-sp .globe a, .card-sp .range a')?.textContent ?? '');
-    const files = [...bytes.values()].filter((b) => /globe/.test(b.url)).map((b) => `${b.url.slice(1)} ${(b.n / 1024).toFixed(0)} kB`);
+    // The globe files in the order asked, each from its ask to its last byte (ms after the first globe file's ask).
+    const globe = [...bytes.values()].filter((b) => /globe/.test(b.url));
+    const at = globe.length ? globe[0].t0 : 0;
+    const ms1 = (t) => Math.round((t - at) * 1000);
+    const files = globe.map((b) => `${b.url.slice(1)} ${(b.n / 1024).toFixed(0)} kB ${ms1(b.t0)}-${b.t1 ? ms1(b.t1) : '?'} ms`);
     console.log(`${name.padEnd(14)} ${sci}: ${what} in ${Math.round(ms)} ms (${credit}) · ${files.join(', ') || 'no globe files'}`);
     await ctx.close();
   }

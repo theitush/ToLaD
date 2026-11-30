@@ -151,7 +151,8 @@ function MapCanvas({ m, d, sci }: { m: Draw; d: GlobeData; sci: string }) {
     const nat = m.speciesRange(WALK.sci) ?? r;
     const o = ((ZOOM - 1) * px) / 2;
     ctx.setTransform(ZOOM, 0, 0, ZOOM, -o, -o);
-    m.drawGlobe(ctx, d, r, px, [nat.centre[0], Math.max(-60, Math.min(60, nat.centre[1]))]);
+    // (Zoomed: ZOOM of the screen's px per px drawn, ToLaD#605's rings sized on screen.)
+    m.drawGlobe(ctx, d, r, px, [nat.centre[0], Math.max(-60, Math.min(60, nat.centre[1]))], px / (cv.clientWidth || 160) / ZOOM);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
   }, [m, d, sci]);
   return <canvas ref={ref} />;
