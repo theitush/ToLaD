@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Pointer
 import { flushSync } from 'react-dom';
 import { approxMa, formatCount, formatMass } from '../data/count';
 import { HistorySpark } from './HistorySpark';
-import { fossilOrder, type FossilOrder, type Measure } from './layout';
+import { type Measure } from './layout';
 import { drawOutline, drawStub, outlineRec, picLook, setPicLook, wikiOf, type Outline, type PicLook, type WikiRec } from './wiki';
 import { RangeGlobe } from './Globe';
 import { Alone, AloneImg, useAlone } from './Alone';
@@ -138,15 +138,6 @@ export const TREE_CHOICES: Choice<TreeName>[] = [
 
 /** What the loading note calls the tree's members ("Every mammal, alive and dead"). */
 const TREE_ONE: Record<TreeName, string> = { mammals: 'mammal', amniotes: 'amniote' };
-
-/**
- * Where the fossils placed by name stand among their sisters (ToLaD#538, `?fossilorder=age`, layout.ts FossilOrder): after
- * the living, the longest-lived first (today's), or by age, the oldest nearest its fork. The layout reads it once, so a pick reloads.
- */
-export const FOSSIL_ORDER_CHOICES: Choice<FossilOrder>[] = [
-  { value: 'after', short: 'after the living', label: 'after the living, longest-lived first' },
-  { value: 'age', short: 'by age', label: 'by age: the oldest nearest its fork' },
-];
 
 export function FanApp() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -347,17 +338,6 @@ export function FanApp() {
             value={fossilsAll ? 'all' : 'old'}
             reload
           />
-          {/* ToLaD#538: the fossils placed by name after their living sisters (today's), or by age, the oldest nearest the fork they hang from (the old look has none). */}
-          {fossilsAll && (
-            <ChoiceChip
-              name="fossil order"
-              title="Fossils placed by name: after their living sisters, the longest-lived first (today's), or by age, the oldest nearest the fork they hang from"
-              param="fossilorder"
-              choices={FOSSIL_ORDER_CHOICES}
-              value={fossilOrder()}
-              reload
-            />
-          )}
         </div>
         <button
           type="button"
