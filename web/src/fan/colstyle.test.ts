@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { columnSpans, COLUMN_DIM } from './colstyle';
+import { columnSpans, COLUMN_DIM, kindColSpans } from './colstyle';
 import { MODELLED_KINDS, noDataSpans } from './history';
 import { layoutFan, type FanBranch } from './layout';
 import { FELIDAE } from './panthera';
-import { colSpansY } from './view';
+import { colSpansY, kindStrands, MARKED_KINDS } from './view';
+import { kindShare, KIND_PX } from './kindnames';
 
 const fan = layoutFan(FELIDAE, 'log');
 const living = fan.branches.filter((b) => !b.sp.extinct);
@@ -105,5 +106,42 @@ describe('held (no-data) stretches on the fan columns (ToLaD#55)', () => {
     expect(COLUMN_DIM.held).toBe(0);
     expect(columnSpans(b.sp, b.t0).length).toBeGreaterThan(0);
     expect(colSpansY(fan, b)).toEqual([]);
+  });
+});
+
+describe('the estimate kinds marked on the columns (ToLaD#615)', () => {
+  it('marks a living cat whose history drives its column, inside its column, oldest first, never a held stretch', () => {
+    let marked = 0;
+    for (const b of fan.branches) {
+      const spans = kindColSpans(b.sp, b.t0);
+      if (b.sp.extinct || b.sp.countUnknown || !b.sp.births) {
+        expect(spans, b.sp.common).toEqual([]);
+        continue;
+      }
+      if (spans.length) marked++;
+      for (let k = 0; k < spans.length; k++) {
+        const s = spans[k];
+        expect(MARKED_KINDS, b.sp.common).toContain(s.kind);
+        expect(s.ago0, b.sp.common).toBeGreaterThan(s.ago1);
+        expect(s.ago0, b.sp.common).toBeLessThanOrEqual(b.t0 * 1e6 + 1e-6);
+        if (k) expect(s.ago0, b.sp.common).toBeLessThanOrEqual(spans[k - 1].ago1 + 1);
+      }
+    }
+    expect(marked).toBeGreaterThanOrEqual(5);
+    // The tiger: its genome curve, the join to its first figure, its counts; nothing held is marked.
+    expect(kindColSpans(byName('Tiger').sp, byName('Tiger').t0).map((s) => s.kind)).toEqual(['genetic', 'model', 'counts']);
+    // The view's world-fixed spans: every marked cat, each span younger end above its older one.
+    const ks = kindStrands(fan);
+    expect(ks.length).toBe(marked);
+    for (const k of ks) for (const s of k.spans) expect(s.top, k.b.sp.common).toBeLessThan(s.bot);
+  });
+
+  it('shows a mark exactly as its name fits: room for the text across and along, faded in as a name is', () => {
+    expect(kindShare(KIND_PX - 1, 1000, 40)).toBe(0);
+    expect(kindShare(1000, 40, 40)).toBe(0);
+    expect(kindShare(1000, 1000, 40)).toBe(1);
+    const a = kindShare(KIND_PX * 1.1, 1000, 40);
+    expect(a).toBeGreaterThan(0);
+    expect(a).toBeLessThan(1);
   });
 });
