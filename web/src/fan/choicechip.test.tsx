@@ -7,7 +7,7 @@ import type { ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { addressWith, ChoiceChip, chosenIn, type Choice } from './ChoiceChip';
-import { FORK_CHOICES, FORK_NAMING_CHOICES, FOSSIL_CHOICES } from './FanApp';
+import { FORK_CHOICES, FORK_NAMING_CHOICES, FOSSIL_CHOICES, GAP_COUNT_CHOICES } from './FanApp';
 import { hookHarness } from './hookharness';
 
 type El = ReactElement<Record<string, any>>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -128,6 +128,7 @@ describe("the bar's chips keep their addresses and old links (ToLaD#537)", () =>
     expect(round('forknames', FORK_NAMING_CHOICES)).toEqual(FORK_NAMING_CHOICES.map((c) => c.value));
     expect(round('forks', FORK_CHOICES)).toEqual(FORK_CHOICES.map((c) => c.value));
     expect(round('fossils', FOSSIL_CHOICES)).toEqual(['all', 'old']);
+    expect(round('gaps', GAP_COUNT_CHOICES)).toEqual(['living', 'all']);
   });
 
   it('old links read as before', () => {
@@ -140,10 +141,13 @@ describe("the bar's chips keep their addresses and old links (ToLaD#537)", () =>
     expect(chosenIn('?fossils=old', 'fossils', FOSSIL_CHOICES)).toBe('old');
     // (mammals-data.ts reads `?fossils=` itself: anything but `old` is every fossil, so the default left out agrees.)
     expect(new URL(addressWith(base, 'fossils', FOSSIL_CHOICES, 'all')).searchParams.get('fossils')).toBeNull();
+    // (ToLaD#613: `?gaps=all` the old look; the old gap modes' links, ToLaD#408's `?gaps=clades`, read as the default.)
+    expect(chosenIn('?gaps=all', 'gaps', GAP_COUNT_CHOICES)).toBe('all');
+    expect(chosenIn('?gaps=clades', 'gaps', GAP_COUNT_CHOICES)).toBeNull();
   });
 
   it('names its choices plainly', () => {
     expect(FOSSIL_CHOICES.map((c) => c.label)).toEqual(['every fossil', 'old: dated tree only']);
-    for (const list of [FORK_NAMING_CHOICES, FORK_CHOICES, FOSSIL_CHOICES]) expect(new Set(list.map((c) => c.label)).size).toBe(list.length);
+    for (const list of [FORK_NAMING_CHOICES, FORK_CHOICES, FOSSIL_CHOICES, GAP_COUNT_CHOICES]) expect(new Set(list.map((c) => c.label)).size).toBe(list.length);
   });
 });
