@@ -16,6 +16,7 @@ import { Batches, expandChords, RectBatch } from './meshgl';
 import { mammaliaClade } from './panthera';
 import { setRibbonsKeep } from './ribbons';
 import { mammaliaTree } from './splits';
+import { setEstLook } from './history';
 import { setGrayOn } from './steady';
 import { synthLevelData, synthMarksNow } from './synthetic-level';
 import type { Camera } from './camera';
@@ -75,6 +76,17 @@ type Inner = {
   toWorld(x: number, y: number): [number, number];
 };
 
+/** A batch's rects that draw something: wider than 0 px at their top or their bottom (x0 y0 x1 y1 | rgba | dl dr cl cr). */
+function drawn(r: RectBatch): Float32Array {
+  const out: number[] = [];
+  for (let k = 0; k < r.n; k++) {
+    const o = 12 * k;
+    const F = r.f;
+    if (F[o + 2] - F[o] > 0 || F[o + 2] + F[o + 9] - (F[o] + F[o + 8]) > 0) for (let c = 0; c < 12; c++) out.push(F[o + c]);
+  }
+  return Float32Array.from(out);
+}
+
 /** A small, seeded random source (mulberry32). */
 function rng(seed: number): () => number {
   let a = seed >>> 0;
@@ -103,6 +115,9 @@ describe(`the lanes' chords spread as SEG_VS spreads them against drawLanes' tra
     if (N) await loadMammals(() => synthLevelData({ n: N, seed: true, json: true, orders: true }));
     else await loadMammalsFromFiles();
     setFlip(true);
+    // (The estimate kinds' marks off, ToLaD#615: a mark whose name finds no place is taken off the chord after the frame
+    // is drawn (unmarkKinds), which the CPU's trapezoids, already made, cannot follow; the marks are estkinds.test's.)
+    setEstLook('off');
     views = [stubView(), stubView()];
     // (Old: the rects alone, as every other test's stub; new: the batches FanGL draws from.)
     const under = new RectBatch();
@@ -121,6 +136,7 @@ describe(`the lanes' chords spread as SEG_VS spreads them against drawLanes' tra
     setRibbonsKeep(true);
     setGrayOn(false);
     setFlip(false);
+    setEstLook('marked');
   });
 
   let clock = 1e6;
@@ -144,12 +160,14 @@ describe(`the lanes' chords spread as SEG_VS spreads them against drawLanes' tra
     const a = I(A).gl;
     const b = I(B).gl;
     expandChords(b, I(B).w, CHORD_STYLE, spread);
-    expect(spread.n, `${at}: under`).toBe(a.under.n);
+    // (Rects of no width at either end draw nothing: the CPU's trapezoids keep a few a frame where a lane's width is 0,
+    // SEG_VS none; compared without them, ToLaD#616.)
+    const X = drawn(a.under);
+    const Y = drawn(spread);
+    expect(Y.length / 12, `${at}: under`).toBe(X.length / 12);
     expect(b.over.n, `${at}: over`).toBe(a.over.n);
     expect(Array.from(b.over.f.subarray(0, 12 * b.over.n)), `${at}: over`).toEqual(Array.from(a.over.f.subarray(0, 12 * a.over.n)));
-    const X = a.under.f;
-    const Y = spread.f;
-    for (let i = 0; i < 12 * a.under.n; i++) {
+    for (let i = 0; i < X.length; i++) {
       const c = i % 12;
       const d = Math.abs(X[i] - Y[i]);
       if (d === 0) continue;
@@ -167,7 +185,7 @@ describe(`the lanes' chords spread as SEG_VS spreads them against drawLanes' tra
       else worstA = Math.max(worstA, d);
     }
     frames++;
-    rects += a.under.n;
+    rects += X.length / 12;
     chords += b.segs.n;
   };
 
