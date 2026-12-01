@@ -131,6 +131,14 @@ describe('range globe in the card (ToLaD#267)', () => {
     expect(html).not.toContain('class="range');
   });
 
+  it('credits the map drawn, never PHYLACINE before a range is in: a bird on the amniotes page (ToLaD#615)', () => {
+    // (The pink-headed duck: no range in globe.json, the reptiles' file asked for: the globe still loading.)
+    const html = renderToStaticMarkup(<RangeGlobe sci="Rhodonessa caryophyllacea" tree="amniotes" />);
+    expect(html).not.toContain('PHYLACINE');
+    expect(html).not.toContain('GARD');
+    expect(html).toMatch(/<span class="cap">Range(<\/span>| not known)/);
+  });
+
   it("a tap on the globe shows it alone, facing as the card's was turned; a tap there closes it (ToLaD#506)", () => {
     const { render } = hookHarness();
     type AloneProps = { credit: ReactNode; onClose: () => void; children: ReactNode };
