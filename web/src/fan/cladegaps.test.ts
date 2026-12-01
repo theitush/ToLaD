@@ -1,8 +1,9 @@
-// The gaps follow the clades (ToLaD#408, `?gaps=clades`): one rule at every split and level, fixed in the world.
+// The gaps follow the clades (ToLaD#408, `?gaps=clades`): one rule at every split and level, fixed in the world. A clade
+// counts its living lineages (ToLaD#613), or all its strands (`?gaps=all`, the old look): every case under both.
 // CLADEGAPS_OUT=1: prints each level's share of the width at "now" and its widest gaps in px at its home.
 import { describe, expect, it } from 'vitest';
 import { Territories } from './cut';
-import { CLADE_SUM, GAP_SUM, GROUP_SUM } from './fold';
+import { CLADE_POW, CLADE_SUM, GAP_SUM, GROUP_SUM, gapCount, setGapCount, type GapCount } from './fold';
 import { isNode, layoutFan, type FanNode } from './layout';
 import { loadMammalsFromFiles } from './mammals-node';
 import { CARNIVORA, FELIDAE, mammaliaClade, type CladeRec } from './panthera';
@@ -36,16 +37,32 @@ function shareAtNow(f: Steady): number {
   return gaps / (rooms + gaps);
 }
 
-describe('gaps: clades (ToLaD#408)', () => {
+describe.each(['living', 'all'] as GapCount[])('gaps: clades (ToLaD#408), counting %s (ToLaD#613)', (count) => {
   for (const [name, clade, tree] of LEVELS) {
     describe(name, () => {
       const build = async (gaps: 'clades' | 'groups' = 'clades') => {
         if (name === 'mammals') await loadMammalsFromFiles();
         const fan = layoutFan(clade(), 'linear', tree());
-        const fold = new Steady(fan, false, true, gaps);
-        fan.tess.fold = fold;
-        return { fan, fold };
+        const was = gapCount();
+        setGapCount(count);
+        try {
+          const fold = new Steady(fan, false, true, gaps);
+          fan.tess.fold = fold;
+          return { fan, fold };
+        } finally {
+          setGapCount(was);
+        }
       };
+
+      it('a split\'s gap grows with what it counts: its living lineages (a clade of fossils only, one), or all its strands', async () => {
+        const { fold } = await build();
+        expect(fold.count).toBe(count);
+        const yNow = fold.fan.time.y(0);
+        const nOf = (v: FanNode) => (count === 'all' ? v.strands.length : Math.max(1, v.strands.filter((b) => b.tipY <= yNow + 1e-9).length));
+        // (k, the one share's scale, from the first pair; every other pair's gap then follows from its split's n alone.)
+        const k = fold.pairGap[0] / Math.pow(nOf(fold.pairNode[0]), CLADE_POW);
+        fold.pairNode.forEach((v, p) => expect(fold.pairGap[p] / (k * Math.pow(nOf(v), CLADE_POW))).toBeCloseTo(1, 9));
+      });
 
       it('a split stands at least as wide as any split inside either daughter', async () => {
         const { fold } = await build();
