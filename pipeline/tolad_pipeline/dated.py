@@ -34,6 +34,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
 from . import taxnames
+from .redlist import LOST_BY
 from .tree import D_INTERP, D_UPHAM, Node
 
 SRC_NAMES = ["upham", "upham-imputed", "fossil", "interpolated", "override", "alvarez", "ensemble", "upham-interp",
@@ -1178,7 +1179,7 @@ def file_meta(droot: DNode | None, rows: list[tuple[Node, bool]]) -> dict | None
     out: dict = {"common": common, "gen": gen, "mass": mass}
     if count:  # (a reptile's published count, ToLaD#578: only files that hold one carry the key)
         out["count"] = count
-    if lost:  # (who says a bird or reptile was lost since 1500 CE, ToLaD#607: only files that hold one)
+    if lost:  # (who says a species was lost since 1500 CE, ToLaD#607/#622: only files that hold one)
         out["lost"] = lost
     if droot is None:
         return out
@@ -1254,5 +1255,7 @@ def skeleton_meta(droot: DNode | None) -> dict:
         "gen_how": GEN_HOW,
         "mass_how": MASS_HOW,
         "common_source": "IUCN Red List 2026-1 (GBIF checklist doi:10.15468/0qnb58), preferred English name",
+        # who says a species was lost since 1500 CE (the files' `lost`, ToLaD#607/#622; the same list in every tree)
+        "lost_by": [{k: e[k] for k in ("label", "says", "cite", "url")} for e in LOST_BY],
         "overrides": getattr(droot, "data_notes", []) if droot is not None else [],
     }

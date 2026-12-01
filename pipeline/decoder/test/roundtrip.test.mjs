@@ -364,21 +364,35 @@ test('RLST round-trips against debug_top.json red_list', () => {
 test('RLST: every living species row has a status, fossils none, internal nodes none', () => {
   let living = 0;
   const seen = new Set();
+  let lostGrafts = 0;
   for (const t of [{ file: null }, ...sk.meta.tiles]) {
     const f = t.file ? load(t.file) : sk;
+    // who says a row was lost since 1500 CE (the dated sidecar's `lost`, ToLaD#607/#622): it may keep the list's CR
+    const dated = JSON.parse(readFileSync(join(DATA, 'dated', t.file ? t.file.replace(/^t\//, '').replace('.tld', '.json') : 'skeleton.json'), 'utf8'));
+    const lost = (i) => !!dated.lost?.[String(i)];
     for (let i = 0; i < f.n; i++) {
       const s = f.redList(i);
       if (!f.isSpecies(i)) { assert.equal(s, null, `internal ${f.name(i)}`); continue; }
       if (seen.has(f.gid(i))) continue;
       seen.add(f.gid(i));
-      // PBDB fossil grafts (some reach T1 = 0, a Holocene last appearance) and unnamed tips are no species
+      // PBDB fossil grafts (some reach T1 = 0, a Holocene last appearance) and unnamed tips are no species, unless a
+      // list of the species alive since 1500 marks the graft lost (Steller's sea cow: the Red List's EX, ToLaD#622)
+      if (f.flags(i) & FLAG.GRAFT && lost(i) && s) {
+        lostGrafts++;
+        assert.ok(['EX', 'EW', 'CR'].includes(s.category) && s.source === 0, `${f.name(i)}: lost graft, ${s.category}`);
+        continue;
+      }
       if (f.flags(i) & FLAG.GRAFT || !f.name(i)) { assert.equal(s, null, `fossil ${f.name(i)}`); continue; }
       if (!f.extinct(i)) {
         living++;
         assert.ok(s && s.category && s.year > 0, `${f.name(i)}: living without a status`);
-      } else if (s) assert.ok(['EX', 'EW'].includes(s.category) && s.source === 0, `${f.name(i)}: ended, ${s.category}`);
+      } else if (s) {
+        const keeps = lost(i) ? ['EX', 'EW', 'CR'] : ['EX', 'EW'];
+        assert.ok(keeps.includes(s.category) && s.source === 0, `${f.name(i)}: ended, ${s.category}`);
+      }
     }
   }
+  assert.ok(lostGrafts < 50, `${lostGrafts} lost grafts with a status`);
   assert.ok(living > 5000, `${living} living species rows`);
   const by = new Map(dump.red_list.map((h) => [h.species, h]));
   const want = { 'Panthera tigris': 'EN', 'Panthera leo': 'VU', 'Panthera pardus': 'VU', 'Panthera onca': 'NT',
