@@ -20,6 +20,8 @@ export const KIND_PX = 11;
 export const KIND_FONT = `650 ${KIND_PX}px`;
 /** From the stretch's ends and the phone's edges, a share of the text's height (gapnames.ts PAD). */
 const PAD = 0.5;
+/** Lines across a room stand this many times the text's height apart (gapnames.ts LEAD). */
+const LEAD = 1.2;
 
 /** A strand's marked stretches in world y (`top` the younger end), and the kind's index in view.ts MARKED_KINDS from 1. */
 export interface KindStrand {
@@ -97,13 +99,19 @@ export function placeKindNames(
       // the text's height; none clear, not written.)
       const first = Math.max(Math.min(yb - pad, h - pad), yt + pad + tw);
       const last = Math.max(yt, 0) + pad + tw;
-      for (let foot = first; foot >= last - 1e-6; foot -= KIND_PX) {
-        const box: [number, number, number, number] = [cx - KIND_PX / 2, foot - tw, cx + KIND_PX / 2, foot];
-        if (box[2] < 0 || box[0] > w || box[3] < 0 || box[1] > h) break;
-        if (covers.some((q) => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1])) continue;
-        if (out.some((m) => box[0] < m.box[2] && box[2] > m.box[0] && box[1] < m.box[3] && box[3] > m.box[1])) continue;
-        out.push({ kind: s.kind, key: kindKey(b.index, j), box, alpha });
-        break;
+      // (Across, a room taller than a line holds others beside the middle one, as a gap's stack of titles: tried after it.)
+      const lines = Math.floor((room - KIND_PX) / (2 * LEAD * KIND_PX));
+      put: for (let foot = first; foot >= last - 1e-6; foot -= KIND_PX) {
+        if (foot - tw > h || foot < 0) break;
+        for (let i = 0; i <= 2 * lines; i++) {
+          const x = cx + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * LEAD * KIND_PX;
+          const box: [number, number, number, number] = [x - KIND_PX / 2, foot - tw, x + KIND_PX / 2, foot];
+          if (box[2] < 0 || box[0] > w) continue;
+          if (covers.some((q) => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1])) continue;
+          if (out.some((m) => box[0] < m.box[2] && box[2] > m.box[0] && box[1] < m.box[3] && box[3] > m.box[1])) continue;
+          out.push({ kind: s.kind, key: kindKey(b.index, j), box, alpha });
+          break put;
+        }
       }
     }
   }
