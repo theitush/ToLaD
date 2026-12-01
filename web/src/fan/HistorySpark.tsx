@@ -12,7 +12,7 @@
 
 import { useId, useState } from 'react';
 import { approxCountsIn, formatCount } from '../data/count';
-import { basisSpans, GRADE_COLOR, GRADE_WORD, MODELLED_KINDS, NODATA, noDataSpans, styleBetween, type Basis, type SpanStyle } from './history';
+import { basisSpans, EST_KIND, estLook, GRADE_COLOR, GRADE_WORD, kindBetween, MODELLED_KINDS, NODATA, noDataSpans, styleBetween, type Basis, type EstKind, type SpanStyle } from './history';
 import type { HistoryRec, HistPoint, LossRec, NaturalMeta, NaturalRec } from './panthera';
 import { TIME_C } from './population';
 import { EVENT_TINT } from './colstyle';
@@ -219,6 +219,77 @@ function chevron(x: number, up: boolean): string {
   return up ? `M${x - 2.5} ${TOP + 2.5} L${x} ${TOP} L${x + 2.5} ${TOP + 2.5}` : `M${x - 2.5} ${BOT - 2.5} L${x} ${BOT} L${x + 2.5} ${BOT - 2.5}`;
 }
 
+/** A reconstructed point's kind alone (a lone ring: no neighbour to draw a stretch to). */
+function pointKind(kind: string): EstKind {
+  return kind === 'genomic' ? 'genetic' : kind === 'rangeloss' ? 'habitat' : 'model';
+}
+
+/** px of a kind's name at the chart's 9px type, per character (as the events' titles are measured). */
+const CHAR_W = 4.6;
+
+/** A run of the chart's line of one kind (ToLaD#615): its vertices left to right, in chart px. */
+export interface KindRun {
+  kind: EstKind;
+  xy: [number, number][];
+}
+
+/** A kind's name written on the chart: its text's left end at x, its baseline at y. */
+export interface KindLabel {
+  kind: EstKind;
+  x: number;
+  y: number;
+  w: number;
+}
+
+/**
+ * Where each run's name goes (ToLaD#615): at the run's start, just over its line, else just under it, else the first place
+ * further along it (in steps of 6 px) where it meets no line, dot or name already written and stays inside the plot. A run
+ * with no such place along it goes unnamed (its colour still says it). `segs`: what a name must not cross, as line pieces.
+ */
+export function placeKindLabels(runs: KindRun[], segs: [number, number, number, number][], left: number, right: number, top: number, bot: number): KindLabel[] {
+  const out: KindLabel[] = [];
+  const yOn = (xy: [number, number][], x: number) => {
+    if (x <= xy[0][0]) return xy[0][1];
+    for (let k = 1; k < xy.length; k++) {
+      const [ax, ay] = xy[k - 1];
+      const [bx, by] = xy[k];
+      if (x <= bx) return bx > ax ? ay + ((by - ay) * (x - ax)) / (bx - ax) : by;
+    }
+    return xy[xy.length - 1][1];
+  };
+  const hit = (x: number, y: number, w: number, ax: number, ay: number, bx: number, by: number) => {
+    for (let i = 0; i <= 24; i++) {
+      const px = ax + ((bx - ax) * i) / 24;
+      const py = ay + ((by - ay) * i) / 24;
+      if (px > x - 1.5 && px < x + w + 1.5 && py > y - 9 && py < y + 2.5) return true;
+    }
+    return false;
+  };
+  const free = (x: number, y: number, w: number) => {
+    if (x < left || x + w > right || y - 8 < top - 1 || y + 1.5 > bot) return false;
+    for (const l of out) if (x < l.x + l.w + 4 && x + w + 4 > l.x && y - 8 < l.y + 1.5 && y + 1.5 > l.y - 8) return false;
+    return segs.every(([ax, ay, bx, by]) => !hit(x, y, w, ax, ay, bx, by));
+  };
+  for (const r of runs) {
+    if (r.xy.length < 2) continue;
+    const w = EST_KIND[r.kind].word.length * CHAR_W;
+    const x0 = r.xy[0][0];
+    const x1 = r.xy[r.xy.length - 1][0];
+    let put: KindLabel | null = null;
+    for (let x = x0 + 2; !put && x <= Math.max(x0 + 2, x1 - 4); x += 6) {
+      const y = yOn(r.xy, x);
+      for (const yy of [y - 3.5, y + 10]) {
+        if (free(x, yy, w)) {
+          put = { kind: r.kind, x, y: yy, w };
+          break;
+        }
+      }
+    }
+    if (put) out.push(put);
+  }
+  return out;
+}
+
 export function HistorySpark({
   h,
   open: open0 = false,
@@ -238,6 +309,8 @@ export function HistorySpark({
   naturalMeta?: NaturalMeta | null;
 }) {
   const [open, setOpen] = useState(open0);
+  // (Each stretch in its kind's colour and named where it starts, ToLaD#615; `?estimates=off` the old look, the dots by grade.)
+  const marked = estLook() === 'marked';
   const clipId = `spark-clip${useId().replace(/:/g, '')}`;
   const pts = h.points.slice().sort((a, b) => a.year - b.year);
   if (pts.length === 0) return null;
@@ -292,12 +365,24 @@ export function HistorySpark({
     return [{ k, ev, xa, xb, tx, anchor, ty, on, named, lx0, lx1: lx0 + tw }];
   });
   const lines = [];
+  // (The line's runs of one kind, for their names: ToLaD#615.)
+  const kindRuns: KindRun[] = [];
+  const runOf = (kind: EstKind, xa: number, ya: number, xb: number, yb: number) => {
+    const last = kindRuns[kindRuns.length - 1];
+    const end = last?.xy[last.xy.length - 1];
+    if (last && last.kind === kind && end && Math.abs(end[0] - xa) < 0.01) last.xy.push([xb, yb]);
+    else kindRuns.push({ kind, xy: [[xa, ya], [xb, yb]] });
+  };
   for (let k = 1; k < pts.length; k++) {
     const a = pts[k - 1];
     const b = pts[k];
     const st = styleBetween(h, a.year, b.year);
     // Between two reconstructed points: the guessed curve, in the guess colour.
     const curve = CURVE_KINDS.has(a.kind) && CURVE_KINDS.has(b.kind);
+    // (Marked: in its kind's colour; held flat between two figures, faint as "no data".)
+    const kd = kindBetween(h, a.year, b.year);
+    const nod = marked && kd === 'held';
+    if (marked) runOf(kd, X(a.year), Y(a.n), X(b.year), Y(b.n));
     lines.push(
       <line
         key={k}
@@ -305,16 +390,18 @@ export function HistorySpark({
         y1={Y(a.n)}
         x2={X(b.year)}
         y2={Y(b.n)}
-        stroke={curve ? GRADE_COLOR.D : undefined}
-        strokeDasharray={curve ? DASH.dashed : DASH[st]}
-        opacity={curve ? 0.8 : OPACITY[st]}
+        stroke={marked ? EST_KIND[kd].css : curve ? GRADE_COLOR.D : undefined}
+        strokeDasharray={nod ? NODATA.dash : curve ? DASH.dashed : DASH[st]}
+        opacity={nod ? NODATA.opacity : curve ? 0.8 : OPACITY[st]}
         data-style={st}
         data-curve={curve ? '' : undefined}
+        data-kind={marked ? kd : undefined}
       />,
     );
   }
   if (after) {
     const p = pts[pts.length - 1];
+    if (marked) runOf('held', X(p.year), Y(after.level), X(h.nowYear), Y(after.level));
     lines.push(
       <line key="held" x1={X(p.year)} y1={Y(after.level)} x2={X(h.nowYear)} y2={Y(after.level)} strokeDasharray={NODATA.dash} opacity={NODATA.opacity} data-nodata="after" />,
     );
@@ -335,29 +422,49 @@ export function HistorySpark({
   }
   // The reconstructed curve (genomic steps, the range-loss trend and today's modelled count): each run
   // of consecutive reconstructed points one faint band (their lo–hi) under its dashed line, no dots.
+  // (Marked, ToLaD#615: a run ends where its kind does, the next starting at the point they share, each band in its kind's colour.)
   const runs: HistPoint[][] = [];
+  const runKind: EstKind[] = [];
   pts.forEach((p, k) => {
     if (!CURVE_KINDS.has(p.kind)) return;
-    if (k > 0 && CURVE_KINDS.has(pts[k - 1].kind)) runs[runs.length - 1].push(p);
-    else runs.push([p]);
+    const joined = k > 0 && CURVE_KINDS.has(pts[k - 1].kind);
+    const kd = joined ? kindBetween(h, pts[k - 1].year, p.year) : pointKind(p.kind);
+    const r = runs.length - 1;
+    if (joined && (!marked || runs[r].length === 1 || runKind[r] === kd)) {
+      runs[r].push(p);
+      runKind[r] = kd;
+    } else if (joined) {
+      runs.push([pts[k - 1], p]);
+      runKind.push(kd);
+    } else {
+      runs.push([p]);
+      runKind.push(kd);
+    }
   });
-  const bands = runs
-    .filter((r) => r.length > 1)
-    .map((r) =>
-      bandEdge(r, 'hi', X)
-        .concat(bandEdge(r, 'lo', X).reverse())
-        .map(([x, v]) => `${x.toFixed(1)},${Y(v).toFixed(1)}`)
-        .join(' '),
-    );
+  const bands = runs.flatMap((r, k) =>
+    r.length > 1
+      ? [
+          {
+            fill: marked ? EST_KIND[runKind[k]].css : GRADE_COLOR.D,
+            points: bandEdge(r, 'hi', X)
+              .concat(bandEdge(r, 'lo', X).reverse())
+              .map(([x, v]) => `${x.toFixed(1)},${Y(v).toFixed(1)}`)
+              .join(' '),
+          },
+        ]
+      : [],
+  );
   // Where a band runs past the plot's top or bottom: one small marker per run and edge, at the
   // point that runs furthest past it.
-  const bandMarks: { x: number; up: boolean }[] = [];
-  for (const r of runs.filter((r) => r.length > 1)) {
+  const bandMarks: { x: number; up: boolean; css: string }[] = [];
+  runs.forEach((r, k) => {
+    if (r.length < 2) return;
     const top = r.reduce((a, p) => (p.hi > a.hi ? p : a));
     const bot = r.reduce((a, p) => (p.lo < a.lo ? p : a));
-    if (Y(top.hi) < TOP - 0.5) bandMarks.push({ x: X(top.year), up: true });
-    if (Y(bot.lo) > BOT + 0.5) bandMarks.push({ x: X(bot.year), up: false });
-  }
+    const css = marked ? EST_KIND[runKind[k]].css : GRADE_COLOR.D;
+    if (Y(top.hi) < TOP - 0.5) bandMarks.push({ x: X(top.year), up: true, css });
+    if (Y(bot.lo) > BOT + 0.5) bandMarks.push({ x: X(bot.year), up: false, css });
+  });
   // A lone reconstructed point (no neighbour to draw a curve to): a small hollow ring.
   const lone = runs.filter((r) => r.length === 1).map((r) => r[0]);
   const nTicks = popTicks(ylo, yhi);
@@ -373,6 +480,8 @@ export function HistorySpark({
   const reconstructed = runs.length > 0 || !!natural;
   const rows = sourceRows(pts, natural);
   const natY = natural ? Y(natural.n) : 0;
+  // (The natural level is the habitat-loss model's start, the level in 1500 from the map without people: its colour, marked.)
+  const natCss = marked ? EST_KIND.habitat.css : GRADE_COLOR.D;
   // The "no data" label above its held line, or below it if that is where it clears the plot's top
   // and the natural line (ToLaD#123: on the cougar it touched the natural line).
   let noDataY = 0;
@@ -382,11 +491,25 @@ export function HistorySpark({
     const opts = [y - 3.5, y + 10];
     noDataY = opts.find((b) => clear(b) >= 0) ?? opts.reduce((a, b) => (clear(b) > clear(a) ? b : a));
   }
+  // Each kind's name where its run starts (ToLaD#615), clear of the dots and bars, the events' names, the "no data" label,
+  // the natural line and every run's line (the natural level's own name goes after, clear of these).
+  let kindLabels: KindLabel[] = [];
+  if (marked) {
+    const segs: [number, number, number, number][] = [];
+    for (const e of evBands) if (e.named) segs.push([e.lx0, e.ty - 3, e.lx1, e.ty - 3]);
+    for (const p of cited) segs.push([X(p.year), Math.max(TOP, Math.min(Y(p.hi), Y(p.n) - 4)), X(p.year), Math.min(BOT, Math.max(Y(p.lo), Y(p.n) + 4))]);
+    for (const p of lone) segs.push([X(p.year) - 3, Y(p.n), X(p.year) + 3, Y(p.n)]);
+    if (before) segs.push([(L + X(x0)) / 2 - 12, noDataY - 3, (L + X(x0)) / 2 + 12, noDataY - 3]);
+    if (natural) segs.push([L, natY, W - R, natY]);
+    for (const r of kindRuns) for (let k = 1; k < r.xy.length; k++) segs.push([r.xy[k - 1][0], r.xy[k - 1][1], r.xy[k][0], r.xy[k][1]]);
+    kindLabels = placeKindLabels(kindRuns, segs, L + 2, W - 2, TOP, BOT);
+  }
   // The "natural" label: on its line at the right end, above it (or below, near the top), else
   // further left: the first place clear of the curve, the held line and the cited dots and bars.
   let natLabel = { x: W - R - 8, y: natY + (natY < TOP + 10 ? 10 : -3) };
   if (natural) {
     const segs: [number, number, number, number][] = [];
+    for (const l of kindLabels) segs.push([l.x, l.y - 3, l.x + l.w, l.y - 3]);
     for (let k = 1; k < pts.length; k++) segs.push([X(pts[k - 1].year), Y(pts[k - 1].n), X(pts[k].year), Y(pts[k].n)]);
     if (after) segs.push([X(pts[pts.length - 1].year), Y(after.level), X(h.nowYear), Y(after.level)]);
     if (before) segs.push([L, Y(before.level), X(x0), Y(before.level)]);
@@ -447,30 +570,33 @@ export function HistorySpark({
           ))}
           <g clipPath={`url(#${clipId})`}>
             {bands.map((b, k) => (
-              <polygon key={k} points={b} fill={GRADE_COLOR.D} opacity="0.13" data-band="" />
+              <polygon key={k} points={b.points} fill={b.fill} opacity="0.13" data-band="" />
             ))}
           </g>
           {bandMarks.map((m, k) => (
-            <path key={`bm${k}`} d={chevron(m.x, m.up)} stroke={GRADE_COLOR.D} strokeWidth="1.2" fill="none" opacity="0.55" data-clip={m.up ? 'band-top' : 'band-bottom'} />
+            <path key={`bm${k}`} d={chevron(m.x, m.up)} stroke={m.css} strokeWidth="1.2" fill="none" opacity="0.55" data-clip={m.up ? 'band-top' : 'band-bottom'} />
           ))}
           {natural && (
-            <line x1={L} x2={W - R} y1={natY} y2={natY} stroke={GRADE_COLOR.D} strokeWidth="1" strokeDasharray="1.5 3" opacity="0.6" data-natural="" />
+            <line x1={L} x2={W - R} y1={natY} y2={natY} stroke={natCss} strokeWidth="1" strokeDasharray="1.5 3" opacity="0.6" data-natural="" />
           )}
           <g stroke="#c9d4cd" strokeWidth="1.3" fill="none">
             {lines}
           </g>
           {lone.map((p, k) => (
-            <circle key={`r${k}`} cx={X(p.year)} cy={Y(p.n)} r="2.6" fill="#141c18" stroke={GRADE_COLOR.D} strokeWidth="1.3" data-modelled="" />
+            <circle key={`r${k}`} cx={X(p.year)} cy={Y(p.n)} r="2.6" fill="#141c18" stroke={marked ? EST_KIND[pointKind(p.kind)].css : GRADE_COLOR.D} strokeWidth="1.3" data-modelled="" />
           ))}
-          {cited.map((p, k) => (
-            // A cited figure: a dot coloured by its grade, its range as a bar.
-            <g key={k} data-grade={p.grade}>
-              {p.hi > p.lo && <line x1={X(p.year)} x2={X(p.year)} y1={Math.max(TOP, Y(p.hi))} y2={Math.min(BOT, Y(p.lo))} stroke={GRADE_COLOR[p.grade]} strokeWidth="2" opacity="0.45" />}
-              {Y(p.hi) < TOP - 0.5 && <path d={chevron(X(p.year), true)} stroke={GRADE_COLOR[p.grade]} strokeWidth="1.2" fill="none" opacity="0.7" data-clip="bar-top" />}
-              {Y(p.lo) > BOT + 0.5 && <path d={chevron(X(p.year), false)} stroke={GRADE_COLOR[p.grade]} strokeWidth="1.2" fill="none" opacity="0.7" data-clip="bar-bottom" />}
-              <circle cx={X(p.year)} cy={Y(p.n)} r="3.2" fill={GRADE_COLOR[p.grade]} stroke="#141c18" strokeWidth="1" />
-            </g>
-          ))}
+          {cited.map((p, k) => {
+            // A cited figure: a dot coloured by its grade (marked, ToLaD#615: as the counts are), its range as a bar.
+            const c = marked ? EST_KIND.counts.css : GRADE_COLOR[p.grade];
+            return (
+              <g key={k} data-grade={p.grade}>
+                {p.hi > p.lo && <line x1={X(p.year)} x2={X(p.year)} y1={Math.max(TOP, Y(p.hi))} y2={Math.min(BOT, Y(p.lo))} stroke={c} strokeWidth="2" opacity="0.45" />}
+                {Y(p.hi) < TOP - 0.5 && <path d={chevron(X(p.year), true)} stroke={c} strokeWidth="1.2" fill="none" opacity="0.7" data-clip="bar-top" />}
+                {Y(p.lo) > BOT + 0.5 && <path d={chevron(X(p.year), false)} stroke={c} strokeWidth="1.2" fill="none" opacity="0.7" data-clip="bar-bottom" />}
+                <circle cx={X(p.year)} cy={Y(p.n)} r="3.2" fill={c} stroke="#141c18" strokeWidth="1" />
+              </g>
+            );
+          })}
           <g stroke="#56625a" strokeWidth="1">
             <line x1={L} x2={W - R} y1={H - B + 0.5} y2={H - B + 0.5} />
             {ticks.map((t) => (
@@ -499,10 +625,15 @@ export function HistorySpark({
             )}
           </g>
           {natural && (
-            <text x={natLabel.x} y={natLabel.y} textAnchor="end" fontSize="9" fill={GRADE_COLOR.D} opacity="0.85" data-natural-label="">
+            <text x={natLabel.x} y={natLabel.y} textAnchor="end" fontSize="9" fill={natCss} opacity="0.85" data-natural-label="">
               natural
             </text>
           )}
+          {kindLabels.map((l) => (
+            <text key={`k${l.kind}${l.x}`} x={l.x} y={l.y} fontSize="9" fill={EST_KIND[l.kind].css} opacity={l.kind === 'held' ? 0.8 : 1} data-kind-label={l.kind}>
+              {EST_KIND[l.kind].word}
+            </text>
+          ))}
           {before && (
             <text
               x={(L + X(x0)) / 2}
@@ -519,12 +650,14 @@ export function HistorySpark({
         </svg>
         <span className="spark-foot small">
           <span className="gkey" aria-label="dot colours: how each number was got">
-            {grades.map((g) => (
-              <span key={g} data-key={g}>
-                <span className="gdot" style={{ background: GRADE_COLOR[g] }} /> {GRADE_WORD[g]}
-              </span>
-            ))}
-            {reconstructed && (
+            {/* (Marked, ToLaD#615: no key, each stretch named on the chart.) */}
+            {!marked &&
+              grades.map((g) => (
+                <span key={g} data-key={g}>
+                  <span className="gdot" style={{ background: GRADE_COLOR[g] }} /> {GRADE_WORD[g]}
+                </span>
+              ))}
+            {!marked && reconstructed && (
               <span data-key="reconstructed">
                 <span className="gdash" style={{ borderColor: GRADE_COLOR.D }} /> reconstructed guess
               </span>

@@ -117,6 +117,8 @@ uniform vec3 uGrayD;
 uniform vec3 uGreen;
 uniform vec3 uGreenD;
 uniform vec4 uK;
+// (The estimate kinds' colours, ToLaD#615: a marked stretch's living lanes in its kind's, uKind[1..4]; [0] unused.)
+uniform vec3 uKind[5];
 // (Per layer: its left and right edges at y0 and their shifts by y1; its clip [cl, cr]; its alpha (0: none); the colour of
 // layer 0 and of layers 1 to 3; the rows y0, y1; layer 0's dashes.)
 flat out vec4 vE0;
@@ -159,6 +161,13 @@ bool layer(int role, out vec4 E, out vec2 C, out float a, out vec3 c) {
   float wq = aW.x, gq = aW.y, wp = aW.z, gp = aW.w;
   float wm = (wq + wp) / 2.0;
   float gm = (gq + gp) / 2.0;
+  // (aE.y: gray (0 or 1) + 2 x its kind's index (0: unmarked, to 4) + 16 x the kind's share (0 to 255), all whole: exact in
+  // float32. SegBatch.push.)
+  float tq = floor(aE.y / 16.0 + 0.01);
+  float gk = aE.y - 16.0 * tq;
+  bool grayOn = mod(gk, 2.0) > 0.5;
+  int kind = int(floor(gk / 2.0 + 0.01));
+  float dim = aE.z;
   float d = aE.x / dy;
   float sq = sqrt(1.0 + d * d);
   float xa = min(xq, xp);
@@ -181,7 +190,7 @@ bool layer(int role, out vec4 E, out vec2 C, out float a, out vec3 c) {
       cr = max(r0, r1) + 0.5;
     }
   } else if (role == 0) {
-    if (aE.y > 0.5) {
+    if (grayOn) {
       l0 = xq;
       r0 = wq >= 0.6 * sq ? rq : xq + 0.6 * sq;
       l1 = xp;
@@ -196,6 +205,10 @@ bool layer(int role, out vec4 E, out vec2 C, out float a, out vec3 c) {
     float g1p = gp >= sq ? ep : xp + sq;
     float xb = max(gq >= 1.0 ? eq : xq + 1.0, gp >= 1.0 ? ep : xp + 1.0);
     c = mixc(uGreen, uGreenD, laneDim(gm) * 0.9);
+    if (kind > 0 && tq > 0.0) {
+      vec3 K = uKind[kind];
+      c = mixc(c, mixc(K, K * 0.22, laneDim(gm) * 0.9), tq / 255.0);
+    }
     if (role == 3) {
       l0 = xq;
       r0 = g1q;
@@ -205,7 +218,7 @@ bool layer(int role, out vec4 E, out vec2 C, out float a, out vec3 c) {
       cl = xa - 0.5;
       cr = xb + 0.5;
     } else {
-      float glow = (1.0 - aE.z) * min(1.0, gm / uK.z) * max(0.0, 1.0 - (sq - 1.0) / uK.w);
+      float glow = (1.0 - dim) * min(1.0, gm / uK.z) * max(0.0, 1.0 - (sq - 1.0) / uK.w);
       if (glow > 0.01) {
         float e = role == 1 ? 4.0 * sq : 1.5 * sq;
         l0 = xq - e;
@@ -442,6 +455,8 @@ export interface ChordStyle {
   greenDark: readonly number[];
   /** laneDim's wide and narrow dims, GLOW_W, GLOW_LEAN. */
   k: readonly [number, number, number, number];
+  /** The estimate kinds' colours (ToLaD#615), 0–1 rgb, by index 1 to 4 (SegBatch.push's `kind`); index 0 unused. */
+  kinds: readonly (readonly number[])[];
 }
 
 /** Floats a chord takes (SEG_VS's four attributes). */
@@ -451,8 +466,12 @@ export const SEG_F = 16;
 export class SegBatch {
   f = new Float32Array(SEG_F * 256);
   n = 0;
-  /** Rows q (top, y0) and p (bottom, y1): left edge, width and green width (px); gray: its gray lane drawn; dim: its styled stretch's. */
-  push(xq: number, wq: number, gq: number, y0: number, xp: number, wp: number, gp: number, y1: number, gray: boolean, dim: number): void {
+  /**
+   * Rows q (top, y0) and p (bottom, y1): left edge, width and green width (px); gray: its gray lane drawn; dim: its styled
+   * stretch's (under 1); kind: a marked stretch's kind (ToLaD#615, ChordStyle.kinds' index, 0 none) and how far its living
+   * lanes take that colour (0–1). (Packed whole into one float: gray + 2 kind + 16 round(255 share).)
+   */
+  push(xq: number, wq: number, gq: number, y0: number, xp: number, wp: number, gp: number, y1: number, gray: boolean, dim: number, kind = 0, share = 0): void {
     if ((this.n + 1) * SEG_F > this.f.length) {
       const nf = new Float32Array(this.f.length * 2);
       nf.set(this.f);
@@ -473,7 +492,8 @@ export class SegBatch {
     f[o + 10] = wp;
     f[o + 11] = gp;
     f[o + 12] = xp + wp / 2 - xq - wq / 2;
-    f[o + 13] = gray ? 1 : 0;
+    const q = kind > 0 ? Math.round(Math.min(1, Math.max(0, share)) * 255) : 0;
+    f[o + 13] = (gray ? 1 : 0) + (q > 0 ? 2 * kind + 16 * q : 0);
     f[o + 14] = dim;
     f[o + 15] = 0;
     this.n++;
@@ -601,7 +621,12 @@ export function expandChords(b: Batches, L: number, st: ChordStyle, out: RectBat
     out.push(l0, y0, r0, y1, c[0], c[1], c[2], a, l1 - l0, r1 - r0, cl, cr);
   };
   const chord = (F: Float32Array, o: number) => {
-    const [xq, rq, eq, y0, xp, rp, ep, dy, wq, gq, wp, gp, dc, gray, dim, ph] = F.subarray(o, o + 16);
+    const [xq, rq, eq, y0, xp, rp, ep, dy, wq, gq, wp, gp, dc, gkq, dim, ph] = F.subarray(o, o + 16);
+    // (SegBatch.push's packing undone, as SEG_VS does.)
+    const tq = Math.floor(gkq / 16 + 0.01);
+    const gk = gkq - 16 * tq;
+    const gray = gk % 2;
+    const kind = Math.floor(gk / 2 + 0.01);
     const y1 = y0 + dy;
     if (ph > 0.5) {
       // (A dashed line, SegBatch.dash: one trapezoid DASH_W across, its dashes the fragment's.)
@@ -624,7 +649,19 @@ export function expandChords(b: Batches, L: number, st: ChordStyle, out: RectBat
     const g1q = gq >= sq ? eq : xq + sq;
     const g1p = gp >= sq ? ep : xp + sq;
     const xb = Math.max(gq >= 1 ? eq : xq + 1, gp >= 1 ? ep : xp + 1);
-    const c = mixc(st.green, st.greenDark, laneDim(gm) * 0.9);
+    let c = mixc(st.green, st.greenDark, laneDim(gm) * 0.9);
+    if (kind > 0 && tq > 0) {
+      const K = st.kinds[kind];
+      c = mixc(
+        c,
+        mixc(
+          K,
+          K.map((x) => x * 0.22),
+          laneDim(gm) * 0.9,
+        ),
+        tq / 255,
+      );
+    }
     const glow = (1 - dim) * Math.min(1, gm / st.k[2]) * Math.max(0, 1 - (sq - 1) / st.k[3]);
     for (const [e, a] of [
       [4 * sq, 0.06],
@@ -704,7 +741,7 @@ export class FanGL extends Batches {
     // (The chords: the same quad, one instance a chord, ToLaD#614.)
     this.segProg = compile(gl, SEG_VS, SEG_FS);
     this.segU = {};
-    for (const u of ['uView', 'uDev', 'uL', 'uGray', 'uGrayD', 'uGreen', 'uGreenD', 'uK']) this.segU[u] = gl.getUniformLocation(this.segProg, u);
+    for (const u of ['uView', 'uDev', 'uL', 'uGray', 'uGrayD', 'uGreen', 'uGreenD', 'uK', 'uKind']) this.segU[u] = gl.getUniformLocation(this.segProg, u);
     this.segVao = gl.createVertexArray()!;
     gl.bindVertexArray(this.segVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, quad);
@@ -756,10 +793,16 @@ export class FanGL extends Batches {
     gl.uniform3fv(U.uGreen, st.green as number[]);
     gl.uniform3fv(U.uGreenD, st.greenDark as number[]);
     gl.uniform4fv(U.uK, st.k as unknown as number[]);
+    if (this.kindsOf !== st.kinds) this.kinds01 = new Float32Array(st.kinds.flatMap((c) => [...c]));
+    this.kindsOf = st.kinds;
+    gl.uniform3fv(U.uKind, this.kinds01);
     gl.bindVertexArray(this.segVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.segBuf);
     this.range(from, to, SEG_F / 4, 1);
   }
+  /** The kinds' colours as uKind takes them, made once a style. */
+  private kindsOf: ChordStyle['kinds'] | null = null;
+  private kinds01 = new Float32Array(15);
   /** The width the lanes are clipped to (view.ts drawLanes' L: its w), set each frame. */
   laneW = 0;
 

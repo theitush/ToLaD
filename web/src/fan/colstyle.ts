@@ -4,7 +4,7 @@
 // for want of any figure (cited or modelled), no longer faded (#146); `unknown`
 // (ToLaD#507), a column whose count nobody knows, faint as the chart's "no data".
 
-import { NODATA, noDataSpans } from './history';
+import { kindSpans, NODATA, noDataSpans, type EstKind } from './history';
 import type { HistEvent, SpeciesRec } from './panthera';
 
 export type ColumnStyle = 'held' | 'unknown';
@@ -49,6 +49,34 @@ export function columnSpans(sp: SpeciesRec, startMa: number): ColumnSpan[] {
     const ago0 = s.side === 'before' ? start : Math.min(start, h.nowYear - s.year);
     const ago1 = s.side === 'before' ? Math.max(0, h.nowYear - s.year) : 0;
     if (ago0 > ago1) out.push({ ago0, ago1, style: 'held' });
+  }
+  return out;
+}
+
+/** A stretch of a living species' column by what its numbers rest on (history.ts EstKind, ToLaD#615), world-fixed as the spans above. */
+export interface KindColSpan {
+  /** Years before present: from `ago0` (older) up to `ago1`. */
+  ago0: number;
+  ago1: number;
+  kind: Exclude<EstKind, 'held'>;
+}
+
+/**
+ * The marked stretches of a living species' column (ToLaD#615), oldest first, clipped to its start (`startMa`): its
+ * history's stretches by kind but those held flat for want of a figure, which stay unmarked as every species without a
+ * history is (its column the Red List count held flat). None for an extinct species, one nobody knows the count of, or one
+ * whose column no history drives.
+ */
+export function kindColSpans(sp: SpeciesRec, startMa: number): KindColSpan[] {
+  const h = sp.history;
+  // (A history that does not drive the column, shown on the card only, `use: display`: no births, nothing to mark on it.)
+  if (sp.extinct || sp.countUnknown || !h || !sp.births) return [];
+  const start = startMa * 1e6;
+  const out: KindColSpan[] = [];
+  for (const s of kindSpans(h)) {
+    if (s.kind === 'held') continue;
+    const ago0 = Math.min(start, s.ago0);
+    if (ago0 > s.ago1) out.push({ ago0, ago1: s.ago1, kind: s.kind });
   }
   return out;
 }

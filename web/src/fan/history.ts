@@ -208,7 +208,12 @@ export function noDataSpans(h: HistoryRec): NoDataSpan[] {
   const flat = h.segments.every((s) => s.year0 >= p0.year - 0.5 || s.kind !== 'model' || (s.startSize === first.startSize && s.endSize === first.startSize));
   if (first.year0 < p0.year - 0.5 && HELD_KINDS.has(first.kind) && flat) {
     const today = first.kind === 'model';
-    out.push({ side: 'before', year: p0.year, level: today ? (first.startSize * h.L) / h.G : p0.n, today });
+    out.push({
+      side: 'before',
+      year: p0.year,
+      level: today ? (first.startSize * h.L) / h.G : p0.n,
+      today,
+    });
   }
   const last = h.segments[h.segments.length - 1];
   const p1 = pts[pts.length - 1];
@@ -295,4 +300,88 @@ export function basisSpans(h: HistoryRec): BasisSpan[] {
     else out.push({ ago0, ago1, basis });
   }
   return out;
+}
+
+/**
+ * What a stretch of a species' numbers rests on, in a reader's words (ToLaD#615, Ita: "mark the diff estimates ... the
+ * habitat loss and the genetic diversity"), the same on the card's chart and on the tree's branch, each in its colour and
+ * named where it is drawn:
+ * - `counts`: cited figures (a census, an agency estimate, an index scaled, a cited back-cast) and the line between two;
+ * - `genetic`: the genome (PSMC) curve, its kept blind-spot steps included;
+ * - `habitat`: the habitat-loss model, the range lost since 1500 (the natural level's trend to today's count);
+ * - `model`: the model's count today, and a level joined to the genome curve or a modelled curve between figures (written
+ *   "guess", the card's plain word for a reconstructed figure: "model" is kept off its face);
+ * - `held`: held flat for want of a figure (before the first, after the last; the natural level held back to the start).
+ * The curated events (bottlenecks) keep their own named band on the card; the tree carries no mark for them (ToLaD#436).
+ */
+export type EstKind = 'counts' | 'genetic' | 'habitat' | 'model' | 'held';
+
+/** Each kind's colour and its name as the chart and the tree write it. None is the living green, the gray or an event's orange. */
+export const EST_KIND: Record<EstKind, { css: string; word: string }> = {
+  counts: { css: '#5fb3ff', word: 'counts' },
+  genetic: { css: '#c58cff', word: 'genetic' },
+  habitat: { css: '#e8cf4a', word: 'habitat loss' },
+  model: { css: '#f07a6a', word: 'guess' },
+  held: { css: '#9faba3', word: 'no data' },
+};
+
+/** Whether the kinds are marked (the page) or not (`?estimates=off`, the old look: the chart's grade dots, no marks on the tree). */
+export type EstLook = 'marked' | 'off';
+let estNow: EstLook = 'marked';
+export const estLook = (): EstLook => estNow;
+export const setEstLook = (m: EstLook): void => {
+  estNow = m;
+};
+
+/** One compiled segment's kind (its basis, segBasis, in the reader's words). */
+function segKind(h: HistoryRec, s: HistSegment, pts: PointKind[], flaggedJoin: boolean): EstKind {
+  if (s.kind === 'genomic') return 'genetic';
+  if (s.kind === 'rangeloss') return 'habitat';
+  // (A level held flat before the first figure or after the last, for want of any: noDataSpans'. Between two figures a held
+  // span is a join, the genome curve's to the next level: its basis says.)
+  const mid = s.year0 + (s.generations * h.G) / 2;
+  const outside = !pts.length || mid < pts[0].year || mid > pts[pts.length - 1].year;
+  if (outside && (s.kind === 'natural' || s.kind === 'held' || s.kind === 'baseline' || (s.kind === 'model' && s.startSize === s.endSize))) return 'held';
+  const b = segBasis(h, s, pts, flaggedJoin);
+  if (b === 'genome') return 'genetic';
+  if (b === 'held') return 'held';
+  if (b === 'count' && !h.modelled) return 'counts';
+  return 'model';
+}
+
+export interface KindSpan {
+  /** Years before present: from `ago0` (older) up to `ago1`. */
+  ago0: number;
+  ago1: number;
+  kind: EstKind;
+}
+
+/** The history's stretches by kind, oldest first, consecutive segments of one kind merged. */
+export function kindSpans(h: HistoryRec): KindSpan[] {
+  const pts = h.points.slice().sort((a, b) => a.year - b.year);
+  const flagged = joinFlagged(h);
+  const out: KindSpan[] = [];
+  for (const s of h.segments) {
+    const ago0 = h.nowYear - s.year0;
+    const ago1 = Math.max(0, ago0 - s.generations * h.G);
+    const kind = segKind(h, s, pts, flagged);
+    const prev = out[out.length - 1];
+    if (prev && prev.kind === kind) prev.ago1 = ago1;
+    else out.push({ ago0, ago1, kind });
+  }
+  return out;
+}
+
+/** The kind of the history between two calendar years (the compiled segment at their midpoint), as styleBetween. */
+export function kindBetween(h: HistoryRec, year0: number, year1: number): EstKind {
+  const mid = (year0 + year1) / 2;
+  let seg = h.segments[0];
+  for (const s of h.segments) if (s.year0 <= mid) seg = s;
+  if (!seg) return 'model';
+  return segKind(
+    h,
+    seg,
+    h.points.slice().sort((a, b) => a.year - b.year),
+    joinFlagged(h),
+  );
 }

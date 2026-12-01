@@ -18,13 +18,15 @@ import { DOUBLE_TAP_MS, Input, type InputHandlers } from '../engine/input';
 import { clipPoly, FanCamera, LABELS_SHARE, type Camera } from './camera';
 import { ease, isNode, laneAt, laneW, layoutFan, leftAt, nearestStrand, nodeLeftAt, nodeQ, segAt, STEM_FADE_MA, typedFrom, type Fan, type FanBranch, type FanNode, type Measure, type WidthMode } from './layout';
 import type { CladeRec, SpeciesRec } from './panthera';
-import { FanGL, rgb01, type Batches, type ChordStyle } from './meshgl';
+import { FanGL, rgb01, SEG_F, type Batches, type ChordStyle } from './meshgl';
 import { Ribbons } from './ribbons';
 import { Lod, lodIndexOn } from './lod';
 import type { Fold, FoldState } from './fold';
 import { forkMode, grayOn, LABEL_PILL, peelSteps, Steady } from './steady';
 import { LADDER, Territories, type CutItem, type Ref, type RowsOf } from './cut';
-import { COLUMN_DIM, columnSpans, EVENT_TINT, eventAt, eventSpans, type EventSpan } from './colstyle';
+import { COLUMN_DIM, columnSpans, EVENT_TINT, eventAt, eventSpans, kindColSpans, type EventSpan } from './colstyle';
+import { EST_KIND, estLook, type EstKind } from './history';
+import { columnBirth, KIND_FONT, kindKey, kindShare, placeKindNames, drawKindNames, type KindName, type KindStrand } from './kindnames';
 import { allUnknown, cladeDashes, DASH_OFF, DASH_ON, DASH_PERIOD, DASH_SKIP, DASH_W, dashAt, DashRows, strandDashes, unknownLook } from './dashed';
 import { DIM_NARROW, DIM_WIDE, laneDim, LINEAGE, pathFrame, TwigModel } from './twigs';
 import type { RectBatch } from './meshgl';
@@ -112,6 +114,8 @@ const RIBBON_INSET_PX = 1;
 const GLOW_W = 6;
 /** A column with no styled spans on screen (drawStrand): shared, never written. */
 const NO_HELD: [number, number, number][] = [];
+/** No marked stretches on screen (drawLanes' laneKinds). */
+const NO_KIND: number[] = [];
 /** A column with no dashed stretch (dashed.ts): its band all along. */
 const NO_DASH: number[] = [];
 /** No fork cuts (forkMode peel: the lanes run whole through every peel). */
@@ -411,6 +415,30 @@ export function colSpansY(fan: Fan, b: FanBranch): [number, number, number][] {
     colSpanCache.set(b, out);
   }
   return out;
+}
+
+/** The estimate kinds the tree marks, in ChordStyle.kinds' order (index 1 on; ToLaD#615). */
+export const MARKED_KINDS: Exclude<EstKind, 'held'>[] = ['counts', 'genetic', 'habitat', 'model'];
+/** Each fan's strands with marked stretches (colstyle.ts kindColSpans, ToLaD#615), their spans in world y: built once a layout. */
+const kindCache = new WeakMap<Fan, KindStrand[]>();
+export function kindStrands(fan: Fan): KindStrand[] {
+  let out = kindCache.get(fan);
+  if (!out) {
+    out = [];
+    for (const b of fan.branches) {
+      const spans = kindColSpans(b.sp, b.t0);
+      if (spans.length) out.push({ b, spans: spans.map((s) => ({ top: fan.time.y(s.ago1 / 1e6), bot: fan.time.y(s.ago0 / 1e6), kind: s.kind, idx: MARKED_KINDS.indexOf(s.kind) + 1 })) });
+    }
+    kindCache.set(fan, out);
+  }
+  return out;
+}
+const kindOfBranch = new WeakMap<Fan, Map<FanBranch, KindStrand>>();
+/** Branch b's marked stretches (kindStrands), or none. */
+function kindsOf(fan: Fan, b: FanBranch): KindStrand | undefined {
+  let m = kindOfBranch.get(fan);
+  if (!m) kindOfBranch.set(fan, (m = new Map(kindStrands(fan).map((k) => [k.b, k]))));
+  return m.get(b);
 }
 
 /** Each branch's curated events (colstyle.ts eventSpans, ToLaD#141) in world y: `top` (younger) to `bot`; world-fixed. */
@@ -3233,6 +3261,7 @@ export class FanView implements InputHandlers {
     const tl = performance.now();
     // (The labels on the same frame as the tree, the first one too: the cut decides them each frame, ToLaD#333.)
     const { br, cut } = this.labelsNow();
+    this.unmarkKinds();
     this.drawLabels(cut, br);
     br?.drawPins(this.ctx, FAMILY_INK, INK3, BG);
     this.labelAllMs.push(performance.now() - tl);
@@ -3301,6 +3330,17 @@ export class FanView implements InputHandlers {
       if (onGaps) this.gapNames().place(this.cam, this.w, this.h, covers, this.gapLast);
       else br!.placeForks(covers, forkLeaders() ? this.forkLinesNow() : null);
     }
+    // The estimate kinds' names in their stretches (ToLaD#615), clear of the labels, the pictures, the axis's labels and the names on the gaps.
+    this.kindLast.length = 0;
+    const sf = this.fan.tess.fold;
+    if (this.flip && estLook() === 'marked' && sf instanceof Steady) {
+      const ks = kindStrands(this.fan);
+      if (ks.length) {
+        const covers = [...[...cut.spots, ...cut.names].filter((s) => s.fit > 0.3).map((s) => s.box), ...cut.pics.map(picBox), ...this.axisBoxes, ...over];
+        if (onGaps) for (const m of this.gapLast) covers.push(m.box);
+        placeKindNames(ks, sf, this.cam, this.w, this.h, (k) => this.kindWidth(k), covers, this.kindLast);
+      }
+    }
     this.labelMs.push(performance.now() - t0);
     if (this.labelMs.length > 600) this.labelMs.shift();
     return { br, cut };
@@ -3332,6 +3372,8 @@ export class FanView implements InputHandlers {
   }
   /** This frame's names on the gaps and in the branches (ToLaD#455). */
   readonly gapLast: WrittenName[] = [];
+  /** This frame's estimate kinds' names in their stretches (ToLaD#615). */
+  readonly kindLast: KindName[] = [];
   private gapN: { fan: Fan; fold: unknown; g: GapNames } | null = null;
   private gapNames(): GapNames {
     const f = this.fan.tess.fold as Steady;
@@ -4973,11 +5015,68 @@ export class FanView implements InputHandlers {
         if (sb > -20 && st < this.h + 20) (held === NO_HELD ? (held = []) : held).push([st, sb, d]);
       }
     const dash = dashed ? this.dashOn(strandDashes(this.fan, b)) : NO_DASH;
+    // Its marked stretches on screen (ToLaD#615): [top, bottom, kind's index, share], each as fully as its name fits there.
+    this.laneKinds = sf instanceof Steady ? this.kindsOn(b, sf) : NO_KIND;
     // As the strands fade in (twigs.ts), the lanes dim to a backdrop under them: the same
     // lanes, the same geometry, never a switch.
     // (Gray off, ToLaD#410: the gray stays on an extinct species' column, down to where it joins a line that lives.)
     if (grayOn()) this.drawLanes(pts, hw, held, true, dash);
     else this.drawLanesOff(pts, hw, held, allGray(b), allGray(b) ? cam.screenY(grayFoot(b.node, b.splitY)) : 0, dash);
+    this.laneKinds = NO_KIND;
+  }
+
+  /** The marked stretches drawLanes is drawing (drawStrand's, on screen: [top, bottom, kind's index, share, key] each); none for a merged clade. */
+  private laneKinds = NO_KIND;
+  /** This frame's marked chords: [chord's index in the batch, its stretch's key] each (drawLanes). */
+  private kindChords: number[] = [];
+  /**
+   * A marked chord whose stretch's name found no place this frame (a pill or a picture over all of it) loses its colour
+   * before the batch goes to the GPU: no mark on the tree without its name (ToLaD#146, #436).
+   */
+  private unmarkKinds(): void {
+    const C = this.kindChords;
+    if (!C.length) return;
+    const gl = this.gl as Partial<Batches> | null;
+    const named = new Set(this.kindLast.map((m) => m.key));
+    if (gl?.segs)
+      for (let k = 0; k < C.length; k += 2)
+        if (!named.has(C[k + 1])) {
+          const o = C[k] * SEG_F + 13;
+          gl.segs.f[o] %= 2;
+        }
+    C.length = 0;
+  }
+  private kindScr: number[] = [];
+  /** px of each kind's name (KIND_FONT), measured once. */
+  private kindW = new Map<EstKind, number>();
+  kindWidth(kind: EstKind): number {
+    let w = this.kindW.get(kind);
+    if (w === undefined) {
+      this.ctx.font = font(KIND_FONT);
+      this.kindW.set(kind, (w = this.ctx.measureText(EST_KIND[kind].word).width));
+    }
+    return w;
+  }
+  /** Strand b's marked stretches on screen (ToLaD#615), each as fully as its name fits in its room and along it (kindShare); none off, or with the tree upright. */
+  private kindsOn(b: FanBranch, sf: Steady): number[] {
+    if (!this.flip || estLook() !== 'marked') return NO_KIND;
+    const ks = kindsOf(this.fan, b);
+    if (!ks) return NO_KIND;
+    const room = sf.rooms().R[b.index] * this.cam.sx;
+    const cam = this.camera;
+    const out = this.kindScr;
+    out.length = 0;
+    // (Its length where its name may stand, its own column's: placeKindNames'.)
+    const birth = cam.screenY(columnBirth(b, sf));
+    for (let j = 0; j < ks.spans.length; j++) {
+      const s = ks.spans[j];
+      const st = cam.screenY(s.top);
+      const sb = cam.screenY(s.bot);
+      if (sb < -20 || st > this.h + 20) continue;
+      const share = kindShare(room, Math.min(sb, birth) - st, this.kindWidth(s.kind));
+      if (share > 0) out.push(st, sb, s.idx, share, kindKey(b.index, j));
+    }
+    return out.length ? out : NO_KIND;
   }
 
   /** How far (world x) strand b's dashed line strays from its own lane: the most of its stretches' offsets (dashed.ts; 0 drawn as a band). */
@@ -5026,6 +5125,7 @@ export class FanView implements InputHandlers {
    * clade inside one of them (offSideRun's answer), nor the strands of a merged clade.
    */
   private drawStrands(lod: Lod | null): void {
+    this.kindChords.length = 0;
     this.dashRows.clear(-24, this.h + 48);
     const B = this.fan.branches;
     const sf = this.fan.tess.fold;
@@ -5379,6 +5479,7 @@ export class FanView implements InputHandlers {
   /** A column's lanes (drawStrand's, or a merged clade's, lod.ts): its points, spine offset hw, styled spans and twig fade; its dashed stretches (dashOn: a line, no band). */
   private drawLanes(pts: LanePts, hw: number, held: [number, number, number][], gray: boolean, dash = NO_DASH): void {
     if (pts.n < 2) return;
+    const kinds = this.laneKinds;
     // On the GPU layer each stretch sinks to a dark tint of itself by its own lanes' widths (twigs.ts laneDim).
     if (this.gl) {
       // Between neighbouring samples each lane is a trapezoid (the curve's chord, a few px at most):
@@ -5406,6 +5507,14 @@ export class FanView implements InputHandlers {
         const gm = (gq + gp) / 2;
         const gc = mixInto(GC_MIX, GRAY01, GRAY_DARK01, laneDim(wm - gm) * 0.82);
         const ec = mixInto(EC_MIX, GREEN01, GREEN_DARK01, laneDim(gm) * 0.9);
+        // A marked stretch (ToLaD#615): its living lanes in its kind's colour, as SEG_VS mixes it.
+        const kk = kinds.length ? kindAt(kinds, (y0 + y1) / 2) : -1;
+        if (kk >= 0) {
+          const K = CHORD_STYLE.kinds[kinds[kk + 2]];
+          const t = Math.round(kinds[kk + 3] * 255) / 255;
+          const kc = mixInto(KC_MIX, K, KIND_DARK01[kinds[kk + 2]], laneDim(gm) * 0.9);
+          for (let c = 0; c < 3; c++) ec[c] = Math.round((ec[c] * (1 - t) + kc[c] * t) * 255) / 255;
+        }
         // A styled stretch of the column (held flat for want of figures: colstyle.ts) fades towards the
         // background: the background over the whole lane, lanes and individuals alike (drawn after the mesh).
         const dim = held.length ? dimAt(held, (y0 + y1) / 2) : 0;
@@ -5464,7 +5573,13 @@ export class FanView implements InputHandlers {
           const xr = Math.max(xq + Math.max(0.6, wq), xp + Math.max(0.6, wp)) + 0.5;
           trap(gl.over, xq, xq + Math.max(sq, wq), xp, xp + Math.max(sq, wp), y0, y1, BG01, dim, Math.min(xq, xp) - 0.5, xr + 0.5);
         }
-        segs.push(xq, wq, gq, y0, xp, wp, gp, y1, gray, dim);
+        const kk = kinds.length ? kindAt(kinds, (y0 + y1) / 2) : -1;
+        if (kk >= 0) {
+          segs.push(xq, wq, gq, y0, xp, wp, gp, y1, gray, dim, kinds[kk + 2], kinds[kk + 3]);
+          // (Kept back from the GPU if its name finds no place this frame: unmarkKinds.)
+          this.kindChords.push(segs.n - 1, kinds[kk + 4]);
+        }
+        else segs.push(xq, wq, gq, y0, xp, wp, gp, y1, gray, dim);
       }
     } else if (!dash.length) this.bandRun(pts, hw, held, gray);
     else {
@@ -5491,6 +5606,21 @@ export class FanView implements InputHandlers {
       // Green lane on the left, floored at 1 px.
       ctx.fillStyle = GREEN;
       this.ribbon(pts, () => hw, (i) => hw - pts.w[i] * pts.f[i], -1);
+      // Its marked stretches (ToLaD#615): the green in its kind's colour over them, as fully as their share.
+      const K = this.laneKinds;
+      for (let k = 0; k < K.length; k += KIND_STRIDE) {
+        let i1 = 0;
+        while (i1 < pts.n && !(pts.y[i1] <= K[k + 1] + 0.5)) i1++;
+        let i0 = i1;
+        while (i0 < pts.n && pts.y[i0] >= K[k] - 0.5) i0++;
+        if (i0 - i1 < 2) continue;
+        const run = pts.slice(i1, i0 - 1);
+        ctx.save();
+        ctx.globalAlpha = K[k + 3];
+        ctx.fillStyle = EST_KIND[MARKED_KINDS[K[k + 2] - 1]].css;
+        this.ribbon(run, () => hw, (i) => hw - run.w[i] * run.f[i], -1);
+        ctx.restore();
+      }
     }
     // Its styled stretches: faded over the individuals too, once they are drawn (drawHeld).
     for (const [t, bt, d] of held) {
@@ -5855,6 +5985,8 @@ export class FanView implements InputHandlers {
       this.gapNames().draw(ctx, this.gapLast, this.h, font, FAMILY_INK, INK, BG);
       for (const m of this.gapLast) if (m.v && m.alpha > 0.5) this.famHits.push({ box: m.box, v: m.v });
     }
+    // The estimate kinds' names in their stretches (ToLaD#615), under the pills and pictures as the names on the gaps.
+    if (this.flip) drawKindNames(ctx, this.kindLast, this.h, font, BG);
     // The clades' brackets (ToLaD#193) behind the pills: their labels clear of the pills and pictures, their lines behind them.
     br?.draw(ctx, FAMILY_INK, INK3, [...spots.filter((s) => s.fit > 0.3).map((s) => s.box), ...pics.map(picBox)], BG);
     // A "+x" label's branches (ToLaD#368, #373): a hairline at its foot from its first branch to its last, in the gap under its picture,
@@ -6328,6 +6460,14 @@ function dimAt(spans: [number, number, number][], y: number): number {
   return 0;
 }
 
+/** A marked stretch on screen (drawStrand's laneKinds): its top, bottom, kind's index, share and key (kindKey). */
+const KIND_STRIDE = 5;
+/** The marked stretch (flat [top, bottom, kind's index, share, key] each, drawStrand's) a screen y falls in: its offset, or -1. */
+function kindAt(kinds: number[], y: number): number {
+  for (let k = 0; k < kinds.length; k += KIND_STRIDE) if (y >= kinds[k] && y <= kinds[k + 1]) return k;
+  return -1;
+}
+
 /** mix() straight to 0–1 channels, as rgb01(mix(a, b, t)) gives them, of parsed colours, into out (no strings, no tuple: it runs per chord, per frame); out returned. */
 function mixInto(out: [number, number, number], A: readonly number[], B: readonly number[], t: number): [number, number, number] {
   for (let k = 0; k < 3; k++) out[k] = Math.round((A[k] * (1 - t) + B[k] * t) * 255) / 255;
@@ -6337,8 +6477,19 @@ const GRAY01 = rgb01(GRAY);
 const GRAY_DARK01 = rgb01('#131c19');
 const GREEN01 = rgb01(GREEN);
 const GREEN_DARK01 = rgb01('#0d2318');
+/** The estimate kinds' colours (ToLaD#615), by MARKED_KINDS' index from 1 (0 unused), and their dark ends (as SEG_VS darkens them). */
+const KIND01 = [[0, 0, 0], ...MARKED_KINDS.map((k) => rgb01(EST_KIND[k].css))];
+const KIND_DARK01 = KIND01.map((c) => c.map((x) => x * 0.22));
+const KC_MIX: [number, number, number] = [0, 0, 0];
 /** The chords' colours and constants, for SEG_VS (meshgl.ts): piece()'s. */
-export const CHORD_STYLE: ChordStyle = { gray: GRAY01, grayDark: GRAY_DARK01, green: GREEN01, greenDark: GREEN_DARK01, k: [DIM_WIDE, DIM_NARROW, GLOW_W, GLOW_LEAN] };
+export const CHORD_STYLE: ChordStyle = {
+  gray: GRAY01,
+  grayDark: GRAY_DARK01,
+  green: GREEN01,
+  greenDark: GREEN_DARK01,
+  k: [DIM_WIDE, DIM_NARROW, GLOW_W, GLOW_LEAN],
+  kinds: KIND01,
+};
 /** drawLanes' piece colours: written per piece, read at once by trap(). */
 const GC_MIX: [number, number, number] = [0, 0, 0];
 const EC_MIX: [number, number, number] = [0, 0, 0];

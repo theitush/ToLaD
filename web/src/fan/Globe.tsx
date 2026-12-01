@@ -218,7 +218,13 @@ export function RangeGlobe({ sci, fallback, tree = treeName }: { sci: string; fa
     const none = <NoRange m={ok} d={d} />;
     return <>{fallback ? fallback(none) : none}</>;
   }
-  const credit = r?.today ? (
+  // The credit names the map drawn, and only once one is (ToLaD#615): GARD's for a range of today alone (the reptiles),
+  // PHYLACINE's for a range with its present-natural map (the mammals: PHYLACINE maps no other class). Before a range is
+  // in (the drawing code, globe.json or the reptiles' file still loading), no source, so no bird or reptile is ever
+  // credited to a mammal map: the line says "Range", the same height.
+  const credit = !r ? (
+    <span className="cap">Range</span>
+  ) : r.today ? (
     // GARD 1.7 (Roll et al. 2017, Caetano et al. 2022): where it lives today, nothing drawn lost.
     <a href="https://doi.org/10.1038/s41559-017-0332-2" target="_blank" rel="noopener">
       {r.from ? (
@@ -231,7 +237,7 @@ export function RangeGlobe({ sci, fallback, tree = treeName }: { sci: string; fa
     </a>
   ) : (
     <a href="https://doi.org/10.1002/ecy.2443" target="_blank" rel="noopener">
-      {r?.from ? (
+      {r.from ? (
         <>
           Range of <i>{r.from}</i> before the split · PHYLACINE{'\u00a0'}1.2
         </>

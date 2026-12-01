@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bandEdge, CURVE_KINDS, fmtWhen, HistorySpark, isNaturalStart, popTicks, sourceRows, yearTicks } from './HistorySpark';
-import { GRADE_WORD, MODELLED_KINDS, noDataSpans, styleBetween } from './history';
+import { EST_KIND, GRADE_WORD, kindSpans, MODELLED_KINDS, noDataSpans, setEstLook, styleBetween } from './history';
 import { FELIDAE, NATURAL_META, type HistoryRec } from './panthera';
 import { loadClade } from './panthera-extract';
 import { population } from './population';
@@ -82,7 +82,12 @@ describe('species card history', () => {
     // The trend and today's modelled count are one guessed curve over a band: no dots, no bars.
     expect(html).not.toContain('<circle');
     expect((html.match(/data-band=""/g) ?? []).length).toBe(1);
-    expect(html).toContain('data-key="reconstructed"');
+    // (Marked, ToLaD#615: the trend in the habitat-loss colour, named on the chart; the old look's key says "reconstructed".)
+    expect(html).toContain('data-kind-label="habitat"');
+    expect(html).toContain(`fill="${EST_KIND.habitat.css}" opacity="0.13" data-band=""`);
+    setEstLook('off');
+    expect(renderToStaticMarkup(<HistorySpark h={h} open />)).toContain('data-key="reconstructed"');
+    setEstLook('marked');
     expect(html).toContain('data-modelled-note=""');
     expect(html).toContain('Modelled, not counted');
   });
@@ -286,7 +291,8 @@ describe('the species card: the population at the time touched', () => {
     expect(renderToStaticMarkup(<SpeciesCard sp={byName('Tiger')} onClose={() => {}} />)).toContain('class="status iucn-en"');
   });
 
-  it('says what the sparkline dots\' colours mean, in plain words', () => {
+  it('says what the sparkline dots\' colours mean, in plain words (the old look, `?estimates=off`)', () => {
+    setEstLook('off');
     for (const sp of FELIDAE.species.filter((s) => s.history && s.history.points.length > 0)) {
       const html = renderToStaticMarkup(<SpeciesCard sp={sp} onClose={() => {}} />);
       // (only the cited figures' grades: the reconstructed curve has its own key)
@@ -298,6 +304,7 @@ describe('the species card: the population at the time touched', () => {
         } else expect(html).not.toContain(`data-key="${g}"`);
       }
     }
+    setEstLook('marked');
   });
 
   it('names the species mid-sentence with its capital and plural (ToLaD#107)', () => {
@@ -388,7 +395,9 @@ describe('the card shows the deep past and the natural level (ToLaD#69)', () => 
       expect(sp.natural, common).toBeTruthy();
       const html = spark(sp);
       expect(html).toContain('data-natural=""');
-      expect(html).toContain('data-key="reconstructed"');
+      // (Marked, ToLaD#615: its stretches named on the chart, no key.)
+      expect(html).toContain('data-kind-label=');
+      expect(html).not.toContain('data-key=');
       const row = text(html.match(/<li data-row="natural">[\s\S]*?<\/li>/)![0]);
       expect(row).toContain('Natural level');
       expect(row).toContain('The level in 1500, from PHYLACINE’s map without people');
@@ -493,5 +502,48 @@ describe('the sparkline y axis follows the central values, not the ranges (ToLaD
       const ny = Number(nat[1]);
       expect(ny > base + 1 || ny < base - 8, common).toBe(true);
     }
+  });
+});
+
+describe('the estimate kinds marked on the chart (ToLaD#615)', () => {
+  const withHist = FELIDAE.species.filter((s) => s.history && s.history.points.length > 1);
+
+  it('splits every history into kinds end to end, oldest first, no gaps', () => {
+    for (const sp of withHist) {
+      const ks = kindSpans(sp.history!);
+      expect(ks.length, sp.common).toBeGreaterThan(0);
+      for (let k = 1; k < ks.length; k++) {
+        expect(Math.abs(ks[k].ago0 - ks[k - 1].ago1), sp.common).toBeLessThan(1);
+        expect(ks[k].kind, sp.common).not.toBe(ks[k - 1].kind);
+      }
+      expect(ks[ks.length - 1].ago1, sp.common).toBe(0);
+    }
+    // The tiger: the genome curve, its join to the first figure, then the counts.
+    expect(kindSpans(byName('Tiger').history!).map((s) => s.kind)).toEqual(['held', 'genetic', 'model', 'counts', 'held']);
+  });
+
+  it('draws each stretch in its kind\'s colour and names the kinds on the chart, inside the plot, no two names meeting', () => {
+    let named = 0;
+    for (const sp of withHist) {
+      const html = renderToStaticMarkup(<HistorySpark h={sp.history!} natural={sp.natural} naturalMeta={NATURAL_META} />);
+      for (const m of html.matchAll(/<line [^>]*stroke="([^"]+)"[^>]*data-kind="([a-z]+)"/g)) expect(m[1], sp.common).toBe(EST_KIND[m[2] as keyof typeof EST_KIND].css);
+      const labs = [...html.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)"[^>]*data-kind-label="([a-z]+)"[^>]*>([^<]*)</g)].map((m) => ({ x: +m[1], y: +m[2], kind: m[3], text: m[4] }));
+      for (const l of labs) {
+        expect(l.text, sp.common).toBe(EST_KIND[l.kind as keyof typeof EST_KIND].word);
+        expect(html, `${sp.common}: ${l.kind} named but not drawn`).toContain(`data-kind="${l.kind}"`);
+        expect(l.y - 8, sp.common).toBeGreaterThanOrEqual(5);
+        expect(l.y, sp.common).toBeLessThanOrEqual(74);
+      }
+      for (let i = 0; i < labs.length; i++)
+        for (let j = i + 1; j < labs.length; j++) {
+          const [a, b] = [labs[i], labs[j]];
+          const meet = a.x < b.x + b.text.length * 4.6 && b.x < a.x + a.text.length * 4.6 && Math.abs(a.y - b.y) < 9;
+          expect(meet, `${sp.common}: ${a.kind} and ${b.kind}`).toBe(false);
+        }
+      named += labs.length;
+      // No key under the chart: the names are on it.
+      expect(html, sp.common).not.toContain('data-key=');
+    }
+    expect(named).toBeGreaterThan(withHist.length);
   });
 });

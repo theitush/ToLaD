@@ -17,6 +17,7 @@ import { population } from './population';
 import { WorldToggle } from './WorldToggle';
 import { ChoiceChip, chosenIn, type Choice } from './ChoiceChip';
 import { setUnknownLook, unknownLook, type UnknownLook } from './dashed';
+import { estLook, setEstLook, type EstLook } from './history';
 import { forkLeaders, forkNames, setForkLeaders, setForkNames } from './brackets';
 import { FORK_MODES, forkMode, setForkMode, type ForkMode } from './steady';
 import { MagnifierIcon, SearchPanel } from './SearchPanel';
@@ -81,6 +82,24 @@ function initialUnknown(): UnknownLook {
     /* no address */
   }
   return unknownLook();
+}
+
+/**
+ * The estimate kinds (ToLaD#615, `?estimates=off`): each stretch of the card's chart and of a species' branch in its kind's
+ * colour, named where it is drawn; or off, the old look (the chart's dots by grade, the branches unmarked).
+ */
+export const EST_CHOICES: Choice<EstLook>[] = [
+  { value: 'marked', short: 'marked', label: 'marked: counts, genetic, habitat loss, guess, each in its colour' },
+  { value: 'off', short: 'off', label: 'off: the old look' },
+];
+function initialEst(): EstLook {
+  try {
+    const m = chosenIn(window.location.search, 'estimates', EST_CHOICES);
+    if (m) setEstLook(m);
+  } catch {
+    /* no address */
+  }
+  return estLook();
 }
 
 /** The pictures (ToLaD#577, `?outlines=off`): photos and a PhyloPic outline where there is none, or photos only (the old look). */
@@ -151,6 +170,7 @@ export function FanApp() {
   const [forks, setForks] = useState(initialForkNames);
   const [forkLook, setForkLook] = useState<ForkMode>(initialForks);
   const [unknown, setUnknown] = useState<UnknownLook>(initialUnknown);
+  const [est, setEst] = useState<EstLook>(initialEst);
   const [pics, setPics] = useState<PicLook>(initialPics);
   // What the widths count (ToLaD#276): individuals, or their mass (`?width=mass`).
   const [measure, setMeasure] = useState<Measure>(initialMeasure);
@@ -313,6 +333,19 @@ export function FanApp() {
             onPick={(m) => {
               setUnknownLook(m);
               setUnknown(m);
+              viewRef.current?.request();
+            }}
+          />
+          {/* ToLaD#615: what each stretch's numbers rest on (counts, genetic, habitat loss, guess), marked on the card's chart and the branches; off, the old look. */}
+          <ChoiceChip
+            name="estimates"
+            title="Estimates: each stretch of the chart and of a branch in its kind's colour, named where it is drawn; or off (the old look)"
+            param="estimates"
+            choices={EST_CHOICES}
+            value={est}
+            onPick={(m) => {
+              setEstLook(m);
+              setEst(m);
               viewRef.current?.request();
             }}
           />

@@ -10,7 +10,7 @@ import { createPortal } from 'react-dom';
 import { formatCount } from '../data/count';
 import type { GlobeData } from './globe-data';
 import { loadGlobeCode } from './Globe';
-import { GRADE_COLOR, GRADE_WORD } from './history';
+import { EST_KIND, estLook, GRADE_COLOR, GRADE_WORD } from './history';
 import './methods.css';
 
 /** The steps' anchor ids, in page order. Stable: the species card links to them. */
@@ -491,16 +491,31 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
               reptile alike: found by the species’ name or a known synonym. Not on the list: Not Evaluated. A fossil has none.
             </dd>
             <dt id={WORD_IDS.chart}>The chart</dt>
-            <dd>
-              The species’ number through time. Dot colours are grades:{' '}
-              {['A', 'B', 'C', 'D'].map((g) => (
-                <span key={g} className="m-chip">
-                  <span className="gdot" style={{ background: GRADE_COLOR[g] }} /> {GRADE_WORD[g]}
-                </span>
-              ))}
-              . Dashed: a reconstructed guess (from a genome, or our model). Faint “no data”: held flat where there are no figures.
-              “Natural”: the 1500 level.
-            </dd>
+            {estLook() === 'marked' ? (
+              // (ToLaD#615: each stretch in its kind's colour, named on the chart; the tree's branches marked the same.)
+              <dd data-kinds="">
+                The species’ number through time, each stretch in the colour of what it rests on, and named on the chart where it starts:{' '}
+                {(['counts', 'genetic', 'habitat', 'model', 'held'] as const).map((k) => (
+                  <span key={k} className="m-chip">
+                    <span className="gdot" style={{ background: EST_KIND[k].css }} /> {EST_KIND[k].word}
+                  </span>
+                ))}
+                . Counts: cited figures (a census, an agency’s estimate), their grades in the sources list. Genetic: the genome’s
+                curve. Habitat loss: the 1500 level lowered as the range shrank. Guess: our model’s figure. No data: held flat. A
+                species’ branch on the tree carries the same colours and names where they fit. “Natural”: the 1500 level.
+              </dd>
+            ) : (
+              <dd>
+                The species’ number through time. Dot colours are grades:{' '}
+                {['A', 'B', 'C', 'D'].map((g) => (
+                  <span key={g} className="m-chip">
+                    <span className="gdot" style={{ background: GRADE_COLOR[g] }} /> {GRADE_WORD[g]}
+                  </span>
+                ))}
+                . Dashed: a reconstructed guess (from a genome, or our model). Faint “no data”: held flat where there are no figures.
+                “Natural”: the 1500 level.
+              </dd>
+            )}
           </dl>
         </section>
       </div>
