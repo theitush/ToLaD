@@ -1,5 +1,5 @@
 # ToLaD data pipeline v0 (mammals). `make` = fetch (verify pinned checksums) + build + test.
-.PHONY: all fetch fetch-amniotes build build-amniotes test audit wiki wiki-amniotes phylopic phylopic-amniotes globe globe-amniotes
+.PHONY: all fetch fetch-amniotes build build-amniotes reptile-counts-redlist test audit wiki wiki-amniotes phylopic phylopic-amniotes globe globe-amniotes
 
 all: fetch build test
 
@@ -20,6 +20,13 @@ build:
 # nothing of it: data/mammals stays as `make build` left it. Not part of `make`.
 build-amniotes:
 	uv run python -I -m tolad_pipeline.amniotes
+
+# The reptiles' numbers of mature individuals in their Red List assessments (ToLaD#623): pipeline/reptile_counts_redlist.toml
+# from Ita's Red List search download for Reptilia (data/raw/redlist/search-2026-12-01-reptilia/, by request to an IUCN
+# account: not fetched, not in the lock). Only each species' figure, year and citation are written; the build reads the
+# table, never the download. Not part of `make`.
+reptile-counts-redlist:
+	uv run python -I -m tolad_pipeline.rlcounts
 
 test:
 	uv run python -I -m unittest discover -s tests -t .

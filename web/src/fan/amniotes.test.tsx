@@ -184,6 +184,13 @@ describe('the amniotes (ToLaD#539)', () => {
     expect(leatherback.html).toMatch(/href="https:\/\/www\.govinfo\.gov\//);
     const caiman = card('Caiman crocodilus');
     expect(text(caiman.html)).toMatch(/mature individuals, 2019/);
+    // A reptile its own Red List assessment counts (ToLaD#623): mature individuals, the assessment's year, its Red List page linked;
+    // a figure the assessment gives as a bound says so.
+    const iguana = card('Amblyrhynchus cristatus');
+    expect(iguana.sp.countUnknown).toBe(false);
+    expect(text(iguana.html)).toMatch(/mature individuals, 2020/);
+    expect(iguana.html).toMatch(/href="https:\/\/www\.iucnredlist\.org\/species\//);
+    expect(text(card('Lampropeltis triangulum').html)).toMatch(/mature individuals \(at least\), 2019/);
   });
 
   it("a bird's, a turtle's and a crocodile's Red List status, as a mammal's (ToLaD#600)", () => {

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from tolad_pipeline import amniotes, reptcounts
+from tolad_pipeline import amniotes, reptcounts, rlcounts
 from tolad_pipeline.dated import DNode
 from tolad_pipeline.tiles import q_log16
 from tolad_pipeline.tree import Node, collapse_knuckles
@@ -265,6 +265,71 @@ class TestRules(unittest.TestCase):
             bad.write_text('[[count]]\nspecies = "Aus bus"\nn = 5\ncounts = "all ages"\n')
             reptcounts.load(bad)
 
+    def test_red_list_count_rules(self):
+        """ToLaD#623 (rlcounts.py): the Red List's PopulationSize as it gives it, one rule for each form."""
+        self.assertEqual(rlcounts.parse("487"), {"n": 487, "op": None})
+        self.assertEqual(rlcounts.parse("750000-1060000"), {"lo": 750000, "hi": 1060000})
+        self.assertEqual(rlcounts.parse("500-5000, 1000"), {"lo": 500, "hi": 5000, "n": 1000})
+        self.assertEqual(rlcounts.parse(">10000"), {"n": 10000, "op": "at least"})
+        with self.assertRaises(ValueError):
+            rlcounts.parse("about 300")
+        self.assertEqual(rlcounts.bound(100000, "probably exceeds 100,000 adults")[0], "at least")
+        self.assertEqual(rlcounts.bound(999, "there are fewer than 1,000 mature individuals")[0], "at most")
+        self.assertEqual(rlcounts.bound(500, "the population is unlikely to exceed 500 mature adults")[0], "at most")
+        self.assertEqual(rlcounts.bound(5000, "over 300 nests; more than 1,200 animals")[0], None)
+
+        def row(field, cat="CR", text="", est=""):
+            return rlcounts.row({"species": "Aus bus", "taxon": 1, "assessment": 2, "field": field, "estimated": est,
+                                 "category": cat, "year": 2020, "text": text, "doi": "", "assessors": "A, B."})
+        r = row("0-50")
+        self.assertEqual((r["lo"], r["hi"], "n" in r), (1, 50, False))  # from 0 read from 1; its middle set by load
+        self.assertIn("from 0", r["flags"])
+        self.assertIn("held", row("0", cat="EX"))
+        self.assertIn("held", row("10000", cat="LC"))  # a threshold, not a count
+        self.assertNotIn("held", row("10000", cat="CR"))
+        self.assertNotIn("held", row("12000", cat="LC"))
+        r = row("20000", cat="NT", text="more than 20,000 mature individuals")
+        self.assertEqual((r["counts"], r["grade"]), ("mature individuals (at least)", "D"))
+        self.assertIn("stale: estimated 1979, assessed 2020", row("2500", est="1979")["flags"])
+        self.assertEqual(row("1")["url"], "https://www.iucnredlist.org/species/1/2")
+
+    def test_red_list_count_join(self):
+        """ToLaD#623: the Red List's figures join our species by the reptiles' name matching; a #578 row that is a
+        Red List assessment read through a summary gives way, one from a study of the species stays."""
+        def e(n, cite):
+            return {"n": n, "lo": None, "hi": None, "counts": "mature individuals", "year": 2020, "cite": cite}
+        hand = {"Aus bus": e(10, "X (2019). Aus bus. The IUCN Red List of Threatened Species 2019: e.T1A2."),
+                "Cus dus": e(20, "Y (2021). A survey. Journal 1: 2.")}
+        red = {"Aus bus": e(11, "rl"), "Cus dus": e(21, "rl"), "Eus fus": e(30, "rl"), "Gus old": e(40, "rl"),
+               "Ius jus": e(50, "rl")}
+        t, log = reptcounts.join(hand, red, {"Aus bus", "Cus dus", "Gus new", "Kus lus"},
+                                 {"Gus new": ("Gus old", "Red List synonym"), "Kus lus": (None, "unnamed")})
+        self.assertEqual({k: v["n"] for k, v in t.items()}, {"Aus bus": 11, "Cus dus": 20, "Gus new": 40})
+        self.assertEqual(t["Gus new"]["red_list_name"], "Gus old")
+        self.assertEqual(log["unmatched"], ["Eus fus", "Ius jus"])
+        self.assertEqual(([r["species"] for r in log["replaced_578"]], [r["species"] for r in log["kept_578"]]),
+                         (["Aus bus"], ["Cus dus"]))
+
+    def test_red_list_count_table(self):
+        """pipeline/reptile_counts_redlist.toml (rlcounts.py): every number its assessment, page, year and the field
+        it was read from; mature individuals; none held without saying why."""
+        import tomllib
+        rows = tomllib.loads(reptcounts.RL_PATH.read_text())["count"]
+        self.assertEqual(len(rows), 160)  # every species the download gives a PopulationSize
+        held = [r for r in rows if "held" in r]
+        self.assertTrue(all(r["held"].strip() for r in held))
+        self.assertEqual(sum(1 for r in held if r["category"] == "EX"), 12)
+        e = reptcounts.load(reptcounts.RL_PATH)
+        self.assertEqual(len(e), len(rows) - len(held))
+        for sp, r in e.items():
+            self.assertIn(reptcounts.RL_CITE, r["cite"], sp)
+            self.assertTrue(r["url"].startswith("https://www.iucnredlist.org/species/"), sp)
+            self.assertTrue(r["counts"].startswith("mature individuals"), sp)
+            self.assertTrue(r["quote"].startswith("PopulationSize.range: "), sp)
+            self.assertTrue(2000 <= r["year"] <= 2026, sp)
+            self.assertTrue(1 <= r["n"] <= 1e8, f"{sp}: {r['n']}")
+            self.assertGreaterEqual(r["grade_i"], amniotes.grade_from_sd(r["sd"]))
+
     def test_backbone_file(self):
         bb = amniotes.load_backbone(ROOT / "pipeline" / "amniotes.toml")
         self.assertEqual([e["name"] for e in bb], ["Amniota", "Sauria", "Archelosauria", "Archosauria", "Lepidosauria"])
@@ -428,8 +493,13 @@ class TestOutput(unittest.TestCase):
     def test_reptile_counts_wired(self):
         """ToLaD#578: each reptile with a count has a source, and no reptile without one has a count. A reptile row
         is anchored (FLAG bit 8) with its known count exactly when the table counts it; its sidecar names the source."""
-        table = reptcounts.load()
         meta, rows = all_rows(AMN)
+        rj = self.s["reptile_counts"]["redlist"]  # #578's table and the Red List's, joined as the build joined them
+        ours = {r["NAME"].split("|")[0] for r in rows.values()}
+        table, _ = reptcounts.join(reptcounts.load(), reptcounts.load(reptcounts.RL_PATH), ours,
+                                   {sp: (rn, "x") for sp, rn in rj["names"].items()})
+        self.assertEqual(len(table), rj["joined"] + len(reptcounts.load()) - len(rj["replaced_578"])
+                         - len(rj["kept_578"]))
         _, mrows = all_rows(MAM)
         sp = lambda r: r["FLAG"] & (1 << 6) and not r["FLAG"] & (1 << 2)  # noqa: E731  (a living species row)
         m_anch = {r["NAME"].split("|")[0] for r in mrows.values() if sp(r) and r["FLAG"] & (1 << 8)}

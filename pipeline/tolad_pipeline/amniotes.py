@@ -31,8 +31,9 @@ else its family's, else its group's.
 **Counts (step 9).** Mammals as their build counts them. Birds: Callaghan et al. 2021's global abundance estimate
 and its 95% interval, graded from the interval, no better than C except for its 684 training species (independent
 estimates). Reptiles: the ones a published number counts (pipeline/reptile_counts.toml, ToLaD#578: sea turtles,
-crocodilians, giant tortoises, the Komodo dragon, the tuatara, ...), each figure as its source gives it, anchored as a
-mammal's census is. Every other reptile, and every bird Callaghan lacks: count unknown (FLAG bit 11), drawn at the
+crocodilians, giant tortoises, the Komodo dragon, the tuatara, ...; and the number of mature individuals their Red List
+assessment gives, pipeline/reptile_counts_redlist.toml, ToLaD#623, joined by the reptiles' Red List name matching),
+each figure as its source gives it, anchored as a mammal's census is. Every other reptile, and every bird Callaghan lacks: count unknown (FLAG bit 11), drawn at the
 thinnest a living species is (the smallest count of any other living species); there is no reptile model. No source yet gives a bird or reptile
 generation length, so births use an assumed one (`ASSUMED_GEN_YR`, the page's own fallback) and say so.
 
@@ -210,39 +211,49 @@ def name_reptiles(reptiles: dict[str, dict], rl: dict[str, dict], tax: dict[int,
     Extinct that a count today (`counted`) says lives: the name is the lost taxon's, not our species' (Chelonoidis
     niger is the Floreana tortoise alone on the Red List; ours is the counted Galapagos tortoise, as redlist.REDEFINED
     for the mammals). Returns the counts by group and how."""
+    rept = {n: r for n, r in rl.items() if r["class"] == "REPTILIA" and r.get("common")}
+    via = red_list_names(reptiles, rept, rl, tax, syn, uids)
+    named: Counter = Counter()
+    for sp, r in reptiles.items():
+        n, how = via.get(sp, (None, "unnamed"))
+        if n and sp in counted and rept[n]["category"] == "EX":
+            n, how = None, "unnamed: the Red List's is an extinct taxon, ours is counted alive"
+        if n:
+            r["common"] = rept[n]["common"]
+        named[f"{r['group']}: {how}"] += 1
+    return dict(sorted(named.items()))
+
+
+def red_list_names(reptiles: dict[str, dict], pool: dict[str, dict], rl: dict[str, dict], tax: dict[int, dict],
+                   syn: dict[int, list[str]], uids: dict[str, set[int]]) -> dict[str, tuple[str | None, str]]:
+    """Our Reptile Database species -> (the Red List species of `pool` it is, how): by its own binomial; else, when the
+    Red List (`rl`) does not have that binomial, by an established synonym (the Red List's own for one of its species,
+    or Open Tree's for ours) that is the same species renamed (a genus move or a Latin gender ending: the epithet's stem
+    the same), when that name is no species of ours. A Red List species two of ours are (a lump) is neither's:
+    (None, "unnamed: ..."). name_reptiles (ToLaD#592) and reptcounts.join (ToLaD#623) share it."""
     from .redlist import _stem
 
     def key(b: str) -> tuple[str, str]:  # (genus, epithet stem): a Latin gender ending aside, the same binomial
         g, e = b.split(" ", 1)
         return g, _stem(e)
 
-    rept = {n: r for n, r in rl.items() if r["class"] == "REPTILIA" and r.get("common")}
     of_syn: dict[tuple[str, str], set[str]] = defaultdict(set)  # a Red List synonym -> the accepted names it is one of
-    for n, r in rept.items():
+    for n, r in pool.items():
         for s in r.get("synonyms", ()):
             of_syn[key(s)].add(n)
-    via: dict[str, tuple[str, str]] = {sp: (sp, "name") for sp in reptiles if sp in rept}
+    via: dict[str, tuple[str | None, str]] = {sp: (sp, "name") for sp in reptiles if sp in pool}
     for sp in reptiles:
         if sp in rl:
             continue
         rls = of_syn.get(key(sp), set())
-        ott = {nm for u in uids.get(sp, ()) for nm in (tax[u]["name"], *syn.get(u, ()))} & rept.keys()
+        ott = {nm for u in uids.get(sp, ()) for nm in (tax[u]["name"], *syn.get(u, ()))} & pool.keys()
         c = {n for n in rls | ott if n not in reptiles and key(n)[1] == key(sp)[1]}
         if len(c) == 1:
             n = c.pop()
             via[sp] = (n, "Red List synonym" if n in rls else "Open Tree synonym")
     taken = Counter(n for n, _ in via.values())
-    named: Counter = Counter()
-    for sp, r in reptiles.items():
-        n, how = via.get(sp, (None, "unnamed"))
-        if n and taken[n] > 1:
-            n, how = None, "unnamed: a Red List species two of ours are"
-        elif n and sp in counted and rept[n]["category"] == "EX":
-            n, how = None, "unnamed: the Red List's is an extinct taxon, ours is counted alive"
-        if n:
-            r["common"] = rept[n]["common"]
-        named[f"{r['group']}: {how}"] += 1
-    return dict(sorted(named.items()))
+    return {sp: (n, h) if taken[n] == 1 else (None, "unnamed: a Red List species two of ours are")
+            for sp, (n, h) in via.items()}
 
 
 def load_callaghan(raw: Path) -> dict[str, dict]:
@@ -992,7 +1003,8 @@ def count_leaves(rows: Node, birds_n: dict[str, dict], thin: tuple[float, str], 
         else:
             N = thin[0]
             why = "Callaghan et al. 2021 has no estimate for it" if D.get("group") == "Aves" else \
-                "no published count of it was found (pipeline/reptile_counts.toml has the reptiles one counts)"
+                "no published count of it was found (pipeline/reptile_counts.toml and reptile_counts_redlist.toml have the " \
+                "reptiles one counts)"
             D.update(alive=N, lo=0.0, hi=0.0, sd=0.0, grade=3, count_unknown={"N": N, "thinnest": thin[1]})
             D["meth"] = [METHOD_UNKNOWN.format(why=why, n=N, who=thin[1]), ASSUMED_GEN_NOTE, t_how]
             rep[("bird" if D.get("group") == "Aves" else "reptile") + ": unknown"] += 1
@@ -1004,7 +1016,9 @@ def count_leaves(rows: Node, birds_n: dict[str, dict], thin: tuple[float, str], 
         D["profile"] = np.full(16, r)
     seen = {n.name for n in leaves if n.name in rept and not n.extinct and n.kind != "graft"}
     log["reptile_counts"] = {
-        "table": "pipeline/reptile_counts.toml (ToLaD#578)", "entries": len(rept), "on_a_living_row": len(seen),
+        "table": "pipeline/reptile_counts.toml (ToLaD#578) and pipeline/reptile_counts_redlist.toml (ToLaD#623)",
+        "entries": len(rept), "on_a_living_row": len(seen),
+        "by_table": dict(Counter("Red List" if "red_list_name" in rept[s] else "#578" for s in seen)),
         "not_found": sorted(set(rept) - seen),
         "by_group": dict(Counter(n.data.get("group") for n in leaves if n.name in seen)),
         "by_counts": dict(Counter(rept[s]["counts"] for s in seen)),
@@ -1202,7 +1216,11 @@ def build_amniotes(raw: Path, work: Path, log: dict, alog: dict, t_start: float)
     birds = load_clements(raw)
     reptiles, no_order = load_rdb(raw)
     rl = redlist.load_redlist(raw, ("AVES", "REPTILIA"), synonyms=True)
-    rept = reptcounts.load()
+    # the reptiles a published number counts: #578's table and the Red List's own figures (ToLaD#623), joined to our
+    # species by the reptiles' name matching over every Red List reptile
+    rl_rept = {n: r for n, r in rl.items() if r["class"] == "REPTILIA"}
+    rept, rjoin = reptcounts.join(reptcounts.load(), reptcounts.load(reptcounts.RL_PATH), set(reptiles),
+                                  red_list_names(reptiles, rl_rept, rl, tax, syn, uids))
     lists = Lists(birds, reptiles, syn, uids)
     alog["lists"] = {"clements": len(birds), "rdb": len(reptiles), "rdb_no_order": no_order,
                      "rdb_by_group": dict(Counter(r["group"] for r in reptiles.values())),
@@ -1298,6 +1316,7 @@ def build_amniotes(raw: Path, work: Path, log: dict, alog: dict, t_start: float)
     # counts
     thin = thinnest(mroot, cal, rept)
     count_leaves(root, cal, thin, alog, skip=mroot, rept=rept)
+    alog["reptile_counts"]["redlist"] = rjoin
     alog["red_list"] = red_list_status(stop, rl, syn)
     log_step(t_start, f"Red List status: {alog['red_list']['living_by_category']}")
     sum_rows(root, extra=[mroot])
