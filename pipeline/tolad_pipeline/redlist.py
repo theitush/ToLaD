@@ -9,8 +9,9 @@ A leaf is matched by its own name, then its alt names and Open Tree synonyms, th
 taxonomies that already bridge IUCN names to ours (PHYLACINE 1.2's synonymy table, IUCN 2016-3 names;
 COMBINE's iucn2020 -> PHYLACINE binomial). A living leaf the 2026-1 list does not have takes PHYLACINE
 1.2's status (IUCN 2016-3); with neither it is "NE", not evaluated. Fossils get none; a leaf that ended
-after 1500 CE keeps the Red List's EX/EW where the list has it, and a leaf that lives in our tree never takes an EX
-record (the name is then the lost taxon's, not our species').
+after 1500 CE keeps the Red List's EX/EW where the list has it, or its CR where a list of the species alive since 1500
+marks it lost (mark_lost, LOST_BY: not yet declared extinct; ToLaD#607, #622), and a leaf that lives in our tree never
+takes an EX record (the name is then the lost taxon's, not our species').
 
 The birds and reptiles (amniotes.py) take the same rule through the same Matcher, with no PHYLACINE or COMBINE to
 bridge them: their list name (eBird/Clements v2025, the Reptile Database), alt names, Open Tree synonyms, then the Red
@@ -73,6 +74,32 @@ REDEFINED = {
     # (Newman-Martin & Travouillon 2023); the name now holds the extinct one
     "Dasycercus cristicauda",
 }
+
+# Who says a species was lost since 1500 CE, in every tree (ToLaD#607 the birds and reptiles, ToLaD#622 the mammals):
+# the card's words for each and its source (the dated sidecars' `lost`, indices into the dated skeleton's `lost_by`;
+# the indices are the same in data/mammals and data/amniotes). Each list's scope is the species alive in 1500 CE and
+# since (PHYLACINE codes the others EP), so one it marks extinct was lost in historical times, never prehistoric.
+LOST_BY = [
+    {"key": "IOC 15.2 dagger", "label": "IOC World Bird List 15.2", "says": "marks it extinct",
+     "cite": "Gill, F., Donsker, D. & Rasmussen, P. (eds) (2026). IOC World Bird List (v15.2). "
+             "doi:10.14344/IOC.ML.15.2", "url": "https://doi.org/10.14344/IOC.ML.15.2"},
+    {"key": "Red List 2026-1 EX", "label": "IUCN Red List 2026-1", "says": "assesses it Extinct",
+     "cite": "IUCN (2026). The IUCN Red List of Threatened Species. Version 2026-1. Accessed via GBIF.org, "
+             "doi:10.15468/0qnb58", "url": "https://doi.org/10.15468/0qnb58"},
+    {"key": "PHYLACINE 1.2 EX", "label": "PHYLACINE 1.2", "says": "codes it Extinct (the IUCN Red List 2016-3's EX)",
+     "cite": "Faurby, S. et al. (2018). PHYLACINE 1.2: The Phylogenetic Atlas of Mammal Macroecology. Ecology 99: "
+             "2626, trait table, IUCN status from the IUCN Red List 2016-3",
+     "url": "https://github.com/MegaPast2Future/PHYLACINE_1.2"},
+    {"key": "MDD v2.5 extinct", "label": "Mammal Diversity Database v2.5", "says": "marks it extinct",
+     "cite": "Mammal Diversity Database 2026. Mammal Diversity Database (Version 2.5) [Data set]. Zenodo. "
+             "doi:10.5281/zenodo.21654811", "url": "https://doi.org/10.5281/zenodo.21654811"},
+]
+LOST_KEYS = [e["key"] for e in LOST_BY]
+# the categories a leaf that ended keeps: the list's EX and EW; a leaf lost since 1500 (its `lost_src`) its CR too, a
+# species a list marks lost that the Red List has not yet declared extinct (its Possibly Extinct tag sits only on CR,
+# and the GBIF copy does not carry it; ToLaD#607). Any other category under its name is another, living taxon's.
+ENDED_KEEPS = ("EX", "EW")
+LOST_KEEPS = ("CR",)
 
 # the lower-case words that start an authority ("Typhlops boettgeri de Witte"), not an infraspecific epithet
 AUTHOR_PARTICLES = {"d", "da", "de", "del", "della", "den", "der", "di", "du", "la", "le", "ter", "van", "von"}
@@ -248,6 +275,43 @@ def flag_extinct(root: Node, raw: Path, ctx: dict, log: dict) -> None:
                                              f"List {VERSION} assesses EX (ToLaD#105)", "leaves": sorted(out)}
 
 
+def mark_lost(root: Node, raw: Path, ctx: dict, log: dict) -> None:
+    """ToLaD#622: who says each extinct mammal leaf (an Open Tree tip or a PBDB graft) was lost since 1500 CE, by the
+    birds' rule (ToLaD#607, amniotes._mark_lost): the Red List 2026-1's EX (the Matcher: name, synonyms, bridges),
+    PHYLACINE 1.2's EX (the IUCN Red List 2016-3's, by its name or PHYLACINE's synonymy) and MDD v2.5's extinct flag
+    (its own name or an alt name; MDD holds the species alive since 1500 CE), as n.data["lost_src"] (LOST_BY
+    indices; the dated sidecars' `lost`). The card calls such a species "Extinct", never a prehistoric extinction.
+    Only the record: a leaf's dates are merge.assign_bands' (which ends one a century ago only where it has no date
+    of its own)."""
+    rl, rev = load_all(raw, ctx)
+    match = Matcher(root, rl, rev, ctx)
+    phy, phy_syn = ctx["phy"], ctx["phy_syn"]
+    mdd_ex = {r["name"] for r in ctx["mdd"] if r["extinct"]}
+    by_src: Counter = Counter()
+    not_rl: list[str] = []
+    for nd in root.preorder():
+        if not nd.is_leaf or not nd.name or not nd.extinct or nd.kind not in ("tree", "graft") \
+                or nd.data.get("empty_higher"):
+            continue
+        hit, _ = match(nd)
+        p = phy.get(nd.name) or phy.get(phy_syn.get(nd.name, nd.name))
+        says = {"Red List 2026-1 EX": hit is not None and hit["category"] == "EX",
+                "PHYLACINE 1.2 EX": p is not None and p["iucn"] == "EX",
+                "MDD v2.5 extinct": any(a in mdd_ex for a in [nd.name, *nd.alt] if a)}
+        by = [k for k, v in says.items() if v]
+        if not by:
+            continue
+        nd.data["lost_src"] = sorted(LOST_KEYS.index(k) for k in by)
+        by_src.update(by)
+        if not says["Red List 2026-1 EX"]:
+            not_rl.append(nd.name)
+    log["lost_since_1500"] = {
+        "note": "ToLaD#622: extinct leaves a list of the species alive since 1500 CE marks lost (the dated sidecars' "
+                "`lost`): the Red List 2026-1's EX, PHYLACINE 1.2's EX (IUCN 2016-3), MDD v2.5's extinct flag",
+        "n": sum(1 for n in root.preorder() if n.data.get("lost_src")), "by_source": dict(sorted(by_src.items())),
+        "not_red_list_ex": sorted(not_rl)}
+
+
 def assign(root: Node, rl: dict[str, dict], rev: dict[str, list[str]], ctx: dict) -> dict:
     """attach()'s matching, on a loaded list (`rl`) and bridge map (`rev`); returns the report."""
     by, used, _ = match_all(root, rl, rev, ctx)
@@ -255,18 +319,19 @@ def assign(root: Node, rl: dict[str, dict], rev: dict[str, list[str]], ctx: dict
 
 
 def match_all(root: Node, rl: dict[str, dict], rev: dict[str, list[str]], ctx: dict,
-              rl_syn: dict[str, str] | None = None, ended: tuple[str, ...] = ("EX", "EW")
-              ) -> tuple[Counter, Counter, list[str]]:
+              rl_syn: dict[str, str] | None = None) -> tuple[Counter, Counter, list[str]]:
     """Every species leaf under `root` its n.data["red_list"] (attach's rule); returns how many matched how, each Red
     List taxon's leaf count, and the living leaves whose match is an EX record not taken (lost_not_ours). A leaf that
-    ended takes a record of the `ended` categories only (the birds and reptiles add CR, amniotes.ENDED_KEEPS)."""
+    ended takes a record of ENDED_KEEPS only, and one lost since 1500 (`lost_src`, an Open Tree tip or a PBDB graft)
+    of LOST_KEEPS too."""
     phy, phy_syn = ctx["phy"], ctx["phy_syn"]
     by = Counter()
     used: Counter = Counter()
     lost_not_ours: list[str] = []
     match = Matcher(root, rl, rev, ctx, rl_syn)
     for nd in root.preorder():
-        if not nd.is_leaf or not nd.name or nd.kind != "tree":
+        # (a PBDB graft only when a list marks it lost since 1500, mark_lost: Steller's sea cow is the Red List's EX)
+        if not nd.is_leaf or not nd.name or (nd.kind != "tree" and not nd.data.get("lost_src")):
             continue
         living = nd.t1 == 0
         hit, via = match(nd)
@@ -276,7 +341,8 @@ def match_all(root: Node, rl: dict[str, dict], rev: dict[str, list[str]], ctx: d
             # niger is the Floreana tortoise alone on the Red List, ours the counted Galapagos tortoise, ToLaD#592)
             lost_not_ours.append(nd.name)
             hit = None
-        if hit is not None and (living or hit["category"] in ended):
+        if hit is not None and (living or hit["category"] in ENDED_KEEPS
+                                or (nd.data.get("lost_src") and hit["category"] in LOST_KEEPS)):
             nd.data["red_list"] = {**hit, "source": SRC_IUCN, "via": via}
             used[(hit["taxon"])] += 1
             by["iucn:" + via] += 1

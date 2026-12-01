@@ -237,9 +237,10 @@ Sources, in order (`pipeline/tolad_pipeline/redlist.py`):
    Not Evaluated, year 2026.
 
 Every living species row (`T1 = 0`) has a status. A fossil has none; a species that ended after 1500 CE
-carries the Red List's `EX` or `EW` where the list has it; in `data/amniotes` a bird or reptile lost since 1500 also
-carries its `CR` (ToLaD#607): a species a checklist marks lost (the IOC World Bird List's dagger; the dated sidecar's
-`lost` says who) that the Red List has not yet declared extinct (its Possibly Extinct tag, which sits only on `CR` and
+carries the Red List's `EX` or `EW` where the list has it; one lost since 1500 also carries its `CR` (ToLaD#607 the
+birds and reptiles, ToLaD#622 the mammals): a species a list of those alive since 1500 marks lost (the IOC World Bird
+List's dagger, PHYLACINE 1.2's `EX`, the Mammal Diversity Database's extinct flag; the dated sidecar's `lost` says
+who) that the Red List has not yet declared extinct (its Possibly Extinct tag, which sits only on `CR` and
 which the GBIF copy does not carry); any other category under its name is another, living taxon's and is not taken.
 A living row never carries `EX`: where the list's
 taxon under the name is lost and ours lives (a count today: the Red List's *Chelonoidis niger* is the Floreana
@@ -298,10 +299,13 @@ The sidecars are JSON, one per data file, read at build time by the fan (they ar
 - `gen`: `{row: [years, how]}`, the species' generation length as the model uses it; `how` indexes
   `gen_how`: `COMBINE reported`, `COMBINE imputed` (Soria et al. 2021, Pacifici et al. 2013's values),
   or `allometric` (the model's mass fit, for fossils and species COMBINE lacks).
-- `lost` (only in `data/amniotes`, only in files that hold one; ToLaD#607): `{row: [k, ...]}`, who says a bird or
-  reptile was lost since 1500 CE: `k` indexes the skeleton's `lost_by` (`{label, says, cite, url}`: the IOC World Bird
-  List 15.2's dagger, the IUCN Red List 2026-1's EX). Both lists hold only species alive since 1500, so the card calls
-  such a species "Extinct", never a prehistoric extinction, whatever its `RLST` (`CR`, or none).
+- `lost` (only in files that hold one; ToLaD#607 the birds and reptiles, ToLaD#622 the mammals): `{row: [k, ...]}`,
+  who says a species was lost since 1500 CE: `k` indexes the skeleton's `lost_by` (`{label, says, cite, url}`, the same
+  list in `data/mammals` and `data/amniotes`: the IOC World Bird List 15.2's dagger, the IUCN Red List 2026-1's EX,
+  PHYLACINE 1.2's EX (the Red List 2016-3's), the Mammal Diversity Database v2.5's extinct flag). These lists hold only
+  species alive since 1500, so the card calls such a species "Extinct", never a prehistoric extinction, whatever its
+  `RLST` (`CR`, or none). The record alone: a row's `T1` is the dating's (a mammal's PBDB last appearance where it
+  has one).
 - `count` (only in `data/amniotes`, only in files that hold one; ToLaD#578): `{row: {counts, year, kind, cite, short,
   url}}`, a reptile's published count (`pipeline/reptile_counts.toml`): its `ALIV` is the source's own figure, not
   converted to all ages, so the card says what it counts (`counts`: "mature individuals", "adult females", "all

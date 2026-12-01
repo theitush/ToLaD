@@ -3,10 +3,11 @@
 // RLST, ToLaD#48: the Red List 2026-1 via GBIF, else PHYLACINE 1.2's IUCN
 // 2016-3 status, else NE), which every living species has. Fossil species get
 // no IUCN category (the Red List's EX is for extinctions since 1500 CE); the
-// card calls them prehistoric extinctions. A bird or reptile a list of the
-// species alive since 1500 marks extinct (the IOC World Bird List's dagger,
-// ToLaD#607) was lost in historical times, whatever the Red List says (it may
-// still hold it at Critically Endangered, not yet declared extinct): "Extinct".
+// card calls them prehistoric extinctions. A species a list of the species
+// alive since 1500 marks extinct (the IOC World Bird List's dagger, ToLaD#607;
+// PHYLACINE 1.2's EX or the Mammal Diversity Database's flag, ToLaD#622) was
+// lost in historical times, whatever the Red List says (it may still hold it
+// at Critically Endangered, not yet declared extinct): "Extinct".
 //
 // RED_LIST below is the hand-curated status of the five living Panthera,
 // checked 2026-10-10 against the assessments' own citations (authors, year,

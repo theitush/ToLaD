@@ -162,9 +162,10 @@ export interface CountRec {
 }
 
 /**
- * Who says a bird or reptile was lost since 1500 CE (ToLaD#607, the dated sidecar's `lost`, its skeleton's `lost_by`):
- * the IOC World Bird List's dagger, the Red List's EX. Those lists hold only the species alive in 1500 and since, so
- * one they mark extinct was lost in historical times, never a prehistoric extinction, whatever the Red List says.
+ * Who says a species was lost since 1500 CE (ToLaD#607, #622; the dated sidecar's `lost`, its skeleton's `lost_by`):
+ * the IOC World Bird List's dagger, the Red List's EX, PHYLACINE 1.2's EX, the Mammal Diversity Database's extinct
+ * flag. Those lists hold only the species alive in 1500 and since, so one they mark extinct was lost in historical
+ * times, never a prehistoric extinction, whatever the Red List says.
  */
 export interface LostBy {
   /** The source in a few words ("IOC World Bird List 15.2"). */
@@ -293,7 +294,7 @@ export interface DatedFile {
   mass?: Record<string, [number, number]>;
   /** A reptile's published count (ToLaD#578): what it counts and its source; only in files that hold one. */
   count?: Record<string, CountRec>;
-  /** Who says a bird or reptile was lost since 1500 CE (ToLaD#607): indices into lost_by; only in files that hold one. */
+  /** Who says a species was lost since 1500 CE (ToLaD#607, #622): indices into lost_by; only in files that hold one. */
   lost?: Record<string, number[]>;
   // skeleton.json only
   lost_by?: LostBy[];

@@ -163,6 +163,8 @@ def build_mammals(raw: Path, work: Path, log: dict, t_start: float):
     log_step(t_start, "tree built")
 
     from . import model, redlist
+    # who says an extinct leaf was lost since 1500 CE (ToLaD#622), before its status: a lost one keeps the Red List's CR
+    redlist.mark_lost(root, raw, ctx, log)
     # (before the counts: a Data Deficient species with no current map and no count is unknown, ToLaD#507)
     redlist.attach(root, raw, ctx, log)
     log_step(t_start, f"Red List status: {log['red_list']['living_by_source']}")

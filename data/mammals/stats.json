@@ -30705,6 +30705,33 @@
   }
  },
  "knuckles_collapsed": 3810,
+ "lost_since_1500": {
+  "by_source": {
+   "MDD v2.5 extinct": 67,
+   "PHYLACINE 1.2 EX": 63,
+   "Red List 2026-1 EX": 63
+  },
+  "n": 79,
+  "not_red_list_ex": [
+   "Antillomys rayi",
+   "Archaeolemur edwardsi",
+   "Cordimus hooijeri",
+   "Lutra nippon",
+   "Macropus greyi",
+   "Megaladapis madagascariensis",
+   "Megalomys georginae",
+   "Neotoma anthonyi",
+   "Neotoma bunkeri",
+   "Neotoma martinensis",
+   "Neovison macrodon",
+   "Octomys rosiae",
+   "Pseudomys gouldii",
+   "Rattus sanila",
+   "Rhizoplagiodontia lemkei",
+   "Solomys spriggsarum"
+  ],
+  "note": "ToLaD#622: extinct leaves a list of the species alive since 1500 CE marks lost (the dated sidecars' `lost`): the Red List 2026-1's EX, PHYLACINE 1.2's EX (IUCN 2016-3), MDD v2.5's extinct flag"
+ },
  "mammalia": {
   "alive": 86830099345.03368,
   "ever": 7.741606347354487e+18,
@@ -41612,8 +41639,8 @@
   "non-species tip": 551
  },
  "output": {
-  "brotli_bytes": 842656,
-  "dated_sidecar_raw": 2215830,
+  "brotli_bytes": 842678,
+  "dated_sidecar_raw": 2218205,
   "files": 15,
   "raw_bytes": 4600336,
   "skeleton_brotli": 109234,
@@ -43670,6 +43697,8 @@
  },
  "red_list": {
   "ended_with_status": {
+   "Boromys offella": "EX",
+   "Boromys torrei": "EX",
    "Bos primigenius": "EX",
    "Brotomys voratus": "EX",
    "Caloprymnus campestris": "EX",
@@ -43679,9 +43708,16 @@
    "Crocidura trichura": "EX",
    "Cryptonanus ignitus": "EX",
    "Dusicyon australis": "EX",
+   "Dusicyon avus": "EX",
    "Gazella saudiya": "EX",
+   "Geocapromys columbianus": "EX",
    "Geocapromys thoracatus": "EX",
+   "Heteropsomys insulans": "EX",
+   "Hexolobodon phenax": "EX",
+   "Hippopotamus lemerlei": "EX",
+   "Hippopotamus madagascariensis": "EX",
    "Hippotragus leucophaeus": "EX",
+   "Hydrodamalis gigas": "EX",
    "Isolobodon montanus": "EX",
    "Isolobodon portoricensis": "EX",
    "Juscelinomys candango": "EX",
@@ -43722,6 +43758,7 @@
    "Rattus nativitatis": "EX",
    "Rucervus schomburgki": "EX",
    "Thylacinus cynocephalus": "EX",
+   "Xenothrix mcgregori": "EX",
    "Zalophus japonicus": "EX"
   },
   "felidae": {
@@ -43801,7 +43838,7 @@
    "iucn:PHYLACINE synonym": 3,
    "iucn:PHYLACINE/COMBINE synonym": 6,
    "iucn:alt name": 309,
-   "iucn:name": 5594,
+   "iucn:name": 5604,
    "iucn:spelling variant": 6,
    "not listed": 1040,
    "phylacine": 68

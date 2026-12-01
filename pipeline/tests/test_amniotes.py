@@ -227,7 +227,8 @@ class TestRules(unittest.TestCase):
                          **{"group": "Squamata", "order": "Sauria", "list": "rdb", **d}))
         by = {n.name: n for n in top.preorder() if n.is_leaf}
         for n in ("Tus vus", "Rus sus", "Uus vus"):
-            by[n].t1 = 1e-4  # lost since 1500
+            by[n].t1 = 1e-4  # lost since 1500 (a list marks it so: _mark_lost's lost_src)
+            by[n].data["lost_src"] = [0]
         top.add(Node(name="Yus za", kind="graft", t1=50.0))  # a fossil of a listed name
         rep = amniotes.red_list_status(top, rl, {50: ["Pus nus"]})
         self.assertNotIn("red_list", by.pop("Uus vus").data)  # lost: the list's living LC taxon is not it
