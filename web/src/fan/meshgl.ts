@@ -3,17 +3,24 @@
 
 import { DASH_ON, DASH_PERIOD, DASH_W } from './dashed';
 
-// One rect's vertex (RECT_VS's, and SEG_VS's for a rect among the chords, ToLaD#502: the same text, so the same floats).
+// (The quads' slack past their filters' reach, CSS px: the rasterizer snaps their corners to its sub-pixel grid, and a
+// pixel the snap left out at the very edge of a coverage would be lost.)
+const QUAD_SLACK = /* glsl */ `0.5`;
+
+// One rect's vertex (RECT_VS's; SEG_VS draws a rect among the chords as its layer 0, with the same arithmetic).
 const RECT_AT = /* glsl */ `
+const float QUAD_SLACK = ${QUAD_SLACK};
 void rectAt(vec4 rr, vec4 rc, vec4 rs) {
   // A trapezoid: [x0, x1] at y0, shifted by (dl, dr) at y1 (a rectangle when 0).
-  // Its bounding box, grown so the anti-aliased edges have room (RECT_FS's filter, hw).
+  // Its bounding box, grown so the anti-aliased edges have room: by RECT_FS's filter's reach (its hw, the same
+  // arithmetic) and QUAD_SLACK, no more. A pixel further out has no coverage (c = 0) and blends nothing, so the picture
+  // is the same, and the GPU shades only pixels that can show (ToLaD#614: 2.5 px more each side was most of a
+  // hairline's fragments).
   float sk = max(abs(rs.x), abs(rs.y));
-  float g = 2.5 + 0.5 * clamp(sk / max(1e-6, rr.w - rr.y), 1.0, max(3.0, sk));
+  float g = QUAD_SLACK + 0.5 * clamp(sk / max(1e-6, rr.w - rr.y), 1.0, max(3.0, sk));
   vec2 lo = vec2(min(rr.x, rr.x + rs.x) - g, rr.y);
   vec2 hi = vec2(max(rr.z, rr.z + rs.y) + g, rr.w);
   vec2 p = mix(lo, hi, corner);
-  vP = p;
   vRect = rr;
   vColor = rc;
   vSkew = rs.xy;
@@ -28,7 +35,6 @@ layout(location = 1) in vec4 aRect;
 layout(location = 2) in vec4 aColor;
 layout(location = 3) in vec4 aSkew;
 uniform vec2 uView;
-out vec2 vP;
 flat out vec4 vRect;
 flat out vec4 vColor;
 flat out vec2 vSkew;
@@ -41,7 +47,12 @@ void main() {
 
 const RECT_FS = /* glsl */ `#version 300 es
 precision highp float;
-in vec2 vP;
+// The pixel's centre in CSS px (ToLaD#614): from gl_FragCoord, where the rasterizer puts it, the vertex shaders' mapping
+// undone, not an interpolated position. (Interpolated, it strays with the quad's vertices as the GPU snaps them, up to a
+// tenth of a px on SwiftShader: a quad's size would change its edges' shading.)
+uniform vec2 uView;
+uniform vec2 uDev;
+vec2 vP;
 flat in vec4 vRect;
 flat in vec4 vColor;
 flat in vec2 vSkew;
@@ -51,6 +62,7 @@ out vec4 o;
 const float DASH_ON = ${DASH_ON.toFixed(3)};
 const float DASH_P = ${DASH_PERIOD.toFixed(3)};
 void main() {
+  vP = uView * vec2(gl_FragCoord.x / uDev.x, 1.0 - gl_FragCoord.y / uDev.y);
   // The edges at this row (linear between y0 and y1), and the pixel's horizontal coverage by
   // [xl, xr]: crisp edges, hairlines stay visible. A slanted edge is filtered over its
   // horizontal run across the pixel (at least the pixel).
@@ -85,9 +97,13 @@ void main() {
 
 // The lanes' chords (ToLaD#502): a column's stretch between two sample rows sent once, as its two rows on screen, and
 // spread here into the trapezoids view.ts drawLanes drew from it on the CPU, in its order: its gray lane, its green
-// lane's two glows and the green lane (instance i of a chord: role i % 4; a role with nothing to draw is no area).
-// Each one as RECT_VS has it, into RECT_FS. The arithmetic is drawLanes' piece() and trap(), step for step (expandChords
-// is the same in JS, for the tests).
+// lane's two glows and the green lane (its layers 0 to 3; a layer with nothing to draw has no alpha). The arithmetic is
+// drawLanes' piece() and trap(), step for step (expandChords is the same in JS, for the tests).
+// (One quad a chord, ToLaD#614: its four trapezoids stacked over each other in SEG_FS, each as RECT_FS has it and
+// composited in their order there, not four quads blended one by one. The GPU shades each pixel under a chord once, not
+// up to four times: a hairline's glows reach 4 px past it, so where thousands of hairlines stand side by side (the birds,
+// the mammals at their levels) the stacked quads were most of the frame's work. The colour the four make is theirs, but
+// for the rounding of each blend to 8 bits on the way, which they no longer take: a few steps in 255 where many stack.)
 const SEG_VS = /* glsl */ `#version 300 es
 layout(location = 0) in vec2 corner;
 layout(location = 1) in vec4 aQ;
@@ -101,11 +117,18 @@ uniform vec3 uGrayD;
 uniform vec3 uGreen;
 uniform vec3 uGreenD;
 uniform vec4 uK;
-out vec2 vP;
-flat out vec4 vRect;
-flat out vec4 vColor;
-flat out vec2 vSkew;
-flat out vec2 vClip;
+// (Per layer: its left and right edges at y0 and their shifts by y1; its clip [cl, cr]; its alpha (0: none); the colour of
+// layer 0 and of layers 1 to 3; the rows y0, y1; layer 0's dashes.)
+flat out vec4 vE0;
+flat out vec4 vE1;
+flat out vec4 vE2;
+flat out vec4 vE3;
+flat out vec4 vC01;
+flat out vec4 vC23;
+flat out vec4 vA;
+flat out vec3 vCol0;
+flat out vec3 vCol1;
+flat out vec2 vY;
 flat out vec3 vDash;
 float laneDim(float px) {
   float t = clamp((px - 2.0) / 8.0, 0.0, 1.0);
@@ -114,30 +137,34 @@ float laneDim(float px) {
 vec3 mixc(vec3 A, vec3 B, float t) {
   return floor((A * (1.0 - t) + B * t) * 255.0 + 0.5) / 255.0;
 }
-${RECT_AT}
-void main() {
-  int role = gl_InstanceID % 4;
-  // A rect among the chords (FanGL.end: the batch's rects and chords in their order, one draw, ToLaD#502; aE.w < 0): RectBatch's
-  // twelve floats in aQ, aP, aW, drawn as RECT_VS draws it, by its first instance; the other three draw nothing.
-  if (aE.w < -0.5) {
-    if (role == 0) rectAt(aQ, aP, aW);
-    else gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
-    return;
-  }
+// (The quad's reach in x: every layer drawn, grown by its filter's reach (RECT_FS's hw) and QUAD_SLACK (rectAt), no
+// more: a pixel further out has no coverage in any layer.)
+const float QUAD_SLACK = ${QUAD_SLACK};
+float qLo = 1e30;
+float qHi = -1e30;
+void reach(vec4 E, float H) {
+  float sk = max(abs(E.z), abs(E.w));
+  float g = QUAD_SLACK + 0.5 * clamp(sk / max(1e-6, H), 1.0, max(3.0, sk));
+  qLo = min(qLo, min(E.x, E.x + E.z) - g);
+  qHi = max(qHi, max(E.y, E.y + E.w) + g);
+}
+// One layer of the chord (its role: 0 the gray lane, 1 and 2 the glows, 3 the green lane), as trap() keeps it: false if it
+// draws nothing. E its edges (l0, r0, l1 - l0, r1 - r0), C its clip, a its alpha, c its colour.
+bool layer(int role, out vec4 E, out vec2 C, out float a, out vec3 c) {
   // The chord: per row (q its top, p its bottom) its lane's left, right and green edges (px, as the CPU made them: no
   // edge a sum of two rounded values, however wide the lane), and widths; its height, and its centre line's run over it
   // (its lean, exact however short the chord); gray or not, its dim.
   float xq = aQ.x, rq = aQ.y, eq = aQ.z, y0 = aQ.w;
   float xp = aP.x, rp = aP.y, ep = aP.z, dy = aP.w;
   float wq = aW.x, gq = aW.y, wp = aW.z, gp = aW.w;
-  float y1 = y0 + dy;
   float wm = (wq + wp) / 2.0;
   float gm = (gq + gp) / 2.0;
   float d = aE.x / dy;
   float sq = sqrt(1.0 + d * d);
   float xa = min(xq, xp);
-  float l0 = 0.0, r0 = 0.0, l1 = 0.0, r1 = 0.0, a = 0.0, cl = 0.0, cr = 0.0;
-  vec3 c = vec3(0.0);
+  float l0 = 0.0, r0 = 0.0, l1 = 0.0, r1 = 0.0, cl = 0.0, cr = 0.0;
+  a = 0.0;
+  c = vec3(0.0);
   // A dashed line (SegBatch.dash, ToLaD#565: aE.w its dash's phase at y0, plus 1): one trapezoid DASH_W across its centre
   // line (q's left edge, p's), in a fork line's colour (view.ts drawCorners), green if it holds any living descendants.
   bool dashed = aE.w > 0.5;
@@ -205,24 +232,156 @@ void main() {
     r1 = R;
   }
   keep = keep && max(r0, r1) > min(l0, l1) && dy > 0.0;
-  if (!keep) {
+  E = vec4(l0, r0, l1 - l0, r1 - r0);
+  C = vec2(cl, cr);
+  if (!keep) a = 0.0;
+  return keep;
+}
+void main() {
+  vE0 = vec4(0.0);
+  vE1 = vec4(0.0);
+  vE2 = vec4(0.0);
+  vE3 = vec4(0.0);
+  vC01 = vec4(0.0);
+  vC23 = vec4(0.0);
+  vA = vec4(0.0);
+  vCol0 = vec3(0.0);
+  vCol1 = vec3(0.0);
+  vDash = vec3(0.0);
+  vec2 y;
+  // A rect among the chords (FanGL.end: the batch's rects and chords in their order, one draw, ToLaD#502; aE.w < 0): RectBatch's
+  // twelve floats in aQ, aP, aW, drawn as RECT_VS draws it, as layer 0.
+  if (aE.w < -0.5) {
+    y = aQ.yw;
+    vE0 = vec4(aQ.x, aQ.z, aW.x, aW.y);
+    vC01.xy = aW.zw;
+    vA.x = aP.a;
+    vCol0 = aP.rgb;
+    reach(vE0, y.y - y.x);
+  } else {
+    y = vec2(aQ.w, aQ.w + aP.w);
+    float H = aP.w;
+    vec4 E;
+    vec2 C;
+    float a;
+    vec3 c;
+    if (aE.w > 0.5) {
+      // (A dashed line: its one trapezoid as layer 0, its dashes there. Its run along the line from y0's phase:
+      // s(p) = phase + (p - (xq, y0)).(d, 1) / sq, the line's direction (d, 1) / sq.)
+      if (layer(3, E, C, a, c)) {
+        vE0 = E;
+        vC01.xy = C;
+        vA.x = a;
+        vCol0 = c;
+        reach(E, H);
+        float d = aE.x / H;
+        float sq = sqrt(1.0 + d * d);
+        vDash = vec3(aE.w - 1.0 - (aQ.x * d + y.x) / sq, d / sq, 1.0 / sq);
+      }
+    } else {
+      if (layer(0, E, C, a, c)) {
+        vE0 = E;
+        vC01.xy = C;
+        vA.x = a;
+        vCol0 = c;
+        reach(E, H);
+      }
+      if (layer(1, E, C, a, c)) {
+        vE1 = E;
+        vC01.zw = C;
+        vA.y = a;
+        vCol1 = c;
+        reach(E, H);
+      }
+      if (layer(2, E, C, a, c)) {
+        vE2 = E;
+        vC23.xy = C;
+        vA.z = a;
+        vCol1 = c;
+        reach(E, H);
+      }
+      if (layer(3, E, C, a, c)) {
+        vE3 = E;
+        vC23.zw = C;
+        vA.w = a;
+        vCol1 = c;
+        reach(E, H);
+      }
+    }
+  }
+  vY = y;
+  if (!(qHi > qLo) || !(y.y > y.x)) {
     gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
     return;
   }
-  vec2 S = vec2(l1 - l0, r1 - r0);
-  float sk = max(abs(S.x), abs(S.y));
-  float g = 2.5 + 0.5 * clamp(sk / max(1e-6, dy), 1.0, max(3.0, sk));
-  vec2 lo = vec2(min(l0, l0 + S.x) - g, y0);
-  vec2 hi = vec2(max(r0, r0 + S.y) + g, y1);
-  vec2 p = mix(lo, hi, corner);
-  vP = p;
-  vRect = vec4(l0, y0, r0, y1);
-  vColor = vec4(c, a);
-  vSkew = S;
-  vClip = vec2(cl, cr);
-  // (Its run along the line from y0's phase: s(p) = phase + (p - (xq, y0)).(d, 1) / sq, the line's direction (d, 1) / sq.)
-  vDash = dashed ? vec3(aE.w - 1.0 - (xq * d + y0) / sq, d / sq, 1.0 / sq) : vec3(0.0);
+  vec2 p = mix(vec2(qLo, y.x), vec2(qHi, y.y), corner);
   gl_Position = vec4(p.x / uView.x * 2.0 - 1.0, 1.0 - p.y / uView.y * 2.0, 0.0, 1.0);
+}`;
+
+// A chord's layers (SEG_VS) composited over each other in their order, each with RECT_FS's coverage, its dashes on layer 0.
+const SEG_FS = /* glsl */ `#version 300 es
+precision highp float;
+// The pixel's centre in CSS px (ToLaD#614): from gl_FragCoord, where the rasterizer puts it, the vertex shaders' mapping
+// undone, not an interpolated position. (Interpolated, it strays with the quad's vertices as the GPU snaps them, up to a
+// tenth of a px on SwiftShader: a quad's size would change its edges' shading.)
+uniform vec2 uView;
+uniform vec2 uDev;
+vec2 vP;
+flat in vec4 vE0;
+flat in vec4 vE1;
+flat in vec4 vE2;
+flat in vec4 vE3;
+flat in vec4 vC01;
+flat in vec4 vC23;
+flat in vec4 vA;
+flat in vec3 vCol0;
+flat in vec3 vCol1;
+flat in vec2 vY;
+flat in vec3 vDash;
+out vec4 o;
+const float DASH_ON = ${DASH_ON.toFixed(3)};
+const float DASH_P = ${DASH_PERIOD.toFixed(3)};
+// (RECT_FS's coverage of this pixel by a layer with edges E and clip C, step for step.)
+float cover(vec4 E, vec2 C) {
+  float H = max(1e-6, vY.y - vY.x);
+  float t = clamp((vP.y - vY.x) / H, 0.0, 1.0);
+  float xl = E.x + E.z * t;
+  float xr = E.y + E.w * t;
+  if (C.y > C.x) {
+    xl = max(xl, C.x);
+    xr = min(xr, C.y);
+  }
+  float sk = max(abs(E.z), abs(E.w));
+  float hw = 0.5 * clamp(sk / H, 1.0, max(3.0, sk));
+  return clamp(min(vP.x + hw, xr) - max(vP.x - hw, xl), 0.0, 2.0 * hw) / (2.0 * hw);
+}
+void main() {
+  vP = uView * vec2(gl_FragCoord.x / uDev.x, 1.0 - gl_FragCoord.y / uDev.y);
+  vec4 q = vec4(0.0);
+  if (vA.x > 0.0) {
+    float a = vA.x * cover(vE0, vC01.xy);
+    if (vDash.z > 0.0) {
+      float m = mod(vDash.x + vP.x * vDash.y + vP.y * vDash.z, DASH_P);
+      float h = 0.5 * (abs(vDash.y) + vDash.z);
+      float on = clamp(min(m + h, DASH_ON) - max(m - h, 0.0), 0.0, 2.0 * h) + clamp(min(m + h, DASH_P + DASH_ON) - max(m - h, DASH_P), 0.0, 2.0 * h);
+      a *= on / (2.0 * h);
+    }
+    q = vec4(vCol0 * a, a);
+  }
+  // (Each layer over those before it, as the blend (ONE, ONE_MINUS_SRC_ALPHA) would lay it.)
+  if (vA.y > 0.0) {
+    float a = vA.y * cover(vE1, vC01.zw);
+    q = vec4(vCol1 * a, a) + q * (1.0 - a);
+  }
+  if (vA.z > 0.0) {
+    float a = vA.z * cover(vE2, vC23.xy);
+    q = vec4(vCol1 * a, a) + q * (1.0 - a);
+  }
+  if (vA.w > 0.0) {
+    float a = vA.w * cover(vE3, vC23.zw);
+    q = vec4(vCol1 * a, a) + q * (1.0 - a);
+  }
+  o = q;
 }`;
 
 function compile(gl: WebGL2RenderingContext, vs: string, fs: string): WebGLProgram {
@@ -490,6 +649,9 @@ export class FanGL extends Batches {
   private rectVao!: WebGLVertexArrayObject;
   private rectBuf!: WebGLBuffer;
   private uView: WebGLUniformLocation | null = null;
+  private uDev: WebGLUniformLocation | null = null;
+  /** The drawing buffer's size in device px (end), for the fragment shaders' pixel centres. */
+  private dev = [1, 1];
   private segProg!: WebGLProgram;
   private segVao!: WebGLVertexArrayObject;
   private segBuf!: WebGLBuffer;
@@ -523,6 +685,7 @@ export class FanGL extends Batches {
     const gl = this.gl;
     this.rectProg = compile(gl, RECT_VS, RECT_FS);
     this.uView = gl.getUniformLocation(this.rectProg, 'uView');
+    this.uDev = gl.getUniformLocation(this.rectProg, 'uDev');
     const quad = gl.createBuffer()!;
     gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
@@ -538,10 +701,10 @@ export class FanGL extends Batches {
       gl.vertexAttribPointer(1 + k, 4, gl.FLOAT, false, 48, k * 16);
       gl.vertexAttribDivisor(1 + k, 1);
     }
-    // (The chords: the same quad, a chord's three attributes held over its four instances.)
-    this.segProg = compile(gl, SEG_VS, RECT_FS);
+    // (The chords: the same quad, one instance a chord, ToLaD#614.)
+    this.segProg = compile(gl, SEG_VS, SEG_FS);
     this.segU = {};
-    for (const u of ['uView', 'uL', 'uGray', 'uGrayD', 'uGreen', 'uGreenD', 'uK']) this.segU[u] = gl.getUniformLocation(this.segProg, u);
+    for (const u of ['uView', 'uDev', 'uL', 'uGray', 'uGrayD', 'uGreen', 'uGreenD', 'uK']) this.segU[u] = gl.getUniformLocation(this.segProg, u);
     this.segVao = gl.createVertexArray()!;
     gl.bindVertexArray(this.segVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, quad);
@@ -551,7 +714,7 @@ export class FanGL extends Batches {
     gl.bindBuffer(gl.ARRAY_BUFFER, this.segBuf);
     for (let k = 0; k < 4; k++) {
       gl.enableVertexAttribArray(1 + k);
-      gl.vertexAttribDivisor(1 + k, 4);
+      gl.vertexAttribDivisor(1 + k, 1);
     }
     gl.bindVertexArray(null);
   }
@@ -571,13 +734,14 @@ export class FanGL extends Batches {
     const gl = this.gl;
     gl.useProgram(this.rectProg);
     gl.uniform2f(this.uView, w, h);
+    gl.uniform2f(this.uDev, this.dev[0], this.dev[1]);
     gl.bindVertexArray(this.rectVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.rectBuf);
     if (send) gl.bufferData(gl.ARRAY_BUFFER, b.f.subarray(0, b.n * 12), gl.STREAM_DRAW);
     this.range(from, to, 3, 1);
   }
 
-  /** Chords from..to - 1 (sent), spread into their trapezoids by SEG_VS. */
+  /** Chords from..to - 1 (sent), each one quad, its trapezoids made by SEG_VS and composited by SEG_FS. */
   private chords(w: number, h: number, from: number, to: number): void {
     const st = this.style;
     if (!(to > from) || !st) return;
@@ -585,6 +749,7 @@ export class FanGL extends Batches {
     const U = this.segU;
     gl.useProgram(this.segProg);
     gl.uniform2f(U.uView, w, h);
+    gl.uniform2f(U.uDev, this.dev[0], this.dev[1]);
     gl.uniform1f(U.uL, this.laneW);
     gl.uniform3fv(U.uGray, st.gray as number[]);
     gl.uniform3fv(U.uGrayD, st.grayDark as number[]);
@@ -593,7 +758,7 @@ export class FanGL extends Batches {
     gl.uniform4fv(U.uK, st.k as unknown as number[]);
     gl.bindVertexArray(this.segVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.segBuf);
-    this.range(from, to, SEG_F / 4, 4);
+    this.range(from, to, SEG_F / 4, 1);
   }
   /** The width the lanes are clipped to (view.ts drawLanes' L: its w), set each frame. */
   laneW = 0;
@@ -609,6 +774,8 @@ export class FanGL extends Batches {
       this.canvas.height = H;
     }
     gl.viewport(0, 0, W, H);
+    this.dev[0] = W;
+    this.dev[1] = H;
     // Transparent: the page's background (a lit gradient) shows through.
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
