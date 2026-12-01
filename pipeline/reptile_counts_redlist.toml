@@ -1,0 +1,2376 @@
+# The reptiles' numbers of mature individuals in their IUCN Red List assessments (ToLaD#623). WRITTEN BY
+# `make reptile-counts-redlist` (tolad_pipeline/rlcounts.py, whose docstring has the rules) from the Red List search
+# download for Reptilia, data/raw/redlist/search-2026-12-01-reptilia/ (Ita, 2026-12-01; not in the repo: IUCN's terms
+# forbid redistributing it): only each species' figure, its year and citation are here. Do not edit by hand.
+#
+# Read by the amniote build beside pipeline/reptile_counts.toml (#578), keyed by the Red List's name and joined to our
+# species by the reptiles' name matching (amniotes.red_list_names, reptcounts.join). A #578 row that is itself a Red List
+# assessment read through a summary gives way to the assessment's own figure here; a #578 row from a study of the
+# species (a survey, a stock assessment, a status review) stays: it is the more specific.
+#
+# 160 species have the field; 146 rows give a count, 14 are held out (`held`: why). `flags` mark what a reader
+# should know (a bound, a range from 0, an estimate more than 10 years older than its assessment, a count under 10).
+
+[[count]]
+species = "Abronia campbelli"
+n = 487
+counts = "mature individuals"
+scope = "global"
+year = 2026
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Hoffman, K., Acevedo, M., Gil-Escobedo, J., Sigala Rodriguez, J., Dahinten, H. & Ariano-Sánchez, D. (2026). Abronia campbelli. The IUCN Red List of Threatened Species 2026: e.T203014A255967035. doi:10.2305/IUCN.UK.2026-1.RLTS.T203014A255967035.en"
+url = "https://www.iucnredlist.org/species/203014/255967035"
+quote = "PopulationSize.range: 487; YearOfPopulationEstimate: 2010"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2010."
+flags = ["stale: estimated 2010, assessed 2026"]
+
+[[count]]
+species = "Acanthochelys pallidipectoris"
+n = 1000
+lo = 500
+hi = 5000
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Vinke, T. & Vinke, S. (2022). Acanthochelys pallidipectoris. The IUCN Red List of Threatened Species 2022: e.T75A217758862. doi:10.2305/IUCN.UK.2022-1.RLTS.T75A217758862.en"
+url = "https://www.iucnredlist.org/species/75/217758862"
+quote = "PopulationSize.range: 500-5000, 1000; YearOfPopulationEstimate: 2014"
+note = "The Red List's number of mature individuals (PopulationSize), 1,000 the assessors' best estimate within the range; the population estimated in 2014."
+
+[[count]]
+species = "Acanthosaura armata"
+n = 30000
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Grismer, L., Quah, E. & Wang, L. (2021). Acanthosaura armata. The IUCN Red List of Threatened Species 2021: e.T99927809A99927822. doi:10.2305/IUCN.UK.2021-2.RLTS.T99927809A99927822.en"
+url = "https://www.iucnredlist.org/species/99927809/99927822"
+quote = "PopulationSize.range: 30000; YearOfPopulationEstimate: 1996"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 1996."
+flags = ["stale: estimated 1996, assessed 2021"]
+
+[[count]]
+species = "Afroedura major"
+lo = 2500
+hi = 10000
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Bates, M.F., Boycott, R.C., Verburgt, L., Pietersen, D. & Farooq, H. (2022). Afroedura major. The IUCN Red List of Threatened Species 2022: e.T196893A217541335. doi:10.2305/IUCN.UK.2022-1.RLTS.T196893A217541335.en"
+url = "https://www.iucnredlist.org/species/196893/217541335"
+quote = "PopulationSize.range: 2500-10000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Alligator mississippiensis"
+lo = 750000
+hi = 1060000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Elsey, R., Woodward, A. & Balaguera-Reina, S.A. (2019). Alligator mississippiensis. The IUCN Red List of Threatened Species 2019: e.T46583A3009637. doi:10.2305/IUCN.UK.2019-2.RLTS.T46583A3009637.en"
+url = "https://www.iucnredlist.org/species/46583/3009637"
+quote = "PopulationSize.range: 750000-1060000; YearOfPopulationEstimate: 2018"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2018."
+
+[[count]]
+species = "Alligator sinensis"
+lo = 68
+hi = 86
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Jiang, H.-X. & Wu, X. (2018). Alligator sinensis. The IUCN Red List of Threatened Species 2018: e.T867A3146005. doi:10.2305/IUCN.UK.2018-1.RLTS.T867A3146005.en"
+url = "https://www.iucnredlist.org/species/867/3146005"
+quote = "PopulationSize.range: 68-86; YearOfPopulationEstimate: 2015"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2015."
+
+[[count]]
+species = "Alsophylax ferganensis"
+lo = 1000
+hi = 1200
+counts = "mature individuals"
+scope = "global"
+year = 2025
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Abduraupov, T. & Narazov, R. (2025). Alsophylax ferganensis. The IUCN Red List of Threatened Species 2025: e.T280827974A283064759. doi:10.2305/IUCN.UK.2025-2.RLTS.T280827974A283064759.en"
+url = "https://www.iucnredlist.org/species/280827974/283064759"
+quote = "PopulationSize.range: 1000-1200"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Amblyrhynchus cristatus"
+lo = 19800
+hi = 210000
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "MacLeod, A., Nelson, K.N. & Grant, T.D. (2020). Amblyrhynchus cristatus. The IUCN Red List of Threatened Species 2020: e.T1086A177552193. doi:10.2305/IUCN.UK.2020-2.RLTS.T1086A177552193.en"
+url = "https://www.iucnredlist.org/species/1086/177552193"
+quote = "PopulationSize.range: 19800-210000; YearOfPopulationEstimate: 2004"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2004."
+flags = ["stale: estimated 2004, assessed 2020"]
+
+[[count]]
+species = "Anolis ernestwilliamsi"
+lo = 50
+hi = 249
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Powell, R., Mahler, D.L. & Platenberg, R. (2021). Anolis ernestwilliamsi. The IUCN Red List of Threatened Species 2021: e.T74995219A75171566. doi:10.2305/IUCN.UK.2021-2.RLTS.T74995219A75171566.en"
+url = "https://www.iucnredlist.org/species/74995219/75171566"
+quote = "PopulationSize.range: 50-249"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Anolis roosevelti"
+lo = 1
+hi = 50
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Platenberg, R., de Queiroz, K. & Mahler, D.L. (2020). Anolis roosevelti. The IUCN Red List of Threatened Species 2020: e.T1319A18967413. doi:10.2305/IUCN.UK.2020-3.RLTS.T1319A18967413.en"
+url = "https://www.iucnredlist.org/species/1319/18967413"
+quote = "PopulationSize.range: 0-50"
+note = "The Red List's number of mature individuals (PopulationSize), its range from 0 read from 1 (a species the Red List does not call Extinct has at least one); the range's geometric middle the number."
+flags = ["from 0", "under 10"]
+
+[[count]]
+species = "Batagur affinis"
+n = 1000
+lo = 500
+hi = 2500
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Horne, B.D., Chan, E.H., Platt, S.G. & Moll, E.O. (2019). Batagur affinis. The IUCN Red List of Threatened Species 2019: e.T170501A152041284. doi:10.2305/IUCN.UK.2019-1.RLTS.T170501A152041284.en"
+url = "https://www.iucnredlist.org/species/170501/152041284"
+quote = "PopulationSize.range: 500-2500, 1000; YearOfPopulationEstimate: 2015"
+note = "The Red List's number of mature individuals (PopulationSize), 1,000 the assessors' best estimate within the range; the population estimated in 2015."
+
+[[count]]
+species = "Batagur baska"
+n = 100
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2019
+grade = "D"
+kind = "estimate"
+category = "CR"
+cite = "Praschag, P. & Singh, S. (2019). Batagur baska. The IUCN Red List of Threatened Species 2019: e.T97358453A2788691. doi:10.2305/IUCN.UK.2019-1.RLTS.T97358453A2788691.en"
+url = "https://www.iucnredlist.org/species/97358453/2788691"
+quote = "PopulationSize.range: 100"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 100, as its assessment says: \"...a, has declined from abundant in the 19th century to likely fewer than 100 mature animals remaining. All remaining...\"."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Batagur kachuga"
+n = 500
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Praschag, P., Ahmed, M.F., Das, I. & Singh, S. (2019). Batagur kachuga. The IUCN Red List of Threatened Species 2019: e.T10949A152043133. doi:10.2305/IUCN.UK.2019-1.RLTS.T10949A152043133.en"
+url = "https://www.iucnredlist.org/species/10949/152043133"
+quote = "PopulationSize.range: 500"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Batagur trivittata"
+n = 10
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2019
+grade = "D"
+kind = "estimate"
+category = "CR"
+cite = "Platt, K., Horne, B.D. & Praschag, P. (2019). Batagur trivittata. The IUCN Red List of Threatened Species 2019: e.T10952A152044061. doi:10.2305/IUCN.UK.2019-1.RLTS.T10952A152044061.en"
+url = "https://www.iucnredlist.org/species/10952/152044061"
+quote = "PopulationSize.range: 10; YearOfPopulationEstimate: 2011"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 10, as its assessment says: \"...ubpopulation of Batagur trivittata is estimated to comprise fewer than 10 adult females at the time of assessment...\"; the population estimated in 2011."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Bellatorias obiri"
+n = 12
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Gillespie, G., Woinarski, J.C.Z., McDonald, P., Cogger, H. & Fenner, A. (2018). Bellatorias obiri. The IUCN Red List of Threatened Species 2018: e.T47155317A47155335. doi:10.2305/IUCN.UK.2018-1.RLTS.T47155317A47155335.en"
+url = "https://www.iucnredlist.org/species/47155317/47155335"
+quote = "PopulationSize.range: 12"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Bolyeria multocarinata"
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "EX"
+cite = "Cole, N. (2021). Bolyeria multocarinata. The IUCN Red List of Threatened Species 2021: e.T2864A13483086. doi:10.2305/IUCN.UK.2021-2.RLTS.T2864A13483086.en"
+url = "https://www.iucnredlist.org/species/2864/13483086"
+quote = "PopulationSize.range: 0"
+held = "the Red List calls it EX: its 0 says it is gone, not how many live"
+
+[[count]]
+species = "Borikenophis sanctaecrucis"
+lo = 1
+hi = 50
+counts = "mature individuals"
+scope = "global"
+year = 2016
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Platenberg, R. & Powell, R. (2016). Borikenophis sanctaecrucis. The IUCN Red List of Threatened Species 2016: e.T40791A71740001. doi:10.2305/IUCN.UK.2016-3.RLTS.T40791A71740001.en"
+url = "https://www.iucnredlist.org/species/40791/115177079"
+quote = "PopulationSize.range: 0-50; YearOfPopulationEstimate: 2015"
+note = "The Red List's number of mature individuals (PopulationSize), its range from 0 read from 1 (a species the Red List does not call Extinct has at least one); the range's geometric middle the number; the population estimated in 2015."
+flags = ["from 0", "under 10"]
+
+[[count]]
+species = "Brachylophus fasciatus"
+n = 12000
+lo = 8000
+hi = 22000
+counts = "mature individuals"
+scope = "global"
+year = 2012
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Fisher, R., Grant, T. & Harlow, P. (2012). Brachylophus fasciatus. The IUCN Red List of Threatened Species 2012: e.T19243030A2791124. doi:10.2305/IUCN.UK.2012.RLTS.T19243030A2791124.en"
+url = "https://www.iucnredlist.org/species/19243030/2791124"
+quote = "PopulationSize.range: 8000-22000,12000"
+note = "The Red List's number of mature individuals (PopulationSize), 12,000 the assessors' best estimate within the range."
+
+[[count]]
+species = "Brachylophus gau"
+lo = 1000
+hi = 7000
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Fisher, R., Hathaway, S., Gray, K. & Grant, T.D. (2020). Brachylophus gau. The IUCN Red List of Threatened Species 2020: e.T152294642A152294669. doi:10.2305/IUCN.UK.2020-2.RLTS.T152294642A152294669.en"
+url = "https://www.iucnredlist.org/species/152294642/152294669"
+quote = "PopulationSize.range: 1000-7000; YearOfPopulationEstimate: 2017"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2017."
+
+[[count]]
+species = "Brachylophus vitiensis"
+n = 13000
+lo = 12000
+hi = 14000
+counts = "mature individuals"
+scope = "global"
+year = 2012
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Harlow, P., Fisher, R. & Grant, T. (2012). Brachylophus vitiensis. The IUCN Red List of Threatened Species 2012: e.T2965A2791620. doi:10.2305/IUCN.UK.2012.RLTS.T2965A2791620.en"
+url = "https://www.iucnredlist.org/species/2965/2791620"
+quote = "PopulationSize.range: 12000-14000,13000"
+note = "The Red List's number of mature individuals (PopulationSize), 13,000 the assessors' best estimate within the range."
+
+[[count]]
+species = "Caiman crocodilus"
+n = 1000000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Balaguera-Reina, S.A. & Velasco, A. (2019). Caiman crocodilus. The IUCN Red List of Threatened Species 2019: e.T46584A3009688. doi:10.2305/IUCN.UK.2019-1.RLTS.T46584A3009688.en"
+url = "https://www.iucnredlist.org/species/46584/3009688"
+quote = "PopulationSize.range: 1000000; YearOfPopulationEstimate: 2017"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2017."
+
+[[count]]
+species = "Caiman latirostris"
+n = 500000
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Siroski, P., Bassetti, L.A.B., Piña, C. & Larriera, A. (2020). Caiman latirostris. The IUCN Red List of Threatened Species 2020: e.T46585A3009813. doi:10.2305/IUCN.UK.2020-3.RLTS.T46585A3009813.en"
+url = "https://www.iucnredlist.org/species/46585/3009813"
+quote = "PopulationSize.range: 500000; YearOfPopulationEstimate: 2019"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2019."
+
+[[count]]
+species = "Caiman yacare"
+lo = 2000000
+hi = 5000000
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Campos, Z., Llobet, A., Magnusson, W.E. & Piña, C. (2020). Caiman yacare. The IUCN Red List of Threatened Species 2020: e.T46586A3009881. doi:10.2305/IUCN.UK.2020-3.RLTS.T46586A3009881.en"
+url = "https://www.iucnredlist.org/species/46586/3009881"
+quote = "PopulationSize.range: 2000000-5000000; YearOfPopulationEstimate: 2017"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2017."
+
+[[count]]
+species = "Carinascincus palfreymani"
+lo = 300
+hi = 500
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Chapple, D.G., Michael, D., Robertson, P., Clemann, N. & Wapstra, E. (2022). Carinascincus palfreymani. The IUCN Red List of Threatened Species 2022: e.T14811A217759812. doi:10.2305/IUCN.UK.2022-1.RLTS.T14811A217759812.en"
+url = "https://www.iucnredlist.org/species/14811/217759812"
+quote = "PopulationSize.range: 300-500; YearOfPopulationEstimate: 2000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2000."
+flags = ["stale: estimated 2000, assessed 2022"]
+
+[[count]]
+species = "Casarea dussumieri"
+n = 1818
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Cole, N., Hector, A., Roopa, P., Mootoocurpen, R. & Goder, M. (2018). Casarea dussumieri. The IUCN Red List of Threatened Species 2018: e.T3989A152276140. doi:10.2305/IUCN.UK.2018-2.RLTS.T3989A152276140.en"
+url = "https://www.iucnredlist.org/species/3989/152276140"
+quote = "PopulationSize.range: 1818"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Celestus occiduus"
+n = 40
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Wilson, B.S. & Hedges, S.B. (2020). Celestus occiduus. The IUCN Red List of Threatened Species 2020: e.T4097A181348221. doi:10.2305/IUCN.UK.2020-3.RLTS.T4097A181348221.en"
+url = "https://www.iucnredlist.org/species/4097/181348221"
+quote = "PopulationSize.range: 40"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Chelonoidis abingdonii"
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "EX"
+cite = "Cayot, L.J., Gibbs, J.P., Tapia, W. & Caccone, A. (2022). Chelonoidis abingdonii. The IUCN Red List of Threatened Species 2022: e.T9017A217759270. doi:10.2305/IUCN.UK.2022-1.RLTS.T9017A217759270.en"
+url = "https://www.iucnredlist.org/species/9017/217759270"
+quote = "PopulationSize.range: 0; YearOfPopulationEstimate: 2012"
+held = "the Red List calls it EX: its 0 says it is gone, not how many live"
+
+[[count]]
+species = "Chelonoidis becki"
+n = 4000
+lo = 2000
+hi = 8000
+counts = "mature individuals"
+scope = "global"
+year = 2017
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Caccone, A., Cayot, L.J., Gibbs, J.P. & Tapia, W. (2017). Chelonoidis becki. The IUCN Red List of Threatened Species 2017: e.T9018A82426296. doi:10.2305/IUCN.UK.2017-3.RLTS.T9018A82426296.en"
+url = "https://www.iucnredlist.org/species/9018/82426296"
+quote = "PopulationSize.range: 2000-8000,4000"
+note = "The Red List's number of mature individuals (PopulationSize), 4,000 the assessors' best estimate within the range."
+
+[[count]]
+species = "Chelonoidis chathamensis"
+n = 2950
+counts = "mature individuals"
+scope = "global"
+year = 2017
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Caccone, A., Cayot, L.J., Gibbs, J.P. & Tapia, W. (2017). Chelonoidis chathamensis. The IUCN Red List of Threatened Species 2017: e.T9019A82688009. doi:10.2305/IUCN.UK.2017-3.RLTS.T9019A82688009.en"
+url = "https://www.iucnredlist.org/species/9019/82688009"
+quote = "PopulationSize.range: 2950; YearOfPopulationEstimate: 2016"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2016."
+
+[[count]]
+species = "Chelonoidis darwini"
+n = 800
+lo = 500
+hi = 1700
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Cayot, L.J., Gibbs, J.P., Tapia, W. & Caccone, A. (2022). Chelonoidis darwini. The IUCN Red List of Threatened Species 2022: e.T9020A217759496. doi:10.2305/IUCN.UK.2022-1.RLTS.T9020A217759496.en"
+url = "https://www.iucnredlist.org/species/9020/217759496"
+quote = "PopulationSize.range: 500-1700, 800; YearOfPopulationEstimate: 2010"
+note = "The Red List's number of mature individuals (PopulationSize), 800 the assessors' best estimate within the range; the population estimated in 2010."
+flags = ["stale: estimated 2010, assessed 2022"]
+
+[[count]]
+species = "Chelonoidis donfaustoi"
+n = 250
+counts = "mature individuals"
+scope = "global"
+year = 2017
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Cayot, L.J., Gibbs, J.P., Tapia, W. & Caccone, A. (2017). Chelonoidis donfaustoi. The IUCN Red List of Threatened Species 2017: e.T90377132A90377135. doi:10.2305/IUCN.UK.2017-3.RLTS.T90377132A90377135.en"
+url = "https://www.iucnredlist.org/species/90377132/90377135"
+quote = "PopulationSize.range: 250; YearOfPopulationEstimate: 2015"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2015."
+
+[[count]]
+species = "Chelonoidis duncanensis"
+n = 340
+lo = 300
+hi = 400
+counts = "mature individuals"
+scope = "global"
+year = 2017
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Cayot, L.J., Gibbs, J.P., Tapia, W. & Caccone, A. (2017). Chelonoidis duncanensis. The IUCN Red List of Threatened Species 2017: e.T9021A3149054. doi:10.2305/IUCN.UK.2017-3.RLTS.T9021A3149054.en"
+url = "https://www.iucnredlist.org/species/9021/3149054"
+quote = "PopulationSize.range: 300-400, 340"
+note = "The Red List's number of mature individuals (PopulationSize), 340 the assessors' best estimate within the range."
+
+[[count]]
+species = "Chelonoidis guntheri"
+lo = 400
+hi = 700
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Cayot, L.J., Gibbs, J.P., Tapia, W. & Caccone, A. (2018). Chelonoidis guntheri. The IUCN Red List of Threatened Species 2018: e.T9022A116505802. doi:10.2305/IUCN.UK.2018-2.RLTS.T9022A116505802.en"
+url = "https://www.iucnredlist.org/species/9022/116505802"
+quote = "PopulationSize.range: 400-700; YearOfPopulationEstimate: 2010"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2010."
+
+[[count]]
+species = "Chelonoidis hoodensis"
+lo = 100
+hi = 200
+counts = "mature individuals"
+scope = "global"
+year = 2017
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Cayot, L.J., Gibbs, J.P., Tapia, W. & Caccone, A. (2017). Chelonoidis hoodensis. The IUCN Red List of Threatened Species 2017: e.T9024A82777079. doi:10.2305/IUCN.UK.2017-3.RLTS.T9024A82777079.en"
+url = "https://www.iucnredlist.org/species/9024/82777079"
+quote = "PopulationSize.range: 100-200; YearOfPopulationEstimate: 2010"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2010."
+
+[[count]]
+species = "Chelonoidis microphyes"
+n = 800
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Cayot, L.J., Gibbs, J.P., Tapia, W. & Caccone, A. (2018). Chelonoidis microphyes. The IUCN Red List of Threatened Species 2018: e.T9025A116506297. doi:10.2305/IUCN.UK.2018-2.RLTS.T9025A116506297.en"
+url = "https://www.iucnredlist.org/species/9025/116506297"
+quote = "PopulationSize.range: 800"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Chelonoidis phantasticus"
+lo = 1
+hi = 5
+counts = "mature individuals"
+scope = "global"
+year = 2017
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Rhodin, A.G.J., Gibbs, J.P., Cayot, L.J., Kiester, A.R. & Tapia, W. (2017). Chelonoidis phantasticus. The IUCN Red List of Threatened Species 2017: e.T170517A1315907. doi:10.2305/IUCN.UK.2017-3.RLTS.T170517A1315907.en"
+url = "https://www.iucnredlist.org/species/170517/128969920"
+quote = "PopulationSize.range: 0-5; YearOfPopulationEstimate: 2015"
+note = "The Red List's number of mature individuals (PopulationSize), its range from 0 read from 1 (a species the Red List does not call Extinct has at least one); the range's geometric middle the number; the population estimated in 2015."
+flags = ["from 0", "under 10"]
+
+[[count]]
+species = "Chelonoidis porteri"
+n = 3400
+counts = "mature individuals"
+scope = "global"
+year = 2017
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Cayot, L.J., Gibbs, J.P., Tapia, W. & Caccone, A. (2017). Chelonoidis porteri. The IUCN Red List of Threatened Species 2017: e.T9026A82777132. doi:10.2305/IUCN.UK.2017-3.RLTS.T9026A82777132.en"
+url = "https://www.iucnredlist.org/species/9026/82777132"
+quote = "PopulationSize.range: 3400; YearOfPopulationEstimate: 2010"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2010."
+
+[[count]]
+species = "Chelonoidis vandenburghi"
+n = 6320
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Cayot, L.J., Gibbs, J.P., Tapia, W. & Caccone, A. (2018). Chelonoidis vandenburghi. The IUCN Red List of Threatened Species 2018: e.T9027A144766471. doi:10.2305/IUCN.UK.2018-2.RLTS.T9027A144766471.en"
+url = "https://www.iucnredlist.org/species/9027/144766471"
+quote = "PopulationSize.range: 6320; YearOfPopulationEstimate: 2010"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2010."
+
+[[count]]
+species = "Chelonoidis vicina"
+n = 2600
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Cayot, L.J., Gibbs, J.P., Tapia, W. & Caccone, A. (2018). Chelonoidis vicina. The IUCN Red List of Threatened Species 2018: e.T9028A144765855. doi:10.2305/IUCN.UK.2018-2.RLTS.T9028A144765855.en"
+url = "https://www.iucnredlist.org/species/9028/144765855"
+quote = "PopulationSize.range: 2600"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Chilabothrus argentum"
+n = 999
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2017
+grade = "D"
+kind = "estimate"
+category = "CR"
+cite = "Reynolds, R.G. (2017). Chilabothrus argentum. The IUCN Red List of Threatened Species 2017: e.T118470875A118470877. doi:10.2305/IUCN.UK.2017-3.RLTS.T118470875A118470877.en"
+url = "https://www.iucnredlist.org/species/118470875/118470877"
+quote = "PopulationSize.range: 999; YearOfPopulationEstimate: 2015"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 999, as its assessment says: \"...recapture studies (R.G. Reynolds unpubl. data) suggest that fewer than 1,000 individuals exist in total. Chilabothru...\"; the population estimated in 2015."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Chioninia coctei"
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "EX"
+cite = "Vasconcelos, R. (2022). Chioninia coctei. The IUCN Red List of Threatened Species 2022: e.T13152363A217783334. doi:10.2305/IUCN.UK.2022-1.RLTS.T13152363A217783334.en"
+url = "https://www.iucnredlist.org/species/13152363/217783334"
+quote = "PopulationSize.range: 0"
+held = "the Red List calls it EX: its 0 says it is gone, not how many live"
+
+[[count]]
+species = "Cnemaspis anaikattiensis"
+n = 250
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2021
+grade = "D"
+kind = "estimate"
+category = "CR"
+cite = "Giri, V., Narayanan, S. & Achyuthan, N.S. (2021). Cnemaspis anaikattiensis. The IUCN Red List of Threatened Species 2021: e.T178566A123307926. doi:10.2305/IUCN.UK.2021-3.RLTS.T178566A123307926.en"
+url = "https://www.iucnredlist.org/species/178566/123307926"
+quote = "PopulationSize.range: 250"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 250, as its assessment says: \"...carried out between 2002 and 2005, suggests that there are no more than 250 mature individuals of this species (N....\"."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Cnemaspis karsticola"
+n = 500
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2018
+grade = "D"
+kind = "estimate"
+category = "VU"
+cite = "Grismer, L. & Quah, E. (2018). Cnemaspis karsticola. The IUCN Red List of Threatened Species 2018: e.T99942946A99942955. doi:10.2305/IUCN.UK.2018-2.RLTS.T99942946A99942955.en"
+url = "https://www.iucnredlist.org/species/99942946/99942955"
+quote = "PopulationSize.range: 500"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 500, as its assessment says: \"...s endemic, from which it is inferred that the population is unlikely to exceed 500 mature adults, although research is rec...\"."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Cnemaspis psychedelica"
+n = 507
+counts = "mature individuals"
+scope = "global"
+year = 2016
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Nguyen, T.Q., Ngo, H., Ziegler, T. & van Schingen, M. (2016). Cnemaspis psychedelica. The IUCN Red List of Threatened Species 2016: e.T97210381A97210384. doi:10.2305/IUCN.UK.2016-2.RLTS.T97210381A97210384.en"
+url = "https://www.iucnredlist.org/species/97210381/97210384"
+quote = "PopulationSize.range: 507; YearOfPopulationEstimate: 2016"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2016."
+
+[[count]]
+species = "Conolophus marthae"
+n = 192
+counts = "mature individuals"
+scope = "global"
+year = 2012
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Gentile, G. (2012). Conolophus marthae. The IUCN Red List of Threatened Species 2012: e.T174472A1414375. doi:10.2305/IUCN.UK.2012-1.RLTS.T174472A1414375.en"
+url = "https://www.iucnredlist.org/species/174472/1414375"
+quote = "PopulationSize.range: 192"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Conolophus pallidus"
+lo = 3500
+hi = 4000
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Gentile, G. & Grant, T.D. (2020). Conolophus pallidus. The IUCN Red List of Threatened Species 2020: e.T5239A3014028. doi:10.2305/IUCN.UK.2020-2.RLTS.T5239A3014028.en"
+url = "https://www.iucnredlist.org/species/5239/3014028"
+quote = "PopulationSize.range: 3500-4000; YearOfPopulationEstimate: 2005"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2005."
+flags = ["stale: estimated 2005, assessed 2020"]
+
+[[count]]
+species = "Conolophus subcristatus"
+n = 10216
+lo = 8618
+hi = 18117
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Kumar, K., Gentile, G. & Grant, T.D. (2020). Conolophus subcristatus. The IUCN Red List of Threatened Species 2020: e.T5240A3014082. doi:10.2305/IUCN.UK.2020-2.RLTS.T5240A3014082.en"
+url = "https://www.iucnredlist.org/species/5240/3014082"
+quote = "PopulationSize.range: 8618-18117,10216; YearOfPopulationEstimate: 2019"
+note = "The Red List's number of mature individuals (PopulationSize), 10,216 the assessors' best estimate within the range; the population estimated in 2019."
+
+[[count]]
+species = "Crocodylus acutus"
+n = 5000
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Rainwater, T.R., Platt, S.G., Charruau, P., Balaguera-Reina, S.A., Sigler, L., Cedeño-Vázquez, J.R. & Thorbjarnarson, J.B. (2022). Crocodylus acutus. The IUCN Red List of Threatened Species 2022: e.T5659A212805700. doi:10.2305/IUCN.UK.2022-1.RLTS.T5659A212805700.en"
+url = "https://www.iucnredlist.org/species/5659/212805700"
+quote = "PopulationSize.range: 5000; YearOfPopulationEstimate: 2019"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2019."
+
+[[count]]
+species = "Crocodylus intermedius"
+n = 190
+lo = 90
+hi = 254
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Balaguera-Reina, S.A., Espinosa-Blanco, A., Antelo, R., Morales-Betancourt, M. & Seijas, A. (2018). Crocodylus intermedius. The IUCN Red List of Threatened Species 2018: e.T5661A181089024. doi:10.2305/IUCN.UK.2018-1.RLTS.T5661A181089024.en"
+url = "https://www.iucnredlist.org/species/5661/181089024"
+quote = "PopulationSize.range: 90-254,190; YearOfPopulationEstimate: 2017"
+note = "The Red List's number of mature individuals (PopulationSize), 190 the assessors' best estimate within the range; the population estimated in 2017."
+
+[[count]]
+species = "Crocodylus mindorensis"
+lo = 92
+hi = 137
+counts = "mature individuals"
+scope = "global"
+year = 2016
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "van Weerd, M., C. Pomaro, C., de Leon, J., Antolin, R. & Mercado, V. (2016). Crocodylus mindorensis. The IUCN Red List of Threatened Species 2016: e.T5672A3048281. doi:10.2305/IUCN.UK.2016-3.RLTS.T5672A3048281.en"
+url = "https://www.iucnredlist.org/species/5672/3048281"
+quote = "PopulationSize.range: 92-137"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Crocodylus moreletii"
+lo = 79000
+hi = 100000
+counts = "mature individuals"
+scope = "global"
+year = 2023
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Platt, S.G., Sigler, L., Rainwater, T.R., Cedeño-Vázquez, J.R. & Villegas, A. (2023). Crocodylus moreletii. The IUCN Red List of Threatened Species 2023: e.T5663A193672551. doi:10.2305/IUCN.UK.2023-1.RLTS.T5663A193672551.en"
+url = "https://www.iucnredlist.org/species/5663/193672551"
+quote = "PopulationSize.range: 79000-100000; YearOfPopulationEstimate: 2021"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2021."
+
+[[count]]
+species = "Crocodylus niloticus"
+lo = 50000
+hi = 70000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Isberg, S., Combrink, X., Lippai, C. & Balaguera-Reina, S.A. (2019). Crocodylus niloticus. The IUCN Red List of Threatened Species 2019: e.T45433088A3010181. doi:10.2305/IUCN.UK.2019-1.RLTS.T45433088A3010181.en"
+url = "https://www.iucnredlist.org/species/45433088/3010181"
+quote = "PopulationSize.range: 50000-70000; YearOfPopulationEstimate: 2018"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2018."
+
+[[count]]
+species = "Crocodylus novaeguineae"
+n = 100000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Solmu, G. & Manolis, C. (2019). Crocodylus novaeguineae. The IUCN Red List of Threatened Species 2019: e.T46591A3010398. doi:10.2305/IUCN.UK.2019-2.RLTS.T46591A3010398.en"
+url = "https://www.iucnredlist.org/species/46591/3010398"
+quote = "PopulationSize.range: 100000; YearOfPopulationEstimate: 2017"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2017."
+
+[[count]]
+species = "Crocodylus palustris"
+lo = 5700
+hi = 8700
+counts = "mature individuals"
+scope = "global"
+year = 2013
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Choudhury, B.C. & de Silva, A. (2013). Crocodylus palustris. The IUCN Red List of Threatened Species 2013: e.T5667A3046723. doi:10.2305/IUCN.UK.2013-2.RLTS.T5667A3046723.en"
+url = "https://www.iucnredlist.org/species/5667/3046723"
+quote = "PopulationSize.range: 5700-8700"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Crocodylus porosus"
+n = 500000
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Webb, G.J.W., Manolis, C., Brien, M.L., Balaguera-Reina, S.A. & Isberg, S. (2021). Crocodylus porosus. The IUCN Red List of Threatened Species 2021: e.T5668A268788998. doi:10.2305/IUCN.UK.2021-2.RLTS.T5668A268788998.en"
+url = "https://www.iucnredlist.org/species/5668/268788998"
+quote = "PopulationSize.range: 500000; YearOfPopulationEstimate: 2019"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2019."
+
+[[count]]
+species = "Crocodylus rhombifer"
+n = 2400
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "McMahan, W., Targarona, R., Soberon, R. & Alonso Tabet, M. (2022). Crocodylus rhombifer. The IUCN Red List of Threatened Species 2022: e.T5670A130856048. doi:10.2305/IUCN.UK.2022-2.RLTS.T5670A130856048.en"
+url = "https://www.iucnredlist.org/species/5670/130856048"
+quote = "PopulationSize.range: 2400; YearOfPopulationEstimate: 2014"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2014."
+
+[[count]]
+species = "Crocodylus siamensis"
+lo = 500
+hi = 1000
+counts = "mature individuals"
+scope = "global"
+year = 2012
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Bezuijen, M., Simpson, B., Behler, N., Daltry, J. & Tempsiripong, Y. (2012). Crocodylus siamensis. The IUCN Red List of Threatened Species 2012: e.T5671A3048087. doi:10.2305/IUCN.UK.2012.RLTS.T5671A3048087.en"
+url = "https://www.iucnredlist.org/species/5671/3048087"
+quote = "PopulationSize.range: 500-1000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Ctenosaura acanthura"
+n = 1282347
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Reynoso, V.H., Vázquez-Cruz, M., Rivera-Arroyo, R.C., Morales-Mávil, J. & Grant, T.D. (2020). Ctenosaura acanthura. The IUCN Red List of Threatened Species 2020: e.T174473A1414410. doi:10.2305/IUCN.UK.2020-2.RLTS.T174473A1414410.en"
+url = "https://www.iucnredlist.org/species/174473/1414410"
+quote = "PopulationSize.range: 1282347; YearOfPopulationEstimate: 2019"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2019."
+
+[[count]]
+species = "Ctenosaura bakeri"
+lo = 3000
+hi = 6000
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Maryon, D., Ardon, D., Martinez, A., Clayson, S. & Pasachnik, S.A. (2018). Ctenosaura bakeri. The IUCN Red List of Threatened Species 2018: e.T44181A125203850. doi:10.2305/IUCN.UK.2018-1.RLTS.T44181A125203850.en"
+url = "https://www.iucnredlist.org/species/44181/125203850"
+quote = "PopulationSize.range: 3000-6000; YearOfPopulationEstimate: 2016"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2016."
+
+[[count]]
+species = "Ctenosaura conspicuosa"
+n = 2000
+lo = 1000
+hi = 4460
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Reynoso, V.H., Pacheco-Hoyos, N., Moral-Uribina, W., Salinas Matus, H. & Pasachnik, S.A. (2019). Ctenosaura conspicuosa. The IUCN Red List of Threatened Species 2019: e.T174474A1414432. doi:10.2305/IUCN.UK.2019-2.RLTS.T174474A1414432.en"
+url = "https://www.iucnredlist.org/species/174474/1414432"
+quote = "PopulationSize.range: 1000-4460, 2000; YearOfPopulationEstimate: 2015"
+note = "The Red List's number of mature individuals (PopulationSize), 2,000 the assessors' best estimate within the range; the population estimated in 2015."
+
+[[count]]
+species = "Ctenosaura hemilopha"
+n = 707353
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Reynoso, V.H., Vázquez-Cruz, M., Rivera-Arroyo, R.C., Blázquez, M.C. & Grant, T.D. (2020). Ctenosaura hemilopha. The IUCN Red List of Threatened Species 2020: e.T174475A1414471. doi:10.2305/IUCN.UK.2020-2.RLTS.T174475A1414471.en"
+url = "https://www.iucnredlist.org/species/174475/1414471"
+quote = "PopulationSize.range: 707353; YearOfPopulationEstimate: 2017"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2017."
+
+[[count]]
+species = "Ctenosaura melanosterna"
+lo = 2500
+hi = 5000
+counts = "mature individuals"
+scope = "global"
+year = 2012
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Pasachnik, S., Montgomery, C.E. & Henningheim, E. (2012). Ctenosaura melanosterna. The IUCN Red List of Threatened Species 2012: e.T44189A14857036. doi:10.2305/IUCN.UK.2012-1.RLTS.T44189A14857036.en"
+url = "https://www.iucnredlist.org/species/44189/14857036"
+quote = "PopulationSize.range: 2500-5000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Ctenosaura nolascensis"
+lo = 1000
+hi = 2499
+counts = "mature individuals"
+scope = "global"
+year = 2012
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Reynoso, V.H. & Pasachnik, S. (2012). Ctenosaura nolascensis. The IUCN Red List of Threatened Species 2012: e.T174477A1414514. doi:10.2305/IUCN.UK.2012-1.RLTS.T174477A1414514.en"
+url = "https://www.iucnredlist.org/species/174477/1414514"
+quote = "PopulationSize.range: 1000-2499"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Ctenosaura oedirhina"
+lo = 3760
+hi = 7360
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Goode, A.B.C. & Pasachnik, S.A. (2019). Ctenosaura oedirhina. The IUCN Red List of Threatened Species 2019: e.T44191A122558520. doi:10.2305/IUCN.UK.2019-2.RLTS.T44191A122558520.en"
+url = "https://www.iucnredlist.org/species/44191/122558520"
+quote = "PopulationSize.range: 3760-7360; YearOfPopulationEstimate: 2016"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2016."
+
+[[count]]
+species = "Ctenosaura palearis"
+n = 2530
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2019
+grade = "D"
+kind = "estimate"
+category = "EN"
+cite = "Ariano-Sánchez, D., Gil-Escobedo, J., del Valle, E. & Pasachnik, S.A. (2019). Ctenosaura palearis. The IUCN Red List of Threatened Species 2019: e.T44192A129419077. doi:10.2305/IUCN.UK.2019-2.RLTS.T44192A129419077.en"
+url = "https://www.iucnredlist.org/species/44192/129419077"
+quote = "PopulationSize.range: 2530; YearOfPopulationEstimate: 2017"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 2,530, as its assessment says: \"...across the range, the total population is estimated to be a maximum of 2,530 mature individuals and are considered t...\"; the population estimated in 2017."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Ctenosaura pectinata"
+n = 36426118
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Reynoso, V.H., Vázquez-Cruz, M., Rivera-Arroyo, R.C., Zarza-Franco, E. & Grant, T.D. (2020). Ctenosaura pectinata. The IUCN Red List of Threatened Species 2020: e.T174478A1414553. doi:10.2305/IUCN.UK.2020-2.RLTS.T174478A1414553.en"
+url = "https://www.iucnredlist.org/species/174478/1414553"
+quote = "PopulationSize.range: 36426118; YearOfPopulationEstimate: 2019"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2019."
+
+[[count]]
+species = "Cuora picturata"
+lo = 3000
+hi = 10000
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "McCormack, T., Stuart, B.L. & Blanck, T. (2020). Cuora picturata. The IUCN Red List of Threatened Species 2020: e.T163463A123815952. doi:10.2305/IUCN.UK.2020-2.RLTS.T163463A123815952.en"
+url = "https://www.iucnredlist.org/species/163463/123815952"
+quote = "PopulationSize.range: 3000-10000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Cuora yunnanensis"
+lo = 1
+hi = 50
+counts = "mature individuals"
+scope = "global"
+year = 2010
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "van Dijk, P.P., Blanck, T. & Lau, M. (2010). Cuora yunnanensis. The IUCN Red List of Threatened Species 2010: e.T5957A11964406. doi:10.2305/IUCN.UK.2010-1.RLTS.T5957A11964406.en"
+url = "https://www.iucnredlist.org/species/5957/97360350"
+quote = "PopulationSize.range: 0-50"
+note = "The Red List's number of mature individuals (PopulationSize), its range from 0 read from 1 (a species the Red List does not call Extinct has at least one); the range's geometric middle the number."
+flags = ["from 0", "under 10"]
+
+[[count]]
+species = "Cyclura carinata"
+n = 30000
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Gerber, G.P., Colosimo, G. & Grant, T.D. (2020). Cyclura carinata. The IUCN Red List of Threatened Species 2020: e.T6026A3097754. doi:10.2305/IUCN.UK.2020-2.RLTS.T6026A3097754.en"
+url = "https://www.iucnredlist.org/species/6026/3097754"
+quote = "PopulationSize.range: 30000; YearOfPopulationEstimate: 2014"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2014."
+
+[[count]]
+species = "Cyclura collei"
+lo = 500
+hi = 600
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Grant, T.D. & Pasachnik, S.A. (2021). Cyclura collei. The IUCN Red List of Threatened Species 2021: e.T6027A206739532. doi:10.2305/IUCN.UK.2021-3.RLTS.T6027A206739532.en"
+url = "https://www.iucnredlist.org/species/6027/206739532"
+quote = "PopulationSize.range: 500-600; YearOfPopulationEstimate: 2021"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2021."
+
+[[count]]
+species = "Cyclura lewisi"
+n = 443
+counts = "mature individuals"
+scope = "global"
+year = 2012
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Burton, F.J. (2012). Cyclura lewisi. The IUCN Red List of Threatened Species 2012: e.T44275A2994409. doi:10.2305/IUCN.UK.2012.RLTS.T44275A2994409.en"
+url = "https://www.iucnredlist.org/species/44275/2994409"
+quote = "PopulationSize.range: 443"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Cyclura onchiopsis"
+counts = "mature individuals"
+scope = "global"
+year = 2011
+grade = "C"
+kind = "estimate"
+category = "EX"
+cite = "Powell, R. (2011). Cyclura onchiopsis. The IUCN Red List of Threatened Species 2011: e.T173001A6955940. doi:10.2305/IUCN.UK.2011-1.RLTS.T173001A6955940.en"
+url = "https://www.iucnredlist.org/species/173001/6955940"
+quote = "PopulationSize.range: 0"
+held = "the Red List calls it EX: its 0 says it is gone, not how many live"
+
+[[count]]
+species = "Cyclura pinguis"
+lo = 340
+hi = 440
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Bradley, K.A. & Grant, T.D. (2020). Cyclura pinguis. The IUCN Red List of Threatened Species 2020: e.T6031A3098403. doi:10.2305/IUCN.UK.2020-2.RLTS.T6031A3098403.en"
+url = "https://www.iucnredlist.org/species/6031/3098403"
+quote = "PopulationSize.range: 340-440; YearOfPopulationEstimate: 2019"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2019."
+
+[[count]]
+species = "Cyclura ricordii"
+lo = 3000
+hi = 4000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Pasachnik, S.A. & Carreras De León, R. (2019). Cyclura ricordii. The IUCN Red List of Threatened Species 2019: e.T6032A3098833. doi:10.2305/IUCN.UK.2019-2.RLTS.T6032A3098833.en"
+url = "https://www.iucnredlist.org/species/6032/3098833"
+quote = "PopulationSize.range: 3000-4000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Cyclura stejnegeri"
+lo = 4000
+hi = 5000
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Garcia, M.A., Figuerola, C. & Grant, T.D. (2020). Cyclura stejnegeri. The IUCN Red List of Threatened Species 2020: e.T29605A2790768. doi:10.2305/IUCN.UK.2020-2.RLTS.T29605A2790768.en"
+url = "https://www.iucnredlist.org/species/29605/2790768"
+quote = "PopulationSize.range: 4000-5000; YearOfPopulationEstimate: 2016"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2016."
+
+[[count]]
+species = "Cyrtodactylus chrysopylos"
+n = 999
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2018
+grade = "D"
+kind = "estimate"
+category = "VU"
+cite = "Grismer, L., Wogan, G. & Lwin, K. (2018). Cyrtodactylus chrysopylos. The IUCN Red List of Threatened Species 2018: e.T178736A113828860. doi:10.2305/IUCN.UK.2018-2.RLTS.T178736A113828860.en"
+url = "https://www.iucnredlist.org/species/178736/113828860"
+quote = "PopulationSize.range: 999"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 999, as its assessment says: \"...s highly restricted range suggests a global population size unlikely to exceed 1,000 mature individuals (G. Wogan pers. comm...\"."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Dierogekko inexpectatus"
+n = 200
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2021
+grade = "D"
+kind = "estimate"
+category = "CR"
+cite = "Sadlier, R.A., Bauer, A.M., Jourdan , H., Astrongatt, S., Deuss, M., Duval, T., Bourguet, E., McCoy, S., Bouteiller, A. & Lagrange, A. (2021). Dierogekko inexpectatus. The IUCN Red List of Threatened Species 2021: e.T176154A123251434. doi:10.2305/IUCN.UK.2021-2.RLTS.T176154A123251434.en"
+url = "https://www.iucnredlist.org/species/176154/123251434"
+quote = "PopulationSize.range: 200"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 200, as its assessment says: \"...covery in 2001. The present population size is estimated at fewer than 200 individuals and is expected to be decli...\"."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Dipsosaurus dorsalis"
+n = 100000
+counts = "mature individuals (at least)"
+scope = "global"
+year = 2019
+grade = "D"
+kind = "estimate"
+category = "LC"
+cite = "Malone, C.L. & French, S. (2019). Dipsosaurus dorsalis. The IUCN Red List of Threatened Species 2019: e.T194975A2370621. doi:10.2305/IUCN.UK.2019-3.RLTS.T194975A2370621.en"
+url = "https://www.iucnredlist.org/species/194975/2370621"
+quote = "PopulationSize.range: 100000"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at least 100,000, as its assessment says: \"...2). The total adult population size is unknown but probably exceeds 100,000 adults. This lizard is noted as very co...\"."
+flags = ["bound: at least"]
+
+[[count]]
+species = "Erymnochelys madagascariensis"
+n = 10000
+counts = "mature individuals (at least)"
+scope = "global"
+year = 2008
+grade = "D"
+kind = "estimate"
+category = "CR"
+cite = "Leuteritz, T., Kuchling, G., Garcia, G. & Velosoa, J. (Madagascar Tortoise and Freshwater Turtle Red List Workshop) (2008). Erymnochelys madagascariensis. The IUCN Red List of Threatened Species 2008: e.T8070A12884059. doi:10.2305/IUCN.UK.2008.RLTS.T8070A12884059.en"
+url = "https://www.iucnredlist.org/species/8070/97396666"
+quote = "PopulationSize.range: 10000"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at least 10,000, as its assessment says: \"...best available information in 2001 generated an estimate of at least 10,000 animals making up some 20 subpopulation...\"."
+flags = ["bound: at least"]
+
+[[count]]
+species = "Erythrolamprus ornatus"
+lo = 8
+hi = 49
+counts = "mature individuals"
+scope = "global"
+year = 2016
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Daltry, J.C. (2016). Erythrolamprus ornatus. The IUCN Red List of Threatened Species 2016: e.T12080A71739705. doi:10.2305/IUCN.UK.2016-3.RLTS.T12080A71739705.en"
+url = "https://www.iucnredlist.org/species/12080/115104404"
+quote = "PopulationSize.range: 8-49"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Gallotia bravoana"
+lo = 50
+hi = 160
+counts = "mature individuals"
+scope = "global"
+year = 2024
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Bowles, P. (2024). Gallotia bravoana. The IUCN Red List of Threatened Species 2024: e.T61502A269974196. doi:10.2305/IUCN.UK.2024-1.RLTS.T61502A269974196.en"
+url = "https://www.iucnredlist.org/species/61502/269974196"
+quote = "PopulationSize.range: 50-160"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Gallotia simonyi"
+lo = 300
+hi = 400
+counts = "mature individuals"
+scope = "global"
+year = 2024
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Bowles, P. (2024). Gallotia simonyi. The IUCN Red List of Threatened Species 2024: e.T8881A137842652. doi:10.2305/IUCN.UK.2024-1.RLTS.T8881A137842652.en"
+url = "https://www.iucnredlist.org/species/8881/137842652"
+quote = "PopulationSize.range: 300-400"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Gavialis gangeticus"
+n = 650
+lo = 300
+hi = 900
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Lang, J, Chowfin, S. & Ross, J.P. (2019). Gavialis gangeticus. The IUCN Red List of Threatened Species 2019: e.T8966A149227430. doi:10.2305/IUCN.UK.2019-1.RLTS.T8966A149227430.en"
+url = "https://www.iucnredlist.org/species/8966/149227430"
+quote = "PopulationSize.range: 300-900, 650; YearOfPopulationEstimate: 2017"
+note = "The Red List's number of mature individuals (PopulationSize), 650 the assessors' best estimate within the range; the population estimated in 2017."
+
+[[count]]
+species = "Gongylomorphus borbonicus"
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "EX"
+cite = "Sanchez, M. (2021). Gongylomorphus borbonicus. The IUCN Red List of Threatened Species 2021: e.T17023321A17023353. doi:10.2305/IUCN.UK.2021-2.RLTS.T17023321A17023353.en"
+url = "https://www.iucnredlist.org/species/17023321/17023353"
+quote = "PopulationSize.range: 0"
+held = "the Red List calls it EX: its 0 says it is gone, not how many live"
+
+[[count]]
+species = "Gopherus flavomarginatus"
+n = 2500
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Kiester, A.R., Palomo-Ramos, R., Ríos-Arana, J. & Goode, E.V. (2018). Gopherus flavomarginatus. The IUCN Red List of Threatened Species 2018: e.T9402A112660985. doi:10.2305/IUCN.UK.2018-2.RLTS.T9402A112660985.en"
+url = "https://www.iucnredlist.org/species/9402/112660985"
+quote = "PopulationSize.range: 2500; YearOfPopulationEstimate: 2016"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2016."
+
+[[count]]
+species = "Heloderma charlesbogerti"
+n = 500
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2021
+grade = "D"
+kind = "estimate"
+category = "EN"
+cite = "Ariano-Sánchez, D. & Gil-Escobedo, J. (2021). Heloderma charlesbogerti. The IUCN Red List of Threatened Species 2021: e.T181151381A181151790. doi:10.2305/IUCN.UK.2021-3.RLTS.T181151381A181151790.en"
+url = "https://www.iucnredlist.org/species/181151381/181151790"
+quote = "PopulationSize.range: 500"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 500, as its assessment says: \"...ánchez (2006) estimated that the global population was then less than 500 mature individuals. The largest subpopu...\"."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Hemachatus nyangensis"
+lo = 1
+hi = 249
+counts = "mature individuals"
+scope = "global"
+year = 2024
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Pietersen, D., Wüster, W. & Alexander, G.J. (2024). Hemachatus nyangensis. The IUCN Red List of Threatened Species 2024: e.T246785910A246788833. doi:10.2305/IUCN.UK.2024-1.RLTS.T246785910A246788833.en"
+url = "https://www.iucnredlist.org/species/246785910/246788833"
+quote = "PopulationSize.range: 0-249"
+note = "The Red List's number of mature individuals (PopulationSize), its range from 0 read from 1 (a species the Red List does not call Extinct has at least one); the range's geometric middle the number."
+flags = ["from 0"]
+
+[[count]]
+species = "Hemicordylus nebulosus"
+n = 999
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2022
+grade = "D"
+kind = "estimate"
+category = "VU"
+cite = "Tolley, K.A., Weeber, J., Alexander, G.J., Pietersen, D., Conradie, W. & Bates, M.F. (2022). Hemicordylus nebulosus. The IUCN Red List of Threatened Species 2022: e.T110160538A197423495. doi:10.2305/IUCN.UK.2022-1.RLTS.T110160538A197423495.en"
+url = "https://www.iucnredlist.org/species/110160538/197423495"
+quote = "PopulationSize.range: 999"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 999, as its assessment says: \"...te population size. However, it is suspected that there are fewer than 1,000 individuals, which puts the species at...\"."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Hypsirhynchus ater"
+n = 40
+counts = "mature individuals"
+scope = "global"
+year = 2016
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Hedges, B., Wilson, B.S. & Gibson, R. (2016). Hypsirhynchus ater. The IUCN Red List of Threatened Species 2016: e.T940A71739234. doi:10.2305/IUCN.UK.2016-3.RLTS.T940A71739234.en"
+url = "https://www.iucnredlist.org/species/940/115053626"
+quote = "PopulationSize.range: 40"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Hypsirhynchus melanichnus"
+lo = 1
+hi = 49
+counts = "mature individuals"
+scope = "global"
+year = 2016
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Landestoy, M., Inchaustegui, S., Henderson, R.W. & Hedges, B. (2016). Hypsirhynchus melanichnus. The IUCN Red List of Threatened Species 2016: e.T190581A71748241. doi:10.2305/IUCN.UK.2016-3.RLTS.T190581A71748241.en"
+url = "https://www.iucnredlist.org/species/190581/115327313"
+quote = "PopulationSize.range: 0-49"
+note = "The Red List's number of mature individuals (PopulationSize), its range from 0 read from 1 (a species the Red List does not call Extinct has at least one); the range's geometric middle the number."
+flags = ["from 0", "under 10"]
+
+[[count]]
+species = "Iberolacerta martinezricai"
+lo = 1200
+hi = 1500
+counts = "mature individuals"
+scope = "global"
+year = 2024
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Bowles, P. (2024). Iberolacerta martinezricai. The IUCN Red List of Threatened Species 2024: e.T61516A137851947. doi:10.2305/IUCN.UK.2024-1.RLTS.T61516A137851947.en"
+url = "https://www.iucnredlist.org/species/61516/137851947"
+quote = "PopulationSize.range: 1200-1500"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Iguana delicatissima"
+lo = 13000
+hi = 20000
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "van den Burg, M.P., Breuil, M. & Knapp, C. (2018). Iguana delicatissima. The IUCN Red List of Threatened Species 2018: e.T10800A122936983. doi:10.2305/IUCN.UK.2018-1.RLTS.T10800A122936983.en"
+url = "https://www.iucnredlist.org/species/10800/122936983"
+quote = "PopulationSize.range: 13000-20000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Kinosternon vogti"
+n = 1000
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2022
+grade = "D"
+kind = "estimate"
+category = "CR"
+cite = "Cupul-Magaña, F.G., Butterfield, T., Gregory, T., Iverson, J.B., Macip-Ríos, R. & López-Luna, M.A. (2022). Kinosternon vogti. The IUCN Red List of Threatened Species 2022: e.T215164369A215164374. doi:10.2305/IUCN.UK.2022-1.RLTS.T215164369A215164374.en"
+url = "https://www.iucnredlist.org/species/215164369/215164374"
+quote = "PopulationSize.range: 1000; YearOfPopulationEstimate: 2022"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 1,000, as its assessment says: \"...er bodies where this species has been found, there could be fewer than 1,000 adult individuals left in the wild. The...\"; the population estimated in 2022."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Lampropeltis triangulum"
+n = 1000000
+counts = "mature individuals (at least)"
+scope = "global"
+year = 2019
+grade = "D"
+kind = "estimate"
+category = "LC"
+cite = "Hammerson, G.A. (2019). Lampropeltis triangulum. The IUCN Red List of Threatened Species 2019: e.T197493A2490171. doi:10.2305/IUCN.UK.2019-2.RLTS.T197493A2490171.en"
+url = "https://www.iucnredlist.org/species/197493/2490171"
+quote = "PopulationSize.range: 1000000"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at least 1,000,000, as its assessment says: \"...size is unknown but certainly exceeds 100,000 and probably exceeds 1,000,000. This species is locally common. Trend...\"."
+flags = ["bound: at least"]
+
+[[count]]
+species = "Leiolopisma mauritiana"
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "EX"
+cite = "Cole, N. (2021). Leiolopisma mauritiana. The IUCN Red List of Threatened Species 2021: e.T11410A166839636. doi:10.2305/IUCN.UK.2021-2.RLTS.T11410A166839636.en"
+url = "https://www.iucnredlist.org/species/11410/166839636"
+quote = "PopulationSize.range: 0"
+held = "the Red List calls it EX: its 0 says it is gone, not how many live"
+
+[[count]]
+species = "Leiolopisma telfairii"
+n = 56202
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Cole, N., Goder, M., Roopa, P., Bachraz, V. & Mootoocurpen, R. (2018). Leiolopisma telfairii. The IUCN Red List of Threatened Species 2018: e.T11409A152276731. doi:10.2305/IUCN.UK.2018-2.RLTS.T11409A152276731.en"
+url = "https://www.iucnredlist.org/species/11409/152276731"
+quote = "PopulationSize.range: 56202"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Lepidochelys kempii"
+n = 22341
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Wibbels, T. & Bevan, E. (2019). Lepidochelys kempii. The IUCN Red List of Threatened Species 2019: e.T11533A155057916. doi:10.2305/IUCN.UK.2019-2.RLTS.T11533A155057916.en"
+url = "https://www.iucnredlist.org/species/11533/155057916"
+quote = "PopulationSize.range: 22341; YearOfPopulationEstimate: 2018"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2018."
+
+[[count]]
+species = "Leptodeira septentrionalis"
+n = 100000
+counts = "mature individuals"
+scope = "global"
+year = 2017
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Bolívar, W., Chaves, G., Cisneros-Heredia, D.F., Daza, J., Flores-Villela, O., Gutiérrez-Cárdenas, P., Hammerson, G.A., Lamar, W., Porras, L.W., Renjifo, J., Rivas, G. & Wilson, L.D. (2017). Leptodeira septentrionalis. The IUCN Red List of Threatened Species 2017: e.T197498A2490931. doi:10.2305/IUCN.UK.2017-2.RLTS.T197498A2490931.en"
+url = "https://www.iucnredlist.org/species/197498/2490931"
+quote = "PopulationSize.range: 100000"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Liolaemus hellmichi"
+n = 499
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2016
+grade = "D"
+kind = "estimate"
+category = "VU"
+cite = "Mella, J., Espejo, P., Marambio, Y. & Nunez, H. (2016). Liolaemus hellmichi. The IUCN Red List of Threatened Species 2016: e.T12000A69940792. doi:10.2305/IUCN.UK.2016-1.RLTS.T12000A69940792.en"
+url = "https://www.iucnredlist.org/species/12000/69940792"
+quote = "PopulationSize.range: 499; YearOfPopulationEstimate: 2015"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 499, as its assessment says: \"...observations infer that the entire population size must be less than 500 individuals in such a small area (appro...\"; the population estimated in 2015."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Liopholis kintorei"
+lo = 4999
+hi = 9999
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Paltridge, R., Catt, G., Cowan, M., Gaikhorst, G., How, R., Zichy-Woinarski, J.C., Cogger, H. & Teale, R. (2018). Liopholis kintorei. The IUCN Red List of Threatened Species 2018: e.T7040A101743329. doi:10.2305/IUCN.UK.2018-1.RLTS.T7040A101743329.en"
+url = "https://www.iucnredlist.org/species/7040/101743329"
+quote = "PopulationSize.range: 4999-9999"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Mabuya hispaniolae"
+lo = 1
+hi = 49
+counts = "mature individuals"
+scope = "global"
+year = 2016
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Inchaustegui, S., Hedges, B. & Landestoy, M. (2016). Mabuya hispaniolae. The IUCN Red List of Threatened Species 2016: e.T47102869A47102875. doi:10.2305/IUCN.UK.2016-3.RLTS.T47102869A47102875.en"
+url = "https://www.iucnredlist.org/species/47102869/115396727"
+quote = "PopulationSize.range: 0-49"
+note = "The Red List's number of mature individuals (PopulationSize), its range from 0 read from 1 (a species the Red List does not call Extinct has at least one); the range's geometric middle the number."
+flags = ["from 0", "under 10"]
+
+[[count]]
+species = "Macrochelys suwanniensis"
+lo = 7000
+hi = 10000
+counts = "mature individuals"
+scope = "global"
+year = 2025
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Thomas, T.M., Enge, K.M. & Johnston, G.R. (2025). Macrochelys suwanniensis. The IUCN Red List of Threatened Species 2025: e.T232768492A232768500. doi:10.2305/IUCN.UK.2025-1.RLTS.T232768492A232768500.en"
+url = "https://www.iucnredlist.org/species/232768492/232768500"
+quote = "PopulationSize.range: 7000-10000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Macrovipera schweizeri"
+lo = 3300
+hi = 4000
+counts = "mature individuals"
+scope = "global"
+year = 2024
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Mebert, K., Cattaneo, A., Ioannidis, I., Strugariu, A., Stümpel, N. & Martínez-Freiría, F. (2024). Macrovipera schweizeri. The IUCN Red List of Threatened Species 2024: e.T12654A137843008. doi:10.2305/IUCN.UK.2024-1.RLTS.T12654A137843008.en"
+url = "https://www.iucnredlist.org/species/12654/137843008"
+quote = "PopulationSize.range: 3300-4000; YearOfPopulationEstimate: 2019"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2019."
+
+[[count]]
+species = "Madatyphlops cariei"
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "EX"
+cite = "Cole, N. (2021). Madatyphlops cariei. The IUCN Red List of Threatened Species 2021: e.T22607A166933641. doi:10.2305/IUCN.UK.2021-2.RLTS.T22607A166933641.en"
+url = "https://www.iucnredlist.org/species/22607/166933641"
+quote = "PopulationSize.range: 0"
+held = "the Red List calls it EX: its 0 says it is gone, not how many live"
+
+[[count]]
+species = "Mauremys annamensis"
+n = 50
+lo = 1
+hi = 100
+counts = "mature individuals"
+scope = "global"
+year = 2020
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "McCormack, T., van Dijk, P.P., Roberton, S. & Dawson, J.E. (2020). Mauremys annamensis. The IUCN Red List of Threatened Species 2020: e.T12876A182354172. doi:10.2305/IUCN.UK.2020-3.RLTS.T12876A182354172.en"
+url = "https://www.iucnredlist.org/species/12876/182354172"
+quote = "PopulationSize.range: 0-100, 50; YearOfPopulationEstimate: 2015"
+note = "The Red List's number of mature individuals (PopulationSize), its range from 0 read from 1 (a species the Red List does not call Extinct has at least one); 50 the assessors' best estimate within the range; the population estimated in 2015."
+flags = ["from 0"]
+
+[[count]]
+species = "Mecistops cataphractus"
+lo = 1000
+hi = 20000
+counts = "mature individuals"
+scope = "global"
+year = 2014
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Shirley, M.H. (2014). Mecistops cataphractus. The IUCN Red List of Threatened Species 2014: e.T5660A3044332. doi:10.2305/IUCN.UK.2014-1.RLTS.T5660A3044332.en"
+url = "https://www.iucnredlist.org/species/5660/3044332"
+quote = "PopulationSize.range: 1000-20000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Melanosuchus niger"
+n = 10000
+counts = "mature individuals"
+scope = "global"
+year = 2025
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Botero-Arias, R., Hernández-Rangel, M., Thorbjarnarson, J.B., Magnusson, W.E. & Da Silveira, R. (2025). Melanosuchus niger. The IUCN Red List of Threatened Species 2025: e.T13053A512056. doi:10.2305/IUCN.UK.2025-2.RLTS.T13053A512056.en"
+url = "https://www.iucnredlist.org/species/13053/512056"
+quote = "PopulationSize.range: 10000; YearOfPopulationEstimate: 2023"
+held = "LC with 10,000, one of the Red List's own population thresholds (criteria C and D): the bound the assessors say it is not below, not a count"
+
+[[count]]
+species = "Montivipera latifii"
+n = 2000
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2009
+grade = "D"
+kind = "estimate"
+category = "EN"
+cite = "Nilson, G. (2009). Montivipera latifii. The IUCN Red List of Threatened Species 2009: e.T22992A9406111. doi:10.2305/IUCN.UK.2009.RLTS.T22992A9406111.en"
+url = "https://www.iucnredlist.org/species/22992/9406111"
+quote = "PopulationSize.range: 2000"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 2,000, as its assessment says: \"It is possible that the species consists of fewer than 2,000 mature individuals, although it is diff...\"."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Myron resetari"
+lo = 251
+hi = 1000
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "van Barneveld, S. & Somaweera, R. (2021). Myron resetari. The IUCN Red List of Threatened Species 2021: e.T102796403A102796408. doi:10.2305/IUCN.UK.2021-2.RLTS.T102796403A102796408.en"
+url = "https://www.iucnredlist.org/species/102796403/102796408"
+quote = "PopulationSize.range: 251-1000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Nactus coindemirensis"
+n = 18000
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Cole, N., Mootoocurpen, R., Roopa, P. & Ruhomaun, K. (2021). Nactus coindemirensis. The IUCN Red List of Threatened Species 2021: e.T40795A13482515. doi:10.2305/IUCN.UK.2021-2.RLTS.T40795A13482515.en"
+url = "https://www.iucnredlist.org/species/40795/13482515"
+quote = "PopulationSize.range: 18000"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Nactus durrellorum"
+n = 27059
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Cole, N. & Jones, C.G. (2018). Nactus durrellorum. The IUCN Red List of Threatened Species 2018: e.T17424288A17424347. doi:10.2305/IUCN.UK.2018-2.RLTS.T17424288A17424347.en"
+url = "https://www.iucnredlist.org/species/17424288/17424347"
+quote = "PopulationSize.range: 27059"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Nactus serpensinsula"
+n = 8000
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Cole, N. & Tatayah, V. (2018). Nactus serpensinsula. The IUCN Red List of Threatened Species 2018: e.T17424269A17424282. doi:10.2305/IUCN.UK.2018-2.RLTS.T17424269A17424282.en"
+url = "https://www.iucnredlist.org/species/17424269/17424282"
+quote = "PopulationSize.range: 8000"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Naultinus stellatus"
+lo = 20000
+hi = 100000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Hitchmough, R., van Winkel, D., Lettink, M. & Chapple, D. (2019). Naultinus stellatus. The IUCN Red List of Threatened Species 2019: e.T120189038A120192554. doi:10.2305/IUCN.UK.2019-2.RLTS.T120189038A120192554.en"
+url = "https://www.iucnredlist.org/species/120189038/120192554"
+quote = "PopulationSize.range: 20000-100000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Nyctophilopython oenpelliensis"
+n = 9999
+counts = "mature individuals"
+scope = "global"
+year = 2017
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Woinarski, J.C.Z., Gillespie, G., Greenlees, M., McDonald, P. & Fenner, A. (2017). Nyctophilopython oenpelliensis. The IUCN Red List of Threatened Species 2017: e.T42494211A42494251. doi:10.2305/IUCN.UK.2017-3.RLTS.T42494211A42494251.en"
+url = "https://www.iucnredlist.org/species/42494211/42494251"
+quote = "PopulationSize.range: 9999"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Oligosoma albornense"
+lo = 49
+hi = 249
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Hitchmough, R. (2021). Oligosoma albornense. The IUCN Red List of Threatened Species 2021: e.T156729577A156729783. doi:10.2305/IUCN.UK.2021-2.RLTS.T156729577A156729783.en"
+url = "https://www.iucnredlist.org/species/156729577/156729783"
+quote = "PopulationSize.range: 49-249"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Oligosoma burganae"
+n = 250
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2019
+grade = "D"
+kind = "estimate"
+category = "CR"
+cite = "Hitchmough, R., van Winkel, D., Lettink, M., Chapple, D. & Patterson, G. (2019). Oligosoma burganae. The IUCN Red List of Threatened Species 2019: e.T120189166A120192574. doi:10.2305/IUCN.UK.2019-2.RLTS.T120189166A120192574.en"
+url = "https://www.iucnredlist.org/species/120189166/120192574"
+quote = "PopulationSize.range: 250; YearOfPopulationEstimate: 2017"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 250, as its assessment says: \"...ll (2017) suggest that the global population may consist of fewer than 250 mature individuals, a result used as th...\"; the population estimated in 2017."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Oligosoma elium"
+lo = 1000
+hi = 5000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Hitchmough, R., Lettink, M., van Winkel, D. & Chapple, D. (2019). Oligosoma elium. The IUCN Red List of Threatened Species 2019: e.T120189424A120192584. doi:10.2305/IUCN.UK.2019-2.RLTS.T120189424A120192584.en"
+url = "https://www.iucnredlist.org/species/120189424/120192584"
+quote = "PopulationSize.range: 1000-5000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Oligosoma hoparatea"
+n = 200
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Lettink, M., Hitchmough, R., Chapple, D. & van Winkel, D. (2019). Oligosoma hoparatea. The IUCN Red List of Threatened Species 2019: e.T120189462A120192594. doi:10.2305/IUCN.UK.2019-2.RLTS.T120189462A120192594.en"
+url = "https://www.iucnredlist.org/species/120189462/120192594"
+quote = "PopulationSize.range: 200"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Oligosoma infrapunctatum"
+lo = 1
+hi = 49
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Hitchmough, R. (2021). Oligosoma infrapunctatum. The IUCN Red List of Threatened Species 2021: e.T156731593A120191280. doi:10.2305/IUCN.UK.2021-2.RLTS.T156731593A120191280.en"
+url = "https://www.iucnredlist.org/species/156731593/120191280"
+quote = "PopulationSize.range: 0-49"
+note = "The Red List's number of mature individuals (PopulationSize), its range from 0 read from 1 (a species the Red List does not call Extinct has at least one); the range's geometric middle the number."
+flags = ["from 0", "under 10"]
+
+[[count]]
+species = "Oligosoma moco"
+n = 20000
+counts = "mature individuals (at least)"
+scope = "global"
+year = 2021
+grade = "D"
+kind = "estimate"
+category = "LC"
+cite = "Hitchmough, R. (2021). Oligosoma moco. The IUCN Red List of Threatened Species 2021: e.T120189712A120192629. doi:10.2305/IUCN.UK.2021-2.RLTS.T120189712A120192629.en"
+url = "https://www.iucnredlist.org/species/120189712/120192629"
+quote = "PopulationSize.range: 20000"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at least 20,000, as its assessment says: \"...the last 1, 000 years, and now occupies 10%, and comprises more than 20,000 mature individuals (Hitchmough et al. 2...\"."
+flags = ["bound: at least"]
+
+[[count]]
+species = "Oligosoma oliveri"
+n = 20000
+counts = "mature individuals (at least)"
+scope = "global"
+year = 2021
+grade = "D"
+kind = "estimate"
+category = "NT"
+cite = "Hitchmough, R. & Chapple, D.G. (2021). Oligosoma oliveri. The IUCN Red List of Threatened Species 2021: e.T203035599A120190349. doi:10.2305/IUCN.UK.2021-2.RLTS.T203035599A120190349.en"
+url = "https://www.iucnredlist.org/species/203035599/120190349"
+quote = "PopulationSize.range: 20000"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at least 20,000, as its assessment says: \"...translocations to new islands, and is estimated to contain >20,000 mature individuals (Hitchmough et al. 2...\"."
+flags = ["bound: at least"]
+
+[[count]]
+species = "Oligosoma otagense"
+lo = 250
+hi = 1000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "van Winkel, D., Chapple, D., Lettink, M. & Hitchmough, R. (2019). Oligosoma otagense. The IUCN Red List of Threatened Species 2019: e.T15260A120190794. doi:10.2305/IUCN.UK.2019-2.RLTS.T15260A120190794.en"
+url = "https://www.iucnredlist.org/species/15260/120190794"
+quote = "PopulationSize.range: 250-1000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Oligosoma pikitanga"
+lo = 250
+hi = 1000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Hitchmough, R., van Winkel, D., Chapple, D. & Lettink, M. (2019). Oligosoma pikitanga. The IUCN Red List of Threatened Species 2019: e.T120189967A120192649. doi:10.2305/IUCN.UK.2019-2.RLTS.T120189967A120192649.en"
+url = "https://www.iucnredlist.org/species/120189967/120192649"
+quote = "PopulationSize.range: 250-1000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Oligosoma salmo"
+n = 49
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2021
+grade = "D"
+kind = "estimate"
+category = "CR"
+cite = "Hitchmough, R. (2021). Oligosoma salmo. The IUCN Red List of Threatened Species 2021: e.T156730274A156730436. doi:10.2305/IUCN.UK.2021-2.RLTS.T156730274A156730436.en"
+url = "https://www.iucnredlist.org/species/156730274/156730436"
+quote = "PopulationSize.range: 49"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 49, as its assessment says: \"...ntly as a consequence of mammal predation, and considerably fewer than 50 mature individuals are believed to be a...\"."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Oligosoma taumakae"
+lo = 250
+hi = 1000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Hitchmough, R., Chapple, D., van Winkel, D. & Lettink, M. (2019). Oligosoma taumakae. The IUCN Red List of Threatened Species 2019: e.T120190169A120192684. doi:10.2305/IUCN.UK.2019-2.RLTS.T120190169A120192684.en"
+url = "https://www.iucnredlist.org/species/120190169/120192684"
+quote = "PopulationSize.range: 250-1000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Oligosoma tekakahu"
+lo = 250
+hi = 999
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Hitchmough, R., van Winkel, D. & Lettink, M. (2019). Oligosoma tekakahu. The IUCN Red List of Threatened Species 2019: e.T120190180A120192689. doi:10.2305/IUCN.UK.2019-2.RLTS.T120190180A120192689.en"
+url = "https://www.iucnredlist.org/species/120190180/120192689"
+quote = "PopulationSize.range: 250-999"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Oligosoma waimatense"
+lo = 5000
+hi = 20000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Lettink, M., Hitchmough, R., van Winkel, D. & Chapple, D. (2019). Oligosoma waimatense. The IUCN Red List of Threatened Species 2019: e.T15265A120191303. doi:10.2305/IUCN.UK.2019-2.RLTS.T15265A120191303.en"
+url = "https://www.iucnredlist.org/species/15265/120191303"
+quote = "PopulationSize.range: 5000-20000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Oligosoma whitakeri"
+lo = 250
+hi = 1000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Hitchmough, R., van Winkel, D., Lettink, M. & Chapple, D. (2019). Oligosoma whitakeri. The IUCN Red List of Threatened Species 2019: e.T6013A120190515. doi:10.2305/IUCN.UK.2019-2.RLTS.T6013A120190515.en"
+url = "https://www.iucnredlist.org/species/6013/120190515"
+quote = "PopulationSize.range: 250-1000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Orraya occultus"
+lo = 50
+hi = 1000
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Hoskin, C., Couper, P. & Amey, A. (2018). Orraya occultus. The IUCN Red List of Threatened Species 2018: e.T178382A83325202. doi:10.2305/IUCN.UK.2018-1.RLTS.T178382A83325202.en"
+url = "https://www.iucnredlist.org/species/178382/83325202"
+quote = "PopulationSize.range: 50-1000"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Oxybelis aeneus"
+n = 100000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Hammerson, G.A., Ines Hladki, A., Lee, J., Ramírez Pinilla, M., Renjifo, J., Urbina, N., Vazquez Díaz, J., Cisneros-Heredia, D.F., Gonzales, L., Catenazzi, A., Nogueira, C., Schargel, W., Rivas, G. & Murphy, J. (2019). Oxybelis aeneus. The IUCN Red List of Threatened Species 2019: e.T198390A2523934. doi:10.2305/IUCN.UK.2019-3.RLTS.T198390A2523934.en"
+url = "https://www.iucnredlist.org/species/198390/2523934"
+quote = "PopulationSize.range: 100000"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Phelsuma antanosy"
+n = 5000
+counts = "mature individuals"
+scope = "global"
+year = 2025
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Hyde Roberts, S. & Jhaveri, L. (2025). Phelsuma antanosy. The IUCN Red List of Threatened Species 2025: e.T63658A278391357. doi:10.2305/IUCN.UK.2025-2.RLTS.T63658A278391357.en"
+url = "https://www.iucnredlist.org/species/63658/278391357"
+quote = "PopulationSize.range: 5000"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Phelsuma edwardnewtonii"
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "EX"
+cite = "Cole, N. (2021). Phelsuma edwardnewtonii. The IUCN Red List of Threatened Species 2021: e.T17432631A17432636. doi:10.2305/IUCN.UK.2021-2.RLTS.T17432631A17432636.en"
+url = "https://www.iucnredlist.org/species/17432631/17432636"
+quote = "PopulationSize.range: 0"
+held = "the Red List calls it EX: its 0 says it is gone, not how many live"
+
+[[count]]
+species = "Phelsuma gigas"
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "EX"
+cite = "Cole, N. (2021). Phelsuma gigas. The IUCN Red List of Threatened Species 2021: e.T16925A166929864. doi:10.2305/IUCN.UK.2021-2.RLTS.T16925A166929864.en"
+url = "https://www.iucnredlist.org/species/16925/166929864"
+quote = "PopulationSize.range: 0"
+held = "the Red List calls it EX: its 0 says it is gone, not how many live"
+
+[[count]]
+species = "Phelsuma guentheri"
+n = 2347
+counts = "mature individuals (at least)"
+scope = "global"
+year = 2018
+grade = "D"
+kind = "estimate"
+category = "VU"
+cite = "Cole, N., Outlaw, L., Vencatasamy, D. & Mootoocurpen, R. (2018). Phelsuma guentheri. The IUCN Red List of Threatened Species 2018: e.T16926A152274946. doi:10.2305/IUCN.UK.2018-2.RLTS.T16926A152274946.en"
+url = "https://www.iucnredlist.org/species/16926/152274946"
+quote = "PopulationSize.range: 2347"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at least 2,347, as its assessment says: \"...orical range. By 2018, the global population was thought to exceed 2,347 mature individuals and was increasing,...\"."
+flags = ["bound: at least"]
+
+[[count]]
+species = "Phoboscincus bocourti"
+lo = 10
+hi = 99
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Sadlier, R.A., Bauer, A.M., Jourdan , H., Astrongatt, S., Deuss, M., Duval, T., Bourguet, E., McCoy, S., Bouteiller, A. & Lagrange, A. (2021). Phoboscincus bocourti. The IUCN Red List of Threatened Species 2021: e.T17008A123246644. doi:10.2305/IUCN.UK.2021-2.RLTS.T17008A123246644.en"
+url = "https://www.iucnredlist.org/species/17008/123246644"
+quote = "PopulationSize.range: 10-99"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Pholidoscelis corax"
+n = 249
+counts = "mature individuals"
+scope = "global"
+year = 2017
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Powell, R. & Daltry, J.C. (2017). Pholidoscelis corax. The IUCN Red List of Threatened Species 2017: e.T174138A121639783. doi:10.2305/IUCN.UK.2017-3.RLTS.T174138A121639783.en"
+url = "https://www.iucnredlist.org/species/174138/121639783"
+quote = "PopulationSize.range: 249"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Phrynocephalus golubewii"
+n = 200
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2017
+grade = "D"
+kind = "estimate"
+category = "CR"
+cite = "Shestapol, A., Ananjeva, N.B., Papenfuss, T. & Orlov, N.L. (2017). Phrynocephalus golubewii. The IUCN Red List of Threatened Species 2017: e.T164771A91767533. doi:10.2305/IUCN.UK.2017-2.RLTS.T164771A91767533.en"
+url = "https://www.iucnredlist.org/species/164771/91767533"
+quote = "PopulationSize.range: 200"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 200, as its assessment says: \"...een in excess of 99% since 1995; the present population may not exceed 200 individuals (including immature individ...\"."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Podarcis raffonei"
+lo = 2000
+hi = 2500
+counts = "mature individuals"
+scope = "global"
+year = 2024
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Salvi, D., Corti, C., Ficetola, F. & Vignoli, L. (2024). Podarcis raffonei. The IUCN Red List of Threatened Species 2024: e.T61552A137855910. doi:10.2305/IUCN.UK.2024-1.RLTS.T61552A137855910.en"
+url = "https://www.iucnredlist.org/species/61552/137855910"
+quote = "PopulationSize.range: 2000-2500"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Psammobates geometricus"
+n = 800
+counts = "mature individuals"
+scope = "global"
+year = 2018
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Hofmeyr, M.D. & Baard, E.H.W. (2018). Psammobates geometricus. The IUCN Red List of Threatened Species 2018: e.T18398A173894530. doi:10.2305/IUCN.UK.2018-2.RLTS.T18398A173894530.en"
+url = "https://www.iucnredlist.org/species/18398/173894530"
+quote = "PopulationSize.range: 800; YearOfPopulationEstimate: 2012"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2012."
+
+[[count]]
+species = "Rafetus swinhoei"
+n = 3
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Fong, J., Hoang, H., Kuchling, G., Li, P., McCormack, T., Rao, D.-Q., Timmins, R.J. & Wang, L. (2021). Rafetus swinhoei. The IUCN Red List of Threatened Species 2021: e.T39621A2931537. doi:10.2305/IUCN.UK.2021-1.RLTS.T39621A2931537.en"
+url = "https://www.iucnredlist.org/species/39621/2931537"
+quote = "PopulationSize.range: 3"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+flags = ["under 10"]
+
+[[count]]
+species = "Ranacephala hogei"
+lo = 500
+hi = 1000
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Drummond, G.M., Coutinho, M.E. & Vogt, R.C (2022). Ranacephala hogei. The IUCN Red List of Threatened Species 2022: e.T17081A217759966. doi:10.2305/IUCN.UK.2022-1.RLTS.T17081A217759966.en"
+url = "https://www.iucnredlist.org/species/17081/217759966"
+quote = "PopulationSize.range: 500-1000; YearOfPopulationEstimate: 2015"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2015."
+
+[[count]]
+species = "Saltuarius eximius"
+n = 249
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2018
+grade = "D"
+kind = "estimate"
+category = "EN"
+cite = "Hoskin, C. & Couper, P. (2018). Saltuarius eximius. The IUCN Red List of Threatened Species 2018: e.T56798923A56798991. doi:10.2305/IUCN.UK.2018-1.RLTS.T56798923A56798991.en"
+url = "https://www.iucnredlist.org/species/56798923/56798991"
+quote = "PopulationSize.range: 249"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 249, as its assessment says: \"...re comparable at candidate sites the global population will not exceed 250 mature individuals. Serious, plausible...\"."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Sauromalus hispidus"
+lo = 1000
+hi = 5000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Montgomery, C.E., Hollingsworth, B., Kartje, M. & Reynoso, V.H. (2019). Sauromalus hispidus. The IUCN Red List of Threatened Species 2019: e.T174482A130061591. doi:10.2305/IUCN.UK.2019-2.RLTS.T174482A130061591.en"
+url = "https://www.iucnredlist.org/species/174482/130061591"
+quote = "PopulationSize.range: 1000-5000; YearOfPopulationEstimate: 2016"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number; the population estimated in 2016."
+
+[[count]]
+species = "Sauromalus varius"
+n = 2500
+lo = 1000
+hi = 5000
+counts = "mature individuals"
+scope = "global"
+year = 2019
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Montgomery, C.E., Hollingsworth, B., Kartje, M. & Reynoso, V.H. (2019). Sauromalus varius. The IUCN Red List of Threatened Species 2019: e.T174485A1414919. doi:10.2305/IUCN.UK.2019-2.RLTS.T174485A1414919.en"
+url = "https://www.iucnredlist.org/species/174485/1414919"
+quote = "PopulationSize.range: 1000-5000, 2500; YearOfPopulationEstimate: 1979"
+note = "The Red List's number of mature individuals (PopulationSize), 2,500 the assessors' best estimate within the range; the population estimated in 1979."
+flags = ["stale: estimated 1979, assessed 2019"]
+
+[[count]]
+species = "Scelotes guentheri"
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "EX"
+cite = "Bauer, A.M., Conradie, W. & Marais, J. (2022). Scelotes guentheri. The IUCN Red List of Threatened Species 2022: e.T44979051A197419111. doi:10.2305/IUCN.UK.2022-1.RLTS.T44979051A197419111.en"
+url = "https://www.iucnredlist.org/species/44979051/197419111"
+quote = "PopulationSize.range: 0"
+held = "the Red List calls it EX: its 0 says it is gone, not how many live"
+
+[[count]]
+species = "Senticolis triaspis"
+n = 10000
+counts = "mature individuals"
+scope = "global"
+year = 2015
+grade = "C"
+kind = "estimate"
+category = "LC"
+cite = "Hammerson, G.A., Mendoza-Quijano, F., Lee, J., Vazquez Díaz, J. & Quintero Díaz, G.E. (2015). Senticolis triaspis. The IUCN Red List of Threatened Species 2015: e.T190631A79915739. doi:10.2305/IUCN.UK.2015.RLTS.T190631A79915739.en"
+url = "https://www.iucnredlist.org/species/190631/79915739"
+quote = "PopulationSize.range: 10000"
+held = "LC with 10,000, one of the Red List's own population thresholds (criteria C and D): the bound the assessors say it is not below, not a count"
+
+[[count]]
+species = "Smaug giganteus"
+n = 677000
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Alexander, G.J., Tolley, K.A., Bates, M.F. & Mouton, P.L.F.N. (2022). Smaug giganteus. The IUCN Red List of Threatened Species 2022: e.T5336A197397987. doi:10.2305/IUCN.UK.2022-1.RLTS.T5336A197397987.en"
+url = "https://www.iucnredlist.org/species/5336/197397987"
+quote = "PopulationSize.range: 677000; YearOfPopulationEstimate: 2017"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2017."
+
+[[count]]
+species = "Sphenodon punctatus"
+n = 55000
+counts = "mature individuals (at least)"
+scope = "global"
+year = 2019
+grade = "D"
+kind = "estimate"
+category = "LC"
+cite = "Hitchmough, R. (2019). Sphenodon punctatus. The IUCN Red List of Threatened Species 2019: e.T131735762A120191347. doi:10.2305/IUCN.UK.2019-2.RLTS.T131735762A120191347.en"
+url = "https://www.iucnredlist.org/species/131735762/120191347"
+quote = "PopulationSize.range: 55000"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at least 55,000, as its assessment says: \"...d efforts to restore natural habitat. The global population exceeds 55,000 mature individuals and it has recently...\"."
+flags = ["bound: at least"]
+
+[[count]]
+species = "Spondylurus lineolatus"
+lo = 1
+hi = 50
+counts = "mature individuals"
+scope = "global"
+year = 2016
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Inchaustegui, S., Landestoy, M. & Hedges, B. (2016). Spondylurus lineolatus. The IUCN Red List of Threatened Species 2016: e.T47103187A47103196. doi:10.2305/IUCN.UK.2016-3.RLTS.T47103187A47103196.en"
+url = "https://www.iucnredlist.org/species/47103187/115398161"
+quote = "PopulationSize.range: 0-50"
+note = "The Red List's number of mature individuals (PopulationSize), its range from 0 read from 1 (a species the Red List does not call Extinct has at least one); the range's geometric middle the number."
+flags = ["from 0", "under 10"]
+
+[[count]]
+species = "Spondylurus macleani"
+n = 200
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2016
+grade = "D"
+kind = "estimate"
+category = "CR"
+cite = "Platenberg, R. (2016). Spondylurus macleani. The IUCN Red List of Threatened Species 2016: e.T47103206A47103218. doi:10.2305/IUCN.UK.2016-3.RLTS.T47103206A47103218.en"
+url = "https://www.iucnredlist.org/species/47103206/115398337"
+quote = "PopulationSize.range: 200; YearOfPopulationEstimate: 2012"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 200, as its assessment says: \"...tal number of individuals of Spondylurus macleani is likely less than 200 (James D. Lazell, personal communicatio...\"; the population estimated in 2012."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Tachygyia microlepis"
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "EX"
+cite = "Allison, A., Hamilton, A. & Tallowin, O. (2022). Tachygyia microlepis. The IUCN Red List of Threatened Species 2022: e.T21286A217760413. doi:10.2305/IUCN.UK.2022-1.RLTS.T21286A217760413.en"
+url = "https://www.iucnredlist.org/species/21286/217760413"
+quote = "PopulationSize.range: 0"
+held = "the Red List calls it EX: its 0 says it is gone, not how many live"
+
+[[count]]
+species = "Tarentola boavistensis"
+lo = 650
+hi = 999
+counts = "mature individuals"
+scope = "global"
+year = 2013
+grade = "C"
+kind = "estimate"
+category = "VU"
+cite = "Vasconcelos, R. (2013). Tarentola boavistensis. The IUCN Red List of Threatened Species 2013: e.T13152063A13152070. doi:10.2305/IUCN.UK.2013-1.RLTS.T13152063A13152070.en"
+url = "https://www.iucnredlist.org/species/13152063/13152070"
+quote = "PopulationSize.range: 650-999"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Tetradactylus eastwoodae"
+counts = "mature individuals"
+scope = "global"
+year = 2022
+grade = "C"
+kind = "estimate"
+category = "EX"
+cite = "Bates, M.F. & Jacobsen, N. (2022). Tetradactylus eastwoodae. The IUCN Red List of Threatened Species 2022: e.T21663A197402045. doi:10.2305/IUCN.UK.2022-1.RLTS.T21663A197402045.en"
+url = "https://www.iucnredlist.org/species/21663/197402045"
+quote = "PopulationSize.range: 0"
+held = "the Red List calls it EX: its 0 says it is gone, not how many live"
+
+[[count]]
+species = "Tomistoma schlegelii"
+n = 2400
+counts = "mature individuals"
+scope = "global"
+year = 2023
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Shaney, K., Shwedick, B., Simpson, B.K., Pine, A., Sideleau, B. & Stevenson, C. (2023). Tomistoma schlegelii. The IUCN Red List of Threatened Species 2023: e.T21981A214287051. doi:10.2305/IUCN.UK.2023-1.RLTS.T21981A214287051.en"
+url = "https://www.iucnredlist.org/species/21981/214287051"
+quote = "PopulationSize.range: 2400; YearOfPopulationEstimate: 2022"
+note = "The Red List's number of mature individuals (PopulationSize), the population estimated in 2022."
+
+[[count]]
+species = "Tropidophis bucculentus"
+lo = 1
+hi = 49
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Landestoy, M., Inchaustegui, S., Powell, R. & Henderson, R.W. (2021). Tropidophis bucculentus. The IUCN Red List of Threatened Species 2021: e.T75606372A75607979. doi:10.2305/IUCN.UK.2021-2.RLTS.T75606372A75607979.en"
+url = "https://www.iucnredlist.org/species/75606372/75607979"
+quote = "PopulationSize.range: 0-49"
+note = "The Red List's number of mature individuals (PopulationSize), its range from 0 read from 1 (a species the Red List does not call Extinct has at least one); the range's geometric middle the number."
+flags = ["from 0", "under 10"]
+
+[[count]]
+species = "Tropidophis gularis"
+lo = 1
+hi = 49
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Arteaga-Navarro, A. & Cisneros-Heredia, D.F. (2021). Tropidophis gularis. The IUCN Red List of Threatened Species 2021: e.T203215A2762372. doi:10.2305/IUCN.UK.2021-2.RLTS.T203215A2762372.en"
+url = "https://www.iucnredlist.org/species/203215/2762372"
+quote = "PopulationSize.range: 0-49"
+note = "The Red List's number of mature individuals (PopulationSize), its range from 0 read from 1 (a species the Red List does not call Extinct has at least one); the range's geometric middle the number."
+flags = ["from 0", "under 10"]
+
+[[count]]
+species = "Tympanocryptis pinguicolla"
+lo = 16
+hi = 49
+counts = "mature individuals"
+scope = "global"
+year = 2025
+grade = "C"
+kind = "estimate"
+category = "CR"
+cite = "Australian Government, Threatened Species Scientific Committee (2025). Tympanocryptis pinguicolla. The IUCN Red List of Threatened Species 2025: e.T221337988A235752222. doi:10.2305/IUCN.UK.2025-2.RLTS.T221337988A235752222.en"
+url = "https://www.iucnredlist.org/species/221337988/235752222"
+quote = "PopulationSize.range: 16-49"
+note = "The Red List's number of mature individuals (PopulationSize), the range's geometric middle the number."
+
+[[count]]
+species = "Varanus komodoensis"
+n = 1383
+counts = "mature individuals"
+scope = "global"
+year = 2021
+grade = "C"
+kind = "estimate"
+category = "EN"
+cite = "Jessop, T., Ariefiandy, A., Azmi, M., Ciofi, C., Imansyah, J. & Purwandana, D. (2021). Varanus komodoensis. The IUCN Red List of Threatened Species 2021: e.T22884A123633058. doi:10.2305/IUCN.UK.2021-2.RLTS.T22884A123633058.en"
+url = "https://www.iucnredlist.org/species/22884/123633058"
+quote = "PopulationSize.range: 1383"
+note = "The Red List's number of mature individuals (PopulationSize), ."
+
+[[count]]
+species = "Vijayachelys silvatica"
+n = 2499
+counts = "mature individuals (at most)"
+scope = "global"
+year = 2021
+grade = "D"
+kind = "estimate"
+category = "EN"
+cite = "Choudhury, B.C. & Praschag, P. (2021). Vijayachelys silvatica. The IUCN Red List of Threatened Species 2021: e.T9038A3149346. doi:10.2305/IUCN.UK.2021-1.RLTS.T9038A3149346.en"
+url = "https://www.iucnredlist.org/species/9038/3149346"
+quote = "PopulationSize.range: 2499; YearOfPopulationEstimate: 2018"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at most 2,499, as its assessment says: \"...). Given current information it is suspected that there are fewer than 2,500 mature individuals (Participants Singap...\"; the population estimated in 2018."
+flags = ["bound: at most"]
+
+[[count]]
+species = "Woodworthia chrysosiretica"
+n = 20000
+counts = "mature individuals (at least)"
+scope = "global"
+year = 2019
+grade = "D"
+kind = "estimate"
+category = "NT"
+cite = "Hitchmough, R. (2019). Woodworthia chrysosiretica. The IUCN Red List of Threatened Species 2019: e.T10249A120160002. doi:10.2305/IUCN.UK.2019-2.RLTS.T10249A120160002.en"
+url = "https://www.iucnredlist.org/species/10249/120160002"
+quote = "PopulationSize.range: 20000"
+note = "The Red List's number of mature individuals (PopulationSize), a bound: at least 20,000, as its assessment says: \"...6). The population of this species is thought to consist of more than 20,000 mature individuals (Hitchmough et al. 2...\"."
+flags = ["bound: at least"]

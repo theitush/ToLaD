@@ -157,12 +157,13 @@ describe('a count nobody has, one dashed line, on the amniotes (ToLaD#565)', () 
 
   it('the rule: a clade none of whose species has a count is one dashed line; one with a count stays a band', () => {
     const f = v.fan;
-    // (The skinks, the lacertids: every one without a count. The birds with a count, Aves: not; nor Amniota, nor Dinosauria (birds in it); nor,
-    // since ToLaD#578's reptile counts, the squamates (the Komodo dragon, ...), the turtles (sea turtles, ...) or the crocodilians.)
-    for (const t of ['Scincidae', 'Lacertidae']) expect(allUnknown(f, node(t)), t).toBe(true);
-    for (const t of ['Aves', 'Mammalia', 'Amniota', 'Dinosauria', 'Archosauria', 'Squamata', 'Testudines', 'Crocodylia']) expect(allUnknown(f, node(t)), t).toBe(false);
-    // A merged clade (the skinks): its line from its top down to its foot, its parents with no counts on down at their centres, held by their first strand.
-    const sq = node('Scincidae');
+    // (The chameleons, the spectacled lizards: every one without a count. The birds with a count, Aves: not; nor Amniota, nor Dinosauria (birds in
+    // it); nor, since ToLaD#578's reptile counts, the squamates (the Komodo dragon, ...), the turtles (sea turtles, ...) or the crocodilians; nor,
+    // since the Red List's own figures (ToLaD#623), the skinks (the New Zealand Oligosoma, ...) or the lacertids (the Canary giant lizards).)
+    for (const t of ['Chamaeleonidae', 'Gymnophthalmidae']) expect(allUnknown(f, node(t)), t).toBe(true);
+    for (const t of ['Aves', 'Mammalia', 'Amniota', 'Dinosauria', 'Archosauria', 'Squamata', 'Testudines', 'Crocodylia', 'Scincidae', 'Lacertidae']) expect(allUnknown(f, node(t)), t).toBe(false);
+    // A merged clade (the chameleons): its line from its top down to its foot, its parents with no counts on down at their centres, held by their first strand.
+    const sq = node('Chamaeleonidae');
     const D = cladeDashes(f, sq);
     expect(D.slice(0, 3)).toEqual([-Infinity, sq.yBot, 0]);
     for (let k = 3, u = sq.parent!; k < D.length; k += 3, u = u.parent!) {
@@ -182,10 +183,10 @@ describe('a count nobody has, one dashed line, on the amniotes (ToLaD#565)', () 
     const { lines, bands } = holds('home');
     expect(lines).toBeGreaterThan(0);
     expect(bands).toBeGreaterThan(0);
-    // (Some all-unknown clade drawn: the lizards' and snakes' line, or one of its own.)
-    const lizards = [...merged.keys()].filter((u) => allUnknown(v.fan, u) && u.strands.some((b) => b.sp.sci === 'Lacerta agilis'));
-    expect(lizards.length).toBe(1);
-    expect(merged.get(lizards[0])!.dash.length).toBeGreaterThan(0);
+    // (Some all-unknown clade drawn as its dashed line: since the Red List's own figures (ToLaD#623) count some skinks and lacertids, not
+    // the lizards' own (Lacerta agilis's) any more, others: the chameleons', the blind snakes', ...)
+    const unknown = [...merged.keys()].filter((u) => allUnknown(v.fan, u) && merged.get(u)!.dash.length > 0);
+    expect(unknown.length).toBeGreaterThan(0);
   }, 300_000);
 
   it('the lizards and snakes framed: their clades and lone species dashed lines, none a band', () => {

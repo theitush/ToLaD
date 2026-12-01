@@ -17,7 +17,7 @@
    "alive": {
     "Aves": 50244701902.0,
     "Mammalia": 86830099345.03368,
-    "Sauropsida": 50255526846.7118
+    "Sauropsida": 50293846188.59516
    },
    "crowns_Ma": {
     "Archelosauria": 264.38,
@@ -157,8 +157,8 @@
     "bird: unknown": 1487,
     "fossil: unknown": 7773,
     "reptile: extinct, unknown": 21,
-    "reptile: published count": 28,
-    "reptile: unknown": 12637
+    "reptile: published count": 137,
+    "reptile: unknown": 12528
    },
    "thinnest": {
     "N": 0.6660690486578963,
@@ -2162,108 +2162,453 @@
     "females aged 2 and over": 1,
     "females nesting in a year": 1,
     "individuals (distance sampling)": 1,
-    "mature individuals": 18
+    "mature individuals": 103,
+    "mature individuals (at least)": 7,
+    "mature individuals (at most)": 17
    },
    "by_grade": {
     "B": 3,
-    "C": 23,
-    "D": 2
+    "C": 109,
+    "D": 25
    },
    "by_group": {
-    "Crocodylia": 17,
+    "Crocodylia": 18,
     "Rhynchocephalia": 1,
-    "Squamata": 4,
-    "Testudines": 6
+    "Squamata": 96,
+    "Testudines": 22
    },
-   "entries": 28,
+   "by_table": {
+    "#578": 11,
+    "Red List": 126
+   },
+   "entries": 137,
    "largest": [
     [
-     "Alligator mississippiensis",
-     3464101.6151377545
+     "Ctenosaura pectinata",
+     36426118.0
     ],
     [
      "Caiman yacare",
      3162277.6601683795
     ],
     [
+     "Ctenosaura acanthura",
+     1282347.0
+    ],
+    [
+     "Lampropeltis triangulum",
+     1000000.0
+    ],
+    [
      "Caiman crocodilus",
      1000000.0
+    ],
+    [
+     "Alligator mississippiensis",
+     891627.7250063504
     ],
     [
      "Lepidochelys olivacea",
      852550.0
     ],
     [
+     "Ctenosaura hemilopha",
+     707353.0
+    ],
+    [
+     "Smaug giganteus",
+     677000.0
+    ],
+    [
      "Chelonia mydas",
      571437.0005748665
-    ],
-    [
-     "Caiman latirostris",
-     500000.0
-    ],
-    [
-     "Crocodylus porosus",
-     500000.0
-    ],
-    [
-     "Aldabrachelys gigantea",
-     180000.0
-    ],
-    [
-     "Lepidochelys kempii",
-     177540.0
-    ],
-    [
-     "Crocodylus novaeguineae",
-     100000.0
     ]
    ],
    "not_found": [],
    "note": "each figure as its source gives it (mature individuals, adult females, all ages: `by_counts`), not converted; every other reptile's count unknown",
-   "on_a_living_row": 28,
+   "on_a_living_row": 137,
+   "redlist": {
+    "joined": 130,
+    "joined_by": {
+     "name": 130
+    },
+    "kept_578": [
+     {
+      "kept": [
+       374.16573867739413,
+       "mature individuals",
+       2020
+      ],
+      "red_list": [
+       386.78159211627434,
+       "mature individuals",
+       2020
+      ],
+      "species": "Cyclura pinguis"
+     },
+     {
+      "kept": [
+       177540.0,
+       "females aged 2 and over",
+       2013
+      ],
+      "red_list": [
+       22341.0,
+       "mature individuals",
+       2019
+      ],
+      "species": "Lepidochelys kempii"
+     },
+     {
+      "kept": [
+       77459.66692414833,
+       "all ages",
+       2002
+      ],
+      "red_list": [
+       55000.0,
+       "mature individuals (at least)",
+       2019
+      ],
+      "species": "Sphenodon punctatus"
+     },
+     {
+      "kept": [
+       3500.0,
+       "all ages",
+       2021
+      ],
+      "red_list": [
+       1383.0,
+       "mature individuals",
+       2021
+      ],
+      "species": "Varanus komodoensis"
+     }
+    ],
+    "names": {},
+    "replaced_578": [
+     {
+      "now": [
+       891627.7250063504,
+       750000,
+       1060000,
+       2019
+      ],
+      "species": "Alligator mississippiensis",
+      "was": [
+       3464101.6151377545,
+       3000000,
+       4000000,
+       2019
+      ]
+     },
+     {
+      "now": [
+       76.47221717722064,
+       68,
+       86,
+       2018
+      ],
+      "species": "Alligator sinensis",
+      "was": [
+       153.3883959105121,
+       136,
+       173,
+       2018
+      ]
+     },
+     {
+      "now": [
+       1000000.0,
+       null,
+       null,
+       2019
+      ],
+      "species": "Caiman crocodilus",
+      "was": [
+       1000000.0,
+       null,
+       null,
+       2019
+      ]
+     },
+     {
+      "now": [
+       500000.0,
+       null,
+       null,
+       2020
+      ],
+      "species": "Caiman latirostris",
+      "was": [
+       500000.0,
+       null,
+       null,
+       2020
+      ]
+     },
+     {
+      "now": [
+       3162277.6601683795,
+       2000000,
+       5000000,
+       2020
+      ],
+      "species": "Caiman yacare",
+      "was": [
+       3162277.6601683795,
+       2000000,
+       5000000,
+       2020
+      ]
+     },
+     {
+      "now": [
+       5000.0,
+       null,
+       null,
+       2022
+      ],
+      "species": "Crocodylus acutus",
+      "was": [
+       5000.0,
+       null,
+       null,
+       2022
+      ]
+     },
+     {
+      "now": [
+       190.0,
+       90,
+       254,
+       2018
+      ],
+      "species": "Crocodylus intermedius",
+      "was": [
+       150.0,
+       90,
+       250,
+       2018
+      ]
+     },
+     {
+      "now": [
+       112.26753760548951,
+       92,
+       137,
+       2016
+      ],
+      "species": "Crocodylus mindorensis",
+      "was": [
+       112.26753760548951,
+       92,
+       137,
+       2016
+      ]
+     },
+     {
+      "now": [
+       88881.94417315589,
+       79000,
+       100000,
+       2023
+      ],
+      "species": "Crocodylus moreletii",
+      "was": [
+       88881.94417315589,
+       79000,
+       100000,
+       2023
+      ]
+     },
+     {
+      "now": [
+       59160.79783099616,
+       50000,
+       70000,
+       2019
+      ],
+      "species": "Crocodylus niloticus",
+      "was": [
+       59160.79783099616,
+       50000,
+       70000,
+       2019
+      ]
+     },
+     {
+      "now": [
+       100000.0,
+       null,
+       null,
+       2019
+      ],
+      "species": "Crocodylus novaeguineae",
+      "was": [
+       100000.0,
+       null,
+       null,
+       2019
+      ]
+     },
+     {
+      "now": [
+       7042.016756583302,
+       5700,
+       8700,
+       2013
+      ],
+      "species": "Crocodylus palustris",
+      "was": [
+       7042.016756583302,
+       5700,
+       8700,
+       2013
+      ]
+     },
+     {
+      "now": [
+       500000.0,
+       null,
+       null,
+       2021
+      ],
+      "species": "Crocodylus porosus",
+      "was": [
+       500000.0,
+       null,
+       null,
+       2021
+      ]
+     },
+     {
+      "now": [
+       2400.0,
+       null,
+       null,
+       2022
+      ],
+      "species": "Crocodylus rhombifer",
+      "was": [
+       2400.0,
+       null,
+       null,
+       2022
+      ]
+     },
+     {
+      "now": [
+       707.1067811865476,
+       500,
+       1000,
+       2012
+      ],
+      "species": "Crocodylus siamensis",
+      "was": [
+       707.1067811865476,
+       500,
+       1000,
+       2012
+      ]
+     },
+     {
+      "now": [
+       650.0,
+       300,
+       900,
+       2019
+      ],
+      "species": "Gavialis gangeticus",
+      "was": [
+       650.0,
+       null,
+       null,
+       2019
+      ]
+     },
+     {
+      "now": [
+       4472.13595499958,
+       1000,
+       20000,
+       2014
+      ],
+      "species": "Mecistops cataphractus",
+      "was": [
+       4472.13595499958,
+       1000,
+       20000,
+       2014
+      ]
+     }
+    ],
+    "rows": 146,
+    "rule": "a #578 row that is a Red List assessment read through a summary gives way to the assessment's own figure; a #578 row from a study of the species stays",
+    "table": "pipeline/reptile_counts_redlist.toml (ToLaD#623, rlcounts.py)",
+    "unmatched": [
+     "Chelonoidis becki",
+     "Chelonoidis chathamensis",
+     "Chelonoidis darwini",
+     "Chelonoidis donfaustoi",
+     "Chelonoidis duncanensis",
+     "Chelonoidis guntheri",
+     "Chelonoidis hoodensis",
+     "Chelonoidis microphyes",
+     "Chelonoidis phantasticus",
+     "Chelonoidis porteri",
+     "Chelonoidis vandenburghi",
+     "Chelonoidis vicina",
+     "Cnemaspis anaikattiensis",
+     "Macrovipera schweizeri",
+     "Montivipera latifii",
+     "Nactus durrellorum"
+    ]
+   },
    "smallest": [
     [
-     "Crocodylus mindorensis",
-     112.26753760548951
+     "Rafetus swinhoei",
+     3.0
     ],
     [
-     "Crocodylus intermedius",
-     150.0
+     "Tropidophis gularis",
+     7.0
     ],
     [
-     "Alligator sinensis",
-     153.3883959105121
+     "Oligosoma infrapunctatum",
+     7.0
     ],
     [
-     "Cyclura pinguis",
-     374.16573867739413
+     "Tropidophis bucculentus",
+     7.0
     ],
     [
-     "Protobothrops mangshanensis",
-     387.2983346207417
+     "Hypsirhynchus melanichnus",
+     7.0
     ],
     [
-     "Gavialis gangeticus",
-     650.0
+     "Mabuya hispaniolae",
+     7.0
     ],
     [
-     "Crocodylus siamensis",
-     707.1067811865476
+     "Cuora yunnanensis",
+     7.0710678118654755
     ],
     [
-     "Crocodylus rhombifer",
-     2400.0
+     "Anolis roosevelti",
+     7.0710678118654755
     ],
     [
-     "Bothrops insularis",
-     2645.4084750752577
+     "Borikenophis sanctaecrucis",
+     7.0710678118654755
     ],
     [
-     "Varanus komodoensis",
-     3500.0
+     "Spondylurus lineolatus",
+     7.0710678118654755
     ]
    ],
-   "table": "pipeline/reptile_counts.toml (ToLaD#578)"
+   "table": "pipeline/reptile_counts.toml (ToLaD#578) and pipeline/reptile_counts_redlist.toml (ToLaD#623)"
   },
   "rows": {
    "duplicate_tips_dropped": {
@@ -2783,13 +3128,13 @@
   }
  },
  "output": {
-  "brotli_bytes": 1783617,
-  "dated_sidecar_raw": 5209312,
+  "brotli_bytes": 1791377,
+  "dated_sidecar_raw": 5249596,
   "files": 39,
-  "raw_bytes": 9285432,
-  "skeleton_brotli": 106552,
+  "raw_bytes": 9343032,
+  "skeleton_brotli": 112094,
   "skeleton_nodes": 1904,
-  "skeleton_raw": 1696672,
+  "skeleton_raw": 1754256,
   "tiles": 38
  }
 }
