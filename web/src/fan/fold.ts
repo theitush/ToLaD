@@ -36,6 +36,19 @@ export function setGapMode(m: GapMode): void {
 }
 export const gapMode = (): GapMode => gapModeNow;
 
+/**
+ * What a `clades` gap counts (ToLaD#613): a clade's living lineages (`living`, the default: what stands at "now" earns the
+ * room there, so the birds' ~11,000 living species are no longer crowded by the mammals' ~11,000 fossils), or all its
+ * strands, fossils too (`all`, the old look, `?gaps=all`).
+ */
+export type GapCount = 'living' | 'all';
+let gapCountNow: GapCount = 'living';
+/** The switch: what the layouts built from now on count. */
+export function setGapCount(c: GapCount): void {
+  gapCountNow = c;
+}
+export const gapCount = (): GapCount => gapCountNow;
+
 /** even, groups: all the neighbours' small gaps together, as a share of the fan's width at "now". */
 export const GAP_SUM = 0.15;
 /** groups: all the larger gaps between the groups (the splits above the families) together, as that share. */
@@ -150,6 +163,8 @@ export abstract class Fold {
   gridH = 0;
   /** The stem's centre (world x): where the closed order stands. */
   readonly home: number;
+  /** What its `clades` gaps count (the switch when it was built). */
+  readonly count: GapCount = gapCountNow;
 
   constructor(
     readonly fan: Fan,
@@ -241,12 +256,22 @@ export abstract class Fold {
   /**
    * The gaps of `clades` (ToLaD#408): a split's gap is k * n^CLADE_POW, n its clade's strands, the padding of a nested
    * layout grown with the box it pads. One rule for every split at every level: no age, no zoom, no names. A clade holds
-   * more strands than any clade inside it, so a split always stands wider than the splits inside its daughters. k: all of
-   * them together CLADE_SUM of the fan's width at "now", counted as fixGaps' are.
+   * at least as many strands as any clade inside it, so a split always stands at least as wide as the splits inside its
+   * daughters. k: all of them together CLADE_SUM of the fan's width at "now", counted as fixGaps' are.
+   *
+   * n counts the clade's living lineages by default (ToLaD#613, `count`): the room at "now" goes by what stands there. A
+   * clade of fossils only counts as one, the lineage it once was, so it still stands apart from its neighbours in its time.
    */
   private cladeGaps(): void {
     const S = this.strands;
-    const raw = (i: number) => Math.pow(this.pairNode[i].strands.length, CLADE_POW);
+    // (A clade's strands are a run of the drawn order: its living ones, a difference of the prefix counts.)
+    const live = new Int32Array(S.length + 1);
+    for (let i = 0; i < S.length; i++) live[i + 1] = live[i] + (S[i].tipY <= this.yRef + 1e-9 ? 1 : 0);
+    const n =
+      this.count === 'all'
+        ? (v: FanNode) => v.strands.length
+        : (v: FanNode) => Math.max(1, live[v.strands[v.strands.length - 1].index + 1] - live[v.strands[0].index]);
+    const raw = (i: number) => Math.pow(n(this.pairNode[i]), CLADE_POW);
     let rooms = 0;
     let sum = 0;
     let prev = -1;

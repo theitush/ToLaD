@@ -9,6 +9,7 @@ import { appendFileSync, writeFileSync } from 'node:fs';
 import { Session } from 'node:inspector/promises';
 import { describe, it } from 'vitest';
 import { RectBatch } from './meshgl';
+import { setGapCount } from './fold';
 import { CARNIVORA, FELIDAE, mammaliaClade } from './panthera';
 import { CARNIVORA_TREE, FELIDAE_TREE, mammaliaTree } from './splits';
 import { laneAt, leftAt } from './layout';
@@ -181,6 +182,8 @@ describe.skipIf(!RUN)('fan draw() CPU (perf)', () => {
     // FANPERF_CLADE=carnivora: the order (ToLaD#146) instead of the cats; =mammalia: every mammal (ToLaD#247).
     const mamm = process.env.FANPERF_CLADE === 'mammalia';
     const carn = process.env.FANPERF_CLADE === 'carnivora';
+    // FANPERF_GAPS=all: the clades' gaps by all their strands, the old look (ToLaD#613), to compare.
+    if (process.env.FANPERF_GAPS === 'all') setGapCount('all');
     // (The page fetches mammals.json, mammals-data.ts; here it is built from the files, outside the timing.)
     if (mamm) {
       await loadMammalsFromFiles();
