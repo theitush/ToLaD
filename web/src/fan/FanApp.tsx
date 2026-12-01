@@ -20,6 +20,7 @@ import { setUnknownLook, unknownLook, type UnknownLook } from './dashed';
 import { estLook, setEstLook, type EstLook } from './history';
 import { forkLeaders, forkNames, setForkLeaders, setForkNames } from './brackets';
 import { FORK_MODES, forkMode, setForkMode, type ForkMode } from './steady';
+import { gapCount, setGapCount, type GapCount } from './fold';
 import { MagnifierIcon, SearchPanel } from './SearchPanel';
 import { foldNamesIdle } from './search';
 import { SourcesPanel } from './SourcesPanel';
@@ -117,6 +118,22 @@ function initialPics(): PicLook {
   return picLook();
 }
 
+/** What a split's gap counts (ToLaD#613, `?gaps=all`): the living lineages it parts off, or all of them, fossils too (the old look). A layout switch: a new view. */
+export const GAP_COUNT_CHOICES: Choice<GapCount>[] = [
+  { value: 'living', short: 'living', label: 'living: by the living lineages a split parts' },
+  { value: 'all', short: 'all', label: 'all: fossils too, the old look' },
+];
+/** Set before the first view is built. */
+function initialGapCount(): GapCount {
+  try {
+    const m = chosenIn(window.location.search, 'gaps', GAP_COUNT_CHOICES);
+    if (m) setGapCount(m);
+  } catch {
+    /* no address */
+  }
+  return gapCount();
+}
+
 /** The upper clades' names (ToLaD#373, #434, #458): at their forks (`?forknames=fork`), on leaders off them (`?forknames=leaders`), or none: on the tree on its side the labels in the gaps name them (ToLaD#458), elsewhere the stack over "now" (`?forknames=off`). */
 type ForkNaming = 'at fork' | 'leaders' | 'off';
 const FORK_NAMINGS: Record<ForkNaming, Choice<ForkNaming>> = {
@@ -168,6 +185,7 @@ export function FanApp() {
   // A double tap on the card (ToLaD#301): what one on the tree does, one level up, the card closed.
   const cardUp = (x: number, y: number) => viewRef.current?.doubleTap(x, y);
   const [forks, setForks] = useState(initialForkNames);
+  const [gapsBy, setGapsBy] = useState<GapCount>(initialGapCount);
   const [forkLook, setForkLook] = useState<ForkMode>(initialForks);
   const [unknown, setUnknown] = useState<UnknownLook>(initialUnknown);
   const [est, setEst] = useState<EstLook>(initialEst);
@@ -263,7 +281,7 @@ export function FanApp() {
     };
     // (A new view per look's switch; the toggles' state carries over.)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [viewReady, forks]);
+  }, [viewReady, forks, gapsBy]);
 
   return (
     <div className="app fan">
@@ -308,6 +326,20 @@ export function FanApp() {
               forkNaming(m);
               setSel(null);
               setForks(m);
+            }}
+          />
+          {/* ToLaD#613: each split's gap sized by the living lineages it parts (birds no longer crowded by the mammals' fossils), or by all of them, the old look. A new layout, so a new view, kept where it stood. */}
+          <ChoiceChip
+            name="gaps"
+            title="Gaps: each split's gap by the living lineages it parts, or by all of them, fossils too (the old look)"
+            param="gaps"
+            choices={GAP_COUNT_CHOICES}
+            value={gapsBy}
+            onPick={(m) => {
+              placeRef.current = viewRef.current?.place() ?? null;
+              setGapCount(m);
+              setSel(null);
+              setGapsBy(m);
             }}
           />
           {/* ToLaD#377, #402, #439: how a fork with too little height is drawn: a rectangular tree's corner, and a stem wider than tall a line (thin), or a ribbon (peel, the old look). */}
