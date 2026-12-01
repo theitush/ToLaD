@@ -6,7 +6,8 @@
 // across must hold the text's height, its stretch along time the text's length; it fades in as they grow past them
 // (fitShare). The colour on the branch follows the same share (kindShare), so a mark is never drawn where its name has no
 // room (ToLaD#146, #436: no shade the tree does not explain). The name keeps clear of the pills and pictures, and of the
-// names already written, as gapnames.ts's do; in a pan along time it stays on screen within its own stretch.
+// names already written, as gapnames.ts's do, sliding along its stretch to the first clear place; in a pan along time it
+// stays on screen within its own stretch.
 
 import { upright } from './flip';
 import { fitShare } from './gapnames';
@@ -29,6 +30,8 @@ export interface KindStrand {
 /** A kind's name written in its stretch: its box in the view's coordinates (gapnames.ts WrittenName's). */
 export interface KindName {
   kind: EstKind;
+  /** Its stretch's key (kindKey). */
+  key: number;
   box: [number, number, number, number];
   alpha: number;
 }
@@ -41,6 +44,15 @@ export function kindShare(roomPx: number, lenPx: number, tw: number): number {
   const a = fitShare(roomPx, KIND_PX);
   return a > 0 ? a * fitShare(lenPx, tw + 2 * PAD * KIND_PX) : 0;
 }
+
+/** Where strand b's own column starts (world y), peeled off its split: a name stands there or younger, as gapnames.ts's species' name, not on the stem below. */
+export function columnBirth(b: FanBranch, fold: Steady): number {
+  const PP = b.tess.paths;
+  return b.splitY - fold.forkH(PP.nodes[PP.node[b.pAt]]);
+}
+
+/** A marked stretch's key: its strand's place (drawn order) and its own among the strand's (a few at most). */
+export const kindKey = (strand: number, span: number): number => strand * 16 + span;
 
 interface Cam {
   sx: number;
@@ -71,20 +83,28 @@ export function placeKindNames(
     if (!(room >= KIND_PX)) continue;
     const cx = (C[b.index] - c.cx) * c.sx + w / 2;
     if (cx + KIND_PX / 2 < 0 || cx - KIND_PX / 2 > w) continue;
-    for (const s of spans) {
+    const birth = columnBirth(b, fold);
+    for (let j = 0; j < spans.length; j++) {
+      const s = spans[j];
       const yt = (s.top - c.cy) * c.sy + h / 2;
-      const yb = (s.bot - c.cy) * c.sy + h / 2;
+      const yb = (Math.min(s.bot, birth) - c.cy) * c.sy + h / 2;
       if (yb < 0 || yt > h) continue;
       const tw = width(s.kind);
       const alpha = kindShare(room, yb - yt, tw);
       if (!(alpha > 0)) continue;
-      // (Where the stretch starts, its older end, kept on screen while the stretch is: the text reads on from there.)
-      const foot = Math.max(Math.min(yb - pad, h - pad), yt + pad + tw);
-      const box: [number, number, number, number] = [cx - KIND_PX / 2, foot - tw, cx + KIND_PX / 2, foot];
-      if (box[2] < 0 || box[0] > w || box[3] < 0 || box[1] > h) continue;
-      if (covers.some((q) => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1])) continue;
-      if (out.some((m) => box[0] < m.box[2] && box[2] > m.box[0] && box[1] < m.box[3] && box[3] > m.box[1])) continue;
-      out.push({ kind: s.kind, box, alpha });
+      // (Where the stretch starts, its older end, kept on screen while the stretch is: the text reads on from there. Where a
+      // pill, a picture or another name stands there, the first place further along the stretch that is clear, in steps of
+      // the text's height; none clear, not written.)
+      const first = Math.max(Math.min(yb - pad, h - pad), yt + pad + tw);
+      const last = Math.max(yt, 0) + pad + tw;
+      for (let foot = first; foot >= last - 1e-6; foot -= KIND_PX) {
+        const box: [number, number, number, number] = [cx - KIND_PX / 2, foot - tw, cx + KIND_PX / 2, foot];
+        if (box[2] < 0 || box[0] > w || box[3] < 0 || box[1] > h) break;
+        if (covers.some((q) => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1])) continue;
+        if (out.some((m) => box[0] < m.box[2] && box[2] > m.box[0] && box[1] < m.box[3] && box[3] > m.box[1])) continue;
+        out.push({ kind: s.kind, key: kindKey(b.index, j), box, alpha });
+        break;
+      }
     }
   }
   return out;

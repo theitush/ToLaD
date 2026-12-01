@@ -18,7 +18,7 @@ import { DOUBLE_TAP_MS, Input, type InputHandlers } from '../engine/input';
 import { clipPoly, FanCamera, LABELS_SHARE, type Camera } from './camera';
 import { ease, isNode, laneAt, laneW, layoutFan, leftAt, nearestStrand, nodeLeftAt, nodeQ, segAt, STEM_FADE_MA, typedFrom, type Fan, type FanBranch, type FanNode, type Measure, type WidthMode } from './layout';
 import type { CladeRec, SpeciesRec } from './panthera';
-import { FanGL, rgb01, type Batches, type ChordStyle } from './meshgl';
+import { FanGL, rgb01, SEG_F, type Batches, type ChordStyle } from './meshgl';
 import { Ribbons } from './ribbons';
 import { Lod, lodIndexOn } from './lod';
 import type { Fold, FoldState } from './fold';
@@ -26,7 +26,7 @@ import { forkMode, grayOn, LABEL_PILL, peelSteps, Steady } from './steady';
 import { LADDER, Territories, type CutItem, type Ref, type RowsOf } from './cut';
 import { COLUMN_DIM, columnSpans, EVENT_TINT, eventAt, eventSpans, kindColSpans, type EventSpan } from './colstyle';
 import { EST_KIND, estLook, type EstKind } from './history';
-import { KIND_FONT, kindShare, placeKindNames, drawKindNames, type KindName, type KindStrand } from './kindnames';
+import { columnBirth, KIND_FONT, kindKey, kindShare, placeKindNames, drawKindNames, type KindName, type KindStrand } from './kindnames';
 import { allUnknown, cladeDashes, DASH_OFF, DASH_ON, DASH_PERIOD, DASH_SKIP, DASH_W, dashAt, DashRows, strandDashes, unknownLook } from './dashed';
 import { DIM_NARROW, DIM_WIDE, laneDim, LINEAGE, pathFrame, TwigModel } from './twigs';
 import type { RectBatch } from './meshgl';
@@ -3261,6 +3261,7 @@ export class FanView implements InputHandlers {
     const tl = performance.now();
     // (The labels on the same frame as the tree, the first one too: the cut decides them each frame, ToLaD#333.)
     const { br, cut } = this.labelsNow();
+    this.unmarkKinds();
     this.drawLabels(cut, br);
     br?.drawPins(this.ctx, FAMILY_INK, INK3, BG);
     this.labelAllMs.push(performance.now() - tl);
@@ -5024,8 +5025,27 @@ export class FanView implements InputHandlers {
     this.laneKinds = NO_KIND;
   }
 
-  /** The marked stretches drawLanes is drawing (drawStrand's, on screen: [top, bottom, kind's index, share] each); none for a merged clade. */
+  /** The marked stretches drawLanes is drawing (drawStrand's, on screen: [top, bottom, kind's index, share, key] each); none for a merged clade. */
   private laneKinds = NO_KIND;
+  /** This frame's marked chords: [chord's index in the batch, its stretch's key] each (drawLanes). */
+  private kindChords: number[] = [];
+  /**
+   * A marked chord whose stretch's name found no place this frame (a pill or a picture over all of it) loses its colour
+   * before the batch goes to the GPU: no mark on the tree without its name (ToLaD#146, #436).
+   */
+  private unmarkKinds(): void {
+    const C = this.kindChords;
+    if (!C.length) return;
+    const gl = this.gl as Partial<Batches> | null;
+    const named = new Set(this.kindLast.map((m) => m.key));
+    if (gl?.segs)
+      for (let k = 0; k < C.length; k += 2)
+        if (!named.has(C[k + 1])) {
+          const o = C[k] * SEG_F + 13;
+          gl.segs.f[o] %= 2;
+        }
+    C.length = 0;
+  }
   private kindScr: number[] = [];
   /** px of each kind's name (KIND_FONT), measured once. */
   private kindW = new Map<EstKind, number>();
@@ -5046,12 +5066,15 @@ export class FanView implements InputHandlers {
     const cam = this.camera;
     const out = this.kindScr;
     out.length = 0;
-    for (const s of ks.spans) {
+    // (Its length where its name may stand, its own column's: placeKindNames'.)
+    const birth = cam.screenY(columnBirth(b, sf));
+    for (let j = 0; j < ks.spans.length; j++) {
+      const s = ks.spans[j];
       const st = cam.screenY(s.top);
       const sb = cam.screenY(s.bot);
       if (sb < -20 || st > this.h + 20) continue;
-      const share = kindShare(room, sb - st, this.kindWidth(s.kind));
-      if (share > 0) out.push(st, sb, s.idx, share);
+      const share = kindShare(room, Math.min(sb, birth) - st, this.kindWidth(s.kind));
+      if (share > 0) out.push(st, sb, s.idx, share, kindKey(b.index, j));
     }
     return out.length ? out : NO_KIND;
   }
@@ -5102,6 +5125,7 @@ export class FanView implements InputHandlers {
    * clade inside one of them (offSideRun's answer), nor the strands of a merged clade.
    */
   private drawStrands(lod: Lod | null): void {
+    this.kindChords.length = 0;
     this.dashRows.clear(-24, this.h + 48);
     const B = this.fan.branches;
     const sf = this.fan.tess.fold;
@@ -5550,7 +5574,11 @@ export class FanView implements InputHandlers {
           trap(gl.over, xq, xq + Math.max(sq, wq), xp, xp + Math.max(sq, wp), y0, y1, BG01, dim, Math.min(xq, xp) - 0.5, xr + 0.5);
         }
         const kk = kinds.length ? kindAt(kinds, (y0 + y1) / 2) : -1;
-        if (kk >= 0) segs.push(xq, wq, gq, y0, xp, wp, gp, y1, gray, dim, kinds[kk + 2], kinds[kk + 3]);
+        if (kk >= 0) {
+          segs.push(xq, wq, gq, y0, xp, wp, gp, y1, gray, dim, kinds[kk + 2], kinds[kk + 3]);
+          // (Kept back from the GPU if its name finds no place this frame: unmarkKinds.)
+          this.kindChords.push(segs.n - 1, kinds[kk + 4]);
+        }
         else segs.push(xq, wq, gq, y0, xp, wp, gp, y1, gray, dim);
       }
     } else if (!dash.length) this.bandRun(pts, hw, held, gray);
@@ -5580,7 +5608,7 @@ export class FanView implements InputHandlers {
       this.ribbon(pts, () => hw, (i) => hw - pts.w[i] * pts.f[i], -1);
       // Its marked stretches (ToLaD#615): the green in its kind's colour over them, as fully as their share.
       const K = this.laneKinds;
-      for (let k = 0; k < K.length; k += 4) {
+      for (let k = 0; k < K.length; k += KIND_STRIDE) {
         let i1 = 0;
         while (i1 < pts.n && !(pts.y[i1] <= K[k + 1] + 0.5)) i1++;
         let i0 = i1;
@@ -6432,9 +6460,11 @@ function dimAt(spans: [number, number, number][], y: number): number {
   return 0;
 }
 
-/** The marked stretch (flat [top, bottom, kind's index, share] each, drawStrand's) a screen y falls in: its offset, or -1. */
+/** A marked stretch on screen (drawStrand's laneKinds): its top, bottom, kind's index, share and key (kindKey). */
+const KIND_STRIDE = 5;
+/** The marked stretch (flat [top, bottom, kind's index, share, key] each, drawStrand's) a screen y falls in: its offset, or -1. */
 function kindAt(kinds: number[], y: number): number {
-  for (let k = 0; k < kinds.length; k += 4) if (y >= kinds[k] && y <= kinds[k + 1]) return k;
+  for (let k = 0; k < kinds.length; k += KIND_STRIDE) if (y >= kinds[k] && y <= kinds[k + 1]) return k;
   return -1;
 }
 
