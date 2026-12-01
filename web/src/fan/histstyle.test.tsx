@@ -230,7 +230,9 @@ describe('the species card: the population at the time touched', () => {
           expect(f, `${sp.common}: "${jargon}" on the face`).not.toContain(jargon);
         // A few short lines: the face stays tight.
         // (Under 230: every cat now carries its status chip, ToLaD#48, up to "Critically Endangered" long.)
-        expect(f.replace(/Population over time[\s\S]*$/, '').length, sp.common).toBeLessThan(230);
+        // (A fossil placed by name says so in a line of its own, ToLaD#279: not counted, as the loss line is not.)
+        const lead = face(html.replace(/<a [^>]*class="mlink src"[^>]*>[^<]*<\/a>/g, '').replace(/<p class="loss"[\s\S]*?<\/p>/, '').replace(/<p [^>]*data-placed[^>]*>[\s\S]*?<\/p>/, ''));
+        expect(lead.replace(/Population over time[\s\S]*$/, '').length, sp.common).toBeLessThan(230);
         const d = details(html);
         expect(d).toContain('Generation');
         expect(d).toContain(`Data grade${sp.grade}`);

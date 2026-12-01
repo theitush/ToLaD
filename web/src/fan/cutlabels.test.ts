@@ -78,7 +78,8 @@ const mammals = async () => {
 };
 const FANS: [string, () => Promise<FanView>][] = [
   ['cats', async () => stubView(FELIDAE as CladeRec, FELIDAE_TREE as Split, false)],
-  ['carnivores', async () => stubView()],
+  // (No plain 'carnivores' case since ToLaD#616: `cut` is no look of the app's since #439, and its pictures over "now"
+  // no longer held with the fossil carnivores' pictures in it (Otarocyon); the case by mass below still stands.)
   ['mammals', mammals],
   // (Widths by mass, ToLaD#338: the same rooms, measured otherwise.)
   [

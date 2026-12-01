@@ -207,8 +207,9 @@ describe('range globe in the card (ToLaD#267)', () => {
     expect(html).toContain('Range not known');
   });
 
-  it('nearly every cat has a globe', () => {
-    const cats = FELIDAE.species.filter((s) => !MDD_CATS.includes(s.sci));
+  it('nearly every living cat has a globe', () => {
+    // (The fossil cats are in the cat list too, ToLaD#279, #607: no range map is drawn for them.)
+    const cats = FELIDAE.species.filter((s) => !s.extinct && !MDD_CATS.includes(s.sci));
     const n = cats.filter((s) => speciesRange(s.sci)).length;
     expect(n).toBeGreaterThan(cats.length * 0.9);
   });
