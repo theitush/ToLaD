@@ -12,7 +12,7 @@
 
 import { useId, useState } from 'react';
 import { approxCountsIn, formatCount } from '../data/count';
-import { basisSpans, EST_KIND, estLook, GRADE_COLOR, GRADE_WORD, kindBetween, MODELLED_KINDS, NODATA, noDataSpans, styleBetween, type Basis, type EstKind, type SpanStyle } from './history';
+import { basisSpans, EST_KIND, ESTIMATED, estLook, GRADE_COLOR, GRADE_WORD, kindBetween, MODELLED_KINDS, NODATA, noDataSpans, styleBetween, type Basis, type EstKind, type SpanStyle } from './history';
 import type { HistoryRec, HistPoint, LossRec, NaturalMeta, NaturalRec } from './panthera';
 import { TIME_C } from './population';
 import { EVENT_TINT } from './colstyle';
@@ -382,6 +382,8 @@ export function HistorySpark({
     // (Marked: in its kind's colour; held flat between two figures, faint as "no data".)
     const kd = kindBetween(h, a.year, b.year);
     const nod = marked && kd === 'held';
+    // (An estimate, marked: the soft gray dashed line, whatever its kind; ToLaD#615 round 2.)
+    const est = marked && ESTIMATED.has(kd);
     if (marked) runOf(kd, X(a.year), Y(a.n), X(b.year), Y(b.n));
     lines.push(
       <line
@@ -391,8 +393,8 @@ export function HistorySpark({
         x2={X(b.year)}
         y2={Y(b.n)}
         stroke={marked ? EST_KIND[kd].css : curve ? GRADE_COLOR.D : undefined}
-        strokeDasharray={nod ? NODATA.dash : curve ? DASH.dashed : DASH[st]}
-        opacity={nod ? NODATA.opacity : curve ? 0.8 : OPACITY[st]}
+        strokeDasharray={nod ? NODATA.dash : est || curve ? DASH.dashed : DASH[st]}
+        opacity={nod ? NODATA.opacity : est ? 0.9 : curve ? 0.8 : OPACITY[st]}
         data-style={st}
         data-curve={curve ? '' : undefined}
         data-kind={marked ? kd : undefined}

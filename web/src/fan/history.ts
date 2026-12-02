@@ -316,14 +316,21 @@ export function basisSpans(h: HistoryRec): BasisSpan[] {
  */
 export type EstKind = 'counts' | 'genetic' | 'habitat' | 'model' | 'held';
 
-/** Each kind's colour and its name as the chart and the tree write it. None is the living green, the gray or an event's orange. */
+/**
+ * Each kind's colour and its name as the chart and the tree write it. No kind has a colour of its own (Ita, ToLaD#615 round 2:
+ * "drop the colors from the diff estiamtes.. just a soft gray dashed line"): cited counts are the chart's plain line, every
+ * estimate (genetic, habitat loss, the model's figure) one soft gray, dashed on the chart, told apart by its name alone.
+ */
+export const ESTIMATE_GRAY = '#8d9993';
 export const EST_KIND: Record<EstKind, { css: string; word: string }> = {
-  counts: { css: '#5fb3ff', word: 'counts' },
-  genetic: { css: '#c58cff', word: 'genetic' },
-  habitat: { css: '#e8cf4a', word: 'habitat loss' },
-  model: { css: '#f07a6a', word: 'guess' },
+  counts: { css: '#c9d4cd', word: 'counts' },
+  genetic: { css: ESTIMATE_GRAY, word: 'genetic' },
+  habitat: { css: ESTIMATE_GRAY, word: 'habitat loss' },
+  model: { css: ESTIMATE_GRAY, word: 'guess' },
   held: { css: '#9faba3', word: 'no data' },
 };
+/** The kinds that are estimates, not cited counts or a held level: the chart's soft gray dashed line. */
+export const ESTIMATED = new Set<EstKind>(['genetic', 'habitat', 'model']);
 
 /** Whether the kinds are marked (the page) or not (`?estimates=off`, the old look: the chart's grade dots, no marks on the tree). */
 export type EstLook = 'marked' | 'off';
@@ -332,6 +339,12 @@ export const estLook = (): EstLook => estNow;
 export const setEstLook = (m: EstLook): void => {
   estNow = m;
 };
+/**
+ * Whether the tree's branches carry the kinds too (#615's first round: each estimated stretch tinted and named). Off since
+ * round 2 (Ita: "drop the colors from the diff estiamtes.. just a soft gray dashed line"): a branch is a filled ribbon, and
+ * a gray stretch of it reads as the tree's extinct gray, so only the card's chart marks the estimates now.
+ */
+export const estOnTree = (): boolean => false;
 
 /** One compiled segment's kind (its basis, segBasis, in the reader's words). */
 function segKind(h: HistoryRec, s: HistSegment, pts: PointKind[], flaggedJoin: boolean): EstKind {

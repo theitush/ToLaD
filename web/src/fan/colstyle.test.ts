@@ -128,8 +128,8 @@ describe('the estimate kinds marked on the columns (ToLaD#615)', () => {
       }
     }
     expect(marked).toBeGreaterThanOrEqual(5);
-    // The tiger: its genome curve, the join to its first figure, its counts; nothing held is marked.
-    expect(kindColSpans(byName('Tiger').sp, byName('Tiger').t0).map((s) => s.kind)).toEqual(['genetic', 'model', 'counts']);
+    // The tiger: its genome curve and the join to its first figure; its counts stay plain (ToLaD#615 round 2), nothing held is marked.
+    expect(kindColSpans(byName('Tiger').sp, byName('Tiger').t0).map((s) => s.kind)).toEqual(['genetic', 'model']);
     // The view's world-fixed spans: every marked cat, each span younger end above its older one.
     const ks = kindStrands(fan);
     expect(ks.length).toBe(marked);

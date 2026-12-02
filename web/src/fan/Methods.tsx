@@ -494,15 +494,16 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             {estLook() === 'marked' ? (
               // (ToLaD#615: each stretch in its kind's colour, named on the chart; the tree's branches marked the same.)
               <dd data-kinds="">
-                The species’ number through time, each stretch in the colour of what it rests on, and named on the chart where it starts:{' '}
+                The species’ number through time. Cited counts are the solid line and its dots; every estimate is a soft gray
+                dashed line, named on the chart where it starts:{' '}
                 {(['counts', 'genetic', 'habitat', 'model', 'held'] as const).map((k) => (
                   <span key={k} className="m-chip">
                     <span className="gdot" style={{ background: EST_KIND[k].css }} /> {EST_KIND[k].word}
                   </span>
                 ))}
                 . Counts: cited figures (a census, an agency’s estimate), their grades in the sources list. Genetic: the genome’s
-                curve. Habitat loss: the 1500 level lowered as the range shrank. Guess: our model’s figure. No data: held flat. A
-                species’ branch on the tree carries the same colours and names where they fit. “Natural”: the 1500 level.
+                curve. Habitat loss: the 1500 level lowered as the range shrank. Guess: our model’s figure (the species’ density
+                times its range), where nobody has counted it. No data: held flat. “Natural”: the 1500 level.
               </dd>
             ) : (
               <dd>
