@@ -118,9 +118,15 @@ function initialPics(): PicLook {
   return picLook();
 }
 
-/** What a split's gap counts (ToLaD#613, `?gaps=all`): the living lineages it parts off, or all of them, fossils too (the old look). A layout switch: a new view. */
+/**
+ * What a split's gap counts (ToLaD#613, `?gaps=`): the living lineages of the two daughters it parts (a polytomy's neighbours as
+ * sisters), that with wider gaps, the living lineages of the whole clade (round 1), or all of them, fossils too (the old look).
+ * A layout switch: a new view.
+ */
 export const GAP_COUNT_CHOICES: Choice<GapCount>[] = [
-  { value: 'living', short: 'living', label: 'living: by the living lineages a split parts' },
+  { value: 'sisters', short: 'sisters', label: 'sisters: by the two lineages a split parts' },
+  { value: 'wide', short: 'wide', label: 'wide: sisters, with wider gaps' },
+  { value: 'living', short: 'living', label: 'living: by the whole clade it parts' },
   { value: 'all', short: 'all', label: 'all: fossils too, the old look' },
 ];
 /** Set before the first view is built. */
@@ -328,10 +334,10 @@ export function FanApp() {
               setForks(m);
             }}
           />
-          {/* ToLaD#613: each split's gap sized by the living lineages it parts (birds no longer crowded by the mammals' fossils), or by all of them, the old look. A new layout, so a new view, kept where it stood. */}
+          {/* ToLaD#613: each split's gap sized by the living lineages of the two it parts (sisters; wide: with wider gaps), by its whole clade's (living, round 1), or by all of them, the old look. A new layout, so a new view, kept where it stood. */}
           <ChoiceChip
             name="gaps"
-            title="Gaps: each split's gap by the living lineages it parts, or by all of them, fossils too (the old look)"
+            title="Gaps: each split's gap by the living lineages of the two it parts (sisters, or wide: wider), by its whole clade's (living), or by all of them, fossils too (the old look)"
             param="gaps"
             choices={GAP_COUNT_CHOICES}
             value={gapsBy}

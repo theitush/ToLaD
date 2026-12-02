@@ -182,8 +182,9 @@ describe.skipIf(!RUN)('fan draw() CPU (perf)', () => {
     // FANPERF_CLADE=carnivora: the order (ToLaD#146) instead of the cats; =mammalia: every mammal (ToLaD#247).
     const mamm = process.env.FANPERF_CLADE === 'mammalia';
     const carn = process.env.FANPERF_CLADE === 'carnivora';
-    // FANPERF_GAPS=all: the clades' gaps by all their strands, the old look (ToLaD#613), to compare.
-    if (process.env.FANPERF_GAPS === 'all') setGapCount('all');
+    // FANPERF_GAPS=living|wide|all: the clades' gaps by another count (ToLaD#613; all, the old look), to compare.
+    const gapsBy = process.env.FANPERF_GAPS;
+    if (gapsBy === 'living' || gapsBy === 'wide' || gapsBy === 'all') setGapCount(gapsBy);
     // (The page fetches mammals.json, mammals-data.ts; here it is built from the files, outside the timing.)
     if (mamm) {
       await loadMammalsFromFiles();

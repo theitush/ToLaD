@@ -22,7 +22,7 @@
 // width zoom at all, and sized by one share per fan (GAP_SUM, GROUP_SUM) of its width at "now". `clades` (ToLaD#408) sizes
 // every split's gap by the clade it parts, so the tree's nesting shows at every level: see Fold.cladeGaps.
 
-import { ease, laneW, segNode, type Fan, type FanBranch, type FanNode } from './layout';
+import { ease, isNode, laneW, segNode, type Fan, type FanBranch, type FanNode } from './layout';
 import { smoother } from './population';
 import { ORDER_TAXA, taxonKey } from './splits';
 
@@ -37,12 +37,16 @@ export function setGapMode(m: GapMode): void {
 export const gapMode = (): GapMode => gapModeNow;
 
 /**
- * What a `clades` gap counts (ToLaD#613): a clade's living lineages (`living`, the default: what stands at "now" earns the
- * room there, so the birds' ~11,000 living species are no longer crowded by the mammals' ~11,000 fossils), or all its
- * strands, fossils too (`all`, the old look, `?gaps=all`).
+ * What a `clades` gap counts (ToLaD#613). `sisters` (the default, round 2): the living lineages of the two daughters it parts,
+ * so a split of many daughters at once (a polytomy: the lizards' and snakes' root holds 233, a genus' unresolved species dozens)
+ * parts each neighbouring two as the split joining them would if resolved, not every pair as widely as the whole clade (that took
+ * half the tree's gaps for the squamates' dashed lines, out of the birds' and the mammals'); a split of two daughters is as
+ * under `living`. `wide`: `sisters` with the gaps taking CLADE_SUM_WIDE of the width. `living` (round 1): the clade's living
+ * lineages (what stands at "now" earns the room there: the birds' ~11,000 living species no longer crowded by the mammals'
+ * ~11,000 fossils). `all`: all its strands, fossils too (the old look, `?gaps=all`).
  */
-export type GapCount = 'living' | 'all';
-let gapCountNow: GapCount = 'living';
+export type GapCount = 'sisters' | 'wide' | 'living' | 'all';
+let gapCountNow: GapCount = 'sisters';
 /** The switch: what the layouts built from now on count. */
 export function setGapCount(c: GapCount): void {
   gapCountNow = c;
@@ -55,6 +59,10 @@ export const GAP_SUM = 0.15;
 export const GROUP_SUM = 0.2;
 /** clades: all the gaps together, as that share (half: at 35% only about 16 splits part by 1.7 px at the mammals' home, still a wall; by looking, ToLaD#408). */
 export const CLADE_SUM = 0.5;
+/** clades, `wide` (ToLaD#613): all the gaps together, as that share. */
+export const CLADE_SUM_WIDE = 0.6;
+/** The share all the `clades` gaps take under what they count. */
+export const cladeSum = (c: GapCount): number => (c === 'wide' ? CLADE_SUM_WIDE : CLADE_SUM);
 /** clades: a split's gap grows as this power of its clade's strands (over 1, the deep splits take most of the budget; the shallow stay closed until zoomed into; at 1 the orders' slabs stay a wall, at 2 the rodents turn to a comb of hairlines, by looking, ToLaD#408). */
 export const CLADE_POW = 1.5;
 
@@ -140,6 +148,9 @@ export abstract class Fold {
   /** Per pair: its split's full gap (world), and whether it opens with the zoom (inside a family). */
   readonly pairGap: Float64Array;
   readonly pairFam: Uint8Array;
+  /** Per pair: the first strand of the daughter of its split on its left, and the last of the one on its right (the two it parts: a run of the drawn order). */
+  readonly pairFrom: Int32Array;
+  readonly pairTo: Int32Array;
   /** Per pair: the order its split is inside (ToLaD#247: an index into ordShare), or -1 (not inside one, or no orders: a single order's fan). */
   readonly pairOrd: Int32Array;
   /** Per order: its share of the fan's width at "now". */
@@ -178,6 +189,8 @@ export abstract class Fold {
     this.pairGap = new Float64Array(Math.max(0, n - 1));
     this.pairFam = new Uint8Array(Math.max(0, n - 1));
     this.pairOrd = new Int32Array(Math.max(0, n - 1)).fill(-1);
+    this.pairFrom = new Int32Array(Math.max(0, n - 1));
+    this.pairTo = new Int32Array(Math.max(0, n - 1));
     // (The orders below the root: none at the carnivore or cat level, whose root is the order itself.)
     const ords = new Map<FanNode, number>();
     const ordOf = (v: FanNode): number => {
@@ -204,6 +217,8 @@ export abstract class Fold {
       const dp: FanNode | FanBranch = k === p.pAt ? p : P.nodes[P.node[k - 1]];
       const dq: FanNode | FanBranch = kq === q.pAt ? q : P.nodes[P.node[kq - 1]];
       this.pairNode.push(v);
+      this.pairFrom[i] = isNode(dp) ? dp.strands[0].index : dp.index;
+      this.pairTo[i] = isNode(dq) ? dq.strands[dq.strands.length - 1].index : dq.index;
       this.pairFam[i] = inFamily(v) ? 1 : 0;
       this.pairOrd[i] = ordOf(v);
       // (Two families apart at least as far as a split FAMILY_MIN_MA old: a family is never a family's sister's seam.)
@@ -259,19 +274,28 @@ export abstract class Fold {
    * at least as many strands as any clade inside it, so a split always stands at least as wide as the splits inside its
    * daughters. k: all of them together CLADE_SUM of the fan's width at "now", counted as fixGaps' are.
    *
-   * n counts the clade's living lineages by default (ToLaD#613, `count`): the room at "now" goes by what stands there. A
-   * clade of fossils only counts as one, the lineage it once was, so it still stands apart from its neighbours in its time.
+   * n counts the clade's living lineages (ToLaD#613, `count`): the room at "now" goes by what stands there. A clade of
+   * fossils only counts as one, the lineage it once was, so it still stands apart from its neighbours in its time. By
+   * default (`sisters`) n is the two daughters' the pair stands in: at a split of two, the clade's own; at a polytomy, the
+   * two neighbours', as the split joining them if it were resolved (a polytomy is an unresolved run of splits). Each pair's
+   * n is still at least any split's inside its two daughters, so the nesting holds.
    */
   private cladeGaps(): void {
     const S = this.strands;
     // (A clade's strands are a run of the drawn order: its living ones, a difference of the prefix counts.)
     const live = new Int32Array(S.length + 1);
     for (let i = 0; i < S.length; i++) live[i + 1] = live[i] + (S[i].tipY <= this.yRef + 1e-9 ? 1 : 0);
+    const c = this.count;
     const n =
-      this.count === 'all'
-        ? (v: FanNode) => v.strands.length
-        : (v: FanNode) => Math.max(1, live[v.strands[v.strands.length - 1].index + 1] - live[v.strands[0].index]);
-    const raw = (i: number) => Math.pow(n(this.pairNode[i]), CLADE_POW);
+      c === 'all'
+        ? (i: number) => this.pairNode[i].strands.length
+        : c === 'living'
+          ? (i: number) => {
+              const v = this.pairNode[i];
+              return Math.max(1, live[v.strands[v.strands.length - 1].index + 1] - live[v.strands[0].index]);
+            }
+          : (i: number) => Math.max(1, live[this.pairTo[i] + 1] - live[this.pairFrom[i]]);
+    const raw = (i: number) => Math.pow(n(i), CLADE_POW);
     let rooms = 0;
     let sum = 0;
     let prev = -1;
@@ -285,7 +309,8 @@ export abstract class Fold {
       }
       if (i + 1 < S.length) widest = Math.max(widest, raw(i));
     }
-    const k = sum > 0 ? (CLADE_SUM / (1 - CLADE_SUM)) * (rooms / sum) : 0;
+    const share = cladeSum(c);
+    const k = sum > 0 ? (share / (1 - share)) * (rooms / sum) : 0;
     for (let i = 0; i < this.pairGap.length; i++) this.pairGap[i] = k * raw(i);
   }
 

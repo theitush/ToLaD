@@ -128,7 +128,7 @@ describe("the bar's chips keep their addresses and old links (ToLaD#537)", () =>
     expect(round('forknames', FORK_NAMING_CHOICES)).toEqual(FORK_NAMING_CHOICES.map((c) => c.value));
     expect(round('forks', FORK_CHOICES)).toEqual(FORK_CHOICES.map((c) => c.value));
     expect(round('fossils', FOSSIL_CHOICES)).toEqual(['all', 'old']);
-    expect(round('gaps', GAP_COUNT_CHOICES)).toEqual(['living', 'all']);
+    expect(round('gaps', GAP_COUNT_CHOICES)).toEqual(['sisters', 'wide', 'living', 'all']);
   });
 
   it('old links read as before', () => {
@@ -143,6 +143,9 @@ describe("the bar's chips keep their addresses and old links (ToLaD#537)", () =>
     expect(new URL(addressWith(base, 'fossils', FOSSIL_CHOICES, 'all')).searchParams.get('fossils')).toBeNull();
     // (ToLaD#613: `?gaps=all` the old look; the old gap modes' links, ToLaD#408's `?gaps=clades`, read as the default.)
     expect(chosenIn('?gaps=all', 'gaps', GAP_COUNT_CHOICES)).toBe('all');
+    // (Round 2: round 1's default, by the whole clade's living lineages, is `?gaps=living` now.)
+    expect(chosenIn('?gaps=living', 'gaps', GAP_COUNT_CHOICES)).toBe('living');
+    expect(chosenIn('?gaps=wide', 'gaps', GAP_COUNT_CHOICES)).toBe('wide');
     expect(chosenIn('?gaps=clades', 'gaps', GAP_COUNT_CHOICES)).toBeNull();
   });
 
