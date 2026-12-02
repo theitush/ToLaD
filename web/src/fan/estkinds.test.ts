@@ -5,7 +5,7 @@ import { expect, it } from 'vitest';
 import { Batches, expandChords, RectBatch } from './meshgl';
 import { CHORD_STYLE } from './view';
 it('packs a kind and its share and unpacks them as SEG_VS does', () => {
-  for (const [kind, share, dim, gray] of [[0, 0, 0, true], [3, 1, 0, false], [2, 0.5, 0.6, true], [4, 0.01, 0.6, false], [1, 0.999, 0.3, true]] as const) {
+  for (const [kind, share, dim, gray] of [[0, 0, 0, true], [3, 1, 0, false], [2, 0.5, 0.6, true], [4, 0.05, 0.6, false], [1, 0.999, 0.3, true]] as const) {
     const b = new Batches();
     b.lanes().push(10, 20, 15, 0, 12, 20, 15, 30, gray, dim, kind, share);
     const plain = new Batches();

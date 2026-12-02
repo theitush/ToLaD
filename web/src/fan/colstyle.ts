@@ -74,7 +74,8 @@ export function kindColSpans(sp: SpeciesRec, startMa: number): KindColSpan[] {
   const start = startMa * 1e6;
   const out: KindColSpan[] = [];
   for (const s of kindSpans(h)) {
-    if (s.kind === 'held') continue;
+    // (Cited counts are the branch's plain green, ToLaD#615 round 2: only the estimates are marked, in one soft gray.)
+    if (s.kind === 'held' || s.kind === 'counts') continue;
     const ago0 = Math.min(start, s.ago0);
     if (ago0 > s.ago1) out.push({ ago0, ago1: s.ago1, kind: s.kind });
   }

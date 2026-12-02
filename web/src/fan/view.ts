@@ -25,7 +25,7 @@ import type { Fold, FoldState } from './fold';
 import { forkMode, grayOn, LABEL_PILL, peelSteps, Steady } from './steady';
 import { LADDER, Territories, type CutItem, type Ref, type RowsOf } from './cut';
 import { COLUMN_DIM, columnSpans, EVENT_TINT, eventAt, eventSpans, kindColSpans, type EventSpan } from './colstyle';
-import { EST_KIND, estLook, type EstKind } from './history';
+import { EST_KIND, estLook, estOnTree, type EstKind } from './history';
 import { columnBirth, KIND_FONT, kindKey, kindShare, placeKindNames, drawKindNames, type KindName, type KindStrand } from './kindnames';
 import { allUnknown, cladeDashes, DASH_OFF, DASH_ON, DASH_PERIOD, DASH_SKIP, DASH_W, dashAt, DashRows, strandDashes, unknownLook } from './dashed';
 import { DIM_NARROW, DIM_WIDE, laneDim, LINEAGE, pathFrame, TwigModel } from './twigs';
@@ -3333,7 +3333,7 @@ export class FanView implements InputHandlers {
     // The estimate kinds' names in their stretches (ToLaD#615), clear of the labels, the pictures, the axis's labels and the names on the gaps.
     this.kindLast.length = 0;
     const sf = this.fan.tess.fold;
-    if (this.flip && estLook() === 'marked' && sf instanceof Steady) {
+    if (this.flip && estLook() === 'marked' && estOnTree() && sf instanceof Steady) {
       const ks = kindStrands(this.fan);
       if (ks.length) {
         const covers = [...[...cut.spots, ...cut.names].filter((s) => s.fit > 0.3).map((s) => s.box), ...cut.pics.map(picBox), ...this.axisBoxes, ...over];
@@ -5059,7 +5059,7 @@ export class FanView implements InputHandlers {
   }
   /** Strand b's marked stretches on screen (ToLaD#615), each as fully as its name fits in its room and along it (kindShare); none off, or with the tree upright. */
   private kindsOn(b: FanBranch, sf: Steady): number[] {
-    if (!this.flip || estLook() !== 'marked') return NO_KIND;
+    if (!this.flip || estLook() !== 'marked' || !estOnTree()) return NO_KIND;
     const ks = kindsOf(this.fan, b);
     if (!ks) return NO_KIND;
     const room = sf.rooms().R[b.index] * this.cam.sx;
