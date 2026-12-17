@@ -25,9 +25,9 @@ import { BirthCurve, procgenSegments, type GenSegment } from './history';
 import { CARNIVORA_TREE, FELIDAE_TREE, mammaliaTree, sentenceCase, speciesUnder, type Split } from './splits';
 
 export { sentenceCase };
-import type { CountRec, Grade, HistoryRec, LossRec, LostBy, NaturalMeta, NaturalRec, RawClade, RawSpecies, RedListRec } from './panthera-extract';
+import type { CountRec, Grade, HistoryRec, LossRec, LostBy, NaturalMeta, NaturalRec, RawClade, RawSpecies, RedListRec, SeenRec } from './panthera-extract';
 
-export type { CountRec, Grade, HistEvent, HistoryRec, HistPoint, HistSegment, LossRec, LostBy, NaturalMeta, NaturalRec } from './panthera-extract';
+export type { CountRec, Grade, HistEvent, HistoryRec, HistPoint, HistSegment, LossRec, LostBy, NaturalMeta, NaturalRec, SeenRec } from './panthera-extract';
 
 export interface SpeciesRec {
   gid: number;
@@ -77,6 +77,8 @@ export interface SpeciesRec {
   count?: CountRec | null;
   /** Who says this bird or reptile was lost since 1500 CE (ToLaD#607); null: none. status.ts reads it. */
   lost?: LostBy[] | null;
+  /** When a lost species was last seen, its band's end (the Red List's yearLastSeen, ToLaD#624); null: none on file. */
+  seen?: SeenRec | null;
   /** A fossil the data grafts on by taxonomy only (RawSpecies.placed, ToLaD#279): on its genus, or its family; absent: a phylogeny or an override placed it. The card says so. */
   placed?: 'genus' | 'family';
 }
@@ -143,6 +145,7 @@ export function speciesRec(r: RawSpecies, clade: number): SpeciesRec {
     massHow: r.mass?.how ?? '',
     count: r.count ?? null,
     lost: r.lost ?? null,
+    seen: r.seen ?? null,
     ...(r.placed ? { placed: r.placed } : {}),
   };
 }

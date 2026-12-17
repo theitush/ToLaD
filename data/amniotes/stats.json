@@ -2196,11 +2196,11 @@
      1282347.0
     ],
     [
-     "Lampropeltis triangulum",
+     "Caiman crocodilus",
      1000000.0
     ],
     [
-     "Caiman crocodilus",
+     "Lampropeltis triangulum",
      1000000.0
     ],
     [
@@ -2572,15 +2572,11 @@
      3.0
     ],
     [
-     "Tropidophis gularis",
+     "Tropidophis bucculentus",
      7.0
     ],
     [
      "Oligosoma infrapunctatum",
-     7.0
-    ],
-    [
-     "Tropidophis bucculentus",
      7.0
     ],
     [
@@ -2592,19 +2588,23 @@
      7.0
     ],
     [
-     "Cuora yunnanensis",
-     7.0710678118654755
+     "Tropidophis gularis",
+     7.0
     ],
     [
      "Anolis roosevelti",
      7.0710678118654755
     ],
     [
-     "Borikenophis sanctaecrucis",
+     "Spondylurus lineolatus",
      7.0710678118654755
     ],
     [
-     "Spondylurus lineolatus",
+     "Cuora yunnanensis",
+     7.0710678118654755
+    ],
+    [
+     "Borikenophis sanctaecrucis",
      7.0710678118654755
     ]
    ],
@@ -3128,8 +3128,8 @@
   }
  },
  "output": {
-  "brotli_bytes": 1791377,
-  "dated_sidecar_raw": 5249596,
+  "brotli_bytes": 1792356,
+  "dated_sidecar_raw": 5259907,
   "files": 39,
   "raw_bytes": 9343032,
   "skeleton_brotli": 112094,

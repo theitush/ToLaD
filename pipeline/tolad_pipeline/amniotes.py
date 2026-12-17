@@ -459,8 +459,9 @@ def sauropsid_rows(nroot: NNode, tax: dict, lists: Lists, log: dict, counted: se
 
 def _mark_lost(n: Node, sp: str, lost: dict[str, set[str]]) -> bool:
     """A list species IOC 15.2 marks extinct (a dagger) or the Red List 2026-1 assesses Extinct (`lost`, load_lost), by
-    its list name or its Open Tree name: lost since 1500 CE (Raphus cucullatus, Aplonis fusca, the great auk). With no
-    year in either source, it ends a century ago (merge's rule for the Red List's EX, `red_list_ex`). The caller
+    its list name or its Open Tree name: lost since 1500 CE (Raphus cucullatus, Aplonis fusca, the great auk). Its band
+    ends when its Red List assessment says it was last seen (a reptile's yearLastSeen), else a century ago (no bird
+    download: every bird; merge.lost_end, ToLaD#624). The caller
     leaves out a species a count today has (it lives). Returns whether it was lost."""
     by = [w for w, names in lost.items() if sp in names or n.name in names]
     if by:

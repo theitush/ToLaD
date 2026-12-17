@@ -304,8 +304,13 @@ The sidecars are JSON, one per data file, read at build time by the fan (they ar
   list in `data/mammals` and `data/amniotes`: the IOC World Bird List 15.2's dagger, the IUCN Red List 2026-1's EX,
   PHYLACINE 1.2's EX (the Red List 2016-3's), the Mammal Diversity Database v2.5's extinct flag). These lists hold only
   species alive since 1500, so the card calls such a species "Extinct", never a prehistoric extinction, whatever its
-  `RLST` (`CR`, or none). The record alone: a row's `T1` is the dating's (a mammal's PBDB last appearance where it
-  has one).
+  `RLST` (`CR`, or none). Its `T1` is when it was last seen (`seen`), never its last fossil (ToLaD#624).
+- `seen` (only in files that hold one; ToLaD#624): `{row: {year, field, assessed, url}}`, when a `lost` species was last
+  seen, as its IUCN Red List assessment gives it (`yearLastSeen`, `pipeline/last_seen_redlist.toml`): `field` as
+  written ("1933 (confirmed)"), `year` read from it by one rule (`tolad_pipeline/lastseen.py`: the latest year the
+  field's first date allows) or null where it gives none ("known only from recent fossil deposits"), `assessed` the
+  assessment's year, `url` its Red List page. The row's `T1` is `year`; with no `year`, or no entry (every bird, a
+  species the Red List has no field for), a century ago.
 - `count` (only in `data/amniotes`, only in files that hold one; ToLaD#578): `{row: {counts, year, kind, cite, short,
   url}}`, a reptile's published count (`pipeline/reptile_counts.toml`): its `ALIV` is the source's own figure, not
   converted to all ages, so the card says what it counts (`counts`: "mature individuals", "adult females", "all

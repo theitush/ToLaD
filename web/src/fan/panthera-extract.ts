@@ -176,6 +176,21 @@ export interface LostBy {
   url: string;
 }
 
+/**
+ * The year a species lost since 1500 CE was last seen, as its IUCN Red List assessment gives it (`yearLastSeen`, the
+ * dated sidecar's `seen`, ToLaD#624): its band ends there. `year` is read from `field` by one rule
+ * (pipeline/tolad_pipeline/lastseen.py: the latest year the field's first date allows); null: the field gives no
+ * year, and the band ends a century ago.
+ */
+export interface SeenRec {
+  year: number | null;
+  /** The field as the assessment gives it ("1933 (confirmed)", "known only from recent fossil deposits"). */
+  field: string;
+  /** The assessment's year. */
+  assessed: number;
+  url: string;
+}
+
 /** What every natural baseline is (skeleton META.natural): its label, grade and source. */
 export interface NaturalMeta {
   label: string;
@@ -259,6 +274,8 @@ export interface RawSpecies extends RawNode {
   count?: CountRec | null;
   /** Who says this bird or reptile was lost since 1500 CE (the dated sidecar's `lost`, ToLaD#607); absent: none. */
   lost?: LostBy[] | null;
+  /** When a lost species was last seen (the dated sidecar's `seen`, ToLaD#624); absent: no Red List year on file. */
+  seen?: SeenRec | null;
   /**
    * A fossil the data grafts on by taxonomy only (the sidecars' `grafts`, ToLaD#279): placed on its genus (a species of
    * its genus under the split it hangs from) or else on its family or a group above it, by name, with no family-tree
@@ -296,6 +313,8 @@ export interface DatedFile {
   count?: Record<string, CountRec>;
   /** Who says a species was lost since 1500 CE (ToLaD#607, #622): indices into lost_by; only in files that hold one. */
   lost?: Record<string, number[]>;
+  /** When a lost species was last seen (ToLaD#624): its Red List assessment's field; only in files that hold one. */
+  seen?: Record<string, SeenRec>;
   // skeleton.json only
   lost_by?: LostBy[];
   sources?: string[];
@@ -589,6 +608,7 @@ export function extractClade(
       loss: lossOf(f, i, sk.meta),
       count: dated?.file.count?.[i] ?? null,
       lost: lostOf(dated?.file.lost?.[i], dated?.sk.lost_by),
+      seen: dated?.file.seen?.[i] ?? null,
     });
     if (!onFan(fossils, grafts, i, f.extinct(i))) continue;
     rows.set(i, f.name(i));

@@ -8,7 +8,7 @@ import { type Measure } from './layout';
 import { drawOutline, drawStub, outlineRec, picLook, setPicLook, wikiOf, type Outline, type PicLook, type WikiRec } from './wiki';
 import { RangeGlobe } from './Globe';
 import { Alone, AloneImg, useAlone } from './Alone';
-import { mammaliaClade, NATURAL_META, type HistEvent, type LostBy, type SpeciesRec } from './panthera';
+import { mammaliaClade, NATURAL_META, type HistEvent, type LostBy, type SeenRec, type SpeciesRec } from './panthera';
 import { mammaliaTree } from './splits';
 import { fossilsAll, loadMammalCard, loadMammals, mammalCardLoaded, mammalsLoaded, treeName, type TreeName } from './mammals-data';
 import { synthLoader } from './synthetic-level';
@@ -616,6 +616,32 @@ function LostStatus({ by, status }: { by: LostBy[]; status: RedListStatus | null
   );
 }
 
+/**
+ * When a species lost since 1500 CE was last seen, the end of its band (ToLaD#624): the year its IUCN Red List
+ * assessment gives (`yearLastSeen`, read by pipeline/tolad_pipeline/lastseen.py's rule), with the field as written;
+ * with no year there, a century ago, the rule for a lost species with no date (ToLaD#607).
+ */
+function LastSeen({ seen }: { seen: SeenRec | null }) {
+  const src = seen ? (
+    <>
+      {' '}
+      (IUCN Red List, {seen.assessed} assessment:{' '}
+      <a href={seen.url} target="_blank" rel="noopener noreferrer">
+        “{seen.field}”
+      </a>
+      )
+    </>
+  ) : null;
+  if (seen?.year != null)
+    return (
+      <>
+        {seen.year}
+        {src}: its band ends there.
+      </>
+    );
+  return <>No year{src ?? ' on the IUCN Red List'}: its band ends a century ago, as for every species lost since 1500 CE with no year.</>;
+}
+
 /** FLAG bit 12 (ToLaD#507) on the status line: IUCN's map codes every part of its range as gone or perhaps gone. */
 export const RANGE_EX_PE_WORDS = 'whole range coded extinct or possibly extinct by IUCN';
 
@@ -1196,7 +1222,15 @@ export function SpeciesCard({ sp, onClose, onUp, onBox, open, ageMa, startMa, ev
         {/* A fossil the data grafts on by taxonomy only (ToLaD#279): how it was placed, and its fossils' date range. */}
         {sp.placed && (
           <p className="sub" data-placed>
-            Fossils from {plainAgo(sp.t0 * 1e6).replace(/ years ago$/, '')} to {plainAgo(sp.t1 * 1e6)}. Placed on its {sp.placed} by name; no family tree data.
+            {/* a lost one's band runs on past its fossils to when it was last seen (ToLaD#624): its end is not a fossil's */}
+            {sp.lost?.length ? (
+              <>Fossils from {plainAgo(sp.t0 * 1e6)}.</>
+            ) : (
+              <>
+                Fossils from {plainAgo(sp.t0 * 1e6).replace(/ years ago$/, '')} to {plainAgo(sp.t1 * 1e6)}.
+              </>
+            )}{' '}
+            Placed on its {sp.placed} by name; no family tree data.
           </p>
         )}
         {!sp.extinct && !at.now && !unknown && (
@@ -1293,6 +1327,14 @@ export function SpeciesCard({ sp, onClose, onUp, onBox, open, ageMa, startMa, ev
               'No Red List category on file.'
             )}
           </dd>
+          {sp.extinct && sp.lost?.length ? (
+            <>
+              <dt>Last seen</dt>
+              <dd data-seen="">
+                <LastSeen seen={sp.seen ?? null} />
+              </dd>
+            </>
+          ) : null}
           <dt>Method</dt>
           <dd>
             <MethodLink to={METHOD_IDS.alive}>How we count, step by step</MethodLink>
