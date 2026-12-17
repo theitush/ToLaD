@@ -1,0 +1,2013 @@
+# The year each species was last seen, as its IUCN Red List assessment gives it (`yearLastSeen`; ToLaD#624). WRITTEN
+# BY `make last-seen-redlist` (tolad_pipeline/lastseen.py, whose docstring has the rule that reads `year` from `field`)
+# from Ita's Red List search downloads for the mammals (data/raw/redlist/search-2026-11-17/) and the reptiles
+# (data/raw/redlist/search-2026-12-01-reptilia/); not in the repo: IUCN's terms forbid redistributing them. Only each
+# species' field, the year read from it and its assessment are here. Do not edit by hand.
+#
+# Read by every tree's build (merge.assign_bands): a leaf a list marks lost since 1500 CE ends at `year`, found by its
+# name, an alternative name or the Red List's synonyms; with no `year`, or no row, at its own last fossil brought
+# forward to 1500 CE, else a century ago (merge.lost_end).
+#
+# 217 species have the field; 191 give a year, 26 do not.
+
+[[seen]]
+species = "Alinea lanceolata"
+year = 1889
+field = "1889"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/44579133/115387376"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T44579133A44579169.en"
+synonyms = ["Mabuia lanceolata"]
+
+[[seen]]
+species = "Alinea luciae"
+year = 1889
+field = "1889"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/44579175/115387556"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T44579175A44579183.en"
+synonyms = ["Mabuia luciae"]
+
+[[seen]]
+species = "Anilios insperatus"
+year = 1992
+field = "1992"
+category = "CR"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/102839222/102839291"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T102839222A102839291.en"
+
+[[seen]]
+species = "Anolis roosevelti"
+year = 1932
+field = "1932"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/1319/18967413"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T1319A18967413.en"
+
+[[seen]]
+species = "Bettongia anhydra"
+year = 1933
+field = "1933"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/71510353/258666243"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T71510353A258666243.en"
+
+[[seen]]
+species = "Bettongia haoucharae"
+year = 1960
+field = "unknown, possibly c. 1960"
+category = "EX"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/290556884/290556954"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T290556884A290556954.en"
+
+[[seen]]
+species = "Bettongia penicillata"
+year = 1932
+field = "1932"
+category = "EX"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/2790/258665015"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T2790A258665015.en"
+
+[[seen]]
+species = "Bettongia pusilla"
+field = "There is no record of it ever having been seen."
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/136805/258653869"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T136805A258653869.en"
+
+[[seen]]
+species = "Biswamoyopterus biswasi"
+year = 2002
+field = "2002"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/2816/115063959"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T2816A22271554.en"
+
+[[seen]]
+species = "Bolyeria multocarinata"
+year = 1975
+field = "August 1975"
+category = "EX"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/2864/13483086"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T2864A13483086.en"
+synonyms = ["Eryx multocarinata"]
+
+[[seen]]
+species = "Borikenophis sanctaecrucis"
+year = 1933
+field = "19th or early 20th Century"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/40791/115177079"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T40791A71740001.en"
+synonyms = ["Alsophis sanctaecrucis", "Alsophis sancticrucis"]
+
+[[seen]]
+species = "Boromys offella"
+field = "known only from recent fossil deposits"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/2885/22206052"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T2885A22206052.en"
+
+[[seen]]
+species = "Boromys torrei"
+field = "known only from recent fossil deposits"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/2886/22206099"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T2886A22206099.en"
+
+[[seen]]
+species = "Bos primigenius"
+year = 1627
+field = "1627"
+category = "EX"
+assessed = 2023
+url = "https://www.iucnredlist.org/species/136721/237471616"
+doi = "10.2305/IUCN.UK.2023-1.RLTS.T136721A237471616.en"
+synonyms = ["Bos mauretanicus", "Bos namadicus"]
+
+[[seen]]
+species = "Bos sauveli"
+year = 1970
+field = "last absolute confirmed date is 1969/70"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/2890/46363360"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T2890A46363360.en"
+
+[[seen]]
+species = "Brotomys voratus"
+field = "presumably following European arrival"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/3121/22205792"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T3121A22205792.en"
+
+[[seen]]
+species = "Caloprymnus campestris"
+year = 1935
+field = "1935 (confirmed); 1975 (unconfirmed)"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/3626/258647331"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T3626A258647331.en"
+
+[[seen]]
+species = "Capitellum mariagalantae"
+year = 1839
+field = "1830s"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/47102670/115396077"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T47102670A47102674.en"
+
+[[seen]]
+species = "Capitellum metallicum"
+year = 1879
+field = "before 1879"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/47102682/115396249"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T47102682A47102692.en"
+synonyms = ["Mabuya metallica"]
+
+[[seen]]
+species = "Caribicus anelpistus"
+year = 1977
+field = "1977"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/39258/116419247"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T39258A71739779.en"
+synonyms = ["Celestus anelpistus", "Diploglossus anelpistus"]
+
+[[seen]]
+species = "Celestus occiduus"
+year = 1851
+field = "1851"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/4097/181348221"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T4097A181348221.en"
+synonyms = ["Lacerta occidua"]
+
+[[seen]]
+species = "Chaeropus ecaudatus"
+year = 1939
+field = "1930s"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/217035752/217035836"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T217035752A217035836.en"
+
+[[seen]]
+species = "Chaeropus yirratji"
+year = 1959
+field = "1950s"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/217036096/217036166"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T217036096A217036166.en"
+
+[[seen]]
+species = "Chalcides ebneri"
+year = 1970
+field = "1970"
+category = "CR"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/61475/137847645"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T61475A137847645.en"
+
+[[seen]]
+species = "Chelonoidis abingdonii"
+year = 1972
+field = "1972"
+category = "EX"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/9017/217759270"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T9017A217759270.en"
+synonyms = ["Geochelone abingdonii", "Testudo abingdonii"]
+
+[[seen]]
+species = "Chelonoidis niger"
+year = 1850
+field = "ca 1850"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/9023/3149101"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T9023A3149101.en"
+synonyms = ["Testudo californiana", "Testudo galapagoensis", "Testudo nigra"]
+
+[[seen]]
+species = "Chelonoidis phantasticus"
+year = 1964
+field = "1964"
+category = "CR"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/170517/128969920"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T170517A1315907.en"
+synonyms = ["Testudo phantasticus"]
+
+[[seen]]
+species = "Chioninia coctei"
+year = 1912
+field = "1912"
+category = "EX"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/13152363/217783334"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T13152363A217783334.en"
+synonyms = ["Charactodon coctei", "Euprepes coctei", "Gongylus coctei", "Macroscincus coctaei", "Macroscincus coctei"]
+
+[[seen]]
+species = "Clelia errabunda"
+year = 1899
+field = "19th Century"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/203441/115349952"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T203441A2765488.en"
+
+[[seen]]
+species = "Conilurus albipes"
+year = 1862
+field = "1860-1862"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/5223/254613685"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T5223A254613685.en"
+synonyms = ["Hapalotis albipes"]
+
+[[seen]]
+species = "Conilurus capricornensis"
+field = "Quaternary"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/75927841/254622081"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T75927841A254622081.en"
+
+[[seen]]
+species = "Contomastix charrua"
+year = 1977
+field = "1977"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/63488699/63488710"
+doi = "10.2305/IUCN.UK.2016-1.RLTS.T63488699A63488710.en"
+
+[[seen]]
+species = "Copeoglossum redondae"
+year = 1873
+field = "1863-1873"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/47102774/115396604"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T47102774A47102780.en"
+
+[[seen]]
+species = "Coryphomys buehleri"
+field = "unknown"
+category = "EX"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/5414/22416034"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T5414A22416034.en"
+synonyms = ["Coryphomys buhleri"]
+
+[[seen]]
+species = "Crocidura trichura"
+year = 1985
+field = "1985"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/136379/254622730"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T136379A254622730.en"
+
+[[seen]]
+species = "Cryptoblepharus egeriae"
+year = 2010
+field = "2010"
+category = "EW"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/102327291/102327566"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T102327291A102327566.en"
+synonyms = ["Ablepharus egeriae"]
+
+[[seen]]
+species = "Cryptochloris wintoni"
+year = 1937
+field = "1937"
+category = "CR"
+assessed = 2015
+url = "https://www.iucnredlist.org/species/5748/21287143"
+doi = "10.2305/IUCN.UK.2015-2.RLTS.T5748A21287143.en"
+synonyms = ["Chrysochloris wintoni"]
+
+[[seen]]
+species = "Cryptonanus ignitus"
+year = 1962
+field = "1962"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/41320/22177809"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T41320A22177809.en"
+synonyms = ["Gracilinanus ignitus"]
+
+[[seen]]
+species = "Cryptoprocta spelea"
+year = 1658
+field = "pre 1658"
+category = "EX"
+assessed = 2015
+url = "https://www.iucnredlist.org/species/136456/45221489"
+doi = "10.2305/IUCN.UK.2015-4.RLTS.T136456A45221489.en"
+
+[[seen]]
+species = "Cyclura onchiopsis"
+year = 1878
+field = "July 1878"
+category = "EX"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/173001/6955940"
+doi = "10.2305/IUCN.UK.2011-1.RLTS.T173001A6955940.en"
+
+[[seen]]
+species = "Cylindraspis indica"
+year = 1800
+field = "1800"
+category = "EX"
+assessed = 1996
+url = "https://www.iucnredlist.org/species/6061/12383518"
+doi = "10.2305/IUCN.UK.1996.RLTS.T6061A12383518.en"
+synonyms = ["Chersina grayi", "Chersine retusa", "Cylindraspis borbonica", "Cylindraspis graii", "Testudo graii", "Testudo indica", "Testudo perraultii"]
+
+[[seen]]
+species = "Cylindraspis inepta"
+year = 1733
+field = "early 18th century"
+category = "EX"
+assessed = 1996
+url = "https://www.iucnredlist.org/species/6062/12385198"
+doi = "10.2305/IUCN.UK.1996.RLTS.T6062A12385198.en"
+synonyms = ["Testudo boutonii", "Testudo inepta", "Testudo sauzieri"]
+
+[[seen]]
+species = "Cylindraspis peltastes"
+year = 1800
+field = "1800"
+category = "EX"
+assessed = 1996
+url = "https://www.iucnredlist.org/species/6063/12388776"
+doi = "10.2305/IUCN.UK.1996.RLTS.T6063A12388776.en"
+synonyms = ["Testudo peltastes"]
+
+[[seen]]
+species = "Cylindraspis triserrata"
+year = 1733
+field = "early 18th century"
+category = "EX"
+assessed = 1996
+url = "https://www.iucnredlist.org/species/6064/12390055"
+doi = "10.2305/IUCN.UK.1996.RLTS.T6064A12390055.en"
+synonyms = ["Testudo gadowi", "Testudo guentheri", "Testudo leptocnemis", "Testudo microtympanum", "Testudo schweigeri", "Testudo triserrata"]
+
+[[seen]]
+species = "Cylindraspis vosmaeri"
+year = 1800
+field = "1800"
+category = "EX"
+assessed = 1996
+url = "https://www.iucnredlist.org/species/6065/12391587"
+doi = "10.2305/IUCN.UK.1996.RLTS.T6065A12391587.en"
+synonyms = ["Testudo commersoni", "Testudo rodericensis"]
+
+[[seen]]
+species = "Cyrtodactylus celatus"
+year = 1924
+field = "1924"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/126554768/126554826"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T126554768A126554826.en"
+
+[[seen]]
+species = "Dasycercus archeri"
+year = 1925
+field = "1925"
+category = "EX"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/277135178/280765128"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T277135178A280765128.en"
+
+[[seen]]
+species = "Dasycercus cristicauda"
+year = 1867
+field = "1867"
+category = "EX"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/277135776/258656594"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T277135776A258656594.en"
+synonyms = ["Chaetocercus cristicauda"]
+
+[[seen]]
+species = "Dasycercus marlowi"
+year = 1965
+field = "1965"
+category = "EX"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/277136460/277136475"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T277136460A277136475.en"
+
+[[seen]]
+species = "Dasycercus woolleyae"
+year = 1962
+field = "1962"
+category = "EX"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/277136489/277136492"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T277136489A277136492.en"
+
+[[seen]]
+species = "Dendrolagus mayri"
+year = 1928
+field = "1928"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/136668/21956785"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T136668A21956785.en"
+
+[[seen]]
+species = "Diploderma grahami"
+year = 1924
+field = "1924"
+category = "DD"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/170405/127945216"
+doi = "10.2305/IUCN.UK.2019-3.RLTS.T170405A127945216.en"
+synonyms = ["Japalura grahami", "Phoxophrys grahami"]
+
+[[seen]]
+species = "Dipodomys gravipes"
+year = 1986
+field = "1986"
+category = "CR"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/6676/289812922"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T6676A289812922.en"
+
+[[seen]]
+species = "Dusicyon australis"
+year = 1876
+field = "1876"
+category = "EX"
+assessed = 2015
+url = "https://www.iucnredlist.org/species/6923/82310440"
+doi = "10.2305/IUCN.UK.2015-4.RLTS.T6923A82310440.en"
+synonyms = ["Canis australis"]
+
+[[seen]]
+species = "Dusicyon avus"
+year = 1636
+field = "1464–1636"
+category = "EX"
+assessed = 2015
+url = "https://www.iucnredlist.org/species/82337482/82337485"
+doi = "10.2305/IUCN.UK.2015-4.RLTS.T82337482A82337485.en"
+
+[[seen]]
+species = "Elaphurus davidianus"
+year = 1939
+field = "1939"
+category = "EW"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/7121/22159785"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T7121A22159785.en"
+
+[[seen]]
+species = "Emoia nativitatis"
+year = 2010
+field = "2010"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/178595/101749951"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T178595A101749951.en"
+synonyms = ["Lygosoma nativitatis"]
+
+[[seen]]
+species = "Erythrolamprus cursor"
+year = 1968
+field = "1968"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/12079/115104218"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T12079A71739671.en"
+synonyms = ["Coluber cursor", "Liophis cursor"]
+
+[[seen]]
+species = "Erythrolamprus perfuscus"
+year = 1963
+field = "1963"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/12081/115104581"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T12081A71739729.en"
+synonyms = ["Liophis perfuscus"]
+
+[[seen]]
+species = "Flexiseps valhallae"
+year = 1906
+field = "1906"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/160883244/160883299"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T160883244A160883299.en"
+synonyms = ["Amphiglossus valhallae", "Scelotes valhallae", "Sepsina valhallae"]
+
+[[seen]]
+species = "Gazella bilkis"
+year = 1951
+field = "1951"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/8987/50188129"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T8987A50188129.en"
+
+[[seen]]
+species = "Gazella saudiya"
+year = 1970
+field = "1970"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/8980/50187890"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T8980A50187890.en"
+
+[[seen]]
+species = "Geocapromys columbianus"
+field = "known only from recent fossil deposits"
+category = "EX"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/9004/22186798"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T9004A22186798.en"
+
+[[seen]]
+species = "Geocapromys thoracatus"
+year = 1959
+field = "1950s"
+category = "EX"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/9003/22186735"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T9003A22186735.en"
+
+[[seen]]
+species = "Gigarcanum delcourti"
+year = 1866
+field = "mid-19th Century"
+category = "EX"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/10254/120158840"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T10254A120158840.en"
+synonyms = ["Hoplodactylus delcourti"]
+
+[[seen]]
+species = "Gongylomorphus borbonicus"
+year = 1839
+field = "1839"
+category = "EX"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/17023321/17023353"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T17023321A17023353.en"
+
+[[seen]]
+species = "Gyldenstolpia fronto"
+year = 1896
+field = "1896"
+category = "CR"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/11062/22388720"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T11062A22388720.en"
+synonyms = ["Kunsia fronto"]
+
+[[seen]]
+species = "Hemachatus nyangensis"
+year = 1988
+field = "1988"
+category = "CR"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/246785910/246788833"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T246785910A246788833.en"
+
+[[seen]]
+species = "Heteropsomys insulans"
+field = "presumably following European arrival"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/10025/22205961"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T10025A22205961.en"
+
+[[seen]]
+species = "Hexolobodon phenax"
+field = "known only from recent fossil deposits"
+category = "EX"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/10034/22187167"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T10034A22187167.en"
+
+[[seen]]
+species = "Hippopotamus lemerlei"
+field = "uncertain"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/40782/90128915"
+doi = "10.2305/IUCN.UK.2016-1.RLTS.T40782A90128915.en"
+synonyms = ["Hippopotamus madagascariensis"]
+
+[[seen]]
+species = "Hippopotamus madagascariensis"
+field = "uncertain"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/40783/90128828"
+doi = "10.2305/IUCN.UK.2016-1.RLTS.T40783A90128828.en"
+synonyms = ["Hippopotamus guldbergi"]
+
+[[seen]]
+species = "Hippotragus leucophaeus"
+year = 1800
+field = "1799-1800"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/10168/50188573"
+doi = "10.2305/IUCN.UK.2017-2.RLTS.T10168A50188573.en"
+synonyms = ["Antilope leucophaea"]
+
+[[seen]]
+species = "Holcosus orcesi"
+year = 1959
+field = "1959"
+category = "CR"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/49981813/49981970"
+doi = "10.2305/IUCN.UK.2017-2.RLTS.T49981813A49981970.en"
+synonyms = ["Ameiva orcesi"]
+
+[[seen]]
+species = "Hydrodamalis gigas"
+year = 1768
+field = "1768"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/10303/43792683"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T10303A43792683.en"
+
+[[seen]]
+species = "Hypsilurus godeffroyi"
+year = 1867
+field = "1867"
+category = "DD"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/196556/217771414"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T196556A217771414.en"
+synonyms = ["Lophura godeffroyi"]
+
+[[seen]]
+species = "Hypsirhynchus ater"
+year = 1900
+field = "1900"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/940/115053626"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T940A71739234.en"
+synonyms = ["Alsophis ater", "Dromicus ater", "Natrix atra", "Ocyophis ater"]
+
+[[seen]]
+species = "Hypsirhynchus melanichnus"
+year = 1910
+field = "1910"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/190581/115327313"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T190581A71748241.en"
+synonyms = ["Alsophis melanichnus"]
+
+[[seen]]
+species = "Isolobodon montanus"
+field = "known only from recent fossil deposits"
+category = "EX"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/10859/22186956"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T10859A22186956.en"
+
+[[seen]]
+species = "Isolobodon portoricensis"
+year = 1525
+field = "extinction estimated in year 1525"
+category = "EX"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/10860/22186876"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T10860A22186876.en"
+
+[[seen]]
+species = "Juscelinomys candango"
+year = 1960
+field = "1960"
+category = "EX"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/10946/160756258"
+doi = "10.2305/IUCN.UK.2019-3.RLTS.T10946A160756258.en"
+
+[[seen]]
+species = "Lagorchestes asomatus"
+year = 1959
+field = "1950s"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/11160/258675825"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T11160A258675825.en"
+
+[[seen]]
+species = "Lagorchestes leporides"
+year = 1890
+field = "1890"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/11163/258676419"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T11163A258676419.en"
+
+[[seen]]
+species = "Lagostomus crassus"
+year = 1910
+field = "1910"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/136452/78324250"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T136452A78324250.en"
+
+[[seen]]
+species = "Leiocephalus cuneus"
+year = 1699
+field = "17th Century"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/75306422/115482357"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T75306422A75607484.en"
+
+[[seen]]
+species = "Leiocephalus endomychus"
+year = 1976
+field = "1976"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/75306501/115482463"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T75306501A75607489.en"
+
+[[seen]]
+species = "Leiocephalus eremitus"
+year = 1899
+field = "19th Century"
+category = "EX"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/11388/207443416"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T11388A207443416.en"
+synonyms = ["Liocephalus eremitus"]
+
+[[seen]]
+species = "Leiocephalus herminieri"
+year = 1837
+field = "1837"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/11389/115102240"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T11389A71739645.en"
+synonyms = ["Holotropis herminieri"]
+
+[[seen]]
+species = "Leiocephalus pratensis"
+year = 1966
+field = "1966"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/75312135/115483279"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T75312135A75607539.en"
+synonyms = ["Hispaniolus pratensis"]
+
+[[seen]]
+species = "Leiocephalus rhutidira"
+year = 1978
+field = "1978"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/75317710/115483802"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T75317710A75607559.en"
+
+[[seen]]
+species = "Leiolopisma ceciliae"
+field = "post-1550"
+category = "EX"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/17023550/17023949"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T17023550A17023949.en"
+
+[[seen]]
+species = "Leiolopisma mauritiana"
+field = "N/A"
+category = "EX"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/11410/166839636"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T11410A166839636.en"
+synonyms = ["Didosaurus mauritianus"]
+
+[[seen]]
+species = "Lepidoblepharis miyatai"
+year = 1964
+field = "1964"
+category = "EN"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/44579408/214722509"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T44579408A214722509.en"
+
+[[seen]]
+species = "Lepidodactylus gardineri"
+year = 1987
+field = "1987"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/196577/192973261"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T196577A192973261.en"
+
+[[seen]]
+species = "Lepidodactylus listeri"
+year = 2012
+field = "2012"
+category = "EW"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/11559/83321765"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T11559A83321765.en"
+synonyms = ["Gecko listeri"]
+
+[[seen]]
+species = "Leporillus apicalis"
+year = 1959
+field = "Unknown: possibly 1950s or 1970."
+category = "EX"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/11633/254614193"
+doi = "10.2305/IUCN.UK.2024-2.RLTS.T11633A254614193.en"
+synonyms = ["Hapalotis apicalis"]
+
+[[seen]]
+species = "Liolaemus cranwelli"
+year = 1973
+field = "1973"
+category = "CR"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/169713/100391394"
+doi = "10.2305/IUCN.UK.2017-2.RLTS.T169713A100391394.en"
+synonyms = ["Pelusaurus cranwelli"]
+
+[[seen]]
+species = "Liophidium apperti"
+year = 1968
+field = "1968"
+category = "DD"
+assessed = 2010
+url = "https://www.iucnredlist.org/species/176827/7311706"
+doi = "10.2305/IUCN.UK.2010-4.RLTS.T176827A7311706.en"
+
+[[seen]]
+species = "Lipotes vexillifer"
+year = 2002
+field = "2002"
+category = "CR"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/12119/50362206"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T12119A50362206.en"
+
+[[seen]]
+species = "Mabuya cochonae"
+year = 1963
+field = "1963"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/47102814/47102820"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T47102814A47102820.en"
+
+[[seen]]
+species = "Mabuya grandisterrae"
+year = 1920
+field = "1920"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/47102845/47102851"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T47102845A47102851.en"
+
+[[seen]]
+species = "Mabuya guadeloupae"
+year = 1892
+field = "1892"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/47102857/47102863"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T47102857A47102863.en"
+
+[[seen]]
+species = "Mabuya hispaniolae"
+year = 1937
+field = "1937"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/47102869/115396727"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T47102869A47102875.en"
+
+[[seen]]
+species = "Mabuya mabouya"
+year = 1889
+field = "1889"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/47102893/115397074"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T47102893A47102903.en"
+synonyms = ["Lacerta mabouya"]
+
+[[seen]]
+species = "Mabuya montserratae"
+year = 1984
+field = "1984"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/47102881/115396914"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T47102881A47102887.en"
+
+[[seen]]
+species = "Macrotis leucura"
+year = 1969
+field = "1960s"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/12651/258673370"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T12651A258673370.en"
+
+[[seen]]
+species = "Madatyphlops cariei"
+year = 1803
+field = "Possibly 1803"
+category = "EX"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/22607/166933641"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T22607A166933641.en"
+synonyms = ["Typhlops cariei"]
+
+[[seen]]
+species = "Mauremys annamensis"
+year = 2006
+field = "2006"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/12876/182354172"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T12876A182354172.en"
+synonyms = ["Annamemys annamensis", "Annamemys merkleni", "Cyclemys annamensis"]
+
+[[seen]]
+species = "Megalomys desmarestii"
+year = 1897
+field = "1897"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/12980/22377057"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T12980A22377057.en"
+
+[[seen]]
+species = "Megalomys luciae"
+year = 1881
+field = "before 1881"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/12981/22377126"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T12981A22377126.en"
+
+[[seen]]
+species = "Megaoryzomys curioi"
+field = "Subfossil record"
+category = "EX"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/136657/22330270"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T136657A22330270.en"
+
+[[seen]]
+species = "Melanomys zunigae"
+year = 1949
+field = "1949"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/13048/22344408"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T13048A22344408.en"
+synonyms = ["Oryzomys zunigae"]
+
+[[seen]]
+species = "Melomys rubicola"
+year = 2009
+field = "2009"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/13132/254623401"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T13132A254623401.en"
+
+[[seen]]
+species = "Mesocapromys nanus"
+year = 1951
+field = "1951"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/13217/166518354"
+doi = "10.2305/IUCN.UK.2020-1.RLTS.T13217A166518354.en"
+
+[[seen]]
+species = "Mesocapromys sanfelipensis"
+year = 1978
+field = "1978"
+category = "CR"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/13218/286518429"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T13218A286518429.en"
+
+[[seen]]
+species = "Mitophis leptepileptus"
+year = 1984
+field = "1984"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/75601408/115484518"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T75601408A75607594.en"
+synonyms = ["Leptotyphlops leptepilepta"]
+
+[[seen]]
+species = "Monodelphis unistriata"
+year = 1899
+field = "1899"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/13703/22171555"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T13703A22171555.en"
+synonyms = ["Didelphys unistriata", "Monodelphis unistriatus"]
+
+[[seen]]
+species = "Murina tenebrosa"
+year = 1962
+field = "1962"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/13948/22096705"
+doi = "10.2305/IUCN.UK.2019-3.RLTS.T13948A22096705.en"
+
+[[seen]]
+species = "Mystacina robusta"
+year = 1967
+field = "1967"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/14260/22070387"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T14260A22070387.en"
+
+[[seen]]
+species = "Nactus soniae"
+field = "post-1500"
+category = "EX"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/13484053/164136280"
+doi = "10.2305/IUCN.UK.2020-1.RLTS.T13484053A164136280.en"
+
+[[seen]]
+species = "Neogale macrodon"
+year = 1860
+field = "1860"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/40784/45204492"
+doi = "10.2305/IUCN.UK.2016-1.RLTS.T40784A45204492.en"
+synonyms = ["Lutreola macrodon", "Mustela macrodon", "Neovison macrodon"]
+
+[[seen]]
+species = "Neomonachus tropicalis"
+year = 1952
+field = "1952"
+category = "EX"
+assessed = 2015
+url = "https://www.iucnredlist.org/species/13655/45228171"
+doi = "10.2305/IUCN.UK.2015-2.RLTS.T13655A45228171.en"
+synonyms = ["Monachus tropicalis", "Phoca tropicalis"]
+
+[[seen]]
+species = "Nesophontes edithae"
+field = "known only from fossils"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/41313/22281466"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T41313A22281466.en"
+
+[[seen]]
+species = "Nesophontes hypomicrus"
+field = "Fossil deposit"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/14672/22281724"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T14672A22281724.en"
+
+[[seen]]
+species = "Nesophontes major"
+field = "Fossil"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/136381/22281785"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T136381A22281785.en"
+
+[[seen]]
+species = "Nesophontes micrus"
+field = "Fossil deposits"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/14673/22281612"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T14673A22281612.en"
+
+[[seen]]
+species = "Nesophontes paramicrus"
+field = "Fossil deposits"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/14674/22281668"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T14674A22281668.en"
+
+[[seen]]
+species = "Nesophontes zamicrus"
+field = "Fossil deposits"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/14676/22281556"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T14676A22281556.en"
+
+[[seen]]
+species = "Nesoryzomys darwini"
+year = 1939
+field = "1930s"
+category = "EX"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/14706/22390382"
+doi = "10.2305/IUCN.UK.2019-3.RLTS.T14706A22390382.en"
+
+[[seen]]
+species = "Nesoryzomys indefessus"
+year = 1934
+field = "1934"
+category = "EX"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/14708/22390443"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T14708A22390443.en"
+
+[[seen]]
+species = "Nilopegamys plumbeus"
+year = 1929
+field = "1920s"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/40766/22431448"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T40766A22431448.en"
+
+[[seen]]
+species = "Noronhomys vespuccii"
+year = 1500
+field = "1500"
+category = "EX"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/136692/22333193"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T136692A22333193.en"
+
+[[seen]]
+species = "Notamacropus greyi"
+year = 1979
+field = "1970s"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/12625/258669736"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T12625A258669736.en"
+synonyms = ["Macropus greyi"]
+
+[[seen]]
+species = "Notomys amplus"
+year = 1896
+field = "1896"
+category = "EX"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/14861/254618139"
+doi = "10.2305/IUCN.UK.2024-2.RLTS.T14861A254618139.en"
+
+[[seen]]
+species = "Notomys longicaudatus"
+year = 1902
+field = "1901-1902"
+category = "EX"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/14864/254618980"
+doi = "10.2305/IUCN.UK.2024-2.RLTS.T14864A254618980.en"
+synonyms = ["Hapalotis longicaudata"]
+
+[[seen]]
+species = "Notomys macrotis"
+year = 1844
+field = "1843-1844"
+category = "EX"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/14865/254619200"
+doi = "10.2305/IUCN.UK.2024-2.RLTS.T14865A254619200.en"
+
+[[seen]]
+species = "Notomys mordax"
+year = 1849
+field = "1840s"
+category = "EX"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/14866/254619530"
+doi = "10.2305/IUCN.UK.2024-2.RLTS.T14866A254619530.en"
+
+[[seen]]
+species = "Notomys robustus"
+field = "never recorded alive"
+category = "EX"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/45958541/254614367"
+doi = "10.2305/IUCN.UK.2024-2.RLTS.T45958541A254614367.en"
+
+[[seen]]
+species = "Nycticebus bancanus"
+year = 1937
+field = "1937"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/163015864/163015867"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T163015864A163015867.en"
+
+[[seen]]
+species = "Nyctophilus howensis"
+year = 1972
+field = "1972"
+category = "EX"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/15006/22009211"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T15006A22009211.en"
+
+[[seen]]
+species = "Oligoryzomys victus"
+year = 1892
+field = "1892"
+category = "EX"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/15255/22357957"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T15255A22357957.en"
+
+[[seen]]
+species = "Oligosoma infrapunctatum"
+year = 1887
+field = "1887"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/156731593/120191280"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T156731593A120191280.en"
+synonyms = ["Lygosoma infrapunctatum"]
+
+[[seen]]
+species = "Omoadiphas cannula"
+year = 1989
+field = "1989"
+category = "CR"
+assessed = 2013
+url = "https://www.iucnredlist.org/species/203556/2768425"
+doi = "10.2305/IUCN.UK.2013-2.RLTS.T203556A2768425.en"
+
+[[seen]]
+species = "Onychogalea lunata"
+year = 1953
+field = "early 1950s (confirmed)"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/15331/258643164"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T15331A258643164.en"
+
+[[seen]]
+species = "Oryx dammah"
+year = 1989
+field = "late 1980s-early 1990s"
+category = "EN"
+assessed = 2023
+url = "https://www.iucnredlist.org/species/15568/197393805"
+doi = "10.2305/IUCN.UK.2023-1.RLTS.T15568A197393805.en"
+synonyms = ["Antilope dammah"]
+
+[[seen]]
+species = "Oryzomys antillarum"
+year = 1877
+field = "1877"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/136540/22388029"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T136540A22388029.en"
+
+[[seen]]
+species = "Oryzomys nelsoni"
+year = 1897
+field = "1897"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/15583/22388135"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T15583A22388135.en"
+
+[[seen]]
+species = "Otomys cheesmani"
+year = 1937
+field = "1937"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/48008221/48008228"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T48008221A48008228.en"
+
+[[seen]]
+species = "Palaeopropithecus ingens"
+year = 1620
+field = "1620"
+category = "EX"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/136532/17971784"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T136532A17971784.en"
+
+[[seen]]
+species = "Pennatomys nivalis"
+year = 1930
+field = "1930"
+category = "EX"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/199838/259598170"
+doi = "10.2305/IUCN.UK.2024-2.RLTS.T199838A259598170.en"
+
+[[seen]]
+species = "Perameles eremiana"
+year = 1943
+field = "1943 (confirmed); 1960s (unconfirmed)"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/16570/258662140"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T16570A258662140.en"
+
+[[seen]]
+species = "Perameles fasciata"
+year = 1846
+field = "1846"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/16573/21969562"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T16573A21969562.en"
+
+[[seen]]
+species = "Perameles myosuros"
+year = 1907
+field = "1907"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/217035435/217035444"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T217035435A217035444.en"
+
+[[seen]]
+species = "Perameles notina"
+year = 1899
+field = "late nineteenth century"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/217035453/217035466"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T217035453A217035466.en"
+
+[[seen]]
+species = "Perameles papillon"
+year = 1928
+field = "1928"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/217035476/217035485"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T217035476A217035485.en"
+
+[[seen]]
+species = "Peromyscus guardia"
+year = 1991
+field = "1991"
+category = "CR"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/16664/276938034"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T16664A276938034.en"
+
+[[seen]]
+species = "Peromyscus mekisturus"
+year = 1957
+field = "1957"
+category = "CR"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/16675/22362990"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T16675A22362990.en"
+
+[[seen]]
+species = "Peromyscus pembertoni"
+year = 1931
+field = "1931"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/16645/22361389"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T16645A22361389.en"
+
+[[seen]]
+species = "Phalanger matanim"
+year = 1997
+field = "1997"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/16851/21950802"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T16851A21950802.en"
+
+[[seen]]
+species = "Pharotis imogene"
+year = 1890
+field = "1890"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/16887/209524728"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T16887A209524728.en"
+
+[[seen]]
+species = "Phelsuma edwardnewtonii"
+year = 1917
+field = "1917"
+category = "EX"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/17432631/17432636"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T17432631A17432636.en"
+synonyms = ["Phelsuma newtonii"]
+
+[[seen]]
+species = "Phelsuma gigas"
+year = 1841
+field = "1841"
+category = "EX"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/16925/166929864"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T16925A166929864.en"
+synonyms = ["Gekko newtoni"]
+
+[[seen]]
+species = "Pholidoscelis cineraceus"
+year = 1914
+field = "1914"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/1119/121639617"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T1119A121639617.en"
+synonyms = ["Ameiva cineracea"]
+
+[[seen]]
+species = "Piliocolobus bouvieri"
+year = 1979
+field = "1970s"
+category = "EN"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/18250/210339606"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T18250A210339606.en"
+
+[[seen]]
+species = "Piliocolobus waldroni"
+year = 2008
+field = "2008"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/18248/166620835"
+doi = "10.2305/IUCN.UK.2020-1.RLTS.T18248A166620835.en"
+synonyms = ["Piliocolobus waldronae"]
+
+[[seen]]
+species = "Pipistrellus murrayi"
+year = 2009
+field = "27 August 2009"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/136769/209549918"
+doi = "10.2305/IUCN.UK.2017-2.RLTS.T136769A209549918.en"
+
+[[seen]]
+species = "Pipistrellus sturdeei"
+year = 1889
+field = "1889"
+category = "EX"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/17365/22123157"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T17365A22123157.en"
+
+[[seen]]
+species = "Plagiodontia ipnaeum"
+field = "known only from recent fossil deposits"
+category = "EX"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/17462/22187847"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T17462A22187847.en"
+synonyms = ["Plagiodontia velozi"]
+
+[[seen]]
+species = "Potorous platyops"
+year = 1875
+field = "1875"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/18103/258661725"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T18103A258661725.en"
+synonyms = ["Potorous morgani"]
+
+[[seen]]
+species = "Prolagus sardus"
+year = 1800
+field = "1700-1800"
+category = "EX"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/18338/289075001"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T18338A289075001.en"
+synonyms = ["Lagomys sardus"]
+
+[[seen]]
+species = "Pseudomys auritus"
+year = 1859
+field = "1850s"
+category = "EX"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/75927882/254623623"
+doi = "10.2305/IUCN.UK.2024-2.RLTS.T75927882A254623623.en"
+
+[[seen]]
+species = "Pseudomys glaucus"
+year = 1956
+field = "1956"
+category = "EX"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/18564/254617306"
+doi = "10.2305/IUCN.UK.2024-2.RLTS.T18564A254617306.en"
+
+[[seen]]
+species = "Pseudoxyrhopus ankafinaensis"
+year = 1881
+field = "1881"
+category = "CR"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/172860/6931170"
+doi = "10.2305/IUCN.UK.2011-2.RLTS.T172860A6931170.en"
+
+[[seen]]
+species = "Pteralopex pulchra"
+year = 1991
+field = "1991"
+category = "CR"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/18658/128950188"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T18658A128950188.en"
+
+[[seen]]
+species = "Pteropus allenorum"
+year = 1856
+field = "1856"
+category = "EX"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/84882966/84882990"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T84882966A84882990.en"
+
+[[seen]]
+species = "Pteropus aruensis"
+year = 1992
+field = "1992"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/136504/21974958"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T136504A21974958.en"
+
+[[seen]]
+species = "Pteropus brunneus"
+year = 1874
+field = "1874 (with certainty); observations from the 1890s"
+category = "EX"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/18718/22078015"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T18718A22078015.en"
+
+[[seen]]
+species = "Pteropus coxi"
+year = 1841
+field = "1839-1841"
+category = "EX"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/84931267/95642285"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T84931267A95642285.en"
+
+[[seen]]
+species = "Pteropus pilosus"
+year = 1874
+field = "before 1874"
+category = "EX"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/18749/22086230"
+doi = "10.2305/IUCN.UK.2019-3.RLTS.T18749A22086230.en"
+
+[[seen]]
+species = "Pteropus subniger"
+year = 1859
+field = "1859"
+category = "EX"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/18761/22088168"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T18761A22088168.en"
+
+[[seen]]
+species = "Pteropus tokudae"
+year = 1968
+field = "1968 (confirmed); possibly seen in late 1970s"
+category = "EX"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/18763/22088402"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T18763A22088402.en"
+
+[[seen]]
+species = "Rattus detentus"
+year = 2016
+field = "2016"
+category = "CR"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/112139816/258514107"
+doi = "10.2305/IUCN.UK.2024-2.RLTS.T112139816A258514107.en"
+
+[[seen]]
+species = "Rattus macleari"
+year = 1904
+field = "1904"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/19344/254618912"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T19344A254618912.en"
+synonyms = ["Mus macleari"]
+
+[[seen]]
+species = "Rattus nativitatis"
+year = 1898
+field = "1897-1898"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/19351/254619993"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T19351A254619993.en"
+synonyms = ["Mus nativitatis"]
+
+[[seen]]
+species = "Rhampholeon chapmanorum"
+year = 1998
+field = "1998"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/172568/197246585"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T172568A197246585.en"
+synonyms = ["Rhampholeon chapmani"]
+
+[[seen]]
+species = "Rucervus schomburgki"
+year = 1938
+field = "last captive 1938; last wild animal known in 1932"
+category = "EX"
+assessed = 2015
+url = "https://www.iucnredlist.org/species/4288/79818502"
+doi = "10.2305/IUCN.UK.2015-3.RLTS.T4288A79818502.en"
+synonyms = ["Cervus schomburgki"]
+
+[[seen]]
+species = "Scelotes guentheri"
+year = 1887
+field = "1887"
+category = "EX"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/44979051/197419111"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T44979051A197419111.en"
+
+[[seen]]
+species = "Sicista severtzovi"
+year = 2007
+field = "2007"
+category = "CR"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/221733873/221734933"
+doi = "10.2305/IUCN.UK.2024-2.RLTS.T221733873A221734933.en"
+
+[[seen]]
+species = "Solenodon marcanoi"
+field = "Known only from recent fossil deposits"
+category = "EX"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/20322/22327069"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T20322A22327069.en"
+
+[[seen]]
+species = "Spalax istricus"
+year = 1983
+field = "1983"
+category = "CR"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/97250154/217345946"
+doi = "10.2305/IUCN.UK.2024-2.RLTS.T97250154A217345946.en"
+
+[[seen]]
+species = "Sphaerodactylus elasmorhynchus"
+year = 1966
+field = "1966"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/75605414/115487452"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T75605414A75607729.en"
+
+[[seen]]
+species = "Sphaerodactylus lazelli"
+year = 1960
+field = "1960"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/75605475/115488191"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T75605475A75607784.en"
+
+[[seen]]
+species = "Sphaerodactylus williamsi"
+year = 1983
+field = "before 1983"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/178322/71745096"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T178322A71745096.en"
+
+[[seen]]
+species = "Spondylurus anegadae"
+year = 1966
+field = "1966"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/47103121/115397395"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T47103121A47103127.en"
+synonyms = ["Spondylurus anegadeae"]
+
+[[seen]]
+species = "Spondylurus haitiae"
+year = 1858
+field = "1857-1858"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/47103175/115397993"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T47103175A47103181.en"
+
+[[seen]]
+species = "Spondylurus lineolatus"
+year = 1985
+field = "1985"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/47103187/115398161"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T47103187A47103196.en"
+synonyms = ["Mabuya lineolata"]
+
+[[seen]]
+species = "Spondylurus magnacruzae"
+year = 2000
+field = "2000"
+category = "CR"
+assessed = 2013
+url = "https://www.iucnredlist.org/species/47103224/47103228"
+doi = "10.2305/IUCN.UK.2013-2.RLTS.T47103224A47103228.en"
+
+[[seen]]
+species = "Spondylurus martinae"
+year = 1965
+field = "1965"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/47103236/115398503"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T47103236A47103242.en"
+
+[[seen]]
+species = "Spondylurus monitae"
+year = 1993
+field = "1993"
+category = "CR"
+assessed = 2013
+url = "https://www.iucnredlist.org/species/47103260/47103266"
+doi = "10.2305/IUCN.UK.2013-2.RLTS.T47103260A47103266.en"
+
+[[seen]]
+species = "Spondylurus spilonotus"
+year = 1877
+field = "1877"
+category = "CR"
+assessed = 2013
+url = "https://www.iucnredlist.org/species/47103328/47103336"
+doi = "10.2305/IUCN.UK.2013-2.RLTS.T47103328A47103336.en"
+synonyms = ["Euprepes spilonotus"]
+
+[[seen]]
+species = "Stenocercus haenschi"
+year = 1901
+field = "1901"
+category = "CR"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/178690/54447325"
+doi = "10.2305/IUCN.UK.2017-2.RLTS.T178690A54447325.en"
+synonyms = ["Liocephalus haenschi", "Ophryoessoides haenschi"]
+
+[[seen]]
+species = "Sus bucculentus"
+year = 1892
+field = "1892"
+category = "EX"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/21178/44140209"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T21178A44140209.en"
+
+[[seen]]
+species = "Tetradactylus eastwoodae"
+year = 1928
+field = "1928"
+category = "EX"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/21663/197402045"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T21663A197402045.en"
+
+[[seen]]
+species = "Thylacinus cynocephalus"
+year = 1933
+field = "1933 (confirmed)"
+category = "EX"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/21866/258672491"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T21866A258672491.en"
+synonyms = ["Didelphis cynocephala"]
+
+[[seen]]
+species = "Trimetopon viquezi"
+year = 1927
+field = "1927"
+category = "CR"
+assessed = 2013
+url = "https://www.iucnredlist.org/species/203606/2769081"
+doi = "10.2305/IUCN.UK.2013-2.RLTS.T203606A2769081.en"
+
+[[seen]]
+species = "Tropidophis bucculentus"
+year = 1899
+field = "late 19th century"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/75606372/75607979"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T75606372A75607979.en"
+synonyms = ["Ungalia bucculenta"]
+
+[[seen]]
+species = "Tropidophis gularis"
+year = 2009
+field = "2000s"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/203215/2762372"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T203215A2762372.en"
+synonyms = ["Trachyboa gularis"]
+
+[[seen]]
+species = "Tylomys bullaris"
+year = 1970
+field = "1970"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/22570/22340265"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T22570A22340265.en"
+
+[[seen]]
+species = "Tylomys tumbalensis"
+year = 1970
+field = "1970"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/22575/22340781"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T22575A22340781.en"
+
+[[seen]]
+species = "Tympanocryptis mccartneyi"
+year = 1996
+field = "1996"
+category = "CR"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/221324039/235751186"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T221324039A235751186.en"
+
+[[seen]]
+species = "Uromys emmae"
+year = 1946
+field = "1946"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/136470/22447368"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T136470A22447368.en"
+
+[[seen]]
+species = "Uromys imperator"
+year = 1888
+field = "1886-1888 (confirmed); 1960s (possible)"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/22803/22447074"
+doi = "10.2305/IUCN.UK.2016-1.RLTS.T22803A22447074.en"
+
+[[seen]]
+species = "Uromys porculus"
+year = 1888
+field = "presumably 1886-1888"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/22805/22446647"
+doi = "10.2305/IUCN.UK.2016-1.RLTS.T22805A22446647.en"
+
+[[seen]]
+species = "Viverra civettina"
+field = "none certain"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/23036/45202281"
+doi = "10.2305/IUCN.UK.2016-1.RLTS.T23036A45202281.en"
+
+[[seen]]
+species = "Xenothrix mcgregori"
+year = 1700
+field = "around 1700"
+category = "EX"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/136515/17976302"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T136515A17976302.en"
+
+[[seen]]
+species = "Zalophus japonicus"
+year = 1951
+field = "1951"
+category = "EX"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/41667/113089431"
+doi = "10.2305/IUCN.UK.2017-1.RLTS.T41667A113089431.en"
+
+[[seen]]
+species = "Zyzomys pedunculatus"
+year = 2001
+field = "2001"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/23324/22456932"
+doi = "10.2305/IUCN.UK.2016-1.RLTS.T23324A22456932.en"

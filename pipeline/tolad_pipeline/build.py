@@ -93,6 +93,9 @@ def build_tree(raw: Path, work: Path, log: dict, t_start: float):
     ov.check_all_used()
     log["overrides"] = ov.report()
     date_undated(root, _pb_genera, ctx["mdd"], log)  # an extinct leaf PBDB has no species range for (ToLaD#279)
+    # who says an extinct leaf was lost since 1500 CE (ToLaD#622): before its status (a lost one keeps the Red List's
+    # CR) and before its band, which ends when it was last seen (merge.lost_end, ToLaD#624)
+    redlist.mark_lost(root, raw, ctx, log)
     date_tree(root, log)
     assign_bands(root, {**ANCHOR_T0, **{e["name"]: float(e["age"]) for e in ov.domestic_leaves}})
     log["undated_leaves"]["undated: a stub at the parent's split"] = sorted(
@@ -163,8 +166,6 @@ def build_mammals(raw: Path, work: Path, log: dict, t_start: float):
     log_step(t_start, "tree built")
 
     from . import model, redlist
-    # who says an extinct leaf was lost since 1500 CE (ToLaD#622), before its status: a lost one keeps the Red List's CR
-    redlist.mark_lost(root, raw, ctx, log)
     # (before the counts: a Data Deficient species with no current map and no count is unknown, ToLaD#507)
     redlist.attach(root, raw, ctx, log)
     log_step(t_start, f"Red List status: {log['red_list']['living_by_source']}")

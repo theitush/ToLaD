@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 
-from . import anchors
+from . import anchors, lastseen
 from .anchors import year_to_ma
 from .load import norm_name
 from .newick import NNode
@@ -797,7 +797,9 @@ def date_tree(root: Node, log: dict) -> None:
     log["dating"]["calibrated_raised_by_fossils"] = raised
 
 
-# Band ends of extinct leaves (ToLaD#105). The IUCN Red List covers extinctions since 1500 CE: a species it
+# Band ends of extinct leaves (ToLaD#105). A leaf a list of the species alive since 1500 CE marks lost (`lost_src`)
+# ends the year its Red List assessment says it was last seen; with no year, at its own last fossil brought forward to
+# 1500 CE; with neither, a century ago (lost_end, ToLaD#624). For the rest: the IUCN Red List covers extinctions since 1500 CE: a species it
 # (or PHYLACINE, which takes the Red List's EX) calls EX ended after 1500, and with no date of its own it ends a
 # century ago; any other extinct species ended before 1500 CE, however young its last fossil (PBDB rounds a
 # Holocene last appearance to the present). No extinct leaf reaches the present (T1 = 0).
@@ -825,6 +827,39 @@ def _late_quaternary(nd: Node) -> bool:
 
 def _end_floor(nd: Node) -> float:
     return LAD_RECENT_EX if _recent_ex(nd) else EX_WINDOW_MA
+
+
+def lost_end(nd: Node) -> float:
+    """ToLaD#624: the band end of a leaf a list marks lost since 1500 CE (`lost_src`, redlist.mark_lost and
+    amniotes._mark_lost), one rule in every tree; which part applied is `lost_end` (the card says it):
+    1. `seen`: the year its IUCN Red List assessment says it was last seen (`yearLastSeen`, lastseen.py's one rule),
+       found by its name or an alternative name, whatever its last fossil (Steller's sea cow's PBDB Holocene ended it
+       5,850 years ago);
+    2. `fossil`: no year, but a last appearance of its own (PBDB, an override; not a default, not its genus's range):
+       that last appearance, brought forward to 1500 CE where older (EX_WINDOW_MA), the closest date to its last
+       fossil that agrees with a list saying it lived past 1500. PBDB's 0 (a Holocene last appearance rounded to the
+       present) is no end: it is 1500 CE too (the Malagasy hippos);
+    3. `century`: neither: a century ago (LAD_RECENT_EX, the birds' rule, ToLaD#607).
+    The Red List row, with or without a year, goes to the card too (`last_seen`)."""
+    row = lastseen.find([nd.name, *nd.alt])
+    if row is not None:
+        nd.data["last_seen"] = row
+    if row is not None and "year" in row:
+        nd.data["lost_end"] = "seen"
+        return year_to_ma(row["year"])
+    if nd.lad is not None and not nd.data.get("lad_default") and nd.data.get("date_from") != "PBDB genus":
+        nd.data["lost_end"] = "fossil"
+        return min(nd.lad, EX_WINDOW_MA) if nd.lad > 0 else EX_WINDOW_MA
+    nd.data["lost_end"] = "century"
+    return LAD_RECENT_EX
+
+
+def _leaf_end(nd: Node, start: float) -> float:
+    """An extinct leaf's band end: a lost one's lost_end, whatever its last fossil (Steller's sea cow's PBDB Holocene
+    ended it 5,850 years ago; ToLaD#624); any other its last appearance, not after 1500 CE unless the Red List says it
+    ended since (_end_floor); never at or before its start."""
+    end = lost_end(nd) if nd.data.get("lost_src") else max(nd.lad, _end_floor(nd))
+    return min(end, start - EPS)
 
 
 def _undated(nd: Node) -> bool:
@@ -884,7 +919,7 @@ def assign_bands(root: Node, anchors_t0: dict[str, float]) -> None:
     for nd in root.postorder():
         if nd.is_leaf:
             if nd.kind == "graft":
-                nd.t1 = min(max(nd.lad, _end_floor(nd)), nd.t0 - EPS)
+                nd.t1 = _leaf_end(nd, nd.t0)
             elif nd.extinct:
                 if nd.data.get("date_override") and nd.fad is not None and nd.fad < nd.t0:
                     # a literature first appearance (overrides.toml [[date]]) on an Open Tree leaf: its band starts
@@ -892,8 +927,8 @@ def assign_bands(root: Node, anchors_t0: dict[str, float]) -> None:
                     # so its count is not spread over millions of years it is not known from (ToLaD#302)
                     nd.t0 = nd.fad
                 start = nd.t0
-                if nd.lad is None and _late_quaternary(nd):
-                    nd.lad = LAD_RECENT_EX if _recent_ex(nd) else LAD_PLEISTOCENE
+                if nd.lad is None and (_late_quaternary(nd) or nd.data.get("lost_src")):
+                    nd.lad = LAD_RECENT_EX if _recent_ex(nd) or nd.data.get("lost_src") else LAD_PLEISTOCENE
                     nd.data["lad_default"] = True
                 elif nd.lad is None:
                     # no date anywhere (date_undated): a stub at the split it is drawn from, flagged, never a band to
@@ -901,7 +936,7 @@ def assign_bands(root: Node, anchors_t0: dict[str, float]) -> None:
                     start = _drawn_start(nd)
                     nd.lad = max(start - MIN_RANGE_MA, EX_WINDOW_MA)
                     nd.data["undated"] = True
-                nd.t1 = min(max(nd.lad, _end_floor(nd)), start - EPS)
+                nd.t1 = _leaf_end(nd, start)
             else:
                 nd.t1 = 0.0
             if nd.name in anchors_t0:

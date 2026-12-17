@@ -60,9 +60,9 @@ from pathlib import Path
 
 import numpy as np
 
-from . import build, dated, fossils, redlist, reptcounts, tiles
+from . import build, dated, fossils, lastseen, redlist, reptcounts, tiles
 from .dated import EPS, SRC_NAMES, S_INTERP, DNode
-from .merge import LAD_RECENT_EX, _mrca, assign_bands, date_tree
+from .merge import EX_WINDOW_MA, LAD_RECENT_EX, _mrca, assign_bands, date_tree
 from .model import SRC, grade_from_sd, lognormal_sum, profile_edges
 from .newick import NNode, parse_comment, parse_newick, parse_nexus_tree
 from .overrides import Overrides
@@ -459,8 +459,10 @@ def sauropsid_rows(nroot: NNode, tax: dict, lists: Lists, log: dict, counted: se
 
 def _mark_lost(n: Node, sp: str, lost: dict[str, set[str]]) -> bool:
     """A list species IOC 15.2 marks extinct (a dagger) or the Red List 2026-1 assesses Extinct (`lost`, load_lost), by
-    its list name or its Open Tree name: lost since 1500 CE (Raphus cucullatus, Aplonis fusca, the great auk). With no
-    year in either source, it ends a century ago (merge's rule for the Red List's EX, `red_list_ex`). The caller
+    its list name or its Open Tree name: lost since 1500 CE (Raphus cucullatus, Aplonis fusca, the great auk). Its band
+    ends when its Red List assessment says it was last seen (a reptile's yearLastSeen), else a century ago (no bird
+    download: every bird; merge.lost_end, ToLaD#624): its PBDB last appearance, if any, is not its own end here (the
+    loop after fossils.graft keeps the list's, `lad_default`). The caller
     leaves out a species a count today has (it lives). Returns whether it was lost."""
     by = [w for w, names in lost.items() if sp in names or n.name in names]
     if by:
@@ -1246,9 +1248,19 @@ def build_amniotes(raw: Path, work: Path, log: dict, alog: dict, t_start: float)
     root.add(srows)
     ttop, stop = fossils.graft(root, mroot, srows, lists, raw, Overrides(version=1),
                                list(GROUPS) + [e["name"] for e in backbone] + ["Mammalia"], alog, rl=rl)
+    pbdb_end = {}  # (the lost ones whose PBDB last appearance merge.lost_end's rule 2 would take: listed, not moved)
     for n in srows.preorder():  # a listed species PBDB also has keeps the list's end (graft_pbdb gave it PBDB's)
         if n.is_leaf and n.extinct and n.data.get("list"):
+            row = lastseen.find([n.name, *n.alt])
+            if n.data.get("lost_src") and "pbdb_lad" in n.data and not (row and "year" in row):
+                pbdb_end[n.name] = {"group": n.data.get("group"), "pbdb_lad_ma": n.data["pbdb_lad"],
+                                    "rule_2_end_ma": round(min(n.data["pbdb_lad"], EX_WINDOW_MA)
+                                                           if n.data["pbdb_lad"] > 0 else EX_WINDOW_MA, 6)}
             n.lad = LAD_RECENT_EX
+    alog["lost_with_a_pbdb_last_appearance"] = {
+        "note": "ToLaD#624: lost birds and reptiles PBDB dates: they keep the list's end (its year last seen, else a "
+                "century ago), not merge.lost_end's rule 2 (a mammal's own last appearance, brought forward to 1500)",
+        "n": len(pbdb_end), "names": dict(sorted(pbdb_end.items()))}
     log_step(t_start, f"fossils grafted: {alog['fossils']['grafted_by_group']}")
     # dates and bands, each side on its own (a holder stands for Amniota, so each side's top is dated as any node)
     mt0, mt1 = mroot.t0, mroot.t1
