@@ -1,5 +1,5 @@
 # ToLaD data pipeline v0 (mammals). `make` = fetch (verify pinned checksums) + build + test.
-.PHONY: all fetch fetch-amniotes build build-amniotes reptile-counts-redlist test audit wiki wiki-amniotes phylopic phylopic-amniotes globe globe-amniotes
+.PHONY: all fetch fetch-amniotes build build-amniotes reptile-counts-redlist last-seen-redlist test audit wiki wiki-amniotes phylopic phylopic-amniotes globe globe-amniotes
 
 all: fetch build test
 
@@ -27,6 +27,12 @@ build-amniotes:
 # table, never the download. Not part of `make`.
 reptile-counts-redlist:
 	uv run python -I -m tolad_pipeline.rlcounts
+
+# The year each species was last seen in its Red List assessment (ToLaD#624): pipeline/last_seen_redlist.toml from Ita's
+# Red List search downloads for the mammals and the reptiles (not fetched, not in the lock). Every tree's build reads the
+# table (a species lost since 1500 CE ends there), never the downloads. Not part of `make`.
+last-seen-redlist:
+	uv run python -I -m tolad_pipeline.lastseen
 
 test:
 	uv run python -I -m unittest discover -s tests -t .

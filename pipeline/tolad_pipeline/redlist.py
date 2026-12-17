@@ -281,8 +281,8 @@ def mark_lost(root: Node, raw: Path, ctx: dict, log: dict) -> None:
     PHYLACINE 1.2's EX (the IUCN Red List 2016-3's, by its name or PHYLACINE's synonymy) and MDD v2.5's extinct flag
     (its own name or an alt name; MDD holds the species alive since 1500 CE), as n.data["lost_src"] (LOST_BY
     indices; the dated sidecars' `lost`). The card calls such a species "Extinct", never a prehistoric extinction.
-    Only the record: a leaf's dates are merge.assign_bands' (which ends one a century ago only where it has no date
-    of its own)."""
+    Runs before the bands: merge.assign_bands ends a lost leaf when its Red List assessment says it was last seen,
+    else at its own last fossil brought forward to 1500 CE, else a century ago (merge.lost_end, ToLaD#624)."""
     rl, rev = load_all(raw, ctx)
     match = Matcher(root, rl, rev, ctx)
     phy, phy_syn = ctx["phy"], ctx["phy_syn"]

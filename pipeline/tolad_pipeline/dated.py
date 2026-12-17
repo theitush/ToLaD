@@ -1158,7 +1158,7 @@ def common_name(nd: Node) -> str | None:
 def file_meta(droot: DNode | None, rows: list[tuple[Node, bool]]) -> dict | None:
     """The dated tree induced on this file's species rows, plus their common names and generation lengths."""
     row_of = {id(nd): i for i, (nd, stub) in enumerate(rows) if not stub}
-    common, gen, mass, count, lost = {}, {}, {}, {}, {}
+    common, gen, mass, count, lost, seen = {}, {}, {}, {}, {}, {}
     for nd, stub in rows:
         if stub or not nd.is_leaf or not nd.name:
             continue
@@ -1176,11 +1176,18 @@ def file_meta(droot: DNode | None, rows: list[tuple[Node, bool]]) -> dict | None
             count[str(i)] = nd.data["count_src"]
         if nd.data.get("lost_src"):
             lost[str(i)] = nd.data["lost_src"]
+            # (where its band's end comes from, merge.lost_end, ToLaD#624: the Red List's yearLastSeen, its own last
+            # fossil brought forward to 1500, or a century ago; and the Red List's field where it has one)
+            ls = nd.data.get("last_seen")
+            seen[str(i)] = {"end": nd.data.get("lost_end", "century"), "year": (ls or {}).get("year"),
+                            **({"field": ls["field"], "assessed": ls["assessed"], "url": ls["url"]} if ls else {})}
     out: dict = {"common": common, "gen": gen, "mass": mass}
     if count:  # (a reptile's published count, ToLaD#578: only files that hold one carry the key)
         out["count"] = count
     if lost:  # (who says a species was lost since 1500 CE, ToLaD#607/#622: only files that hold one)
         out["lost"] = lost
+    if seen:  # (the year it was last seen, as its Red List assessment gives it, ToLaD#624: the end of its band)
+        out["seen"] = seen
     if droot is None:
         return out
     marked = {id(nd.data["dleaf"]) for nd, stub in rows if not stub and nd.data.get("dleaf") is not None}
