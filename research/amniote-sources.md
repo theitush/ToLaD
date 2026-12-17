@@ -130,7 +130,7 @@ This is a recommendation; each step is checkable on its own.
    - PBDB Amniota through `graft_pbdb`, with the OTT-taxonomy path for missing nodes (bucket 33% → 2%);
    - drop the synthesis's extinct tips;
    - AVOTREX for the 610 recently extinct birds once downloaded.
-7. **Traits:** AVONET mass (birds), ReptTraits mass (reptiles), Bird 2020 generation length (birds, once its SI is fetched). Reptiles have no generation length: show it as missing.
+7. **Traits:** AVONET mass (birds), ReptTraits mass (reptiles), Bird 2020 generation length (birds, once its SI is fetched). Reptiles have no generation length: show it as missing. *Done in ToLaD#630 (`traits.py`), with the reptiles' generation length from their own Red List assessments (390 species); Bird 2020 still waits for Ita's download (SOURCES.md).*
 8. **Ranges:** GARD `.dbf` areas now; GARD shapes onto the globe grid after Ita's download; birds wait for BirdLife.
 9. **Counts:**
    - Birds: Callaghan totals, graded as model except its 684 training species.

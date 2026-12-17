@@ -1,0 +1,3673 @@
+# The reptiles' generation lengths in their IUCN Red List assessments (`GenerationLength.range`; ToLaD#630). WRITTEN
+# BY `make generation-length-redlist` (tolad_pipeline/rlgen.py, whose docstring has the one rule that reads `years`
+# from `field`) from the Red List search download for Reptilia, data/raw/redlist/search-2026-12-01-reptilia/ (Ita,
+# 2026-12-01; not in the repo: IUCN's terms forbid redistributing it): only each species' field, the years read from
+# it and its assessment are here. Do not edit by hand.
+#
+# Read by the amniote build (traits.py), keyed by the Red List's name and joined to our species by the reptiles' name
+# matching (amniotes.red_list_names). Every other reptile keeps the assumed generation length and says so.
+#
+# 407 species have the field; 406 give a generation length, 1 are held out (`held`: why).
+
+[[gen]]
+species = "Acanthochelys macrocephala"
+years = 15.0
+field = "15"
+category = "NT"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/97259978/144765482"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T97259978A144765482.en"
+
+[[gen]]
+species = "Acanthochelys pallidipectoris"
+years = 15.0
+field = "15"
+category = "EN"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/75/217758862"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T75A217758862.en"
+
+[[gen]]
+species = "Acanthodactylus aureus"
+years = 2.5
+field = "2.5"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/197434/247005831"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T197434A247005831.en"
+
+[[gen]]
+species = "Acanthodactylus blanci"
+years = 6.0
+field = "6"
+category = "NT"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/61455/137845531"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T61455A137845531.en"
+
+[[gen]]
+species = "Acanthodactylus pardalis"
+years = 2.0
+field = "1-3"
+category = "VU"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/61460/137845977"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T61460A137845977.en"
+
+[[gen]]
+species = "Acanthophis antarcticus"
+years = 4.0
+field = "4"
+category = "LC"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/42492756/42492764"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T42492756A42492764.en"
+
+[[gen]]
+species = "Acanthophis cryptamydros"
+years = 6.0
+field = "6"
+category = "VU"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/102703587/102703605"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T102703587A102703605.en"
+
+[[gen]]
+species = "Acanthophis hawkei"
+years = 5.0
+field = "5"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/42492770/42492772"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T42492770A42492772.en"
+
+[[gen]]
+species = "Acontias fitzsimonsi"
+years = 3.5
+field = "3-4"
+category = "LC"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/110229440/197427863"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T110229440A197427863.en"
+
+[[gen]]
+species = "Acontias kgalagadi"
+years = 3.5
+field = "3-4"
+category = "LC"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/44960290/147703444"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T44960290A147703444.en"
+
+[[gen]]
+species = "Afroedura major"
+years = 2.5
+field = "2-3"
+category = "LC"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/196893/217541335"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T196893A217541335.en"
+
+[[gen]]
+species = "Agama bibronii"
+years = 2.0
+field = "2"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/197431/227114645"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T197431A227114645.en"
+
+[[gen]]
+species = "Aipysurus apraefrontalis"
+years = 5.0
+field = "5"
+category = "DD"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/176770/83768116"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T176770A83768116.en"
+
+[[gen]]
+species = "Aipysurus fuscus"
+years = 5.0
+field = "5"
+category = "EN"
+assessed = 2010
+url = "https://www.iucnredlist.org/species/176763/7299535"
+doi = "10.2305/IUCN.UK.2010-4.RLTS.T176763A7299535.en"
+
+[[gen]]
+species = "Alligator mississippiensis"
+years = 25.0
+field = "25"
+category = "LC"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/46583/3009637"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T46583A3009637.en"
+
+[[gen]]
+species = "Alligator sinensis"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/867/3146005"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T867A3146005.en"
+
+[[gen]]
+species = "Alsophylax laevis"
+years = 2.0
+field = "2"
+category = "CR"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/164598/1060504"
+doi = "10.2305/IUCN.UK.2017-2.RLTS.T164598A1060504.en"
+
+[[gen]]
+species = "Alsophylax loricatus"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/47755582/47755589"
+doi = "10.2305/IUCN.UK.2017-2.RLTS.T47755582A47755589.en"
+
+[[gen]]
+species = "Alsophylax szczerbaki"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/47755599/47755609"
+doi = "10.2305/IUCN.UK.2017-2.RLTS.T47755599A47755609.en"
+
+[[gen]]
+species = "Amblyrhynchus cristatus"
+years = 7.0
+field = "6-8"
+category = "VU"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/1086/177552193"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T1086A177552193.en"
+
+[[gen]]
+species = "Ameivula nativo"
+years = 3.0
+field = "3"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/50010587/154323361"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T50010587A154323361.en"
+
+[[gen]]
+species = "Anolis ernestwilliamsi"
+years = 3.0
+field = "3"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/74995219/75171566"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T74995219A75171566.en"
+
+[[gen]]
+species = "Apalone mutica"
+years = 11.0
+field = "10-12"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/165596/250316650"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T165596A250316650.en"
+
+[[gen]]
+species = "Apalone spinifera"
+years = 25.0
+field = "25"
+category = "LC"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/163451/161722123"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T163451A161722123.en"
+
+[[gen]]
+species = "Asaccus caudivolvulus"
+years = 2.5
+field = "2-3"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/125056608/125056621"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T125056608A125056621.en"
+
+[[gen]]
+species = "Aspidura brachyorrhos"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/197196/123311997"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T197196A123311997.en"
+
+[[gen]]
+species = "Aspidura ceylonensis"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/197187/123311957"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T197187A123311957.en"
+
+[[gen]]
+species = "Aspidura guentheri"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/197193/123311982"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T197193A123311982.en"
+
+[[gen]]
+species = "Astrochelys radiata"
+years = 42.0
+field = "42"
+category = "CR"
+assessed = 2008
+url = "https://www.iucnredlist.org/species/9014/12950491"
+doi = "10.2305/IUCN.UK.2008.RLTS.T9014A12950491.en"
+
+[[gen]]
+species = "Astrochelys yniphora"
+years = 42.0
+field = "42years(byanalogywithA.radiata)"
+category = "CR"
+assessed = 2008
+url = "https://www.iucnredlist.org/species/9016/12950950"
+doi = "10.2305/IUCN.UK.2008.RLTS.T9016A12950950.en"
+
+[[gen]]
+species = "Atractus carrioni"
+years = 10.0
+field = "10"
+category = "EN"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/50951041/50951046"
+doi = "10.2305/IUCN.UK.2016-1.RLTS.T50951041A50951046.en"
+
+[[gen]]
+species = "Bachia bresslaui"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/178333/63715414"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T178333A63715414.en"
+
+[[gen]]
+species = "Bachia psamophila"
+years = 3.0
+field = "3"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/48280087/154324500"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T48280087A154324500.en"
+
+[[gen]]
+species = "Batagur affinis"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/170501/152041284"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T170501A152041284.en"
+
+[[gen]]
+species = "Batagur baska"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/97358453/2788691"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T97358453A2788691.en"
+
+[[gen]]
+species = "Batagur borneoensis"
+years = 45.0
+field = "45"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/163458/1009824"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T163458A1009824.en"
+
+[[gen]]
+species = "Batagur dhongoka"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/10953/152042542"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T10953A152042542.en"
+
+[[gen]]
+species = "Batagur kachuga"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/10949/152043133"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T10949A152043133.en"
+
+[[gen]]
+species = "Batagur trivittata"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/10952/152044061"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T10952A152044061.en"
+
+[[gen]]
+species = "Bellatorias obiri"
+years = 7.0
+field = "7"
+category = "CR"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/47155317/47155335"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T47155317A47155335.en"
+
+[[gen]]
+species = "Bitis gabonica"
+years = 6.0
+field = "5-8,6"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/13300893/13300904"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T13300893A13300904.en"
+
+[[gen]]
+species = "Bitis nasicornis"
+years = 5.0
+field = "5"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/13300910/13300919"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T13300910A13300919.en"
+
+[[gen]]
+species = "Boa imperator"
+years = 16.0
+field = "16"
+category = "LC"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/203879/2771951"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T203879A2771951.en"
+
+[[gen]]
+species = "Boiga barnesii"
+years = 6.0
+field = "6"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/197190/123311967"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T197190A123311967.en"
+
+[[gen]]
+species = "Bothrops cotiara"
+years = 9.0
+field = "8-10"
+category = "LC"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/15203902/15203913"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T15203902A15203913.en"
+
+[[gen]]
+species = "Brachylophus bulabula"
+years = 12.5
+field = "10-15"
+category = "EN"
+assessed = 2012
+url = "https://www.iucnredlist.org/species/174471/1414101"
+doi = "10.2305/IUCN.UK.2012.RLTS.T174471A1414101.en"
+
+[[gen]]
+species = "Brachylophus fasciatus"
+years = 12.5
+field = "10-15"
+category = "EN"
+assessed = 2012
+url = "https://www.iucnredlist.org/species/19243030/2791124"
+doi = "10.2305/IUCN.UK.2012.RLTS.T19243030A2791124.en"
+
+[[gen]]
+species = "Brachylophus gau"
+years = 12.5
+field = "10-15"
+category = "EN"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/152294642/152294669"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T152294642A152294669.en"
+
+[[gen]]
+species = "Brachylophus vitiensis"
+years = 12.5
+field = "10-15"
+category = "CR"
+assessed = 2012
+url = "https://www.iucnredlist.org/species/2965/2791620"
+doi = "10.2305/IUCN.UK.2012.RLTS.T2965A2791620.en"
+
+[[gen]]
+species = "Bungarus multicinctus"
+years = 7.5
+field = "7-8"
+category = "VU"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/191957/199532037"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T191957A199532037.en"
+
+[[gen]]
+species = "Caiman crocodilus"
+years = 15.0
+field = "15"
+category = "LC"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/46584/3009688"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T46584A3009688.en"
+
+[[gen]]
+species = "Caiman latirostris"
+years = 15.0
+field = "15"
+category = "LC"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/46585/3009813"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T46585A3009813.en"
+
+[[gen]]
+species = "Caiman yacare"
+years = 15.0
+field = "15"
+category = "LC"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/46586/3009881"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T46586A3009881.en"
+
+[[gen]]
+species = "Calliophis bibroni"
+years = 6.0
+field = "6"
+category = "LC"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/177549/7454847"
+doi = "10.2305/IUCN.UK.2011-1.RLTS.T177549A7454847.en"
+
+[[gen]]
+species = "Calumma parsonii"
+years = 5.5
+field = "5-6"
+category = "NT"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/172896/6937628"
+doi = "10.2305/IUCN.UK.2011-2.RLTS.T172896A6937628.en"
+
+[[gen]]
+species = "Caretta caretta"
+years = 45.0
+field = "45"
+category = "VU"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/3897/119333622"
+doi = "10.2305/IUCN.UK.2017-2.RLTS.T3897A119333622.en"
+
+[[gen]]
+species = "Carettochelys insculpta"
+years = 35.0
+field = "30-40"
+category = "EN"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/3898/2884984"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T3898A2884984.en"
+
+[[gen]]
+species = "Casarea dussumieri"
+years = 9.2
+field = "9.2"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/3989/152276140"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T3989A152276140.en"
+
+[[gen]]
+species = "Centrochelys sulcata"
+years = 30.0
+field = "30"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/163423/1006958"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T163423A1006958.en"
+
+[[gen]]
+species = "Chalcides sexlineatus"
+years = 3.0
+field = "3"
+category = "EN"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/61487/137848983"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T61487A137848983.en"
+
+[[gen]]
+species = "Chamaesaura aenea"
+years = 7.0
+field = "6-8"
+category = "NT"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/110158816/197421614"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T110158816A197421614.en"
+
+[[gen]]
+species = "Chelodina mccordi"
+years = 17.5
+field = "15-20"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/123814489/123814575"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T123814489A123814575.en"
+
+[[gen]]
+species = "Chelodina parkeri"
+years = 17.5
+field = "15-20"
+category = "NT"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/4608/21644618"
+doi = "10.2305/IUCN.UK.2020-1.RLTS.T4608A21644618.en"
+
+[[gen]]
+species = "Chelodina pritchardi"
+years = 17.5
+field = "15-20"
+category = "VU"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/4609/3004755"
+doi = "10.2305/IUCN.UK.2020-1.RLTS.T4609A3004755.en"
+
+[[gen]]
+species = "Chelonia mydas"
+years = 45.0
+field = "45"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/4615/285108125"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T4615A285108125.en"
+
+[[gen]]
+species = "Chelonoidis becki"
+years = 60.0
+field = "60"
+category = "VU"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/9018/82426296"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T9018A82426296.en"
+
+[[gen]]
+species = "Chelonoidis chathamensis"
+years = 60.0
+field = "60"
+category = "EN"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/9019/82688009"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T9019A82688009.en"
+
+[[gen]]
+species = "Chelonoidis darwini"
+years = 60.0
+field = "60"
+category = "CR"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/9020/217759496"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T9020A217759496.en"
+
+[[gen]]
+species = "Chelonoidis donfaustoi"
+years = 60.0
+field = "60"
+category = "CR"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/90377132/90377135"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T90377132A90377135.en"
+
+[[gen]]
+species = "Chelonoidis duncanensis"
+years = 60.0
+field = "60"
+category = "VU"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/9021/3149054"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T9021A3149054.en"
+
+[[gen]]
+species = "Chelonoidis guntheri"
+years = 60.0
+field = "60"
+category = "CR"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/9022/116505802"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T9022A116505802.en"
+
+[[gen]]
+species = "Chelonoidis hoodensis"
+years = 60.0
+field = "60"
+category = "CR"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/9024/82777079"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T9024A82777079.en"
+
+[[gen]]
+species = "Chelonoidis microphyes"
+years = 60.0
+field = "60"
+category = "EN"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/9025/116506297"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T9025A116506297.en"
+
+[[gen]]
+species = "Chelonoidis phantasticus"
+years = 60.0
+field = "60"
+category = "CR"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/170517/128969920"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T170517A1315907.en"
+
+[[gen]]
+species = "Chelonoidis porteri"
+years = 60.0
+field = "60"
+category = "CR"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/9026/82777132"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T9026A82777132.en"
+
+[[gen]]
+species = "Chelonoidis vandenburghi"
+years = 60.0
+field = "60"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/9027/144766471"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T9027A144766471.en"
+
+[[gen]]
+species = "Chelonoidis vicina"
+years = 60.0
+field = "60"
+category = "EN"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/9028/144765855"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T9028A144765855.en"
+
+[[gen]]
+species = "Chelus fimbriata"
+years = 11.5
+field = "11-12"
+category = "LC"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/171924/1337442"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T171924A1337442.en"
+
+[[gen]]
+species = "Chelus orinocensis"
+years = 11.5
+field = "11-12"
+category = "LC"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/218360402/218360483"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T218360402A218360483.en"
+
+[[gen]]
+species = "Chelydra acutirostris"
+years = 22.5
+field = "20-25"
+category = "NT"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/163420/1006818"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T163420A1006818.en"
+
+[[gen]]
+species = "Chelydra rossignonii"
+years = 25.0
+field = "25"
+category = "NT"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/63660/161720064"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T63660A161720064.en"
+
+[[gen]]
+species = "Chelydra serpentina"
+years = 28.0
+field = "25-31"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/163424/251347989"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T163424A251347989.en"
+
+[[gen]]
+species = "Chersina angulata"
+years = 30.0
+field = "30"
+category = "LC"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/170519/115655918"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T170519A115655918.en"
+
+[[gen]]
+species = "Chersobius boulengeri"
+years = 25.0
+field = "25"
+category = "EN"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/170521/115656360"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T170521A115656360.en"
+
+[[gen]]
+species = "Chersobius signatus"
+years = 25.0
+field = "25"
+category = "EN"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/10241/115650943"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T10241A115650943.en"
+
+[[gen]]
+species = "Chilabothrus argentum"
+years = 5.0
+field = "5"
+category = "CR"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/118470875/118470877"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T118470875A118470877.en"
+
+[[gen]]
+species = "Chilabothrus chrysogaster"
+years = 5.0
+field = "5"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/15154880/15154888"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T15154880A15154888.en"
+
+[[gen]]
+species = "Chilabothrus fordii"
+years = 5.0
+field = "5"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/15155091/15155181"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T15155091A15155181.en"
+
+[[gen]]
+species = "Chilabothrus schwartzi"
+years = 5.0
+field = "5"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/162923732/162923901"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T162923732A162923901.en"
+
+[[gen]]
+species = "Chilabothrus subflavus"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/7826/18979286"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T7826A18979286.en"
+
+[[gen]]
+species = "Chitra chitra"
+years = 45.0
+field = "45"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/4695/152049778"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T4695A152049778.en"
+
+[[gen]]
+species = "Chitra vandijki"
+years = 37.5
+field = "30-45"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/170525/1316195"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T170525A1316195.en"
+
+[[gen]]
+species = "Chrysemys picta"
+years = 20.0
+field = "20"
+category = "LC"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/163467/97410447"
+doi = "10.2305/IUCN.UK.2011-1.RLTS.T163467A5608383.en"
+
+[[gen]]
+species = "Claudius angustatus"
+years = 12.5
+field = "10-15"
+category = "EN"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/4959/250549639"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T4959A250549639.en"
+
+[[gen]]
+species = "Clemmys guttata"
+years = 25.0
+field = "15-30,25"
+category = "EN"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/4968/97411228"
+doi = "10.2305/IUCN.UK.2011-1.RLTS.T4968A11103766.en"
+
+[[gen]]
+species = "Cnemaspis anaikattiensis"
+years = 3.0
+field = "3"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/178566/123307926"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T178566A123307926.en"
+
+[[gen]]
+species = "Conolophus pallidus"
+years = 17.5
+field = "17.5"
+category = "VU"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/5239/3014028"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T5239A3014028.en"
+
+[[gen]]
+species = "Conolophus subcristatus"
+years = 23.0
+field = "22.5-23.5"
+category = "VU"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/5240/3014082"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T5240A3014082.en"
+
+[[gen]]
+species = "Coronella girondica"
+years = 5.0
+field = "5"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/61491/244335604"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T61491A244335604.en"
+
+[[gen]]
+species = "Crocodylus acutus"
+years = 25.0
+field = "25"
+category = "VU"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/5659/212805700"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T5659A212805700.en"
+
+[[gen]]
+species = "Crocodylus intermedius"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/5661/181089024"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T5661A181089024.en"
+
+[[gen]]
+species = "Crocodylus johnstoni"
+years = 25.0
+field = "25"
+category = "LC"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/46589/3010118"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T46589A3010118.en"
+
+[[gen]]
+species = "Crocodylus mindorensis"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/5672/3048281"
+doi = "10.2305/IUCN.UK.2016-3.RLTS.T5672A3048281.en"
+
+[[gen]]
+species = "Crocodylus moreletii"
+years = 25.0
+field = "25"
+category = "LC"
+assessed = 2023
+url = "https://www.iucnredlist.org/species/5663/193672551"
+doi = "10.2305/IUCN.UK.2023-1.RLTS.T5663A193672551.en"
+
+[[gen]]
+species = "Crocodylus niloticus"
+years = 25.0
+field = "25"
+category = "LC"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/45433088/3010181"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T45433088A3010181.en"
+
+[[gen]]
+species = "Crocodylus novaeguineae"
+years = 25.0
+field = "25"
+category = "LC"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/46591/3010398"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T46591A3010398.en"
+
+[[gen]]
+species = "Crocodylus palustris"
+years = 25.0
+field = "25"
+category = "VU"
+assessed = 2013
+url = "https://www.iucnredlist.org/species/5667/3046723"
+doi = "10.2305/IUCN.UK.2013-2.RLTS.T5667A3046723.en"
+
+[[gen]]
+species = "Crocodylus porosus"
+years = 25.0
+field = "25"
+category = "LC"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/5668/268788998"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T5668A268788998.en"
+
+[[gen]]
+species = "Crocodylus rhombifer"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/5670/130856048"
+doi = "10.2305/IUCN.UK.2022-2.RLTS.T5670A130856048.en"
+
+[[gen]]
+species = "Crocodylus siamensis"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2012
+url = "https://www.iucnredlist.org/species/5671/3048087"
+doi = "10.2305/IUCN.UK.2012.RLTS.T5671A3048087.en"
+
+[[gen]]
+species = "Cryptoblepharus egeriae"
+years = 3.5
+field = "3-4"
+category = "EW"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/102327291/102327566"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T102327291A102327566.en"
+
+[[gen]]
+species = "Ctenosaura acanthura"
+years = 6.5
+field = "6-7"
+category = "LC"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/174473/1414410"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T174473A1414410.en"
+
+[[gen]]
+species = "Ctenosaura macrolopha"
+years = 6.5
+field = "6-7"
+category = "LC"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/174476/1414477"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T174476A1414477.en"
+
+[[gen]]
+species = "Ctenosaura melanosterna"
+years = 8.0
+field = "8"
+category = "EN"
+assessed = 2012
+url = "https://www.iucnredlist.org/species/44189/14857036"
+doi = "10.2305/IUCN.UK.2012-1.RLTS.T44189A14857036.en"
+
+[[gen]]
+species = "Ctenosaura oedirhina"
+years = 9.0
+field = "9"
+category = "EN"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/44191/122558520"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T44191A122558520.en"
+
+[[gen]]
+species = "Ctenosaura palearis"
+years = 6.0
+field = "6"
+category = "EN"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/44192/129419077"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T44192A129419077.en"
+
+[[gen]]
+species = "Ctenosaura pectinata"
+years = 6.5
+field = "6-7"
+category = "LC"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/174478/1414553"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T174478A1414553.en"
+
+[[gen]]
+species = "Ctenosaura quinquecarinata"
+years = 4.0
+field = "4"
+category = "DD"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/44193/2993977"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T44193A2993977.en"
+
+[[gen]]
+species = "Cuora amboinensis"
+years = 18.0
+field = "18"
+category = "EN"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/5958/3078812"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T5958A3078812.en"
+
+[[gen]]
+species = "Cuora bourreti"
+years = 20.0
+field = "20"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/163447/123815632"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T163447A123815632.en"
+
+[[gen]]
+species = "Cuora galbinifrons"
+years = 20.0
+field = "20"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/97357437/123816666"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T97357437A123816666.en"
+
+[[gen]]
+species = "Cuora mouhotii"
+years = 25.0
+field = "25"
+category = "EN"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/163414/1006285"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T163414A1006285.en"
+
+[[gen]]
+species = "Cuora picturata"
+years = 20.0
+field = "20"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/163463/123815952"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T163463A123815952.en"
+
+[[gen]]
+species = "Cuora trifasciata"
+years = 22.0
+field = "22"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/123768950/123769768"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T123768950A123769768.en"
+
+[[gen]]
+species = "Cuora yunnanensis"
+years = 20.0
+field = "20"
+category = "CR"
+assessed = 2010
+url = "https://www.iucnredlist.org/species/5957/97360350"
+doi = "10.2305/IUCN.UK.2010-1.RLTS.T5957A11964406.en"
+
+[[gen]]
+species = "Cyclanorbis elegans"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/6004/3086539"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T6004A3086539.en"
+
+[[gen]]
+species = "Cyclanorbis senegalensis"
+years = 15.0
+field = "15"
+category = "VU"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/6005/96447114"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T6005A96447114.en"
+
+[[gen]]
+species = "Cyclemys atripons"
+years = 25.0
+field = "25"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/170504/1315080"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T170504A1315080.en"
+
+[[gen]]
+species = "Cyclemys dentata"
+years = 20.0
+field = "20"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/195849722/2929066"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T195849722A2929066.en"
+
+[[gen]]
+species = "Cyclemys enigmatica"
+years = 20.0
+field = "20"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/170505/1315402"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T170505A1315402.en"
+
+[[gen]]
+species = "Cyclemys gemeli"
+years = 15.0
+field = "15"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/170507/1315452"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T170507A1315452.en"
+
+[[gen]]
+species = "Cyclemys oldhamii"
+years = 30.0
+field = "30"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/163415/1006544"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T163415A1006544.en"
+
+[[gen]]
+species = "Cyclemys pulchristriata"
+years = 26.0
+field = "26"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/170508/1315477"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T170508A1315477.en"
+
+[[gen]]
+species = "Cycloderma aubryi"
+years = 20.0
+field = "20"
+category = "VU"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/163448/1009393"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T163448A1009393.en"
+
+[[gen]]
+species = "Cycloderma frenatum"
+years = 17.5
+field = "15-20"
+category = "EN"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/6009/3088072"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T6009A3088072.en"
+
+[[gen]]
+species = "Cyclotyphlops deharvengi"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/104842540/104854035"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T104842540A104854035.en"
+
+[[gen]]
+species = "Cyclura carinata"
+years = 14.0
+field = "14"
+category = "EN"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/6026/3097754"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T6026A3097754.en"
+
+[[gen]]
+species = "Cyclura collei"
+years = 17.0
+field = "17"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/6027/206739532"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T6027A206739532.en"
+
+[[gen]]
+species = "Cyclura cornuta"
+years = 21.5
+field = "21.5"
+category = "EN"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/6042/3099941"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T6042A3099941.en"
+
+[[gen]]
+species = "Cyclura lewisi"
+years = 26.0
+field = "26"
+category = "EN"
+assessed = 2012
+url = "https://www.iucnredlist.org/species/44275/2994409"
+doi = "10.2305/IUCN.UK.2012.RLTS.T44275A2994409.en"
+
+[[gen]]
+species = "Cyclura pinguis"
+years = 22.0
+field = "22"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/6031/3098403"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T6031A3098403.en"
+
+[[gen]]
+species = "Cyclura ricordii"
+years = 15.5
+field = "15.5"
+category = "EN"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/6032/3098833"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T6032A3098833.en"
+
+[[gen]]
+species = "Cyclura stejnegeri"
+years = 20.0
+field = "20"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/29605/2790768"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T29605A2790768.en"
+
+[[gen]]
+species = "Cylindrophis maculatus"
+years = 4.0
+field = "3-5"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/197197/123312002"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T197197A123312002.en"
+
+[[gen]]
+species = "Cyrtodactylus deveti"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/178642/123636624"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T178642A123636624.en"
+
+[[gen]]
+species = "Cyrtodactylus hidupselamanya"
+years = 1.0
+field = "1"
+category = "VU"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/97210647/97210651"
+doi = "10.2305/IUCN.UK.2016-2.RLTS.T97210647A97210651.en"
+
+[[gen]]
+species = "Cyrtodactylus yakhuna"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/104716837/104716867"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T104716837A104716867.en"
+
+[[gen]]
+species = "Daboia russelii"
+field = "0-1,.5"
+category = "LC"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/172710/1372376"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T172710A1372376.en"
+held = "a range from 0: the parents' mean age is never 0, so the field is not a generation length"
+
+[[gen]]
+species = "Dactylocnemis pacificus"
+years = 10.0
+field = "10"
+category = "LC"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/120157029/120192509"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T120157029A120192509.en"
+
+[[gen]]
+species = "Deinagkistrodon acutus"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/190644/1955997"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T190644A1955997.en"
+
+[[gen]]
+species = "Delma impar"
+years = 7.0
+field = "7"
+category = "EN"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/6315/101742864"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T6315A101742864.en"
+
+[[gen]]
+species = "Dermochelys coriacea"
+years = 30.0
+field = "30"
+category = "VU"
+assessed = 2013
+url = "https://www.iucnredlist.org/species/6494/43526147"
+doi = "10.2305/IUCN.UK.2013-2.RLTS.T6494A43526147.en"
+
+[[gen]]
+species = "Dibamus celebensis"
+years = 3.0
+field = "3"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/104679684/104718261"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T104679684A104718261.en"
+
+[[gen]]
+species = "Diploderma brevipes"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/104666940/104666951"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T104666940A104666951.en"
+
+[[gen]]
+species = "Diploderma splendidum"
+years = 4.0
+field = "4"
+category = "LC"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/104671095/104671183"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T104671095A104671183.en"
+
+[[gen]]
+species = "Egernia rugosa"
+years = 5.0
+field = "5"
+category = "LC"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/178485/101747998"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T178485A101747998.en"
+
+[[gen]]
+species = "Elaphe taeniura"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/192204/2055202"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T192204A2055202.en"
+
+[[gen]]
+species = "Emydoidea blandingii"
+years = 40.0
+field = "36-47,40"
+category = "EN"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/7709/155088836"
+doi = "10.2305/IUCN.UK.2011-1.RLTS.T7709A155088836.en"
+
+[[gen]]
+species = "Emys trinacris"
+years = 15.0
+field = "14-16"
+category = "DD"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/158469/778721"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T158469A778721.en"
+
+[[gen]]
+species = "Epicrates alvarezi"
+years = 9.5
+field = "9.5"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/15154478/15154509"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T15154478A15154509.en"
+
+[[gen]]
+species = "Eremiascincus butlerorum"
+years = 3.0
+field = "3"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/104759151/104853635"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T104759151A104853635.en"
+
+[[gen]]
+species = "Erymnochelys madagascariensis"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2008
+url = "https://www.iucnredlist.org/species/8070/97396666"
+doi = "10.2305/IUCN.UK.2008.RLTS.T8070A12884059.en"
+
+[[gen]]
+species = "Eryx conicus"
+years = 3.0
+field = "3"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/13264817/1362030"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T13264817A1362030.en"
+
+[[gen]]
+species = "Eryx whitakeri"
+years = 3.0
+field = "3"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/172652/1359593"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T172652A1359593.en"
+
+[[gen]]
+species = "Eulamprus leuraensis"
+years = 5.0
+field = "5"
+category = "EN"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/8187/101743426"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T8187A101743426.en"
+
+[[gen]]
+species = "Eunectes notaeus"
+years = 11.5
+field = "11.5"
+category = "LC"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/44580058/44580062"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T44580058A44580062.en"
+
+[[gen]]
+species = "Eutropis bibronii"
+years = 3.0
+field = "3"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/178550/123307732"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T178550A123307732.en"
+
+[[gen]]
+species = "Furina dunmalli"
+years = 5.0
+field = "5"
+category = "DD"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/8767/83452466"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T8767A83452466.en"
+
+[[gen]]
+species = "Gallotia intermedia"
+years = 3.0
+field = "3"
+category = "EN"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/61505/207650471"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T61505A207650471.en"
+
+[[gen]]
+species = "Gallotia stehlini"
+years = 7.5
+field = "7-8"
+category = "CR"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/61506/137850850"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T61506A137850850.en"
+
+[[gen]]
+species = "Gavialis gangeticus"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/8966/149227430"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T8966A149227430.en"
+
+[[gen]]
+species = "Gekko horsfieldii"
+years = 5.0
+field = "5"
+category = "LC"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/178723/100916757"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T178723A100916757.en"
+
+[[gen]]
+species = "Gekko swinhonis"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/178208/127944524"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T178208A127944524.en"
+
+[[gen]]
+species = "Geochelone elegans"
+years = 10.0
+field = "10"
+category = "VU"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/39430/123815345"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T39430A123815345.en"
+
+[[gen]]
+species = "Geochelone platynota"
+years = 18.0
+field = "18"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/9013/123815185"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T9013A123815185.en"
+
+[[gen]]
+species = "Geoclemys hamiltonii"
+years = 20.0
+field = "20"
+category = "EN"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/9029/152050337"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T9029A152050337.en"
+
+[[gen]]
+species = "Geoemyda spengleri"
+years = 24.0
+field = "24"
+category = "EN"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/39552/2929166"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T39552A2929166.en"
+
+[[gen]]
+species = "Gerrhosaurus typicus"
+years = 6.0
+field = "6"
+category = "LC"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/9160/197398381"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T9160A197398381.en"
+
+[[gen]]
+species = "Glaucomastix abaetensis"
+years = 3.0
+field = "3"
+category = "EN"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/50009998/284982694"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T50009998A284982694.en"
+
+[[gen]]
+species = "Glaucomastix littoralis"
+years = 3.0
+field = "3"
+category = "EN"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/50010430/284984710"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T50010430A284984710.en"
+
+[[gen]]
+species = "Glyptemys insculpta"
+years = 41.5
+field = "36-47"
+category = "EN"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/4965/97416259"
+doi = "10.2305/IUCN.UK.2011-1.RLTS.T4965A11102820.en"
+
+[[gen]]
+species = "Gongylomorphus bojerii"
+years = 3.0
+field = "3"
+category = "CR"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/62251/217761064"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T62251A217761064.en"
+
+[[gen]]
+species = "Goniurosaurus hainanensis"
+years = 4.0
+field = "4"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/18917694/18917696"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T18917694A18917696.en"
+
+[[gen]]
+species = "Gopherus agassizii"
+years = 30.0
+field = "20-32,30"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/97246272/3150871"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T97246272A3150871.en"
+
+[[gen]]
+species = "Gopherus evgoodei"
+years = 22.5
+field = "20-25"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/90377823/144764819"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T90377823A144764819.en"
+
+[[gen]]
+species = "Gopherus flavomarginatus"
+years = 50.0
+field = "40-60"
+category = "CR"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/9402/112660985"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T9402A112660985.en"
+
+[[gen]]
+species = "Gopherus morafkai"
+years = 36.0
+field = "30-42"
+category = "VU"
+assessed = 2023
+url = "https://www.iucnredlist.org/species/97246109/97246177"
+doi = "10.2305/IUCN.UK.2023-1.RLTS.T97246109A97246177.en"
+
+[[gen]]
+species = "Gopherus polyphemus"
+years = 40.0
+field = "40"
+category = "CR"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/9403/3151418"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T9403A3151418.en"
+
+[[gen]]
+species = "Graptemys barbouri"
+years = 22.5
+field = "20-25"
+category = "NT"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/9496/250305609"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T9496A250305609.en"
+
+[[gen]]
+species = "Graptemys ernsti"
+years = 32.0
+field = "32"
+category = "NT"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/9500/251709703"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T9500A251709703.en"
+
+[[gen]]
+species = "Graptemys flavimaculata"
+years = 20.0
+field = "20"
+category = "VU"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/9498/97418378"
+doi = "10.2305/IUCN.UK.2013.RLTS.T9498A12996484.en"
+
+[[gen]]
+species = "Graptemys geographica"
+years = 18.0
+field = "15-20,18"
+category = "LC"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/165598/97418743"
+doi = "10.2305/IUCN.UK.2011-1.RLTS.T165598A6065540.en"
+
+[[gen]]
+species = "Graptemys gibbonsi"
+years = 25.0
+field = "25"
+category = "EN"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/184436/250638585"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T184436A250638585.en"
+
+[[gen]]
+species = "Graptemys pearlensis"
+years = 17.0
+field = "17"
+category = "EN"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/184437/251707426"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T184437A251707426.en"
+
+[[gen]]
+species = "Graptemys pulchra"
+years = 32.0
+field = "32"
+category = "NT"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/170494/251714872"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T170494A251714872.en"
+
+[[gen]]
+species = "Hardella thurjii"
+years = 10.0
+field = "10"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/9696/3152073"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T9696A3152073.en"
+
+[[gen]]
+species = "Heloderma charlesbogerti"
+years = 15.0
+field = "15"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/181151381/181151790"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T181151381A181151790.en"
+
+[[gen]]
+species = "Helophis schoutedeni"
+years = 5.0
+field = "5"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/124311338/124311347"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T124311338A124311347.en"
+
+[[gen]]
+species = "Heosemys annandalii"
+years = 37.0
+field = "37"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/10041/495907"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T10041A495907.en"
+
+[[gen]]
+species = "Heosemys depressa"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/39596/2929864"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T39596A2929864.en"
+
+[[gen]]
+species = "Heosemys grandis"
+years = 37.0
+field = "37"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/9943/3152603"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T9943A3152603.en"
+
+[[gen]]
+species = "Heosemys spinosa"
+years = 17.0
+field = "17"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/9942/3152508"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T9942A3152508.en"
+
+[[gen]]
+species = "Hierophis viridiflavus"
+years = 5.0
+field = "5"
+category = "LC"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/61449/137844938"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T61449A137844938.en"
+
+[[gen]]
+species = "Homopus areolatus"
+years = 20.0
+field = "20"
+category = "LC"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/170520/115656133"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T170520A115656133.en"
+
+[[gen]]
+species = "Homopus femoralis"
+years = 20.0
+field = "20"
+category = "LC"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/170522/115656613"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T170522A115656613.en"
+
+[[gen]]
+species = "Homoroselaps dorsalis"
+years = 5.5
+field = "5-6"
+category = "NT"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/10242/197399034"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T10242A197399034.en"
+
+[[gen]]
+species = "Hoplocephalus bungaroides"
+years = 10.7
+field = "10.7"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/10246/83770106"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T10246A83770106.en"
+
+[[gen]]
+species = "Hoplocephalus stephensii"
+years = 8.0
+field = "8"
+category = "NT"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/177574/83768293"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T177574A83768293.en"
+
+[[gen]]
+species = "Hydrophis elegans"
+years = 7.0
+field = "7"
+category = "LC"
+assessed = 2010
+url = "https://www.iucnredlist.org/species/176734/7292879"
+doi = "10.2305/IUCN.UK.2010-4.RLTS.T176734A7292879.en"
+
+[[gen]]
+species = "Hydrophis pacificus"
+years = 8.0
+field = "8"
+category = "NT"
+assessed = 2010
+url = "https://www.iucnredlist.org/species/176712/7288420"
+doi = "10.2305/IUCN.UK.2010-4.RLTS.T176712A7288420.en"
+
+[[gen]]
+species = "Hydrosaurus weberi"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/104660091/104661236"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T104660091A104661236.en"
+
+[[gen]]
+species = "Iguana delicatissima"
+years = 12.5
+field = "11-14"
+category = "CR"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/10800/122936983"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T10800A122936983.en"
+
+[[gen]]
+species = "Indotestudo elongata"
+years = 30.0
+field = "30"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/10824/152051190"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T10824A152051190.en"
+
+[[gen]]
+species = "Indotestudo forstenii"
+years = 30.0
+field = "30"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/10825/499158"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T10825A499158.en"
+
+[[gen]]
+species = "Kinixys homeana"
+years = 15.0
+field = "15"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/11003/18341580"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T11003A18341580.en"
+
+[[gen]]
+species = "Kinixys lobatsiana"
+years = 25.0
+field = "25"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/163454/115654759"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T163454A115654759.en"
+
+[[gen]]
+species = "Kinixys natalensis"
+years = 25.0
+field = "25"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/11004/115685642"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T11004A115685642.en"
+
+[[gen]]
+species = "Kinosternon abaxillare"
+years = 20.0
+field = "20"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/192712123/192712129"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T192712123A192712129.en"
+
+[[gen]]
+species = "Kinosternon acutum"
+years = 12.5
+field = "10-15"
+category = "NT"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/11010/251275358"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T11010A251275358.en"
+
+[[gen]]
+species = "Kinosternon alamosae"
+years = 12.5
+field = "10-15"
+category = "NT"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/63665/161720687"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T63665A161720687.en"
+
+[[gen]]
+species = "Kinosternon angustipons"
+years = 12.5
+field = "10-15"
+category = "VU"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/11005/500376"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T11005A500376.en"
+
+[[gen]]
+species = "Kinosternon baurii"
+years = 16.0
+field = "15-17"
+category = "NT"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/163429/251955369"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T163429A251955369.en"
+
+[[gen]]
+species = "Kinosternon chimalhuaca"
+years = 15.0
+field = "14-16"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/63667/161720838"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T63667A161720838.en"
+
+[[gen]]
+species = "Kinosternon cora"
+years = 12.5
+field = "10-15"
+category = "EN"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/218361304/218361309"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T218361304A218361309.en"
+
+[[gen]]
+species = "Kinosternon creaseri"
+years = 23.5
+field = "20-27"
+category = "NT"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/11006/161718337"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T11006A161718337.en"
+
+[[gen]]
+species = "Kinosternon dunni"
+years = 12.5
+field = "10-15"
+category = "EN"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/11008/500413"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T11008A500413.en"
+
+[[gen]]
+species = "Kinosternon durangoense"
+years = 13.5
+field = "12-15"
+category = "NT"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/63668/161720981"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T63668A161720981.en"
+
+[[gen]]
+species = "Kinosternon flavescens"
+years = 28.2
+field = "28.2"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/163421/161721376"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T163421A161721376.en"
+
+[[gen]]
+species = "Kinosternon herrerai"
+years = 12.5
+field = "10-15"
+category = "NT"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/63669/161721133"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T63669A161721133.en"
+
+[[gen]]
+species = "Kinosternon hirtipes"
+years = 13.5
+field = "11-16"
+category = "VU"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/63670/3127878"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T63670A3127878.en"
+
+[[gen]]
+species = "Kinosternon integrum"
+years = 23.5
+field = "20-27"
+category = "LC"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/63671/161721259"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T63671A161721259.en"
+
+[[gen]]
+species = "Kinosternon oaxacae"
+years = 23.5
+field = "20-27"
+category = "LC"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/11009/161718417"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T11009A161718417.en"
+
+[[gen]]
+species = "Kinosternon scorpioides"
+years = 20.5
+field = "19-22"
+category = "LC"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/163438/1008490"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T163438A1008490.en"
+
+[[gen]]
+species = "Kinosternon sonoriense"
+years = 12.0
+field = "12"
+category = "VU"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/11011/161718519"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T11011A161718519.en"
+
+[[gen]]
+species = "Kinosternon steindachneri"
+years = 12.0
+field = "10-14"
+category = "DD"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/236638080/236648309"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T236638080A236648309.en"
+
+[[gen]]
+species = "Kinosternon stejnegeri"
+years = 17.0
+field = "17"
+category = "NT"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/63666/3127646"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T63666A3127646.en"
+
+[[gen]]
+species = "Kinosternon subrubrum"
+years = 13.0
+field = "12-14"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/236638832/236640172"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T236638832A236640172.en"
+
+[[gen]]
+species = "Kinosternon vogti"
+years = 12.0
+field = "12"
+category = "CR"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/215164369/215164374"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T215164369A215164374.en"
+
+[[gen]]
+species = "Lampropholis bellendenkerensis"
+years = 3.0
+field = "3"
+category = "EN"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/177192699/177544630"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T177192699A177544630.en"
+
+[[gen]]
+species = "Lampropholis elliotensis"
+years = 3.0
+field = "3"
+category = "CR"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/177194656/177544635"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T177194656A177544635.en"
+
+[[gen]]
+species = "Lampropholis robertsi"
+years = 3.0
+field = "3"
+category = "EN"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/177194713/175918744"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T177194713A175918744.en"
+
+[[gen]]
+species = "Laticauda semifasciata"
+years = 5.0
+field = "5"
+category = "NT"
+assessed = 2010
+url = "https://www.iucnredlist.org/species/176721/7290432"
+doi = "10.2305/IUCN.UK.2010-4.RLTS.T176721A7290432.en"
+
+[[gen]]
+species = "Leiolopisma telfairii"
+years = 5.5
+field = "5.5"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/11409/152276731"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T11409A152276731.en"
+
+[[gen]]
+species = "Lepidochelys kempii"
+years = 18.0
+field = "18"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/11533/155057916"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T11533A155057916.en"
+
+[[gen]]
+species = "Leptotyphlops telloi"
+years = 2.0
+field = "2"
+category = "NT"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/44979917/217541811"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T44979917A217541811.en"
+
+[[gen]]
+species = "Leucocephalon yuwonoi"
+years = 20.0
+field = "20"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/40761/2933851"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T40761A2933851.en"
+
+[[gen]]
+species = "Liolaemus lutzae"
+years = 3.0
+field = "3"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/12006/137950625"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T12006A137950625.pt"
+
+[[gen]]
+species = "Liopholis kintorei"
+years = 8.0
+field = "8"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/7040/101743329"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T7040A101743329.en"
+
+[[gen]]
+species = "Lipinia infralineolata"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/178390/123635840"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T178390A123635840.en"
+
+[[gen]]
+species = "Lipinia subvittata"
+years = 3.0
+field = "3"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/195304/2377878"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T195304A2377878.en"
+
+[[gen]]
+species = "Lissemys ceylonensis"
+years = 20.0
+field = "20"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/123802224/123802334"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T123802224A123802334.en"
+
+[[gen]]
+species = "Lissemys punctata"
+years = 15.0
+field = "15"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/123802477/3008930"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T123802477A3008930.en"
+
+[[gen]]
+species = "Lissemys scutata"
+years = 12.0
+field = "12"
+category = "LC"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/12124/505402"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T12124A505402.en"
+
+[[gen]]
+species = "Lissolepis coventryi"
+years = 7.0
+field = "7"
+category = "EN"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/109480101/109480110"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T109480101A109480110.en"
+
+[[gen]]
+species = "Lycodon stormi"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/48892882/48893028"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T48892882A48893028.en"
+
+[[gen]]
+species = "Macrochelys suwanniensis"
+years = 30.0
+field = "30"
+category = "VU"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/232768492/232768500"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T232768492A232768500.en"
+
+[[gen]]
+species = "Macrochelys temminckii"
+years = 40.0
+field = "31-49"
+category = "EN"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/232775771/507158"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T232775771A507158.en"
+
+[[gen]]
+species = "Macroprotodon brevis"
+years = 4.5
+field = "4.5"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/61532/137853417"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T61532A137853417.en"
+
+[[gen]]
+species = "Malaclemys terrapin"
+years = 15.0
+field = "13-20,15"
+category = "VU"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/12695/507698"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T12695A507698.en"
+
+[[gen]]
+species = "Malacochersus tornieri"
+years = 15.0
+field = "15"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/12696/508210"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T12696A508210.en"
+
+[[gen]]
+species = "Malayemys subtrijuga"
+years = 10.0
+field = "10"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/123770834/2929454"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T123770834A2929454.en"
+
+[[gen]]
+species = "Malayopython timoriensis"
+years = 4.0
+field = "4"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/104842394/104854030"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T104842394A104854030.en"
+
+[[gen]]
+species = "Malpolon monspessulanus"
+years = 5.0
+field = "5"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/157262/249540099"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T157262A249540099.en"
+
+[[gen]]
+species = "Manouria emys"
+years = 45.0
+field = "45"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/12774/152052098"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T12774A152052098.en"
+
+[[gen]]
+species = "Manouria impressa"
+years = 19.0
+field = "19"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/12775/508518"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T12775A508518.en"
+
+[[gen]]
+species = "Mauremys annamensis"
+years = 15.0
+field = "15"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/12876/182354172"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T12876A182354172.en"
+
+[[gen]]
+species = "Mauremys mutica"
+years = 20.0
+field = "20"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/39613/2930788"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T39613A2930788.en"
+
+[[gen]]
+species = "Mauremys sinensis"
+years = 20.0
+field = "20"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/15026/547319"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T15026A547319.en"
+
+[[gen]]
+species = "Mecistops cataphractus"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2014
+url = "https://www.iucnredlist.org/species/5660/3044332"
+doi = "10.2305/IUCN.UK.2014-1.RLTS.T5660A3044332.en"
+
+[[gen]]
+species = "Melanochelys tricarinata"
+years = 15.0
+field = "15"
+category = "EN"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/13038/511526"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T13038A511526.en"
+
+[[gen]]
+species = "Melanochelys trijuga"
+years = 15.0
+field = "15"
+category = "LC"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/13039/511745"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T13039A511745.en"
+
+[[gen]]
+species = "Melanosuchus niger"
+years = 25.0
+field = "25"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/13053/512056"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T13053A512056.en"
+
+[[gen]]
+species = "Micrurus silviae"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/15202927/15202930"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T15202927A15202930.en"
+
+[[gen]]
+species = "Mokopirirakau cryptozoicus"
+years = 15.0
+field = "15"
+category = "EN"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/120188714/120192524"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T120188714A120192524.en"
+
+[[gen]]
+species = "Mokopirirakau granulatus"
+years = 11.0
+field = "10-12"
+category = "VU"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/120188740/120192529"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T120188740A120192529.en"
+
+[[gen]]
+species = "Mokopirirakau kahutarae"
+years = 22.5
+field = "20-25"
+category = "VU"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/10251/120188625"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T10251A120188625.en"
+
+[[gen]]
+species = "Morenia ocellata"
+years = 21.0
+field = "21"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/13873/544192"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T13873A544192.en"
+
+[[gen]]
+species = "Morenia petersi"
+years = 21.0
+field = "21"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/13874/544248"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T13874A544248.en"
+
+[[gen]]
+species = "Nactus durrellorum"
+years = 2.9
+field = "2.9"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/17424288/17424347"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T17424288A17424347.en"
+
+[[gen]]
+species = "Nactus serpensinsula"
+years = 2.9
+field = "2.9"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/17424269/17424282"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T17424269A17424282.en"
+
+[[gen]]
+species = "Naja atra"
+years = 2.0
+field = "1-3"
+category = "VU"
+assessed = 2014
+url = "https://www.iucnredlist.org/species/192109/2040894"
+doi = "10.2305/IUCN.UK.2014-3.RLTS.T192109A2040894.en"
+
+[[gen]]
+species = "Naja oxiana"
+years = 4.0
+field = "3-5"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/164642/1063259"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T164642A1063259.en"
+
+[[gen]]
+species = "Naja siamensis"
+years = 5.5
+field = "5-6"
+category = "VU"
+assessed = 2012
+url = "https://www.iucnredlist.org/species/177488/1488437"
+doi = "10.2305/IUCN.UK.2012-1.RLTS.T177488A1488437.en"
+
+[[gen]]
+species = "Natrix maura"
+years = 5.5
+field = "5.5"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/61538/137854248"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T61538A137854248.en"
+
+[[gen]]
+species = "Naultinus elegans"
+years = 11.0
+field = "10-12"
+category = "VU"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/120188938/120192539"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T120188938A120192539.en"
+
+[[gen]]
+species = "Naultinus punctatus"
+years = 30.0
+field = "30"
+category = "VU"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/120189003/120192549"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T120189003A120192549.en"
+
+[[gen]]
+species = "Naultinus stellatus"
+years = 11.0
+field = "10-12"
+category = "VU"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/120189038/120192554"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T120189038A120192554.en"
+
+[[gen]]
+species = "Nilssonia formosa"
+years = 30.0
+field = "30"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/14765/546244"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T14765A546244.en"
+
+[[gen]]
+species = "Nilssonia gangetica"
+years = 25.0
+field = "25"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/39618/2930943"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T39618A2930943.en"
+
+[[gen]]
+species = "Nilssonia hurum"
+years = 22.5
+field = "20-25"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/39619/2931203"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T39619A2931203.en"
+
+[[gen]]
+species = "Nilssonia leithii"
+years = 22.5
+field = "21-24"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/2174/2778380"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T2174A2778380.en"
+
+[[gen]]
+species = "Nilssonia nigricans"
+years = 15.0
+field = "15"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/2173/2778172"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T2173A2778172.en"
+
+[[gen]]
+species = "Notochelys platynota"
+years = 25.0
+field = "25"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/14856/546301"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T14856A546301.en"
+
+[[gen]]
+species = "Oligodon sublineatus"
+years = 5.0
+field = "5"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/177419/123304988"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T177419A123304988.en"
+
+[[gen]]
+species = "Oligosoma burganae"
+years = 10.0
+field = "10"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/120189166/120192574"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T120189166A120192574.en"
+
+[[gen]]
+species = "Oligosoma hoparatea"
+years = 12.5
+field = "10-15"
+category = "CR"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/120189462/120192594"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T120189462A120192594.en"
+
+[[gen]]
+species = "Oligosoma lineoocellatum"
+years = 11.0
+field = "10-12"
+category = "EN"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/120189599/120192619"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T120189599A120192619.en"
+
+[[gen]]
+species = "Oligosoma newmani"
+years = 4.5
+field = "4-5"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/156730638/156730802"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T156730638A156730802.en"
+
+[[gen]]
+species = "Oligosoma robinsoni"
+years = 4.5
+field = "4-5"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/156730906/156731041"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T156730906A156731041.en"
+
+[[gen]]
+species = "Oligosoma salmo"
+years = 10.0
+field = "10"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/156730274/156730436"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T156730274A156730436.en"
+
+[[gen]]
+species = "Oligosoma waimatense"
+years = 13.5
+field = "13-14"
+category = "EN"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/15265/120191303"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T15265A120191303.en"
+
+[[gen]]
+species = "Ophiophagus hannah"
+years = 5.5
+field = "5-6"
+category = "VU"
+assessed = 2012
+url = "https://www.iucnredlist.org/species/177540/1491874"
+doi = "10.2305/IUCN.UK.2012-1.RLTS.T177540A1491874.en"
+
+[[gen]]
+species = "Orlitia borneensis"
+years = 30.0
+field = "30"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/15509/724972"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T15509A724972.en"
+
+[[gen]]
+species = "Ouroborus cataphractus"
+years = 14.0
+field = "13-15"
+category = "NT"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/5333/197397829"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T5333A197397829.en"
+
+[[gen]]
+species = "Pachydactylus boehmei"
+years = 2.5
+field = "2-3"
+category = "LC"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/110213793/110213795"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T110213793A110213795.en"
+
+[[gen]]
+species = "Pachydactylus maraisi"
+years = 2.5
+field = "2-3"
+category = "NT"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/110214003/110214006"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T110214003A110214006.en"
+
+[[gen]]
+species = "Pachydactylus monicae"
+years = 3.5
+field = "3-4"
+category = "LC"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/196941/139765052"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T196941A139765052.en"
+
+[[gen]]
+species = "Pachydactylus visseri"
+years = 3.5
+field = "3-4"
+category = "LC"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/196950/139766394"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T196950A139766394.en"
+
+[[gen]]
+species = "Palea steindachneri"
+years = 17.5
+field = "15-20"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/15918/794203"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T15918A794203.en"
+
+[[gen]]
+species = "Paleosuchus palpebrosus"
+years = 25.0
+field = "25"
+category = "LC"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/46587/3009946"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T46587A3009946.en"
+
+[[gen]]
+species = "Paleosuchus trigonatus"
+years = 25.0
+field = "25"
+category = "LC"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/46588/3010035"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T46588A3010035.en"
+
+[[gen]]
+species = "Pangshura smithii"
+years = 18.0
+field = "18"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/39554/2929235"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T39554A2929235.en"
+
+[[gen]]
+species = "Pangshura sylhetensis"
+years = 18.0
+field = "18"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/10950/499618"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T10950A499618.en"
+
+[[gen]]
+species = "Pangshura tecta"
+years = 12.0
+field = "12"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/46370/3005714"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T46370A3005714.en"
+
+[[gen]]
+species = "Pangshura tentoria"
+years = 20.0
+field = "20"
+category = "LC"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/46577/3008697"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T46577A3008697.en"
+
+[[gen]]
+species = "Pelochelys bibroni"
+years = 15.0
+field = "15"
+category = "VU"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/16503/1077288"
+doi = "10.2305/IUCN.UK.2020-2.RLTS.T16503A1077288.en"
+
+[[gen]]
+species = "Pelochelys cantorii"
+years = 10.0
+field = "10"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/135458600/1076984"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T135458600A1076984.en"
+
+[[gen]]
+species = "Pelochelys signifera"
+years = 15.0
+field = "15"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/170526/1316202"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T170526A1316202.en"
+
+[[gen]]
+species = "Pelomedusa galeata"
+years = 20.0
+field = "20"
+category = "LC"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/113551736/144762886"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T113551736A144762886.en"
+
+[[gen]]
+species = "Pelusios niger"
+years = 15.0
+field = "15"
+category = "NT"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/163440/1008712"
+doi = "10.2305/IUCN.UK.2019-1.RLTS.T163440A1008712.en"
+
+[[gen]]
+species = "Phelsuma antanosy"
+years = 2.0
+field = "2"
+category = "EN"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/63658/278391357"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T63658A278391357.en"
+
+[[gen]]
+species = "Phelsuma guentheri"
+years = 5.9
+field = "5.9"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/16926/152274946"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T16926A152274946.en"
+
+[[gen]]
+species = "Phelsuma inexpectata"
+years = 4.0
+field = "4"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/17450049/17450059"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T17450049A17450059.en"
+
+[[gen]]
+species = "Phelsuma pronki"
+years = 3.0
+field = "3"
+category = "EN"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/178246/256959684"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T178246A256959684.en"
+
+[[gen]]
+species = "Philodryas livida"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/177436/68236052"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T177436A68236052.en"
+
+[[gen]]
+species = "Phrynocephalus rossikowi"
+years = 3.0
+field = "3"
+category = "EN"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/47755705/47755710"
+doi = "10.2305/IUCN.UK.2017-2.RLTS.T47755705A47755710.en"
+
+[[gen]]
+species = "Phrynocephalus sogdianus"
+years = 3.0
+field = "3"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/163632493/163632498"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T163632493A163632498.en"
+
+[[gen]]
+species = "Phrynops williamsi"
+years = 17.5
+field = "15-20"
+category = "VU"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/172024/1339018"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T172024A1339018.en"
+
+[[gen]]
+species = "Physignathus cocincinus"
+years = 6.0
+field = "6"
+category = "VU"
+assessed = 2019
+url = "https://www.iucnredlist.org/species/104677699/104677832"
+doi = "10.2305/IUCN.UK.2019-2.RLTS.T104677699A104677832.en"
+
+[[gen]]
+species = "Platysaurus imperator"
+years = 7.0
+field = "7"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/177588/120633731"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T177588A120633731.en"
+
+[[gen]]
+species = "Platysaurus relictus"
+years = 7.0
+field = "6-8"
+category = "NT"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/17575/197400466"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T17575A197400466.en"
+
+[[gen]]
+species = "Platysternon megacephalum"
+years = 30.0
+field = "30"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/17585/1423706"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T17585A1423706.en"
+
+[[gen]]
+species = "Podarcis pityusensis"
+years = 1.5
+field = "1-2"
+category = "EN"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/17800/137843475"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T17800A137843475.en"
+
+[[gen]]
+species = "Podocnemis lewyana"
+years = 12.5
+field = "10-15"
+category = "CR"
+assessed = 2016
+url = "https://www.iucnredlist.org/species/17823/1528580"
+doi = "10.2305/IUCN.UK.2016-1.RLTS.T17823A1528580.en"
+
+[[gen]]
+species = "Psammobates geometricus"
+years = 30.0
+field = "30"
+category = "CR"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/18398/173894530"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T18398A173894530.en"
+
+[[gen]]
+species = "Psammobates tentorius"
+years = 27.5
+field = "25-30"
+category = "NT"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/170524/115656793"
+doi = "10.2305/IUCN.UK.2018-2.RLTS.T170524A115656793.en"
+
+[[gen]]
+species = "Pseudemys concinna"
+years = 20.0
+field = "15-30,20"
+category = "LC"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/163444/97425355"
+doi = "10.2305/IUCN.UK.2011-1.RLTS.T163444A5606651.en"
+
+[[gen]]
+species = "Python bivittatus"
+years = 12.5
+field = "10-15"
+category = "VU"
+assessed = 2012
+url = "https://www.iucnredlist.org/species/193451/151341916"
+doi = "10.2305/IUCN.UK.2012-1.RLTS.T193451A151341916.en"
+
+[[gen]]
+species = "Python molurus"
+years = 3.0
+field = "3"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/58894358/1945283"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T58894358A1945283.en"
+
+[[gen]]
+species = "Python regius"
+years = 5.0
+field = "5"
+category = "NT"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/177562/220378972"
+doi = "10.2305/IUCN.UK.2022-2.RLTS.T177562A220378972.en"
+
+[[gen]]
+species = "Pyxis arachnoides"
+years = 20.0
+field = "20"
+category = "CR"
+assessed = 2020
+url = "https://www.iucnredlist.org/species/19035/177075588"
+doi = "10.2305/IUCN.UK.2020-3.RLTS.T19035A177075588.en"
+
+[[gen]]
+species = "Pyxis planicauda"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2008
+url = "https://www.iucnredlist.org/species/19036/8789990"
+doi = "10.2305/IUCN.UK.2008.RLTS.T19036A8789990.en"
+
+[[gen]]
+species = "Rafetus euphraticus"
+years = 15.0
+field = "15"
+category = "EN"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/19070/1956551"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T19070A1956551.en"
+
+[[gen]]
+species = "Rafetus swinhoei"
+years = 100.0
+field = "100"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/39621/2931537"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T39621A2931537.en"
+
+[[gen]]
+species = "Ranacephala hogei"
+years = 20.0
+field = "20"
+category = "CR"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/17081/217759966"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T17081A217759966.en"
+
+[[gen]]
+species = "Rhampholeon chapmanorum"
+years = 4.0
+field = "4"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/172568/197246585"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T172568A197246585.en"
+
+[[gen]]
+species = "Rhinoclemmys annulata"
+years = 13.5
+field = "10-17"
+category = "NT"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/19501/2373535"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T19501A2373535.en"
+
+[[gen]]
+species = "Rhinoclemmys areolata"
+years = 15.5
+field = "9-22"
+category = "LC"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/63664/161720494"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T63664A161720494.en"
+
+[[gen]]
+species = "Rhinoclemmys diademata"
+years = 13.5
+field = "10-17"
+category = "EN"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/170510/1315527"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T170510A1315527.en"
+
+[[gen]]
+species = "Rhinoclemmys nasuta"
+years = 30.5
+field = "30-31"
+category = "VU"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/19505/2373824"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T19505A2373824.en"
+
+[[gen]]
+species = "Rhinoclemmys pulcherrima"
+years = 7.5
+field = "5-10"
+category = "NT"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/163430/1007659"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T163430A1007659.en"
+
+[[gen]]
+species = "Rhinoclemmys punctularia"
+years = 13.5
+field = "10-17"
+category = "NT"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/170513/275854981"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T170513A275854981.en"
+
+[[gen]]
+species = "Rhinoclemmys rubida"
+years = 13.0
+field = "13"
+category = "VU"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/19508/161719131"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T19508A161719131.en"
+
+[[gen]]
+species = "Saara hardwickii"
+years = 11.0
+field = "10-12"
+category = "VU"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/199817/216173870"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T199817A216173870.en"
+
+[[gen]]
+species = "Sacalia quadriocellata"
+years = 25.0
+field = "25"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/19797/2507554"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T19797A2507554.en"
+
+[[gen]]
+species = "Siebenrockiella crassicollis"
+years = 18.0
+field = "18"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/39616/2930856"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T39616A2930856.en"
+
+[[gen]]
+species = "Siebenrockiella leytensis"
+years = 29.0
+field = "29"
+category = "CR"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/39599/2929929"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T39599A2929929.en"
+
+[[gen]]
+species = "Smaug giganteus"
+years = 15.0
+field = "15"
+category = "VU"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/5336/197397987"
+doi = "10.2305/IUCN.UK.2022-1.RLTS.T5336A197397987.en"
+
+[[gen]]
+species = "Sphaerodactylus phyzacinus"
+years = 1.0
+field = "1"
+category = "EN"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/75605636/75607869"
+doi = "10.2305/IUCN.UK.2017-2.RLTS.T75605636A75607869.en"
+
+[[gen]]
+species = "Staurotypus salvinii"
+years = 12.0
+field = "12"
+category = "EN"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/20715/2773345"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T20715A2773345.en"
+
+[[gen]]
+species = "Staurotypus triporcatus"
+years = 13.0
+field = "9-17"
+category = "VU"
+assessed = 2026
+url = "https://www.iucnredlist.org/species/20716/2773555"
+doi = "10.2305/IUCN.UK.2026-1.RLTS.T20716A2773555.en"
+
+[[gen]]
+species = "Stegonotus aruensis"
+years = 5.0
+field = "5"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/141656432/141656475"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T141656432A141656475.en"
+
+[[gen]]
+species = "Stenocercus dumerilii"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/50950782/154324292"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T50950782A154324292.en"
+
+[[gen]]
+species = "Sternotherus carinatus"
+years = 12.0
+field = "12"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/170492/251779169"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T170492A251779169.en"
+
+[[gen]]
+species = "Sternotherus depressus"
+years = 20.0
+field = "20"
+category = "CR"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/20824/242442967"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T20824A242442967.en"
+
+[[gen]]
+species = "Sternotherus intermedius"
+years = 15.5
+field = "14-17"
+category = "DD"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/218363413/218363420"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T218363413A218363420.en"
+
+[[gen]]
+species = "Sternotherus minor"
+years = 14.0
+field = "13-15"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/218363617/218363714"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T218363617A218363714.en"
+
+[[gen]]
+species = "Sternotherus odoratus"
+years = 12.5
+field = "10-15"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/163450/161721733"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T163450A161721733.en"
+
+[[gen]]
+species = "Sternotherus peltifer"
+years = 14.5
+field = "12-17"
+category = "DD"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/218364295/218364006"
+doi = "10.2305/IUCN.UK.2025-1.RLTS.T218364295A218364006.en"
+
+[[gen]]
+species = "Strophurus taenicauda"
+years = 2.0
+field = "2"
+category = "LC"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/178215/83323824"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T178215A83323824.en"
+
+[[gen]]
+species = "Tarentola chazaliae"
+years = 6.5
+field = "6.5"
+category = "VU"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/199698/218633351"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T199698A218633351.en"
+
+[[gen]]
+species = "Terrapene carolina"
+years = 20.0
+field = "15-25,20"
+category = "VU"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/21641/97428179"
+doi = "10.2305/IUCN.UK.2011-1.RLTS.T21641A9303747.en"
+
+[[gen]]
+species = "Terrapene ornata"
+years = 20.0
+field = "15-30,20"
+category = "NT"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/21644/97429080"
+doi = "10.2305/IUCN.UK.2011-1.RLTS.T21644A9304752.en"
+
+[[gen]]
+species = "Testudo hermanni"
+years = 21.0
+field = "21"
+category = "VU"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/21648/268511652"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T21648A268511652.en"
+
+[[gen]]
+species = "Timon lepidus"
+years = 4.55
+field = "4-5.1"
+category = "LC"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/218293375/137858480"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T218293375A137858480.en"
+
+[[gen]]
+species = "Timon nevadensis"
+years = 5.1
+field = "5.1"
+category = "LC"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/200064594/207063060"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T200064594A207063060.en"
+
+[[gen]]
+species = "Tomistoma schlegelii"
+years = 25.0
+field = "25"
+category = "EN"
+assessed = 2023
+url = "https://www.iucnredlist.org/species/21981/214287051"
+doi = "10.2305/IUCN.UK.2023-1.RLTS.T21981A214287051.en"
+
+[[gen]]
+species = "Trachemys scripta"
+years = 20.0
+field = "15-25,20"
+category = "LC"
+assessed = 2011
+url = "https://www.iucnredlist.org/species/22028/97429935"
+doi = "10.2305/IUCN.UK.2011-1.RLTS.T22028A9347395.en"
+
+[[gen]]
+species = "Trapelus savignii"
+years = 3.5
+field = "3.5"
+category = "NT"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/61587/137859060"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T61587A137859060.en"
+
+[[gen]]
+species = "Trionyx triunguis"
+years = 20.0
+field = "20"
+category = "VU"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/62256/96894956"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T62256A96894956.en"
+
+[[gen]]
+species = "Tropidolaemus laticinctus"
+years = 5.0
+field = "5"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/104852320/104854050"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T104852320A104854050.en"
+
+[[gen]]
+species = "Tropidophorus baconi"
+years = 3.0
+field = "3"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/104834746/104853900"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T104834746A104853900.en"
+
+[[gen]]
+species = "Tropidurus hygomi"
+years = 10.0
+field = "10"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/49845578/49845580"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T49845578A49845580.pt"
+
+[[gen]]
+species = "Tympanocryptis condaminensis"
+years = 2.0
+field = "2"
+category = "EN"
+assessed = 2017
+url = "https://www.iucnredlist.org/species/83494956/83494963"
+doi = "10.2305/IUCN.UK.2017-3.RLTS.T83494956A83494963.en"
+
+[[gen]]
+species = "Tympanocryptis lineata"
+years = 1.0
+field = "1"
+category = "CR"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/221337945/235750653"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T221337945A235750653.en"
+
+[[gen]]
+species = "Tympanocryptis mccartneyi"
+years = 1.5
+field = "1-2"
+category = "CR"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/221324039/235751186"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T221324039A235751186.en"
+
+[[gen]]
+species = "Tympanocryptis osbornei"
+years = 1.5
+field = "1-2"
+category = "EN"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/221324149/235753188"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T221324149A235753188.en"
+
+[[gen]]
+species = "Tympanocryptis pinguicolla"
+years = 1.5
+field = "1-2"
+category = "CR"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/221337988/235752222"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T221337988A235752222.en"
+
+[[gen]]
+species = "Tytthoscincus parvus"
+years = 10.0
+field = "10"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/102660233/102660242"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T102660233A102660242.en"
+
+[[gen]]
+species = "Tytthoscincus textus"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/102660390/102660411"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T102660390A102660411.en"
+
+[[gen]]
+species = "Uromastyx dispar"
+years = 11.0
+field = "11"
+category = "LC"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/198537/2531561"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T198537A2531561.en"
+
+[[gen]]
+species = "Uromastyx geyri"
+years = 11.0
+field = "11"
+category = "LC"
+assessed = 2025
+url = "https://www.iucnredlist.org/species/198536/237187956"
+doi = "10.2305/IUCN.UK.2025-2.RLTS.T198536A237187956.en"
+
+[[gen]]
+species = "Uromastyx ocellata"
+years = 10.0
+field = "9-11"
+category = "LC"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/176223/21708775"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T176223A21708775.en"
+
+[[gen]]
+species = "Uromastyx thomasi"
+years = 5.0
+field = "5"
+category = "EN"
+assessed = 2023
+url = "https://www.iucnredlist.org/species/199600/214901075"
+doi = "10.2305/IUCN.UK.2023-1.RLTS.T199600A214901075.en"
+
+[[gen]]
+species = "Varanus bengalensis"
+years = 6.0
+field = "6"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/164579/1058949"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T164579A1058949.en"
+
+[[gen]]
+species = "Varanus flavescens"
+years = 5.7
+field = "5.7"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/22872/127899602"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T22872A127899602.en"
+
+[[gen]]
+species = "Varanus komodoensis"
+years = 15.0
+field = "15"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/22884/123633058"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T22884A123633058.en"
+
+[[gen]]
+species = "Varanus mertensi"
+years = 6.0
+field = "6"
+category = "EN"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/83778246/101752340"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T83778246A101752340.en"
+
+[[gen]]
+species = "Varanus mitchelli"
+years = 6.0
+field = "6"
+category = "CR"
+assessed = 2018
+url = "https://www.iucnredlist.org/species/83778268/101752345"
+doi = "10.2305/IUCN.UK.2018-1.RLTS.T83778268A101752345.en"
+
+[[gen]]
+species = "Varanus yuwonoi"
+years = 5.0
+field = "5"
+category = "VU"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/22916/123633095"
+doi = "10.2305/IUCN.UK.2021-2.RLTS.T22916A123633095.en"
+
+[[gen]]
+species = "Vijayachelys silvatica"
+years = 24.0
+field = "24"
+category = "EN"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/9038/3149346"
+doi = "10.2305/IUCN.UK.2021-1.RLTS.T9038A3149346.en"
+
+[[gen]]
+species = "Vipera aspis"
+years = 8.0
+field = "8"
+category = "VU"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/61591/260760059"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T61591A260760059.en"
+
+[[gen]]
+species = "Vipera latastei"
+years = 9.0
+field = "9"
+category = "VU"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/221202039/137859691"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T221202039A137859691.en"
+
+[[gen]]
+species = "Vipera renardi"
+years = 6.5
+field = "6-7"
+category = "NT"
+assessed = 2021
+url = "https://www.iucnredlist.org/species/157268/746408"
+doi = "10.2305/IUCN.UK.2021-3.RLTS.T157268A746408.en"
+
+[[gen]]
+species = "Vipera seoanei"
+years = 5.0
+field = "5"
+category = "NT"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/61594/137859941"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T61594A137859941.en"
+
+[[gen]]
+species = "Xenochrophis cerasogaster"
+years = 3.0
+field = "3"
+category = "VU"
+assessed = 2022
+url = "https://www.iucnredlist.org/species/127921139/219118127"
+doi = "10.2305/IUCN.UK.2022-2.RLTS.T127921139A219118127.en"
+
+[[gen]]
+species = "Zamenis scalaris"
+years = 5.0
+field = "5"
+category = "LC"
+assessed = 2024
+url = "https://www.iucnredlist.org/species/61565/137857016"
+doi = "10.2305/IUCN.UK.2024-1.RLTS.T61565A137857016.en"

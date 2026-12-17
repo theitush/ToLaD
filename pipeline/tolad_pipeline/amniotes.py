@@ -34,8 +34,11 @@ estimates). Reptiles: the ones a published number counts (pipeline/reptile_count
 crocodilians, giant tortoises, the Komodo dragon, the tuatara, ...; and the number of mature individuals their Red List
 assessment gives, pipeline/reptile_counts_redlist.toml, ToLaD#623, joined by the reptiles' Red List name matching),
 each figure as its source gives it, anchored as a mammal's census is. Every other reptile, and every bird Callaghan lacks: count unknown (FLAG bit 11), drawn at the
-thinnest a living species is (the smallest count of any other living species); there is no reptile model. No source yet gives a bird or reptile
-generation length, so births use an assumed one (`ASSUMED_GEN_YR`, the page's own fallback) and say so.
+thinnest a living species is (the smallest count of any other living species); there is no reptile model.
+
+**Traits (step 7, ToLaD#630, traits.py).** Mass: a bird's AVONET mean adult mass, a reptile's ReptTraits 1.2 maximum.
+Generation length: a reptile's own IUCN Red List assessment's, where it gives one; every other bird and reptile, and
+every fossil, an assumed one (`ASSUMED_GEN_YR`, the page's own fallback), said so. Births follow from it.
 
 **Red List status (ToLaD#600).** Every bird and reptile its IUCN Red List 2026-1 category by the mammals' rule and
 code (redlist.match_all): its list name, alt names, Open Tree synonyms, the Red List's own synonyms, a gender ending;
@@ -60,7 +63,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import build, dated, fossils, lastseen, redlist, reptcounts, tiles
+from . import build, dated, fossils, lastseen, redlist, reptcounts, tiles, traits
 from .dated import EPS, SRC_NAMES, S_INTERP, DNode
 from .merge import EX_WINDOW_MA, LAD_RECENT_EX, _mrca, assign_bands, date_tree
 from .model import SRC, grade_from_sd, lognormal_sum, profile_edges
@@ -77,12 +80,24 @@ RDB_GROUP = {"Sauria": "Squamata", "Serpentes": "Squamata", "Testudines": "Testu
              "Rhynchocephalia": "Rhynchocephalia"}
 EXTINCT_FLAGS = {"extinct", "extinct_inherited"}
 
-# The one place a bird's or reptile's generation length comes from until step 7 (Bird et al. 2020 for birds, a
-# mass-based estimate from ReptTraits for reptiles): the page's own fallback for a species with none
-# (web/src/fan/panthera.ts speciesRec, "assumed"). Births = alive / (G / 2), as the mammal model's lifespan.
+# A bird's or reptile's generation length where no source gives one (step 7, ToLaD#630, traits.py: a reptile's Red List
+# assessment; Bird et al. 2020 for birds, once on disk; no reptile model): the page's own fallback for a species with
+# none (web/src/fan/panthera.ts speciesRec, "assumed"). Births = alive / (G / 2), as the mammal model's lifespan.
 ASSUMED_GEN_YR = 7.0
-ASSUMED_GEN_NOTE = (f"births: alive / (G/2), G = {ASSUMED_GEN_YR:g} yr assumed (no bird or reptile generation length "
-                    f"yet; the page's own fallback)")
+ASSUMED_GEN_NOTE = (f"births: alive / (G/2), G = {ASSUMED_GEN_YR:g} yr assumed (no source gives this species' "
+                    f"generation length; the page's own fallback)")
+
+
+def gen_note(D: dict) -> str:
+    """The births line of a leaf's method: its own generation length's source (traits.apply; the figure is in the
+    dated sidecar's `gen`, so the line is shared and the methods table stays short), else the assumed."""
+    g = D.get("gen_src")
+    if not g:
+        return ASSUMED_GEN_NOTE
+    if g.get("parts"):
+        return ("births: alive / (G/2), G the generation length every IUCN Red List assessment of the species it lumps "
+                "gives (GenerationLength; the Red List splits it, ToLaD#606's rule)")
+    return "births: alive / (G/2), G its IUCN Red List assessment's generation length (GenerationLength)"
 
 # the dated tree's split sources, after the mammal build's (dated.SRC_NAMES keeps its indices)
 AMNIOTE_SRC = ["avesdata", "title2024", "colston2020", "timetree"]
@@ -164,7 +179,8 @@ def load_clements(raw: Path) -> dict[str, dict]:
                 continue
             out[r["SCI_NAME"].strip()] = {"ott": int(r["ott_id"]) if r["ott_id"].isdigit() else None, "group": "Aves",
                                           "order": r["ORDER"], "family": _family(r["FAMILY"]),
-                                          "common": r["PRIMARY_COM_NAME"].strip() or None, "list": "clements"}
+                                          "common": r["PRIMARY_COM_NAME"].strip() or None, "list": "clements",
+                                          "avibase": r["TAXON_CONCEPT_ID"].strip().lower()}
     return out
 
 
@@ -937,7 +953,6 @@ def count_leaves(rows: Node, birds_n: dict[str, dict], thin: tuple[float, str], 
     ToLaD#578); every other species' count unknown (module docstring). Every leaf under `rows` but `skip`'s (the
     mammals, counted by their own build)."""
     rept = rept or {}
-    L_yr = ASSUMED_GEN_YR / 2
     rep: Counter = Counter()
     leaves = []
     st = [rows]
@@ -976,7 +991,7 @@ def count_leaves(rows: Node, birds_n: dict[str, dict], thin: tuple[float, str], 
                 rep["extinct, no source"] += 1
             D["meth"] = [f"N:unknown: a species lost since 1500 CE ({who}); how many there were is not known: drawn "
                          f"at the thinnest a living species is ({N:.3g}, {thin[1]}), a width, not a figure",
-                         ASSUMED_GEN_NOTE, t_how]
+                         gen_note(D), t_how]
             rep[("bird" if D.get("group") == "Aves" else "reptile") + ": extinct, unknown"] += 1
         elif c is not None and c["N"] > 0:
             N = c["N"]
@@ -992,7 +1007,7 @@ def count_leaves(rows: Node, birds_n: dict[str, dict], thin: tuple[float, str], 
             # (its 95% interval is the row's LOHI: no figures here, so the methods table stays a few lines for birds)
             D["meth"] = [f"N:Callaghan et al. 2021 global abundance, {kind}; its 95% interval as the range"
                          + ("" if c["lo"] and 0 < c["lo"] < N else " (no lower bound given: taken symmetric in log)"),
-                         ASSUMED_GEN_NOTE, t_how]
+                         gen_note(D), t_how]
             rep["bird: Callaghan, training" if c["training"] else "bird: Callaghan, model"] += 1
         elif e is not None:
             # a published count (ToLaD#578): its figure as the source gives it, its range and grade (reptcounts.py);
@@ -1000,7 +1015,7 @@ def count_leaves(rows: Node, birds_n: dict[str, dict], thin: tuple[float, str], 
             N = e["n"]
             D.update(alive=N, lo=e["dlo"], hi=e["dhi"], sd=e["sd"], grade=e["grade_i"], anchored_count=True,
                      count_src=reptcounts.card(e))
-            D["meth"] = [reptcounts.method(e), ASSUMED_GEN_NOTE, t_how]
+            D["meth"] = [reptcounts.method(e), gen_note(D), t_how]
             rep["reptile: published count"] += 1
         else:
             N = thin[0]
@@ -1008,9 +1023,9 @@ def count_leaves(rows: Node, birds_n: dict[str, dict], thin: tuple[float, str], 
                 "no published count of it was found (pipeline/reptile_counts.toml and reptile_counts_redlist.toml have the " \
                 "reptiles one counts)"
             D.update(alive=N, lo=0.0, hi=0.0, sd=0.0, grade=3, count_unknown={"N": N, "thinnest": thin[1]})
-            D["meth"] = [METHOD_UNKNOWN.format(why=why, n=N, who=thin[1]), ASSUMED_GEN_NOTE, t_how]
+            D["meth"] = [METHOD_UNKNOWN.format(why=why, n=N, who=thin[1]), gen_note(D), t_how]
             rep[("bird" if D.get("group") == "Aves" else "reptile") + ": unknown"] += 1
-        r = N / L_yr
+        r = N / ((D.get("gen_yr") or ASSUMED_GEN_YR) / 2)
         D["pieces"] = [(n.t0, n.t1, r)]
         D["ever"] = r * span
         D["kever"] = 0.0 if D.get("count_unknown") else D["ever"]  # the part of ever with a known count
@@ -1221,8 +1236,8 @@ def build_amniotes(raw: Path, work: Path, log: dict, alog: dict, t_start: float)
     # the reptiles a published number counts: #578's table and the Red List's own figures (ToLaD#623), joined to our
     # species by the reptiles' name matching over every Red List reptile
     rl_rept = {n: r for n, r in rl.items() if r["class"] == "REPTILIA"}
-    rept, rjoin = reptcounts.join(reptcounts.load(), reptcounts.load(reptcounts.RL_PATH), set(reptiles),
-                                  red_list_names(reptiles, rl_rept, rl, tax, syn, uids))
+    rl_names = red_list_names(reptiles, rl_rept, rl, tax, syn, uids)
+    rept, rjoin = reptcounts.join(reptcounts.load(), reptcounts.load(reptcounts.RL_PATH), set(reptiles), rl_names)
     lists = Lists(birds, reptiles, syn, uids)
     alog["lists"] = {"clements": len(birds), "rdb": len(reptiles), "rdb_no_order": no_order,
                      "rdb_by_group": dict(Counter(r["group"] for r in reptiles.values())),
@@ -1325,6 +1340,19 @@ def build_amniotes(raw: Path, work: Path, log: dict, alog: dict, t_start: float)
     if ttop is not mroot:
         ttop.t0 = age
     root.age, root.t0, root.t1, root.date_src = age, age * 1.02, 0.0, D_UPHAM
+    # mass and generation length (step 7, ToLaD#630: traits.py), before the counts: births follow the generation
+    tlog = alog["traits"] = {}
+    bmass, tlog["avonet"] = traits.match(traits.load_avonet(raw), birds, lists,
+                                         {r["avibase"]: n for n, r in birds.items() if r.get("avibase")})
+    held: dict = {}
+    rmass, tlog["repttraits"] = traits.match(traits.load_repttraits(raw, held), reptiles, lists)
+    tlog["repttraits"]["held"] = held
+    from . import globe  # (ToLaD#606's lump rule and its synonym names, over the Red List's names)
+    rl_syn, former = globe.red_list_synonyms(rl_rept), globe.rdb_former(raw)
+    rgen, tlog["redlist_generation"] = traits.gen_redlist(
+        rl_names, set(reptiles), lambda b: globe.part_names(b, tax, syn, uids, rl_syn, former))
+    traits.apply(stop, {**rmass, **bmass}, rgen, tlog)
+    log_step(t_start, f"traits: {tlog['coverage']}")
     # counts
     thin = thinnest(mroot, cal, rept)
     count_leaves(root, cal, thin, alog, skip=mroot, rept=rept)

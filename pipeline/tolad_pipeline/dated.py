@@ -43,14 +43,20 @@ S_UPHAM, S_IMPUTED, S_FOSSIL, S_INTERP, S_OVERRIDE, S_ALVAREZ, S_ENSEMBLE, S_UPI
 # The ages rule the build applies (research/dated-tree-sources.md §5): "alvarez" (candidate A: Álvarez-Carretero
 # ages on the clades both trees share) or "ensemble" (candidate B: their geometric mean). The build scores both.
 AGES = "ensemble"
-GEN_HOW = ["COMBINE reported", "COMBINE imputed", "allometric", "cited (overrides.toml)"]
+# (A reptile's own IUCN Red List assessment, or its parts' where the Red List splits it, ToLaD#630: traits.py.
+# Appended: the indices above stay.)
+GEN_HOW = ["COMBINE reported", "COMBINE imputed", "allometric", "cited (overrides.toml)", "IUCN Red List assessment",
+           "IUCN Red List, its parts"]
 # Where a species' adult body mass comes from (model.py: PHYLACINE 1.2 first, then COMBINE, PanTHERIA, COMBINE's
 # imputed value; a species none of them has takes the geometric mean of its nearest clade with data). ToLaD#276.
 # A leaf carrying a domestic stock (ToLaD#328) weighs the mean of who is alive on it now: the stock at its herd's mean
 # live mass (anchors.greenspoon_domestic_mass: Greenspoon 2023, IPCC 2006 Tier 1 weights; dogs and cats from its pets
 # table), any wild population left at the adult mass above; "domestic stock" (appended: the indices above stay).
+# Birds and reptiles (ToLaD#630, traits.py, appended): AVONET's mean adult mass (measured; taken from the species it was
+# split from; inferred), ReptTraits 1.2's maximum body mass (the largest individual's, mostly computed from its length).
 MASS_HOW = ["phylacine", "combine", "pantheria", "combine-imputed", "genus mean", "subfamily mean", "family mean",
-            "superfamily mean", "order mean", "clade mean", "Mammalia mean", "domestic stock"]
+            "superfamily mean", "order mean", "clade mean", "Mammalia mean", "domestic stock",
+            "AVONET", "AVONET, from before a split", "AVONET, inferred", "ReptTraits maximum"]
 EPS = 1e-4  # Ma
 SPLIT_CAP = 1.0  # Ma: the oldest an MDD split beside its parent species is placed (dated.build, ToLaD#278)
 
