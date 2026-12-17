@@ -27,6 +27,17 @@ export function setTipRooms(on: boolean): void {
   tipRoomsOn = on;
 }
 
+let tipHoldOn = true;
+/**
+ * Whether the fossils' names at their tips are chosen anew over frames while the view moves (ToLaD#631, view.ts tipLabels): the last choice held, moved with its
+ * strands, while the next is worked out a frame's share at a time (else at once every frame, as before: tests and the harness compare the two).
+ */
+export const tipHeld = (): boolean => tipHoldOn;
+/** (Tests.) */
+export function setTipHold(on: boolean): void {
+  tipHoldOn = on;
+}
+
 /**
  * How far (px) past the screen a member's band may stand and still put something on it (gapLabels): a picture slides
  * at most its half off its band's ends, a title stands within its own size of its band's top, a guest title within two
