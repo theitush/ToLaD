@@ -3899,13 +3899,24 @@ export class FanView implements InputHandlers {
      * nowhere, `why` saying what was in the way.
      */
     const self = this;
-    // (A generator, ToLaD#631: a name's scan of the columns can be long (Hylonomus' by the amniotes' root reads ~180,000 strand rows), so it yields along the way.)
-    const spot = function* (lo: number, hi: number, y0: number, y1: number, size: number, near: number, labels = true, slot = -1): Generator<void, number, void> {
+    // (Its centre in what is left of `clear`, nearest `near`; NaN where nothing is.)
+    const pick = (size: number, near: number): number => {
+      let xs = NaN;
+      for (let i = 0; i < clear.length; i += 2) {
+        const xi = Math.max(clear[i] + size / 2, Math.min(clear[i + 1] - size / 2, near));
+        if (!(Math.abs(xi - near) >= Math.abs(xs - near))) xs = xi;
+      }
+      return xs;
+    };
+    // (In two parts, ToLaD#631: a name's scan of the columns can be long (Hylonomus' by the amniotes' root reads ~180,000 strand rows), so a scan is a generator, yielding along
+    // the way (spotScan), while what needs no column read, the labels and the zoom's memo, is answered at once (spot: undefined where the columns are still to be read).)
+    let sa = [0, 0, 0, 0, 0];
+    const spot = (lo: number, hi: number, y0: number, y1: number, size: number, near: number, labels = true, slot = -1): number | undefined => {
       clear.length = 2;
       clear[0] = lo;
       clear[1] = hi;
       // (Its rooms kept at this zoom for the whole stretch (clearAt): the columns first, then the labels; where the columns leave nothing it is crossed, whatever stands there.)
-      const first = kept && slot >= 0 && labels && (yield* self.clearAt(tk, slot, kLo, kHi, Wy(y0), Wy(y1), size, clear, scr, true));
+      let first = kept && slot >= 0 && labels && self.clearKept(tk, slot, kLo, kHi, Wy(y0), Wy(y1), size, clear, scr);
       if (first && !clear.length) return NaN;
       if (labels)
         for (let i = 0; i < taken.length; i++) {
@@ -3918,16 +3929,17 @@ export class FanView implements InputHandlers {
         why = 'meets';
         return NaN;
       }
-      if (first) {
-        // (Done: the columns are out.)
-      } else if (kept && slot >= 0) yield* self.clearAt(tk, slot, kLo, kHi, Wy(y0), Wy(y1), size, clear, scr);
+      // (Then the columns out: from the zoom's memo where it holds them, else read (spotScan).)
+      if (!first && kept && slot >= 0) first = self.clearKept(tk, slot, kLo, kHi, Wy(y0), Wy(y1), size, clear, scr);
+      if (first) return pick(size, near);
+      sa = [y0, y1, size, near, slot];
+      return undefined;
+    };
+    const spotScan = function* (): Generator<void, number, void> {
+      const [y0, y1, size, near, slot] = sa;
+      if (kept && slot >= 0) yield* self.clearAt(tk, slot, kLo, kHi, Wy(y0), Wy(y1), size, clear, scr);
       else yield* self.clearIn(kLo, Wy(y0), Wy(y1), size, clear, kHi);
-      let xs = NaN;
-      for (let i = 0; i < clear.length; i += 2) {
-        const xi = Math.max(clear[i] + size / 2, Math.min(clear[i + 1] - size / 2, near));
-        if (!(Math.abs(xi - near) >= Math.abs(xs - near))) xs = xi;
-      }
-      return xs;
+      return pick(size, near);
     };
     this.tipWork = 0;
     this.tipCut = 0;
@@ -3970,7 +3982,7 @@ export class FanView implements InputHandlers {
       // (Its picture's top: on its tip; else, where even a small one there sits on a later lineage standing in its room past its tip (humans over Neanderthals'), just inside its
       // own branch, its young edge on its tip, where its branch holds one; the name laid from there.)
       let pt = at - PIC_D / 2;
-      if (line + PIC_S <= start && Number.isNaN(yield* spot(Math.max(0, c - PIC_S), Math.min(this.w, c + PIC_S), pt, pt + PIC_S, PIC_S, c, false, 0))) pt = line;
+      if (line + PIC_S <= start && Number.isNaN(spot(Math.max(0, c - PIC_S), Math.min(this.w, c + PIC_S), pt, pt + PIC_S, PIC_S, c, false, 0) ?? (yield* spotScan()))) pt = line;
       const onLine = pt === line ? 3 : 0;
       // (Its name and its length along time, kept per strand (a group's by its youngest's, ~) and band: at home, with every fossil, ~9,000 are tried a frame.)
       const tx = one ? ~k : k;
@@ -3992,7 +4004,7 @@ export class FanView implements InputHandlers {
         const y0 = y1 - len;
         // (On the tree: from "now" back, as the column's names stand, never past it into the margin; ToLaD#279: Heptaxodontidae's ran to the screen's edge at home.)
         if ((!past && y1 > start) || y0 < nowY) continue;
-        const xs = yield* spot(lo, hi, y0, y1, SPECIES_PX, c, true, slot + onLine);
+        const xs = spot(lo, hi, y0, y1, SPECIES_PX, c, true, slot + onLine) ?? (yield* spotScan());
         if (Number.isNaN(xs)) continue;
         x = xs;
         box = [xs - half, y0, xs + half, y1];
@@ -4017,14 +4029,14 @@ export class FanView implements InputHandlers {
       // (On its name's line, else off it by up to its half, still over it: the first size the other species' columns and the labels standing leave it, the smaller where a label is in
       // the way; whole on screen across, as the column's are, slid onto it, or none: never a smaller one for the screen's edge, so a pan at one zoom changes no picture (gaplabels.test).)
       for (const d of [PIC_D, PIC_S]) {
-        const p0 = yield* spot(x - d, x + d, y0, y0 + d, d, x, false);
+        const p0 = spot(x - d, x + d, y0, y0 + d, d, x, false) ?? (yield* spotScan());
         if (Number.isNaN(p0)) continue;
         // (Where that spot meets no label it is the one with the labels too, the nearest clear: the columns not read again.)
         const [lo, hi] = [p0 - d / 2, p0 + d / 2];
-        let px = !taken.some((q) => q[1] < y0 + d - TIP_HAIR && q[3] > y0 + TIP_HAIR && q[0] < hi && q[2] > lo) ? p0 : yield* spot(x - d, x + d, y0, y0 + d, d, x);
+        let px = !taken.some((q) => q[1] < y0 + d - TIP_HAIR && q[3] > y0 + TIP_HAIR && q[0] < hi && q[2] > lo) ? p0 : (spot(x - d, x + d, y0, y0 + d, d, x) ?? (yield* spotScan()));
         if (Number.isNaN(px)) continue;
         // (Off the screen's edge: slid onto it at that size, where it still has room, else none.)
-        if (px - d / 2 < 0 || px + d / 2 > this.w) px = yield* spot(Math.max(0, x - d), Math.min(this.w, x + d), y0, y0 + d, d, x);
+        if (px - d / 2 < 0 || px + d / 2 > this.w) px = spot(Math.max(0, x - d), Math.min(this.w, x + d), y0, y0 + d, d, x) ?? (yield* spotScan());
         if (Number.isNaN(px)) break;
         [n.d, n.px] = [d, px];
         taken.push(picBox({ x: px, y: y0 + d / 2, d }));
@@ -4046,7 +4058,10 @@ export class FanView implements InputHandlers {
     const key = [this.fan, C, R, this.cam.sx, this.cam.sy, cam.screenX(0), this.w, this.h, this.labelBand().cap, this.gapLadder, labelIndexOn(), tipRoomsKept()];
     // (The layout as last frame's: a choice worked out over frames reads one layout throughout.)
     const steady = this.tipLayLast === C;
+    // (And the zoom as last frame's too: no zoom moving, so nothing to hold (below).)
+    const still = steady && this.tipZoomLast[0] === this.cam.sx && this.tipZoomLast[1] === this.cam.sy;
     this.tipLayLast = C;
+    [this.tipZoomLast[0], this.tipZoomLast[1]] = [this.cam.sx, this.cam.sy];
     const moving = this.gesturing || !!this.anim;
     if (moving) this.tipOwed = true;
     this.tipDrawn = true;
@@ -4057,12 +4072,16 @@ export class FanView implements InputHandlers {
     };
     let S = this.tipSel;
     let named: TipNamed[];
+    // (Whether they are a choice held from another camera (below), not this frame's own.)
+    let held = false;
     if (S && S.key.every((q, i) => q === key[i])) {
       const dy = at0 - S.at0;
       this.tipOwed = false;
       named = kept(S, S.named.map((n) => ({ ...n, top: n.top + dy, start: n.start + dy, s: { ...n.s, box: [n.s.box[0], n.s.box[1] + dy, n.s.box[2], n.s.box[3] + dy], y1: n.s.y1 + dy } })));
-    } else if (!this.tipOwed || !tipHeld() || !S || ![0, 6, 7, 8, 9, 10, 11].every((i) => S!.key[i] === key[i])) {
-      // (At rest and owing nothing to a move, or nothing to hold: worked out at once, as every frame did before ToLaD#631.)
+    } else if (!this.tipOwed || !tipHeld() || !S || ![0, 6, 7, 8, 9, 10, 11].every((i) => S!.key[i] === key[i]) || (still && moving)) {
+      // (At rest and owing nothing to a move, or nothing to hold: worked out at once, as every frame did before ToLaD#631. So too in a move that keeps last frame's zoom
+      // and layout (a pan): only a zoom or a layout moving frame to frame is held, as a map's labels through a zoom; a pan at one zoom reads its rooms kept (clearAt) and
+      // costs what it did before, the same names as before. At rest after a zoom, the rest's choice is worked out over the next frames (below), not in one long frame.)
       this.tipRun = null;
       this.tipOwed = false;
       named = this.tipChoice(tips, world);
@@ -4072,8 +4091,8 @@ export class FanView implements InputHandlers {
       // frame. So, as the columns' paths (twigs.ts pathFrame) and as a map's labels through a zoom (Been, Daiches & Yap 2006: chosen per scale, held between), the last choice
       // is held, each name and picture moved with its strand (its tip and its column's centre), while the next one is worked out for the camera it begins at, a fossil at a
       // time, a share of each frame: no more time than the frame took till now, one fossil at least. Done, it is held in turn. A layout that moves (a flight's fold) voids
-      // the one under way; a new one begins once the layout holds a frame. Once the view rests, the choice for its camera is worked out so over the next frames, never
-      // one long frame after a gesture (as the paths' settle, ToLaD#591); then it is the camera's own, as main's. A view that rests and has not moved works it out at once.)
+      // the one under way; a new one begins once the layout holds a frame. Once the view rests after a zoom, the choice for its camera is worked out so over the
+      // next frames, the frames asked for (as the paths' settle, ToLaD#591); then it is the camera's own, as before.)
       let P = this.tipRun;
       // (At rest after a move the camera holds: the one under way for another camera gives way to one for this one, the frames asked for till it is done (settleNext).)
       if (P && (P.C !== C || (!moving && ![3, 4, 5].every((i) => P!.key[i] === key[i])))) P = this.tipRun = null;
@@ -4091,27 +4110,34 @@ export class FanView implements InputHandlers {
         R0.push(now - this.frameT0);
         if (R0.length > 9) R0.shift();
         const until = now + Math.max(0, Math.min(now - this.frameT0, [...R0].sort((p, q) => p - q)[R0.length >> 1]));
-        let r: IteratorResult<void, TipNamed[]>;
-        this.camera.cam = P.cam;
-        this.clearRows.now = C;
-        [this.tipWork, this.tipCut] = [P.work, P.cut];
-        try {
-          do r = P.g.next();
-          while (!r.done && performance.now() < until);
-        } finally {
-          [P.work, P.cut] = [this.tipWork, this.tipCut];
-          [this.tipWork, this.tipCut] = [w0, c0];
-          this.camera.cam = live;
-        }
-        if (r.done) {
+        for (;;) {
+          let r: IteratorResult<void, TipNamed[]>;
+          this.camera.cam = P.cam;
+          this.clearRows.now = C;
+          [this.tipWork, this.tipCut] = [P.work, P.cut];
+          try {
+            do r = P.g.next();
+            while (!r.done && performance.now() < until);
+          } finally {
+            [P.work, P.cut] = [this.tipWork, this.tipCut];
+            [this.tipWork, this.tipCut] = [w0, c0];
+            this.camera.cam = live;
+          }
+          if (!r.done) break;
           this.tipRun = null;
           S = this.tipSel = { key: P.key, at0: P.at0, cam: P.cam, named: r.value.map((n) => ({ ...n, s: { ...n.s, box: [...n.s.box] } })), missed: [...P.missed], work: P.work, cut: P.cut };
+          // (Done with its share not spent: the next begins at once, at this frame's camera, so a choice that fits in a frame's share is the frame's own, as before (no name a
+          // frame behind its camera's), and only a long one is held.)
+          if (P.key === key || performance.now() >= until) break;
+          const missed = new Map<number, 'crossed' | 'meets'>();
+          P = this.tipRun = { key, at0, C, cam: { ...this.cam }, g: this.tipSteps(tips, world, missed), missed, work: 0, cut: 0 };
         }
       }
       // (Each held one where its strand now stands: across by its column's centre, along time by its tip; its fork's row the camera's.)
       const was = S.cam;
       const Cw = S.key[1] as Float64Array;
       const [hw, hh] = [this.w / 2, this.h / 2];
+      held = S.key !== key;
       named = kept(
         S,
         S.named.map((n) => {
@@ -4158,7 +4184,9 @@ export class FanView implements InputHandlers {
             moved = true;
           }
       }
-      if (y0 + d <= 0 || stand.some(on)) {
+      // (A held one's picture (another camera's choice, moved with its strand) that now stands as laid on one of the column's labels gives way to it, not it to the picture: the
+      // column's are this frame's own, ToLaD#631; a picture held at the edge still takes the column's names' place, as ever.)
+      if (y0 + d <= 0 || stand.some(on) || (held && y0 === n.top && [...out.spots, ...out.names].some((s) => on(s.box)))) {
         this.tipMissed.set(n.k, 'meets');
         continue;
       }
@@ -4271,6 +4299,8 @@ export class FanView implements InputHandlers {
   private tipDrawn = false;
   /** The layout (its rooms' centres) the last frame's fossils read (tipLabels). */
   private tipLayLast: Float64Array | null = null;
+  /** The zoom (sx, sy) the last frame's fossils read (tipLabels). */
+  private readonly tipZoomLast = [NaN, NaN];
 
   /**
    * Of the stretches of screen x in `out` ([from, to] pairs, in order), what stays clear over world y [ya, yb], strand k's aside (ToLaD#279: where a fossil's name and picture may stand):
@@ -4312,34 +4342,21 @@ export class FanView implements InputHandlers {
    * stretches a frame asks of it (`out`, screen: its room less the labels standing), kept in screen x less the pan's (`scr`), and read again by a later frame at that zoom
    * whose stretches lie inside those (to a rounding's TIP_HAIR px), else worked out anew. The same as clearIn's answer: a stretch keeps what no column takes, in pieces
    * `min` wide at least, whatever order the columns are taken out in, so a narrower stretch keeps its overlaps with a wider one's answer, and a piece's end that was the
-   * stretch's own is the frame's stretch's. So a pan at one zoom reads no column: at home with every fossil some 6,000 fossils are tried a frame. `kept`: only where
-   * kept, false where not (out untouched).
+   * stretch's own is the frame's stretch's. So a pan at one zoom reads no column: at home with every fossil some 6,000 fossils are tried a frame. (Only where kept,
+   * read at once: clearKept.)
    */
-  private *clearAt(tk: number, slot: number, kLo: number, kHi: number, ya: number, yb: number, min: number, out: number[], scr: number, kept = false): Generator<void, boolean, void> {
+  private *clearAt(tk: number, slot: number, kLo: number, kHi: number, ya: number, yb: number, min: number, out: number[], scr: number): Generator<void, void, void> {
     const sy = Math.abs(this.cam.sy);
     const p0 = Math.floor(Math.min(ya, yb) * sy);
-    const p1 = Math.ceil(Math.max(ya, yb) * sy);
-    const n = Math.max(2, p1 - p0 + 1);
-    const len = out.length;
+    const n = Math.max(2, Math.ceil(Math.max(ya, yb) * sy) - p0 + 1);
     // (A stretch narrower than a piece, as the screen's edge can leave one, clearIn keeps where no column meets it: worked out as it does.)
-    for (let i = 0; i < len; i += 2)
-      if (out[i + 1] - out[i] < min) {
-        if (!kept) yield* this.clearIn(kLo, ya, yb, min, out, kHi);
-        return !kept;
-      }
-    const M = this.tipRooms;
-    let e = M.m.get(tk);
-    if (!e || e.kLo !== kLo || e.kHi !== kHi) M.m.set(tk, (e = { kLo, kHi, s: [] }));
-    let s = e.s[slot];
-    // (Kept for these rows, and every stretch inside one it was worked out for.)
-    let ok = !!s && s.p0 === p0 && s.n === n;
-    for (let i = 0, j = 0; ok && i < len; i += 2) {
-      const w = s!.w;
-      while (j < w.length && w[j + 1] + scr < out[i + 1] - TIP_HAIR) j += 2;
-      ok = j < w.length && w[j] + scr <= out[i] + TIP_HAIR;
+    if (this.narrow(out, min)) {
+      yield* this.clearIn(kLo, ya, yb, min, out, kHi);
+      return;
     }
-    if (!ok) {
-      if (kept) return false;
+    const e = this.roomsOf(tk, kLo, kHi);
+    let s = e.s[slot];
+    if (!this.roomsHold(s, p0, n, out, scr)) {
       this.clearRowsAt(n);
       const w = out.map((x) => x - scr);
       const v = w.slice();
@@ -4354,9 +4371,45 @@ export class FanView implements InputHandlers {
       }
       e.s[slot] = s = { p0, n, w, v, own };
     }
-    // (Each stretch less what the columns take: its overlaps with the kept pieces, a piece narrower than `min` gone, as clearIn's cutOut leaves them.)
-    const v = s!.v;
-    const own = s!.own;
+    this.roomsApply(s!, out, scr, min);
+  }
+  /** clearAt where the memo holds it, no column read (ToLaD#631: at once, no generator): false where it does not, `out` untouched. */
+  private clearKept(tk: number, slot: number, kLo: number, kHi: number, ya: number, yb: number, min: number, out: number[], scr: number): boolean {
+    const sy = Math.abs(this.cam.sy);
+    const p0 = Math.floor(Math.min(ya, yb) * sy);
+    const n = Math.max(2, Math.ceil(Math.max(ya, yb) * sy) - p0 + 1);
+    if (this.narrow(out, min)) return false;
+    const s = this.roomsOf(tk, kLo, kHi).s[slot];
+    if (!this.roomsHold(s, p0, n, out, scr)) return false;
+    this.roomsApply(s!, out, scr, min);
+    return true;
+  }
+  /** Whether a stretch in `out` is narrower than `min` (clearAt). */
+  private narrow(out: number[], min: number): boolean {
+    for (let i = 0; i < out.length; i += 2) if (out[i + 1] - out[i] < min) return true;
+    return false;
+  }
+  /** clearAt's memo for fossil key tk (its strands kLo..kHi), anew where they changed. */
+  private roomsOf(tk: number, kLo: number, kHi: number): { kLo: number; kHi: number; s: ({ p0: number; n: number; w: number[]; v: number[]; own: Uint8Array } | undefined)[] } {
+    const M = this.tipRooms;
+    let e = M.m.get(tk);
+    if (!e || e.kLo !== kLo || e.kHi !== kHi) M.m.set(tk, (e = { kLo, kHi, s: [] }));
+    return e;
+  }
+  /** Whether a slot's memo `s` is kept for these rows, and every stretch in `out` lies inside one it was worked out for (clearAt). */
+  private roomsHold(s: { p0: number; n: number; w: number[] } | undefined, p0: number, n: number, out: number[], scr: number): boolean {
+    let ok = !!s && s.p0 === p0 && s.n === n;
+    for (let i = 0, j = 0; ok && i < out.length; i += 2) {
+      const w = s!.w;
+      while (j < w.length && w[j + 1] + scr < out[i + 1] - TIP_HAIR) j += 2;
+      ok = j < w.length && w[j] + scr <= out[i] + TIP_HAIR;
+    }
+    return ok;
+  }
+  /** Each stretch in `out` less what the columns take (clearAt): its overlaps with the memo's pieces, a piece narrower than `min` gone, as clearIn's cutOut leaves them. */
+  private roomsApply(s: { v: number[]; own: Uint8Array }, out: number[], scr: number, min: number): void {
+    const len = out.length;
+    const { v, own } = s;
     let j = 0;
     for (let i = 0; i < len; i += 2) {
       const f = out[i];
@@ -4372,7 +4425,6 @@ export class FanView implements InputHandlers {
     }
     out.copyWithin(0, len);
     out.length -= len;
-    return true;
   }
   /** clearAt's memo at this zoom and layout, emptied where they changed: whether it is kept, from the second pass at them on. */
   private tipRoomsAt(lay: Float64Array): boolean {
@@ -4486,19 +4538,32 @@ export class FanView implements InputHandlers {
   private splitTree: { S: readonly FanBranch[] | null; N: number; m: Float64Array } = { S: null, N: 0, m: new Float64Array(0) };
   /** clearIn's rows r0..r1 (from world row p0, `sy` rows a world unit) read: from strands k..kHi outward on each side, a row closed at the first strand past what is left. */
   private *clearScan(k: number, kHi: number, p0: number, r0: number, r1: number, sy: number, min: number, out: number[], scr: number): Generator<void, void, void> {
+    // (A pause every so many strands (SCAN_STEP), a choice over frames, tipLabels, ToLaD#631: the scan itself a plain function (scanSome) that stops there and goes on from
+    // `st`, not a generator's body, whose loop runs 2-3x slower in V8. Its state is that and the rows still open, kept in clearRows' `open`, which nothing else touches meanwhile.)
+    const st = { dir: -1, i: 0, rows: 0, rlo: 0, begun: false };
+    while (!this.scanSome(st, k, kHi, p0, r0, r1, sy, min, out, scr)) yield;
+  }
+  /** clearScan's reading, from where `st` left it, SCAN_STEP strands at most: whether it is done. */
+  private scanSome(st: { dir: number; i: number; rows: number; rlo: number; begun: boolean }, k: number, kHi: number, p0: number, r0: number, r1: number, sy: number, min: number, out: number[], scr: number): boolean {
     const S = (this.fan.tess.fold as Steady).strands;
     const C = this.clearRows;
     const open = C.open;
     const yTop = (p0 + r1 + 1) / sy;
-    for (let dir = -1; dir <= 1 && out.length; dir += 2) {
-      open.fill(1, r0, r1 + 1);
-      let rows = r1 - r0 + 1;
+    let n = 0;
+    for (; st.dir <= 1 && out.length; st.dir += 2, st.begun = false) {
+      const dir = st.dir;
       // (Only strands not gone before every row: the next one each way from a min tree on their tips, not a strand at a time, ToLaD#279: at home with every fossil a name's
       // neighbours in drawn order are mostly fossils gone long before.)
-      let rlo = r0;
-      for (let i = this.liveFrom((dir < 0 ? k : kHi) + dir, dir, yTop), n = 0; i >= 0 && rows && out.length; i = this.liveFrom(i + dir, dir, yTop)) {
-        // (A pause every so many strands, a choice over frames, tipLabels: its state is the rows still open, kept in clearRows' `open`, which nothing else touches meanwhile.)
-        if (++n % SCAN_STEP === 0) yield;
+      if (!st.begun) {
+        open.fill(1, r0, r1 + 1);
+        [st.rows, st.rlo, st.i, st.begun] = [r1 - r0 + 1, r0, this.liveFrom((dir < 0 ? k : kHi) + dir, dir, yTop), true];
+      }
+      let { rows, rlo } = st;
+      for (let i = st.i; i >= 0 && rows && out.length; i = this.liveFrom(i + dir, dir, yTop)) {
+        if (++n > SCAN_STEP) {
+          [st.i, st.rows, st.rlo] = [i, rows, rlo];
+          return false;
+        }
         const b = S[i];
         // (A run of strands whose own columns all end above the first open row (split there or before): on every open row each is there and in a parent's
         // column, never its own, so it takes nothing out and only a column past what is left closes a row. In drawn order they never cross, so on each row
@@ -4528,6 +4593,7 @@ export class FanView implements InputHandlers {
         }
       }
     }
+    return true;
   }
   /**
    * clearScan's run of strands from..to (to not included; drawn order, that way: dir), none an own column on rows rlo..r1: on each open row, the first of them

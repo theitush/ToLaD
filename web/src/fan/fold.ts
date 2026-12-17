@@ -166,16 +166,8 @@ export abstract class Fold {
   readonly a: Float64Array;
   /** "Now" (world y). */
   protected readonly yRef: number;
-  /**
-   * Bumped whenever the a's change (callers' caches of positions go stale): a number no state of any fold had before (Fold.vers), so keep()'s
-   * restore can hand back the version the kept state had (ToLaD#631) and no cache keyed by a version ever reads another state's.
-   */
+  /** Bumped whenever the a's change (callers' caches of positions go stale). */
   ver = 0;
-  private static vers = 0;
-  /** A new version (ver). */
-  private bump(): void {
-    this.ver = ++Fold.vers;
-  }
   sx = NaN;
   screenW = NaN;
   /** The grid the view reads moves from (world height between rows), or 0: exact at every height. */
@@ -563,7 +555,7 @@ export abstract class Fold {
       if (v.y - h !== this.forkTop[i]) changed = true;
       this.forkTop[i] = v.y - h;
     }
-    if (changed) this.bump();
+    if (changed) this.ver++;
     return changed;
   }
 
@@ -571,7 +563,7 @@ export abstract class Fold {
   setAll(a: number, all = false): void {
     for (let i = 0; i < this.a.length; i++) this.a[i] = this.folds(i) || all ? a : 1;
     this.sx = NaN;
-    this.bump();
+    this.ver++;
   }
 
   /** The order's extent (world) as home shows it: the families apart, each closed. */
@@ -617,20 +609,10 @@ export abstract class Fold {
    * another view (brackets.ts foldedFrame moves it to each frame's), as a double-tap's ladder (ToLaD#241).
    */
   keep(): () => void {
-    const [sx, w, ver] = [this.sx, this.screenW, this.ver];
-    const [a, top] = [Float64Array.from(this.a), Float64Array.from(this.forkTop)];
+    const [sx, w] = [this.sx, this.screenW];
     return () => {
-      // (Nothing moved it: nothing to do. Put back to the very state it had (its zoom's a's and forks): its version again, so the view's caches keyed by it (the
-      // columns' paths, applyFold) stand, ToLaD#631: a still frame asks for its level's frame and its neighbours', and every one refolded every column for nothing.)
-      if (this.ver === ver) return;
-      if (sx > 0 && w > 0) {
-        this.setScale(sx, w);
-        if (this.a.every((x, i) => x === a[i]) && this.forkTop.every((x, i) => x === top[i])) {
-          this.ver = ver;
-          return;
-        }
-      }
-      this.bump();
+      if (sx > 0 && w > 0) this.setScale(sx, w);
+      this.ver++;
     };
   }
 
