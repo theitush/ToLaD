@@ -18,6 +18,8 @@ step 7 and §8), in the fields the mammals' come in (dated.MASS_HOW / GEN_HOW, t
   rlgen.py's one rule), joined to our species by the reptiles' Red List name matching (amniotes.red_list_names).
   Every other reptile keeps the assumed figure (amniotes.ASSUMED_GEN_YR) and says it is assumed: no reptile model,
   nothing guessed from longevity or mass (Ita).
+  A species of ours the Red List splits takes its parts' figure when they all agree (gen_redlist: ToLaD#606's
+  lump rule).
 - Birds: Bird et al. 2020 (Conservation Biology 34: 1252-1261), not yet on disk (the publisher refuses automated
   downloads; SOURCES.md): until it is, every bird keeps the assumed figure.
 
@@ -38,7 +40,15 @@ AVONET_HOW = {"Dunning": "AVONET", "Updated_literature": "AVONET", "Updated_live
               "EltonTraits_GenAvg": "AVONET, inferred", "EltonTraits_Model": "AVONET, inferred",
               "EltonTraits_model": "AVONET, inferred", "EltonTraits_Other": "AVONET, inferred"}
 REPT_HOW = "ReptTraits maximum"
+# ReptTraits values held out (no mass on the card), each with why: a figure its own row contradicts (ToLaD#630)
+REPT_HELD = {
+    "Crocodylus porosus": "150 kg as the largest known, beside its own 6,000 mm maximum length; the species is "
+                          "recorded past 1,000 kg (a citable weighed figure was not readable here, so none replaces it)",
+    "Calamophis jobiensis": "its maximum length entered as 3,200 mm, ten times its congeners' (261 and 318 mm), and "
+                            "the mass computed from it",
+}
 GEN_REDLIST = "IUCN Red List assessment"
+GEN_LUMP = "IUCN Red List, its parts"
 CITES = {
     "avonet": "Tobias, J.A., Sheard, C., Pigot, A.L. et al. (2022). AVONET: morphological, ecological and geographical "
               "data for all birds. Ecology Letters 25: 581-597. Supplementary dataset 1, eBird sheet, `Mass` "
@@ -85,8 +95,8 @@ def load_avonet(raw: Path) -> dict[str, dict]:
     return out
 
 
-def load_repttraits(raw: Path) -> dict[str, dict]:
-    """ReptTraits 1.2: name -> {g (maximum body mass), how}."""
+def load_repttraits(raw: Path, held: dict | None = None) -> dict[str, dict]:
+    """ReptTraits 1.2: name -> {g (maximum body mass), how}; REPT_HELD's rows go to `held` (name -> value, why)."""
     import openpyxl
     ws = openpyxl.load_workbook(raw / "amniotes" / "repttraits" / "ReptTraits_v1-2.xlsx", read_only=True)["Data"]
     it = ws.iter_rows(values_only=True)
@@ -95,8 +105,14 @@ def load_repttraits(raw: Path) -> dict[str, dict]:
     out = {}
     for r in it:
         g = _num(r[c]) if r[0] else None
-        if g is not None:
-            out[" ".join(str(r[0]).split())] = {"g": g, "how": REPT_HOW}
+        if g is None:
+            continue
+        nm = " ".join(str(r[0]).split())
+        if nm in REPT_HELD:
+            if held is not None:
+                held[nm] = {"g": g, "why": REPT_HELD[nm]}
+            continue
+        out[nm] = {"g": g, "how": REPT_HOW}
     return out
 
 
@@ -130,9 +146,16 @@ def match(table: dict[str, dict], ours: dict[str, dict], lists, avibase: dict[st
     return out, {"rows": len(table), "joined": len(out), "by": dict(how)}
 
 
-def gen_redlist(names: dict[str, tuple[str | None, str]], ours: set[str]) -> tuple[dict[str, dict], dict]:
+def gen_redlist(names: dict[str, tuple[str | None, str]], ours: set[str], part_names=None
+                ) -> tuple[dict[str, dict], dict]:
     """The Red List's generation lengths (rlgen.load), keyed by our reptile species through the reptiles' name
-    matching (`names`: amniotes.red_list_names), else the same name."""
+    matching (`names`: amniotes.red_list_names), else the same name.
+
+    Lumps (ToLaD#606's rule, globe.gard_parts, over the Red List's names instead of GARD's): a Red List species none
+    of ours takes that is part of exactly one of ours, whole or as its subspecies (the Galapagos tortoises the Red List
+    splits, our one Chelonoidis niger). A species of ours with no figure of its own takes its parts' when every part
+    with one gives the same (`how` GEN_LUMP); parts that disagree give it none. `part_names(binomials)`: the synonym
+    names gard_parts reads (globe.part_names); none, no lumps."""
     red = rlgen.load()
     of = {n: sp for sp, (n, _) in names.items() if n is not None}
     out, unmatched = {}, []
@@ -141,9 +164,29 @@ def gen_redlist(names: dict[str, tuple[str | None, str]], ours: set[str]) -> tup
         if sp is None:
             unmatched.append(rn)
         else:
-            out[sp] = {**e, "red_list_name": rn}
-    return out, {"table": "pipeline/generation_length_redlist.toml (rlgen.py)", "rows": len(red), "joined": len(out),
-                 "unmatched": unmatched}
+            out[sp] = {**e, "red_list_name": rn, "how": GEN_REDLIST}
+    lumped, disagree = {}, {}
+    if part_names is not None and unmatched:
+        from .globe import gard_parts
+        taken = {sp: e["red_list_name"] for sp, e in out.items()}
+        lumps, _ = gard_parts(set(ours), set(red), taken, part_names(set(ours) | set(red)))
+        parts: dict[str, list[str]] = {}
+        for rn, (sp, _) in lumps.items():
+            parts.setdefault(sp, []).append(rn)
+        for sp, rns in sorted(parts.items()):
+            if sp in out:
+                continue
+            yrs = {red[rn]["years"] for rn in rns}
+            if len(yrs) == 1:
+                e = red[rns[0]]
+                out[sp] = {**e, "red_list_name": rns[0], "parts": sorted(rns), "how": GEN_LUMP}
+                lumped[sp] = sorted(rns)
+            else:
+                disagree[sp] = {rn: red[rn]["years"] for rn in rns}
+    return out, {"table": "pipeline/generation_length_redlist.toml (rlgen.py)", "rows": len(red),
+                 "joined": sum(1 for e in out.values() if e["how"] == GEN_REDLIST),
+                 "lumped": lumped, "lumped_parts_disagree": disagree,
+                 "unmatched": [rn for rn in unmatched if not any(rn in v for v in lumped.values())]}
 
 
 def apply(top: Node, mass: dict[str, dict], gen: dict[str, dict], log: dict) -> None:
@@ -164,8 +207,8 @@ def apply(top: Node, mass: dict[str, dict], gen: dict[str, dict], log: dict) -> 
             rows["mass"].append((grp, m["g"], n.name, m["how"]))
         g = gen.get(n.name)
         if g is not None:
-            n.data.update(gen_yr=g["years"], gen_how=GEN_REDLIST, gen_src=g)
-            c["generation: " + GEN_REDLIST] += 1
+            n.data.update(gen_yr=g["years"], gen_how=g.get("how", GEN_REDLIST), gen_src=g)
+            c["generation: " + g.get("how", GEN_REDLIST)] += 1
             rows["gen"].append((grp, g["years"], n.name, g["field"]))
         else:
             c["generation: assumed"] += 1

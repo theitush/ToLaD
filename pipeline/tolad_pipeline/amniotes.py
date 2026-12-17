@@ -91,8 +91,12 @@ ASSUMED_GEN_NOTE = (f"births: alive / (G/2), G = {ASSUMED_GEN_YR:g} yr assumed (
 def gen_note(D: dict) -> str:
     """The births line of a leaf's method: its own generation length's source (traits.apply; the figure is in the
     dated sidecar's `gen`, so the line is shared and the methods table stays short), else the assumed."""
-    if not D.get("gen_src"):
+    g = D.get("gen_src")
+    if not g:
         return ASSUMED_GEN_NOTE
+    if g.get("parts"):
+        return ("births: alive / (G/2), G the generation length every IUCN Red List assessment of the species it lumps "
+                "gives (GenerationLength; the Red List splits it, ToLaD#606's rule)")
     return "births: alive / (G/2), G its IUCN Red List assessment's generation length (GenerationLength)"
 
 # the dated tree's split sources, after the mammal build's (dated.SRC_NAMES keeps its indices)
@@ -1340,8 +1344,13 @@ def build_amniotes(raw: Path, work: Path, log: dict, alog: dict, t_start: float)
     tlog = alog["traits"] = {}
     bmass, tlog["avonet"] = traits.match(traits.load_avonet(raw), birds, lists,
                                          {r["avibase"]: n for n, r in birds.items() if r.get("avibase")})
-    rmass, tlog["repttraits"] = traits.match(traits.load_repttraits(raw), reptiles, lists)
-    rgen, tlog["redlist_generation"] = traits.gen_redlist(rl_names, set(reptiles))
+    held: dict = {}
+    rmass, tlog["repttraits"] = traits.match(traits.load_repttraits(raw, held), reptiles, lists)
+    tlog["repttraits"]["held"] = held
+    from . import globe  # (ToLaD#606's lump rule and its synonym names, over the Red List's names)
+    rl_syn, former = globe.red_list_synonyms(rl_rept), globe.rdb_former(raw)
+    rgen, tlog["redlist_generation"] = traits.gen_redlist(
+        rl_names, set(reptiles), lambda b: globe.part_names(b, tax, syn, uids, rl_syn, former))
     traits.apply(stop, {**rmass, **bmass}, rgen, tlog)
     log_step(t_start, f"traits: {tlog['coverage']}")
     # counts

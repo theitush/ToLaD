@@ -2948,11 +2948,11 @@
      3.0
     ],
     [
-     "Oligosoma infrapunctatum",
+     "Mabuya hispaniolae",
      7.0
     ],
     [
-     "Mabuya hispaniolae",
+     "Hypsirhynchus melanichnus",
      7.0
     ],
     [
@@ -2964,11 +2964,11 @@
      7.0
     ],
     [
-     "Hypsirhynchus melanichnus",
+     "Oligosoma infrapunctatum",
      7.0
     ],
     [
-     "Cuora yunnanensis",
+     "Borikenophis sanctaecrucis",
      7.0710678118654755
     ],
     [
@@ -2976,7 +2976,7 @@
      7.0710678118654755
     ],
     [
-     "Borikenophis sanctaecrucis",
+     "Cuora yunnanensis",
      7.0710678118654755
     ],
     [
@@ -3529,19 +3529,20 @@
     "crocodilians": {
      "generation: IUCN Red List assessment": 22,
      "generation: assumed": 5,
-     "mass: ReptTraits maximum": 24,
+     "mass: ReptTraits maximum": 23,
      "species": 27
     },
     "lizards": {
      "generation: IUCN Red List assessment": 131,
-     "generation: assumed": 7911,
+     "generation: IUCN Red List, its parts": 1,
+     "generation: assumed": 7910,
      "mass: ReptTraits maximum": 6503,
      "species": 8042
     },
     "snakes": {
      "generation: IUCN Red List assessment": 63,
      "generation: assumed": 4188,
-     "mass: ReptTraits maximum": 3458,
+     "mass: ReptTraits maximum": 3457,
      "species": 4251
     },
     "tuatara": {
@@ -3551,7 +3552,8 @@
     },
     "turtles": {
      "generation: IUCN Red List assessment": 174,
-     "generation: assumed": 191,
+     "generation: IUCN Red List, its parts": 1,
+     "generation: assumed": 190,
      "mass: ReptTraits maximum": 311,
      "species": 365
     }
@@ -3965,7 +3967,7 @@
        ],
        [
         3.0,
-        "Phrynocephalus rossikowi",
+        "Phrynocephalus interscapularis",
         "3"
        ]
       ]
@@ -4184,6 +4186,11 @@
         "100"
        ],
        [
+        60.0,
+        "Chelonoidis niger",
+        "60"
+       ],
+       [
         50.0,
         "Gopherus flavomarginatus",
         "40-60"
@@ -4271,11 +4278,6 @@
        [
         32.0,
         "Graptemys pulchra",
-        "32"
-       ],
-       [
-        32.0,
-        "Graptemys ernsti",
         "32"
        ]
       ],
@@ -4668,11 +4670,6 @@
         "ReptTraits maximum"
        ],
        [
-        150000.0,
-        "Crocodylus porosus",
-        "ReptTraits maximum"
-       ],
-       [
         104763.0,
         "Crocodylus mindorensis",
         "ReptTraits maximum"
@@ -4690,6 +4687,11 @@
        [
         80000.0,
         "Osteolaemus tetraspis",
+        "ReptTraits maximum"
+       ],
+       [
+        73381.0,
+        "Caiman crocodilus",
         "ReptTraits maximum"
        ]
       ],
@@ -4732,11 +4734,6 @@
        [
         104763.0,
         "Crocodylus mindorensis",
-        "ReptTraits maximum"
-       ],
-       [
-        150000.0,
-        "Crocodylus porosus",
         "ReptTraits maximum"
        ],
        [
@@ -4792,6 +4789,11 @@
        [
         652672.0,
         "Crocodylus intermedius",
+        "ReptTraits maximum"
+       ],
+       [
+        667000.0,
+        "Mecistops cataphractus",
         "ReptTraits maximum"
        ]
       ]
@@ -5040,11 +5042,6 @@
         "ReptTraits maximum"
        ],
        [
-        44784.47341,
-        "Calamophis jobiensis",
-        "ReptTraits maximum"
-       ],
-       [
         39234.48894,
         "Simalia kinghorni",
         "ReptTraits maximum"
@@ -5102,6 +5099,11 @@
        [
         21669.07022,
         "Lachesis muta",
+        "ReptTraits maximum"
+       ],
+       [
+        17723.28291,
+        "Ophiophagus hannah",
         "ReptTraits maximum"
        ]
       ],
@@ -5434,24 +5436,31 @@
    },
    "redlist_generation": {
     "joined": 390,
+    "lumped": {
+     "Chelonoidis niger": [
+      "Chelonoidis becki",
+      "Chelonoidis chathamensis",
+      "Chelonoidis darwini",
+      "Chelonoidis duncanensis",
+      "Chelonoidis guntheri",
+      "Chelonoidis hoodensis",
+      "Chelonoidis microphyes",
+      "Chelonoidis phantasticus",
+      "Chelonoidis porteri",
+      "Chelonoidis vandenburghi",
+      "Chelonoidis vicina"
+     ],
+     "Phrynocephalus interscapularis": [
+      "Phrynocephalus sogdianus"
+     ]
+    },
+    "lumped_parts_disagree": {},
     "rows": 406,
     "table": "pipeline/generation_length_redlist.toml (rlgen.py)",
     "unmatched": [
-     "Chelonoidis becki",
-     "Chelonoidis chathamensis",
-     "Chelonoidis darwini",
      "Chelonoidis donfaustoi",
-     "Chelonoidis duncanensis",
-     "Chelonoidis guntheri",
-     "Chelonoidis hoodensis",
-     "Chelonoidis microphyes",
-     "Chelonoidis phantasticus",
-     "Chelonoidis porteri",
-     "Chelonoidis vandenburghi",
-     "Chelonoidis vicina",
      "Cnemaspis anaikattiensis",
      "Nactus durrellorum",
-     "Phrynocephalus sogdianus",
      "Stegonotus aruensis"
     ]
    },
@@ -5459,23 +5468,33 @@
     "by": {
      "Open Tree synonym": 73,
      "already taken": 7,
-     "name": 10224,
+     "name": 10222,
      "no match": 160,
      "two or more of ours": 5
     },
-    "joined": 10297,
-    "rows": 10469
+    "held": {
+     "Calamophis jobiensis": {
+      "g": 44784.47341,
+      "why": "its maximum length entered as 3,200 mm, ten times its congeners' (261 and 318 mm), and the mass computed from it"
+     },
+     "Crocodylus porosus": {
+      "g": 150000.0,
+      "why": "150 kg as the largest known, beside its own 6,000 mm maximum length; the species is recorded past 1,000 kg (a citable weighed figure was not readable here, so none replaces it)"
+     }
+    },
+    "joined": 10295,
+    "rows": 10467
    }
   }
  },
  "output": {
-  "brotli_bytes": 1793306,
-  "dated_sidecar_raw": 5638898,
+  "brotli_bytes": 1793713,
+  "dated_sidecar_raw": 5638913,
   "files": 39,
-  "raw_bytes": 9343888,
-  "skeleton_brotli": 112354,
+  "raw_bytes": 9344464,
+  "skeleton_brotli": 112297,
   "skeleton_nodes": 1904,
-  "skeleton_raw": 1755112,
+  "skeleton_raw": 1755688,
   "tiles": 38
  }
 }

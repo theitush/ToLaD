@@ -41640,7 +41640,7 @@
  },
  "output": {
   "brotli_bytes": 842425,
-  "dated_sidecar_raw": 2227626,
+  "dated_sidecar_raw": 2227653,
   "files": 15,
   "raw_bytes": 4600336,
   "skeleton_brotli": 109234,

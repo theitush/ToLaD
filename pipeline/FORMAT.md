@@ -299,7 +299,7 @@ The sidecars are JSON, one per data file, read at build time by the fan (they ar
 - `gen`: `{row: [years, how]}`, the species' generation length as the model uses it; `how` indexes
   `gen_how`: `COMBINE reported`, `COMBINE imputed` (Soria et al. 2021, Pacifici et al. 2013's values),
   or `allometric` (the model's mass fit, for fossils and species COMBINE lacks); in `data/amniotes`, a reptile's
-  `IUCN Red List assessment` (ToLaD#630). A bird or reptile with no row has the assumed 7 years.
+  `IUCN Red List assessment`, or `IUCN Red List, its parts` (a species the Red List splits, all its parts giving one figure; ToLaD#630). A bird or reptile with no row has the assumed 7 years.
 - `mass`: `{row: [grams, how]}`, the species' body mass; `how` indexes `mass_how` (dated.MASS_HOW): the mammals'
   sources, a bird's `AVONET` mean adult mass (`AVONET, from before a split`, `AVONET, inferred`), a reptile's
   `ReptTraits maximum` (the largest individual's, mostly from its length: not a mean; ToLaD#630).

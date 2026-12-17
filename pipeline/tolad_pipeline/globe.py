@@ -585,6 +585,35 @@ def gard_parts(reptiles: set[str], gard: set[str], m: dict[str, str], names: dic
     return lumps, splits
 
 
+def red_list_synonyms(rl: dict[str, dict]) -> dict[str, set[str]]:
+    """A Red List binomial -> the other binomials its species goes by (its own name and its synonyms)."""
+    out: dict[str, set[str]] = defaultdict(set)
+    for n, r in rl.items():
+        group = {n, *r.get("synonyms", ())}
+        for s in group:
+            out[s] |= group - {s}
+    return out
+
+
+def part_names(binomials: set[str], tax: dict, syn: dict, uids: dict, rl_syn: dict[str, set[str]],
+               former: dict[str, str]) -> dict[str, set[str]]:
+    """gard_parts' `names` (ToLaD#606): each binomial -> the names its synonym sources give it: the Open Tree taxa of
+    that name with their synonyms, the Red List's, the Reptile Database's former genus, and the Open Tree trinomials
+    (Chelonoidis nigra microphyes: C. microphyes as a subspecies of C. nigra), wherever Open Tree files them (a
+    trinomial is the name of its own last epithet's species: indexed by that binomial)."""
+    tri: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for s in {s for v in syn.values() for s in v if _TRI.fullmatch(s)}:
+        g, _, e = s.split(" ")
+        tri[(g, _gender(e))].add(s)
+    names: dict[str, set[str]] = {}
+    for b in binomials:
+        ns = {nm for u in uids.get(b, ()) for nm in (tax[u]["name"], *syn.get(u, ()))} | rl_syn.get(b, set())
+        ns |= {former[b]} if b in former else set()
+        ns |= {t for n in ns | {b} if _BI.fullmatch(n) for t in tri.get((n.split(" ")[0], _gender(n.split(" ")[1])), ())}
+        names[b] = ns - {b}
+    return names
+
+
 def build_reptiles(raw: Path, amniotes: Path, log=None) -> tuple[dict, dict]:
     """data/amniotes/ranges.json: every reptile of the amniotes' tree GARD 1.7 maps, `[current]`."""
     from .amniotes import load_ott_cut, load_rdb
@@ -596,26 +625,10 @@ def build_reptiles(raw: Path, amniotes: Path, log=None) -> tuple[dict, dict]:
     tax, syn, uids = load_ott_cut(raw)
     ott_names = {sp: {nm for u in uids.get(sp, ()) for nm in (tax[u]["name"], *syn.get(u, ()))} - {sp}
                  for sp in reptiles}
-    rl_syn: dict[str, set[str]] = defaultdict(set)
-    for n, r in load_redlist(raw, ("REPTILIA",), synonyms=True).items():
-        group = {n, *r.get("synonyms", ())}
-        for s in group:
-            rl_syn[s] |= group - {s}
+    rl_syn = red_list_synonyms(load_redlist(raw, ("REPTILIA",), synonyms=True))
     former = rdb_former(raw)
     m, how = gard_match(reptiles, set(gard), former, ott_names, rl_syn)
-    # ToLaD#606: lumps and splits, by the same sources' names for each reptile and each GARD name, the Open Tree
-    # trinomials too (Chelonoidis nigra microphyes: C. microphyes as a subspecies of C. nigra), wherever Open Tree
-    # files them (a trinomial is the name of its own last epithet's species: indexed by that binomial)
-    tri: dict[tuple[str, str], set[str]] = defaultdict(set)
-    for s in {s for v in syn.values() for s in v if _TRI.fullmatch(s)}:
-        g, _, e = s.split(" ")
-        tri[(g, _gender(e))].add(s)
-    names: dict[str, set[str]] = {}
-    for b in reptiles | set(gard):
-        ns = {nm for u in uids.get(b, ()) for nm in (tax[u]["name"], *syn.get(u, ()))} | rl_syn.get(b, set())
-        ns |= {former[b]} if b in former else set()
-        ns |= {t for n in ns | {b} if _BI.fullmatch(n) for t in tri.get((n.split(" ")[0], _gender(n.split(" ")[1])), ())}
-        names[b] = ns - {b}
+    names = part_names(reptiles | set(gard), tax, syn, uids, rl_syn, former)
     lumps, splits = gard_parts(reptiles, set(gard), m, names)
     tally: Counter = Counter()
     cells = gard_ranges(raw, set(m.values()) | set(lumps), log=log, tally=tally)

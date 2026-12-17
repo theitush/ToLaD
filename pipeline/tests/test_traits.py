@@ -45,6 +45,23 @@ class Rule(unittest.TestCase):
         self.assertEqual({k: v["g"] for k, v in out.items()}, {"A b": 1.0, "New name": 2.0, "Lumped": 3.0})
         self.assertEqual(log["by"], {"name": 1, "Avibase id": 1, "Open Tree synonym": 1, "two or more of ours": 1})
 
+    def test_lump_takes_its_parts_when_they_agree(self):
+        # globe.gard_parts over Red List names: "Pa qua" and "Pa ros" are subspecies of our "Pa niger" (nigra/niger: a
+        # gender ending); they agree, so ours takes 60; "Xa yon" and "Xa zed", parts of "Xa wex", disagree: none
+        names = {"Pa qua": {"Pa nigra qua"}, "Pa ros": {"Pa nigra ros"}, "Xa yon": {"Xa wex yon"},
+                 "Xa zed": {"Xa wex zed"}}
+        red = {"Pa qua": 60.0, "Pa ros": 60.0, "Xa yon": 5.0, "Xa zed": 9.0}
+        old = rlgen.load
+        rlgen.load = lambda: {n: {"species": n, "years": y, "field": f"{y:g}"} for n, y in red.items()}
+        try:
+            out, log = traits.gen_redlist({}, {"Pa niger", "Xa wex"}, lambda b: {n: names.get(n, set()) for n in b})
+        finally:
+            rlgen.load = old
+        self.assertEqual((out["Pa niger"]["years"], out["Pa niger"]["how"]), (60.0, traits.GEN_LUMP))
+        self.assertNotIn("Xa wex", out)
+        self.assertEqual(log["lumped"], {"Pa niger": ["Pa qua", "Pa ros"]})
+        self.assertEqual(set(log["lumped_parts_disagree"]), {"Xa wex"})
+
     def test_births_follow_the_generation(self):
         # a reptile with its own generation length G: births = alive / (G/2); one without: the assumed 7 years
         rows = clade("Testudines", leaf("A a", group="Testudines", list="rdb"), leaf("B b", group="Testudines", list="rdb"))
@@ -92,6 +109,8 @@ class Output(unittest.TestCase):
             self.assertGreater(c[g]["mass: ReptTraits maximum"] / c[g]["species"], n, g)
         self.assertEqual(sum(c[g].get("generation: IUCN Red List assessment", 0) for g in c),
                          self.t["redlist_generation"]["joined"])
+        self.assertEqual(sum(c[g].get("generation: " + traits.GEN_LUMP, 0) for g in c),
+                         len(self.t["redlist_generation"]["lumped"]))
 
     def test_cards(self):
         def kg(sp):
@@ -105,6 +124,22 @@ class Output(unittest.TestCase):
         g = self.by["Crocodylus niloticus"][1]
         self.assertEqual((g[0], self.gen_how[g[1]]), (25.0, traits.GEN_REDLIST))
         self.assertIsNone(self.by["Passer domesticus"][1])
+
+    def test_held_masses(self):
+        # a ReptTraits value its own row contradicts: logged with why, no mass on the card
+        held = self.t["repttraits"]["held"]
+        self.assertEqual(set(held), set(traits.REPT_HELD))
+        for sp in held:
+            self.assertIsNone((self.by.get(sp) or (None, None))[0], sp)
+            self.assertTrue(held[sp]["g"] > 0 and held[sp]["why"], sp)
+
+    def test_lumped_generation(self):
+        # ToLaD#606's lump rule over the Red List's names: our one Galapagos tortoise is the Red List's twelve, all 60
+        rg = self.t["redlist_generation"]
+        self.assertGreaterEqual(len(rg["lumped"].get("Chelonoidis niger", [])), 10)
+        g = self.by["Chelonoidis niger"][1]
+        self.assertEqual((g[0], self.gen_how[g[1]]), (60.0, traits.GEN_LUMP))
+        # (Chelonoidis donfaustoi, described in 2015, has no synonym that makes it a part: it stays unmatched)
 
     def test_no_unit_slips_in_birds(self):
         # every bird between a bee hummingbird and an ostrich: AVONET's masses are grams

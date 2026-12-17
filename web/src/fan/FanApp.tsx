@@ -1381,6 +1381,8 @@ const GEN_HOW: Record<string, string> = {
   // (a bird's or reptile's with no source, ToLaD#630: the page's fallback, amniotes.ASSUMED_GEN_YR)
   assumed: 'assumed: no source gives it',
   'IUCN Red List assessment': 'its IUCN Red List assessment',
+  // (a species the Red List splits: every part's assessment gives the same, ToLaD#630 with #606's lump rule)
+  'IUCN Red List, its parts': 'the IUCN Red List assessments of the species it lumps',
 };
 
 /**
