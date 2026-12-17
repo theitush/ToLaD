@@ -617,12 +617,12 @@ function LostStatus({ by, status }: { by: LostBy[]; status: RedListStatus | null
 }
 
 /**
- * When a species lost since 1500 CE was last seen, the end of its band (ToLaD#624): the year its IUCN Red List
- * assessment gives (`yearLastSeen`, read by pipeline/tolad_pipeline/lastseen.py's rule), with the field as written;
- * with no year there, a century ago, the rule for a lost species with no date (ToLaD#607).
+ * Where the band of a species lost since 1500 CE ends, and why (ToLaD#624, merge.lost_end): the year its IUCN Red List
+ * assessment says it was last seen (`yearLastSeen`, with the field as written); with no year there, its own last
+ * fossil brought forward to 1500 CE; with no date of its own either, a century ago.
  */
-function LastSeen({ seen }: { seen: SeenRec | null }) {
-  const src = seen ? (
+function LastSeen({ seen, t1 }: { seen: SeenRec | null; t1: number }) {
+  const src = seen?.field ? (
     <>
       {' '}
       (IUCN Red List, {seen.assessed} assessment:{' '}
@@ -631,15 +631,23 @@ function LastSeen({ seen }: { seen: SeenRec | null }) {
       </a>
       )
     </>
-  ) : null;
-  if (seen?.year != null)
+  ) : (
+    ' on the IUCN Red List'
+  );
+  if (seen?.end === 'seen' && seen.year != null)
     return (
       <>
         {seen.year}
         {src}: its band ends there.
       </>
     );
-  return <>No year{src ?? ' on the IUCN Red List'}: its band ends a century ago, as for every species lost since 1500 CE with no year.</>;
+  if (seen?.end === 'fossil')
+    return (
+      <>
+        No year{src}: its band ends {t1 * 1e6 > 500 ? 'in 1500 CE' : plainAgo(t1 * 1e6)}, at its last fossil brought forward to when a list says it still lived.
+      </>
+    );
+  return <>No year{src}, and no fossil date of its own: its band ends a century ago, as for every species lost since 1500 CE with neither.</>;
 }
 
 /** FLAG bit 12 (ToLaD#507) on the status line: IUCN's map codes every part of its range as gone or perhaps gone. */
@@ -1331,7 +1339,7 @@ export function SpeciesCard({ sp, onClose, onUp, onBox, open, ageMa, startMa, ev
             <>
               <dt>Last seen</dt>
               <dd data-seen="">
-                <LastSeen seen={sp.seen ?? null} />
+                <LastSeen seen={sp.seen ?? null} t1={sp.t1} />
               </dd>
             </>
           ) : null}

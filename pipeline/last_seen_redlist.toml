@@ -5,7 +5,8 @@
 # species' field, the year read from it and its assessment are here. Do not edit by hand.
 #
 # Read by every tree's build (merge.assign_bands): a leaf a list marks lost since 1500 CE ends at `year`, found by its
-# name, an alternative name or the Red List's synonyms; a row with no `year`, or no row, ends a century ago.
+# name, an alternative name or the Red List's synonyms; with no `year`, or no row, at its own last fossil brought
+# forward to 1500 CE, else a century ago (merge.lost_end).
 #
 # 217 species have the field; 191 give a year, 26 do not.
 

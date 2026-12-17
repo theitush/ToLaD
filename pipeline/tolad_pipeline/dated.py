@@ -1176,10 +1176,11 @@ def file_meta(droot: DNode | None, rows: list[tuple[Node, bool]]) -> dict | None
             count[str(i)] = nd.data["count_src"]
         if nd.data.get("lost_src"):
             lost[str(i)] = nd.data["lost_src"]
-            ls = nd.data.get("last_seen")  # (its band's end: the Red List's yearLastSeen, merge.lost_end, ToLaD#624)
-            if ls:
-                seen[str(i)] = {"year": ls.get("year"), "field": ls["field"], "assessed": ls["assessed"],
-                                "url": ls["url"]}
+            # (where its band's end comes from, merge.lost_end, ToLaD#624: the Red List's yearLastSeen, its own last
+            # fossil brought forward to 1500, or a century ago; and the Red List's field where it has one)
+            ls = nd.data.get("last_seen")
+            seen[str(i)] = {"end": nd.data.get("lost_end", "century"), "year": (ls or {}).get("year"),
+                            **({"field": ls["field"], "assessed": ls["assessed"], "url": ls["url"]} if ls else {})}
     out: dict = {"common": common, "gen": gen, "mass": mass}
     if count:  # (a reptile's published count, ToLaD#578: only files that hold one carry the key)
         out["count"] = count

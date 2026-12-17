@@ -1765,6 +1765,382 @@
     "Testudines: unnamed: the Red List's is an extinct taxon, ours is counted alive": 1
    }
   },
+  "lost_with_a_pbdb_last_appearance": {
+   "n": 74,
+   "names": {
+    "Acrocephalus luscinius": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Aegolius gradyi": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0117,
+     "rule_2_end_ma": 0.000527
+    },
+    "Akialoa obscura": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.29584999999999995,
+     "rule_2_end_ma": 0.000527
+    },
+    "Alectroenas nitidissimus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Alectroenas payandeei": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Alopochen kervazoi": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Alopochen mauritiana": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Anas theodori": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Anthornis melanocephala": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Aphanapteryx bonasia": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Aphanocrex podarces": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Ara tricolor": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Bermuteo avivorus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Bulweria bifax": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Callaeas cinereus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Chaetoptila angustipluma": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.29584999999999995,
+     "rule_2_end_ma": 0.000527
+    },
+    "Chenonetta finschi": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Coenocorypha iredalei": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0117,
+     "rule_2_end_ma": 0.000527
+    },
+    "Colaptes oceanicus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Columba thiriouxi": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Conuropsis carolinensis": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Coturnix novaezelandiae": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Diaphorapteryx hawkinsi": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Dryolimnas augusti": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Eclectus infectus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Ectopistes migratorius": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Erythromachus leguati": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Falco duboisi": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Fregilupus varius": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Fulica newtonii": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Gallirallus dieffenbachii": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Gallirallus modestus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Gallirallus poecilopterus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Lophopsittacus mauritianus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Mascarinus mascarinus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Mergus australis": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Moho braccatus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Mundia elpenor": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Myiagra freycineti": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Nannococcyx psix": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Necropsar rodericanus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Necropsittacus rodricanus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Nesoenas cicur": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Nestor productus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Ninox albifacies": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Nyctanassa carcinocatactes": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Nycticorax duboisi": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Nycticorax mauritianus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Nycticorax megacephalus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Nycticorax olsoni": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Otus grucheti": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Otus murivorus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Otus sauzieri": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Pampusana norfolkensis": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Pezophaps solitaria": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Pinguinus impennis": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Pipilo naufragus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Poodytes rufescens": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Porphyrio kukwiedei": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Porphyrio paepae": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Psittacara maugei": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Psittacula bensoni": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Psittacula exsul": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Pterodroma rupinarum": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Raphus cucullatus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Siphonorhis americana": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Threskiornis solitarius": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Traversia lyalli": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Tribonyx hodgenorum": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Turnagra capensis": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.00585,
+     "rule_2_end_ma": 0.000527
+    },
+    "Upupa antaios": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Urile perspicillatus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.042425,
+     "rule_2_end_ma": 0.000527
+    },
+    "Vini diadema": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    },
+    "Zapornia astrictocarpus": {
+     "group": "Aves",
+     "pbdb_lad_ma": 0.0,
+     "rule_2_end_ma": 0.000527
+    }
+   },
+   "note": "ToLaD#624: lost birds and reptiles PBDB dates: they keep the list's end (its year last seen, else a century ago), not merge.lost_end's rule 2 (a mammal's own last appearance, brought forward to 1500)"
+  },
   "opentree": {
    "opentree_dropped": {
     "duplicate binomial": 103,
@@ -2196,11 +2572,11 @@
      1282347.0
     ],
     [
-     "Caiman crocodilus",
+     "Lampropeltis triangulum",
      1000000.0
     ],
     [
-     "Lampropeltis triangulum",
+     "Caiman crocodilus",
      1000000.0
     ],
     [
@@ -2572,10 +2948,6 @@
      3.0
     ],
     [
-     "Tropidophis bucculentus",
-     7.0
-    ],
-    [
      "Oligosoma infrapunctatum",
      7.0
     ],
@@ -2584,15 +2956,23 @@
      7.0
     ],
     [
-     "Mabuya hispaniolae",
-     7.0
-    ],
-    [
      "Tropidophis gularis",
      7.0
     ],
     [
+     "Mabuya hispaniolae",
+     7.0
+    ],
+    [
+     "Tropidophis bucculentus",
+     7.0
+    ],
+    [
      "Anolis roosevelti",
+     7.0710678118654755
+    ],
+    [
+     "Borikenophis sanctaecrucis",
      7.0710678118654755
     ],
     [
@@ -2601,10 +2981,6 @@
     ],
     [
      "Cuora yunnanensis",
-     7.0710678118654755
-    ],
-    [
-     "Borikenophis sanctaecrucis",
      7.0710678118654755
     ]
    ],
@@ -3128,8 +3504,8 @@
   }
  },
  "output": {
-  "brotli_bytes": 1792356,
-  "dated_sidecar_raw": 5259907,
+  "brotli_bytes": 1791816,
+  "dated_sidecar_raw": 5268170,
   "files": 39,
   "raw_bytes": 9343032,
   "skeleton_brotli": 112094,

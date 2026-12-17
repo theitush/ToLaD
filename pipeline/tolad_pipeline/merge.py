@@ -798,8 +798,8 @@ def date_tree(root: Node, log: dict) -> None:
 
 
 # Band ends of extinct leaves (ToLaD#105). A leaf a list of the species alive since 1500 CE marks lost (`lost_src`)
-# ends the year its Red List assessment says it was last seen, else a century ago, whatever its last fossil (lost_end,
-# ToLaD#624). For the rest: the IUCN Red List covers extinctions since 1500 CE: a species it
+# ends the year its Red List assessment says it was last seen; with no year, at its own last fossil brought forward to
+# 1500 CE; with neither, a century ago (lost_end, ToLaD#624). For the rest: the IUCN Red List covers extinctions since 1500 CE: a species it
 # (or PHYLACINE, which takes the Red List's EX) calls EX ended after 1500, and with no date of its own it ends a
 # century ago; any other extinct species ended before 1500 CE, however young its last fossil (PBDB rounds a
 # Holocene last appearance to the present). No extinct leaf reaches the present (T1 = 0).
@@ -831,13 +831,27 @@ def _end_floor(nd: Node) -> float:
 
 def lost_end(nd: Node) -> float:
     """ToLaD#624: the band end of a leaf a list marks lost since 1500 CE (`lost_src`, redlist.mark_lost and
-    amniotes._mark_lost), in every tree, whatever its last fossil: the year its IUCN Red List assessment says it was
-    last seen (`yearLastSeen`, lastseen.py's one rule), found by its name or an alternative name; else a century ago
-    (LAD_RECENT_EX, the birds' rule, ToLaD#607). The row, with or without a year, goes to the card (`last_seen`)."""
+    amniotes._mark_lost), one rule in every tree; which part applied is `lost_end` (the card says it):
+    1. `seen`: the year its IUCN Red List assessment says it was last seen (`yearLastSeen`, lastseen.py's one rule),
+       found by its name or an alternative name, whatever its last fossil (Steller's sea cow's PBDB Holocene ended it
+       5,850 years ago);
+    2. `fossil`: no year, but a last appearance of its own (PBDB, an override; not a default, not its genus's range):
+       that last appearance, brought forward to 1500 CE where older (EX_WINDOW_MA), the closest date to its last
+       fossil that agrees with a list saying it lived past 1500. PBDB's 0 (a Holocene last appearance rounded to the
+       present) is no end: it is 1500 CE too (the Malagasy hippos);
+    3. `century`: neither: a century ago (LAD_RECENT_EX, the birds' rule, ToLaD#607).
+    The Red List row, with or without a year, goes to the card too (`last_seen`)."""
     row = lastseen.find([nd.name, *nd.alt])
     if row is not None:
         nd.data["last_seen"] = row
-    return year_to_ma(row["year"]) if row is not None and "year" in row else LAD_RECENT_EX
+    if row is not None and "year" in row:
+        nd.data["lost_end"] = "seen"
+        return year_to_ma(row["year"])
+    if nd.lad is not None and not nd.data.get("lad_default") and nd.data.get("date_from") != "PBDB genus":
+        nd.data["lost_end"] = "fossil"
+        return min(nd.lad, EX_WINDOW_MA) if nd.lad > 0 else EX_WINDOW_MA
+    nd.data["lost_end"] = "century"
+    return LAD_RECENT_EX
 
 
 def _leaf_end(nd: Node, start: float) -> float:

@@ -1,5 +1,6 @@
 """When a species lost since 1500 CE was last seen (ToLaD#624): the rule that reads the Red List's yearLastSeen, and the
-band end it gives a lost leaf in every tree (merge.lost_end). Unit tests; the committed table is read as it is."""
+band end it gives a lost leaf in every tree (merge.lost_end: last seen, else its own last fossil brought forward
+to 1500 CE, else a century ago). Unit tests; the committed table is read as it is."""
 
 from __future__ import annotations
 
@@ -53,7 +54,8 @@ class Table(unittest.TestCase):
 
 
 class LostEnds(unittest.TestCase):
-    """A leaf a list marks lost ends when it was last seen, else a century ago, never at its last fossil."""
+    """A leaf a list marks lost ends when it was last seen; else at its own last fossil brought forward to 1500 CE; else
+    a century ago."""
 
     def band(self, name, **kw):
         root = Node("Mammalia", age=10.0)
@@ -71,13 +73,27 @@ class LostEnds(unittest.TestCase):
         x = self.band("Thylacinus cynocephalus", extinct=True, lad=0.00585, data={"lost_src": [1, 2]})
         self.assertAlmostEqual(x.t1, year_to_ma(1933))
 
-    def test_no_year_ends_a_century_ago(self):
+    def test_no_year_own_fossil_brought_forward_to_1500(self):
+        # rule 2: no year on the Red List ("known only from recent fossil deposits"), a PBDB last appearance of its own
+        x = self.band("Geocapromys columbianus", kind="graft", extinct=True, fad=0.8, lad=0.064491,
+                      data={"lost_src": [1]})
+        self.assertAlmostEqual(x.t1, EX_WINDOW_MA)
+        self.assertEqual(x.data["lost_end"], "fossil")
         x = self.band("Hippopotamus lemerlei", kind="graft", extinct=True, fad=0.1, lad=0.0, data={"lost_src": [1]})
-        self.assertAlmostEqual(x.t1, LAD_RECENT_EX)  # "uncertain": was the 1500 floor
+        self.assertAlmostEqual(x.t1, EX_WINDOW_MA)  # "uncertain"; PBDB's 0 (rounded to the present) is no end
         self.assertEqual(x.data["last_seen"]["field"], "uncertain")
-        x = self.band("Lutra nippon", extinct=True, data={"lost_src": [3]})  # no Red List field
+        x = self.band("Gonus recens", extinct=True, lad=0.0003, data={"lost_src": [3]})
+        self.assertAlmostEqual(x.t1, 0.0003)  # a last fossil after 1500 is its end
+
+    def test_no_year_no_own_date_ends_a_century_ago(self):
+        x = self.band("Lutra nippon", extinct=True, data={"lost_src": [3]})  # no Red List field, no date
         self.assertAlmostEqual(x.t1, LAD_RECENT_EX)
+        self.assertEqual(x.data["lost_end"], "century")
         self.assertNotIn("last_seen", x.data)
+        x = self.band("Raphus cucullatus", extinct=True, lad=LAD_RECENT_EX, data={"lost_src": [0], "lad_default": True})
+        self.assertAlmostEqual(x.t1, LAD_RECENT_EX)  # a bird keeps the list's end
+        x = self.band("Gonus generis", extinct=True, fad=3.0, lad=1.0, data={"lost_src": [3], "date_from": "PBDB genus"})
+        self.assertAlmostEqual(x.t1, LAD_RECENT_EX)  # its genus's range is not a date of its own
 
     def test_not_lost_keeps_its_fossil(self):
         x = self.band("Hydrodamalis gigas", kind="graft", extinct=True, fad=2.6, lad=0.00585)

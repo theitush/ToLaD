@@ -282,7 +282,7 @@ def mark_lost(root: Node, raw: Path, ctx: dict, log: dict) -> None:
     (its own name or an alt name; MDD holds the species alive since 1500 CE), as n.data["lost_src"] (LOST_BY
     indices; the dated sidecars' `lost`). The card calls such a species "Extinct", never a prehistoric extinction.
     Runs before the bands: merge.assign_bands ends a lost leaf when its Red List assessment says it was last seen,
-    else a century ago, never at its last fossil (merge.lost_end, ToLaD#624)."""
+    else at its own last fossil brought forward to 1500 CE, else a century ago (merge.lost_end, ToLaD#624)."""
     rl, rev = load_all(raw, ctx)
     match = Matcher(root, rl, rev, ctx)
     phy, phy_syn = ctx["phy"], ctx["phy_syn"]

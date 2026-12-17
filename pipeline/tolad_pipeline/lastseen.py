@@ -1,6 +1,7 @@
 """The year a species lost since 1500 CE was last seen, as its IUCN Red List assessment gives it (ToLaD#624): the
 `yearLastSeen` field of the Red List search downloads, written to pipeline/last_seen_redlist.toml, the table every
-tree's build reads (merge.assign_bands: a leaf a list marks lost ends there, else a century ago).
+tree's build reads (merge.lost_end: a leaf a list marks lost ends there; with no year, at its own last fossil
+brought forward to 1500 CE, else a century ago).
 
     uv run python -I -m tolad_pipeline.lastseen [--raw data/raw]      (make last-seen-redlist)
 
@@ -19,7 +20,8 @@ The rule (`year`), one for every row: the band ends at the latest year the field
   A species outlives its last sighting, so the band ends at the latest year the field allows, never the earliest.
 - "before 1874" / "pre 1658" is that year; "post-1500" / "after 1550" bounds it from below only and dates nothing.
 - A field with no date ("known only from recent fossil deposits", "uncertain", "Quaternary", "N/A") gives no year:
-  the leaf ends a century ago (`merge.LAD_RECENT_EX`), the birds' rule (ToLaD#607).
+  the leaf ends at its own last fossil, brought forward to 1500 CE where older, else a century ago
+  (`merge.lost_end`).
 """
 
 from __future__ import annotations
@@ -107,7 +109,8 @@ HEADER = """\
 # species' field, the year read from it and its assessment are here. Do not edit by hand.
 #
 # Read by every tree's build (merge.assign_bands): a leaf a list marks lost since 1500 CE ends at `year`, found by its
-# name, an alternative name or the Red List's synonyms; a row with no `year`, or no row, ends a century ago.
+# name, an alternative name or the Red List's synonyms; with no `year`, or no row, at its own last fossil brought
+# forward to 1500 CE, else a century ago (merge.lost_end).
 #
 # {n} species have the field; {dated} give a year, {undated} do not.
 """

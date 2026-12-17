@@ -177,18 +177,20 @@ export interface LostBy {
 }
 
 /**
- * The year a species lost since 1500 CE was last seen, as its IUCN Red List assessment gives it (`yearLastSeen`, the
- * dated sidecar's `seen`, ToLaD#624): its band ends there. `year` is read from `field` by one rule
- * (pipeline/tolad_pipeline/lastseen.py: the latest year the field's first date allows); null: the field gives no
- * year, and the band ends a century ago.
+ * Where the band of a species lost since 1500 CE ends (the dated sidecar's `seen`, ToLaD#624; merge.lost_end):
+ * `seen`, the year its IUCN Red List assessment says it was last seen (`yearLastSeen`, read from `field` by
+ * pipeline/tolad_pipeline/lastseen.py's rule: the latest year the field's first date allows); with no year there,
+ * `fossil`, its own last fossil brought forward to 1500 CE where older; with no date of its own either, `century`, a
+ * century ago. `field`, `assessed`, `url`: the Red List's assessment, where it has the field.
  */
 export interface SeenRec {
+  end: 'seen' | 'fossil' | 'century';
   year: number | null;
   /** The field as the assessment gives it ("1933 (confirmed)", "known only from recent fossil deposits"). */
-  field: string;
+  field?: string;
   /** The assessment's year. */
-  assessed: number;
-  url: string;
+  assessed?: number;
+  url?: string;
 }
 
 /** What every natural baseline is (skeleton META.natural): its label, grade and source. */
@@ -274,7 +276,7 @@ export interface RawSpecies extends RawNode {
   count?: CountRec | null;
   /** Who says this bird or reptile was lost since 1500 CE (the dated sidecar's `lost`, ToLaD#607); absent: none. */
   lost?: LostBy[] | null;
-  /** When a lost species was last seen (the dated sidecar's `seen`, ToLaD#624); absent: no Red List year on file. */
+  /** Where a lost species' band ends and why (the dated sidecar's `seen`, ToLaD#624); absent: not lost, or older data. */
   seen?: SeenRec | null;
   /**
    * A fossil the data grafts on by taxonomy only (the sidecars' `grafts`, ToLaD#279): placed on its genus (a species of
@@ -313,7 +315,7 @@ export interface DatedFile {
   count?: Record<string, CountRec>;
   /** Who says a species was lost since 1500 CE (ToLaD#607, #622): indices into lost_by; only in files that hold one. */
   lost?: Record<string, number[]>;
-  /** When a lost species was last seen (ToLaD#624): its Red List assessment's field; only in files that hold one. */
+  /** Where a lost species' band ends and why (ToLaD#624); every lost row; only in files that hold one. */
   seen?: Record<string, SeenRec>;
   // skeleton.json only
   lost_by?: LostBy[];
