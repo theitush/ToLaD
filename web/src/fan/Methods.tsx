@@ -355,7 +355,8 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
 
         <Step id={METHOD_IDS.ever} n={4} title="Births, generation, ever lived">
           <p>
-            <b>Generation:</b> the average age of parents (Pacifici et al. 2013, via COMBINE; else from body size).
+            <b>Generation:</b> the average age of parents (Pacifici et al. 2013, via COMBINE; else from body size). A reptile’s:
+            its IUCN Red List assessment’s, where it gives one; every bird’s and every other reptile’s is assumed, 7 years.
           </p>
           <p>
             Each animal is counted for <b>half a generation</b>, so:
@@ -432,7 +433,7 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             <li>The share of its range a species fills is the weakest step.</li>
             <li>Before 1500 the 1500 level is held flat for millions of years; real numbers rose and fell (ice ages, droughts).</li>
             <li>The maps are 1° squares (about 100 km): small ranges are rough.</li>
-            <li>Many generation lengths are guessed from body size.</li>
+            <li>Many generation lengths are guessed from body size; most birds’ and reptiles’ are assumed (7 years).</li>
             <li>“Ever lived” carries all of these: read it as a size (thousands? trillions?), not a figure.</li>
           </ul>
         </Step>
@@ -449,7 +450,11 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
               the data does not say which. <b>Unknown</b>: no range map, never counted (<Jump to={METHOD_IDS.unknown}>step 8</Jump>).
             </dd>
             <dt id={WORD_IDS.weighing}>Weighing</dt>
-            <dd>Those alive × one’s body mass (its source in brackets), when the tree is set to mass.</dd>
+            <dd>
+              Those alive × one’s body mass (its source in brackets), when the tree is set to mass. A mammal’s or bird’s is an
+              adult’s mean (a bird’s: AVONET); a reptile’s is the largest one known (ReptTraits), mostly worked out from its
+              length.
+            </dd>
             <dt id={WORD_IDS.descendants}>have descendants alive today</dt>
             <dd>
               The share of them with a line to someone alive now: <Jump to={METHOD_IDS.descendants}>step 5</Jump>.
@@ -461,7 +466,8 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             </dd>
             <dt id={WORD_IDS.generation}>Generation</dt>
             <dd>
-              The average age of parents, and its source in brackets (COMBINE, or from body size):{' '}
+              The average age of parents, and its source in brackets (COMBINE, from body size, a reptile’s Red List
+              assessment, or assumed):{' '}
               <Jump to={METHOD_IDS.ever}>step 4</Jump>.
             </dd>
             <dt id={WORD_IDS.range}>Range</dt>

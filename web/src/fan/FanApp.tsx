@@ -1046,7 +1046,17 @@ function massNote(how: string | undefined): string {
   // (A domestic stock weighs its herd's mean live mass, young in it: Greenspoon 2023's livestock and pets, ToLaD#328.)
   if (how === 'domestic stock') return " (the herd's mean, young ones in it; Greenspoon 2023)";
   if (how.endsWith(' mean')) return how === 'Mammalia mean' ? ' (the mammals\' mean: no mass known)' : ` (its ${how.replace(' mean', '')}'s mean: its own not known)`;
-  const src: Record<string, string> = { phylacine: 'PHYLACINE 1.2', combine: 'COMBINE', pantheria: 'PanTHERIA', 'combine-imputed': 'COMBINE, imputed' };
+  // (A reptile's is ReptTraits 1.2's maximum, the largest one known, mostly computed from its length: never a mean, ToLaD#630.)
+  if (how === 'ReptTraits maximum') return ' (the largest known, ReptTraits; mostly from its length)';
+  const src: Record<string, string> = {
+    phylacine: 'PHYLACINE 1.2',
+    combine: 'COMBINE',
+    pantheria: 'PanTHERIA',
+    'combine-imputed': 'COMBINE, imputed',
+    // (a bird's AVONET mass, ToLaD#630: measured, the species it was split from, or inferred)
+    'AVONET, from before a split': 'AVONET, from the species it was split from',
+    'AVONET, inferred': 'AVONET, inferred from relatives',
+  };
   return ` (adult, ${src[how] ?? how})`;
 }
 
@@ -1281,6 +1291,18 @@ export function SpeciesCard({ sp, onClose, onUp, onBox, open, ageMa, startMa, ev
           <dd>
             about {Number(sp.genYears.toPrecision(2))} years <span className="dim">({GEN_HOW[sp.genSource] ?? sp.genSource})</span>
           </dd>
+          {sp.massKg ? (
+            <>
+              {/* (every species with a mass, whatever the tree's width: a reptile's count is mostly unknown, so its
+                  Weighing line never shows, and ReptTraits' maximum must say it is one, ToLaD#630) */}
+              <dt>Mass</dt>
+              <dd data-mass-row="">
+                {sp.massHow === 'ReptTraits maximum' ? 'up to ' : ''}
+                {formatMass(sp.massKg)}
+                <span className="dim">{massNote(sp.massHow)}</span>
+              </dd>
+            </>
+          ) : null}
           <dt>
             <MethodLink to={METHOD_IDS.ever}>Ever lived</MethodLink>
           </dt>
@@ -1353,8 +1375,13 @@ export function SpeciesCard({ sp, onClose, onUp, onBox, open, ageMa, startMa, ev
   );
 }
 
-/** The data's generation sources in the methods page's words (step 4: COMBINE, else from body size). */
-const GEN_HOW: Record<string, string> = { allometric: 'from body size' };
+/** The data's generation sources in the methods page's words (step 4: COMBINE, else from body size; a reptile's Red List assessment, else assumed). */
+const GEN_HOW: Record<string, string> = {
+  allometric: 'from body size',
+  // (a bird's or reptile's with no source, ToLaD#630: the page's fallback, amniotes.ASSUMED_GEN_YR)
+  assumed: 'assumed: no source gives it',
+  'IUCN Red List assessment': 'its IUCN Red List assessment',
+};
 
 /**
  * The natural level in the card's details (a species with no chart to carry it): the level in 1500 from PHYLACINE's map

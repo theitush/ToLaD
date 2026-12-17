@@ -298,7 +298,11 @@ The sidecars are JSON, one per data file, read at build time by the fan (they ar
   `[[dated_fossil]]` entry's `common`). The skeleton's `common_source` says which.
 - `gen`: `{row: [years, how]}`, the species' generation length as the model uses it; `how` indexes
   `gen_how`: `COMBINE reported`, `COMBINE imputed` (Soria et al. 2021, Pacifici et al. 2013's values),
-  or `allometric` (the model's mass fit, for fossils and species COMBINE lacks).
+  or `allometric` (the model's mass fit, for fossils and species COMBINE lacks); in `data/amniotes`, a reptile's
+  `IUCN Red List assessment` (ToLaD#630). A bird or reptile with no row has the assumed 7 years.
+- `mass`: `{row: [grams, how]}`, the species' body mass; `how` indexes `mass_how` (dated.MASS_HOW): the mammals'
+  sources, a bird's `AVONET` mean adult mass (`AVONET, from before a split`, `AVONET, inferred`), a reptile's
+  `ReptTraits maximum` (the largest individual's, mostly from its length: not a mean; ToLaD#630).
 - `lost` (only in files that hold one; ToLaD#607 the birds and reptiles, ToLaD#622 the mammals): `{row: [k, ...]}`,
   who says a species was lost since 1500 CE: `k` indexes the skeleton's `lost_by` (`{label, says, cite, url}`, the same
   list in `data/mammals` and `data/amniotes`: the IOC World Bird List 15.2's dagger, the IUCN Red List 2026-1's EX,

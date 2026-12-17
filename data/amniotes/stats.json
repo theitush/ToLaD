@@ -2952,14 +2952,6 @@
      7.0
     ],
     [
-     "Hypsirhynchus melanichnus",
-     7.0
-    ],
-    [
-     "Tropidophis gularis",
-     7.0
-    ],
-    [
      "Mabuya hispaniolae",
      7.0
     ],
@@ -2968,11 +2960,15 @@
      7.0
     ],
     [
-     "Anolis roosevelti",
-     7.0710678118654755
+     "Tropidophis gularis",
+     7.0
     ],
     [
-     "Borikenophis sanctaecrucis",
+     "Hypsirhynchus melanichnus",
+     7.0
+    ],
+    [
+     "Cuora yunnanensis",
      7.0710678118654755
     ],
     [
@@ -2980,7 +2976,11 @@
      7.0710678118654755
     ],
     [
-     "Cuora yunnanensis",
+     "Borikenophis sanctaecrucis",
+     7.0710678118654755
+    ],
+    [
+     "Anolis roosevelti",
      7.0710678118654755
     ]
    ],
@@ -3501,16 +3501,1981 @@
     "Testudines": 438,
     "Testudines: two list names": 1
    }
+  },
+  "traits": {
+   "avonet": {
+    "by": {
+     "Avibase id": 476,
+     "Open Tree synonym": 15,
+     "name": 10072,
+     "no match": 98
+    },
+    "joined": 10563,
+    "rows": 10661
+   },
+   "cites": {
+    "avonet": "Tobias, J.A., Sheard, C., Pigot, A.L. et al. (2022). AVONET: morphological, ecological and geographical data for all birds. Ecology Letters 25: 581-597. Supplementary dataset 1, eBird sheet, `Mass` (figshare 16586228 v7); CC BY 4.0",
+    "redlist_gen": "IUCN (2026). The IUCN Red List of Threatened Species, version 2026-1: each assessment's GenerationLength (search download for Reptilia, 2026-12-01; pipeline/generation_length_redlist.toml)",
+    "repttraits": "Oskyrko, O., Mi, C., Meiri, S. & Du, W. (2024). ReptTraits: a comprehensive dataset of ecological traits in reptiles. Scientific Data 11: 243. v1.2, `Maximum body mass (g)`, mostly computed from maximum length (figshare 24572683 v4); CC BY 4.0"
+   },
+   "coverage": {
+    "birds": {
+     "generation: assumed": 11167,
+     "mass: AVONET": 9211,
+     "mass: AVONET, from before a split": 471,
+     "mass: AVONET, inferred": 881,
+     "species": 11167
+    },
+    "crocodilians": {
+     "generation: IUCN Red List assessment": 22,
+     "generation: assumed": 5,
+     "mass: ReptTraits maximum": 24,
+     "species": 27
+    },
+    "lizards": {
+     "generation: IUCN Red List assessment": 131,
+     "generation: assumed": 7911,
+     "mass: ReptTraits maximum": 6503,
+     "species": 8042
+    },
+    "snakes": {
+     "generation: IUCN Red List assessment": 63,
+     "generation: assumed": 4188,
+     "mass: ReptTraits maximum": 3458,
+     "species": 4251
+    },
+    "tuatara": {
+     "generation: assumed": 1,
+     "mass: ReptTraits maximum": 1,
+     "species": 1
+    },
+    "turtles": {
+     "generation: IUCN Red List assessment": 174,
+     "generation: assumed": 191,
+     "mass: ReptTraits maximum": 311,
+     "species": 365
+    }
+   },
+   "extremes": {
+    "gen": {
+     "crocodilians": {
+      "largest": [
+       [
+        25.0,
+        "Melanosuchus niger",
+        "25"
+       ],
+       [
+        25.0,
+        "Paleosuchus palpebrosus",
+        "25"
+       ],
+       [
+        25.0,
+        "Paleosuchus trigonatus",
+        "25"
+       ],
+       [
+        25.0,
+        "Alligator mississippiensis",
+        "25"
+       ],
+       [
+        25.0,
+        "Alligator sinensis",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus niloticus",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus rhombifer",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus moreletii",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus acutus",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus intermedius",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus novaeguineae",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus mindorensis",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus johnstoni",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus porosus",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus siamensis",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus palustris",
+        "25"
+       ],
+       [
+        25.0,
+        "Mecistops cataphractus",
+        "25"
+       ],
+       [
+        25.0,
+        "Gavialis gangeticus",
+        "25"
+       ],
+       [
+        25.0,
+        "Tomistoma schlegelii",
+        "25"
+       ],
+       [
+        15.0,
+        "Caiman crocodilus",
+        "15"
+       ]
+      ],
+      "smallest": [
+       [
+        15.0,
+        "Caiman crocodilus",
+        "15"
+       ],
+       [
+        15.0,
+        "Caiman yacare",
+        "15"
+       ],
+       [
+        15.0,
+        "Caiman latirostris",
+        "15"
+       ],
+       [
+        25.0,
+        "Melanosuchus niger",
+        "25"
+       ],
+       [
+        25.0,
+        "Paleosuchus palpebrosus",
+        "25"
+       ],
+       [
+        25.0,
+        "Paleosuchus trigonatus",
+        "25"
+       ],
+       [
+        25.0,
+        "Alligator mississippiensis",
+        "25"
+       ],
+       [
+        25.0,
+        "Alligator sinensis",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus niloticus",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus rhombifer",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus moreletii",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus acutus",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus intermedius",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus novaeguineae",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus mindorensis",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus johnstoni",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus porosus",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus siamensis",
+        "25"
+       ],
+       [
+        25.0,
+        "Crocodylus palustris",
+        "25"
+       ],
+       [
+        25.0,
+        "Mecistops cataphractus",
+        "25"
+       ]
+      ]
+     },
+     "lizards": {
+      "largest": [
+       [
+        30.0,
+        "Naultinus punctatus",
+        "30"
+       ],
+       [
+        26.0,
+        "Cyclura lewisi",
+        "26"
+       ],
+       [
+        23.0,
+        "Conolophus subcristatus",
+        "22.5-23.5"
+       ],
+       [
+        22.5,
+        "Mokopirirakau kahutarae",
+        "20-25"
+       ],
+       [
+        22.0,
+        "Cyclura pinguis",
+        "22"
+       ],
+       [
+        21.5,
+        "Cyclura cornuta",
+        "21.5"
+       ],
+       [
+        20.0,
+        "Cyclura stejnegeri",
+        "20"
+       ],
+       [
+        17.5,
+        "Conolophus pallidus",
+        "17.5"
+       ],
+       [
+        17.0,
+        "Cyclura collei",
+        "17"
+       ],
+       [
+        15.5,
+        "Cyclura ricordii",
+        "15.5"
+       ],
+       [
+        15.0,
+        "Heloderma charlesbogerti",
+        "15"
+       ],
+       [
+        15.0,
+        "Varanus komodoensis",
+        "15"
+       ],
+       [
+        15.0,
+        "Smaug giganteus",
+        "15"
+       ],
+       [
+        15.0,
+        "Mokopirirakau cryptozoicus",
+        "15"
+       ],
+       [
+        14.0,
+        "Cyclura carinata",
+        "14"
+       ],
+       [
+        14.0,
+        "Ouroborus cataphractus",
+        "13-15"
+       ],
+       [
+        13.5,
+        "Oligosoma waimatense",
+        "13-14"
+       ],
+       [
+        12.5,
+        "Iguana delicatissima",
+        "11-14"
+       ],
+       [
+        12.5,
+        "Brachylophus fasciatus",
+        "10-15"
+       ],
+       [
+        12.5,
+        "Brachylophus vitiensis",
+        "10-15"
+       ]
+      ],
+      "smallest": [
+       [
+        1.0,
+        "Tympanocryptis lineata",
+        "1"
+       ],
+       [
+        1.0,
+        "Cyrtodactylus hidupselamanya",
+        "1"
+       ],
+       [
+        1.0,
+        "Sphaerodactylus phyzacinus",
+        "1"
+       ],
+       [
+        1.5,
+        "Tympanocryptis pinguicolla",
+        "1-2"
+       ],
+       [
+        1.5,
+        "Tympanocryptis mccartneyi",
+        "1-2"
+       ],
+       [
+        1.5,
+        "Tympanocryptis osbornei",
+        "1-2"
+       ],
+       [
+        1.5,
+        "Podarcis pityusensis",
+        "1-2"
+       ],
+       [
+        2.0,
+        "Agama bibronii",
+        "2"
+       ],
+       [
+        2.0,
+        "Tympanocryptis condaminensis",
+        "2"
+       ],
+       [
+        2.0,
+        "Acanthodactylus pardalis",
+        "1-3"
+       ],
+       [
+        2.0,
+        "Phelsuma antanosy",
+        "2"
+       ],
+       [
+        2.0,
+        "Alsophylax laevis",
+        "2"
+       ],
+       [
+        2.0,
+        "Strophurus taenicauda",
+        "2"
+       ],
+       [
+        2.5,
+        "Acanthodactylus aureus",
+        "2.5"
+       ],
+       [
+        2.5,
+        "Pachydactylus maraisi",
+        "2-3"
+       ],
+       [
+        2.5,
+        "Pachydactylus boehmei",
+        "2-3"
+       ],
+       [
+        2.5,
+        "Afroedura major",
+        "2-3"
+       ],
+       [
+        2.5,
+        "Asaccus caudivolvulus",
+        "2-3"
+       ],
+       [
+        2.9,
+        "Nactus serpensinsula",
+        "2.9"
+       ],
+       [
+        3.0,
+        "Phrynocephalus rossikowi",
+        "3"
+       ]
+      ]
+     },
+     "snakes": {
+      "largest": [
+       [
+        16.0,
+        "Boa imperator",
+        "16"
+       ],
+       [
+        12.5,
+        "Python bivittatus",
+        "10-15"
+       ],
+       [
+        11.5,
+        "Eunectes notaeus",
+        "11.5"
+       ],
+       [
+        10.7,
+        "Hoplocephalus bungaroides",
+        "10.7"
+       ],
+       [
+        10.0,
+        "Atractus carrioni",
+        "10"
+       ],
+       [
+        9.5,
+        "Epicrates alvarezi",
+        "9.5"
+       ],
+       [
+        9.2,
+        "Casarea dussumieri",
+        "9.2"
+       ],
+       [
+        9.0,
+        "Bothrops cotiara",
+        "8-10"
+       ],
+       [
+        9.0,
+        "Vipera latastei",
+        "9"
+       ],
+       [
+        8.0,
+        "Hoplocephalus stephensii",
+        "8"
+       ],
+       [
+        8.0,
+        "Hydrophis pacificus",
+        "8"
+       ],
+       [
+        8.0,
+        "Vipera aspis",
+        "8"
+       ],
+       [
+        7.5,
+        "Bungarus multicinctus",
+        "7-8"
+       ],
+       [
+        7.0,
+        "Hydrophis elegans",
+        "7"
+       ],
+       [
+        6.5,
+        "Vipera renardi",
+        "6-7"
+       ],
+       [
+        6.0,
+        "Boiga barnesii",
+        "6"
+       ],
+       [
+        6.0,
+        "Acanthophis cryptamydros",
+        "6"
+       ],
+       [
+        6.0,
+        "Calliophis bibroni",
+        "6"
+       ],
+       [
+        6.0,
+        "Bitis gabonica",
+        "5-8,6"
+       ],
+       [
+        5.5,
+        "Natrix maura",
+        "5.5"
+       ]
+      ],
+      "smallest": [
+       [
+        2.0,
+        "Naja atra",
+        "1-3"
+       ],
+       [
+        2.0,
+        "Leptotyphlops telloi",
+        "2"
+       ],
+       [
+        3.0,
+        "Elaphe taeniura",
+        "3"
+       ],
+       [
+        3.0,
+        "Lycodon stormi",
+        "3"
+       ],
+       [
+        3.0,
+        "Philodryas livida",
+        "3"
+       ],
+       [
+        3.0,
+        "Aspidura guentheri",
+        "3"
+       ],
+       [
+        3.0,
+        "Aspidura ceylonensis",
+        "3"
+       ],
+       [
+        3.0,
+        "Aspidura brachyorrhos",
+        "3"
+       ],
+       [
+        3.0,
+        "Xenochrophis cerasogaster",
+        "3"
+       ],
+       [
+        3.0,
+        "Micrurus silviae",
+        "3"
+       ],
+       [
+        3.0,
+        "Deinagkistrodon acutus",
+        "3"
+       ],
+       [
+        3.0,
+        "Python molurus",
+        "3"
+       ],
+       [
+        3.0,
+        "Chilabothrus subflavus",
+        "3"
+       ],
+       [
+        3.0,
+        "Eryx conicus",
+        "3"
+       ],
+       [
+        3.0,
+        "Eryx whitakeri",
+        "3"
+       ],
+       [
+        3.0,
+        "Cyclotyphlops deharvengi",
+        "3"
+       ],
+       [
+        4.0,
+        "Acanthophis antarcticus",
+        "4"
+       ],
+       [
+        4.0,
+        "Naja oxiana",
+        "3-5"
+       ],
+       [
+        4.0,
+        "Malayopython timoriensis",
+        "4"
+       ],
+       [
+        4.0,
+        "Cylindrophis maculatus",
+        "3-5"
+       ]
+      ]
+     },
+     "turtles": {
+      "largest": [
+       [
+        100.0,
+        "Rafetus swinhoei",
+        "100"
+       ],
+       [
+        50.0,
+        "Gopherus flavomarginatus",
+        "40-60"
+       ],
+       [
+        45.0,
+        "Chitra chitra",
+        "45"
+       ],
+       [
+        45.0,
+        "Batagur borneoensis",
+        "45"
+       ],
+       [
+        45.0,
+        "Manouria emys",
+        "45"
+       ],
+       [
+        45.0,
+        "Caretta caretta",
+        "45"
+       ],
+       [
+        45.0,
+        "Chelonia mydas",
+        "45"
+       ],
+       [
+        42.0,
+        "Astrochelys radiata",
+        "42"
+       ],
+       [
+        42.0,
+        "Astrochelys yniphora",
+        "42years(byanalogywithA.radiata)"
+       ],
+       [
+        41.5,
+        "Glyptemys insculpta",
+        "36-47"
+       ],
+       [
+        40.0,
+        "Gopherus polyphemus",
+        "40"
+       ],
+       [
+        40.0,
+        "Emydoidea blandingii",
+        "36-47,40"
+       ],
+       [
+        40.0,
+        "Macrochelys temminckii",
+        "31-49"
+       ],
+       [
+        37.5,
+        "Chitra vandijki",
+        "30-45"
+       ],
+       [
+        37.0,
+        "Heosemys grandis",
+        "37"
+       ],
+       [
+        37.0,
+        "Heosemys annandalii",
+        "37"
+       ],
+       [
+        36.0,
+        "Gopherus morafkai",
+        "30-42"
+       ],
+       [
+        35.0,
+        "Carettochelys insculpta",
+        "30-40"
+       ],
+       [
+        32.0,
+        "Graptemys pulchra",
+        "32"
+       ],
+       [
+        32.0,
+        "Graptemys ernsti",
+        "32"
+       ]
+      ],
+      "smallest": [
+       [
+        7.5,
+        "Rhinoclemmys pulcherrima",
+        "5-10"
+       ],
+       [
+        10.0,
+        "Pelochelys cantorii",
+        "10"
+       ],
+       [
+        10.0,
+        "Hardella thurjii",
+        "10"
+       ],
+       [
+        10.0,
+        "Malayemys subtrijuga",
+        "10"
+       ],
+       [
+        10.0,
+        "Geochelone elegans",
+        "10"
+       ],
+       [
+        11.0,
+        "Apalone mutica",
+        "10-12"
+       ],
+       [
+        11.5,
+        "Chelus fimbriata",
+        "11-12"
+       ],
+       [
+        11.5,
+        "Chelus orinocensis",
+        "11-12"
+       ],
+       [
+        12.0,
+        "Lissemys scutata",
+        "12"
+       ],
+       [
+        12.0,
+        "Pangshura tecta",
+        "12"
+       ],
+       [
+        12.0,
+        "Sternotherus carinatus",
+        "12"
+       ],
+       [
+        12.0,
+        "Kinosternon sonoriense",
+        "12"
+       ],
+       [
+        12.0,
+        "Kinosternon steindachneri",
+        "10-14"
+       ],
+       [
+        12.0,
+        "Kinosternon vogti",
+        "12"
+       ],
+       [
+        12.0,
+        "Staurotypus salvinii",
+        "12"
+       ],
+       [
+        12.5,
+        "Podocnemis lewyana",
+        "10-15"
+       ],
+       [
+        12.5,
+        "Sternotherus odoratus",
+        "10-15"
+       ],
+       [
+        12.5,
+        "Kinosternon acutum",
+        "10-15"
+       ],
+       [
+        12.5,
+        "Kinosternon herrerai",
+        "10-15"
+       ],
+       [
+        12.5,
+        "Kinosternon alamosae",
+        "10-15"
+       ]
+      ]
+     }
+    },
+    "mass": {
+     "birds": {
+      "largest": [
+       [
+        111000.0,
+        "Struthio camelus",
+        "AVONET"
+       ],
+       [
+        111000.0,
+        "Struthio molybdophanes",
+        "AVONET, from before a split"
+       ],
+       [
+        46073.9,
+        "Casuarius unappendiculatus",
+        "AVONET"
+       ],
+       [
+        44000.0,
+        "Casuarius casuarius",
+        "AVONET"
+       ],
+       [
+        35000.0,
+        "Casuarius bennetti",
+        "AVONET"
+       ],
+       [
+        34093.3,
+        "Dromaius novaehollandiae",
+        "AVONET"
+       ],
+       [
+        33569.3,
+        "Aptenodytes forsteri",
+        "AVONET"
+       ],
+       [
+        23900.0,
+        "Rhea pennata",
+        "AVONET"
+       ],
+       [
+        23000.0,
+        "Rhea americana",
+        "AVONET"
+       ],
+       [
+        11731.1,
+        "Aptenodytes patagonicus",
+        "AVONET"
+       ],
+       [
+        11236.1,
+        "Vultur gryphus",
+        "AVONET"
+       ],
+       [
+        11071.1,
+        "Cygnus buccinator",
+        "AVONET"
+       ],
+       [
+        10682.0,
+        "Cygnus olor",
+        "AVONET"
+       ],
+       [
+        9798.0,
+        "Gyps himalayensis",
+        "AVONET"
+       ],
+       [
+        9512.1,
+        "Pelecanus crispus",
+        "AVONET"
+       ],
+       [
+        9350.0,
+        "Cygnus cygnus",
+        "AVONET"
+       ],
+       [
+        9322.3,
+        "Pelecanus onocrotalus",
+        "AVONET"
+       ],
+       [
+        9320.6,
+        "Aegypius monachus",
+        "AVONET"
+       ],
+       [
+        9050.0,
+        "Leptoptilos dubius",
+        "AVONET"
+       ],
+       [
+        8905.6,
+        "Diomedea epomophora",
+        "AVONET"
+       ]
+      ],
+      "smallest": [
+       [
+        1.9,
+        "Thaumastura cora",
+        "AVONET"
+       ],
+       [
+        2.0,
+        "Chaetocercus berlepschi",
+        "AVONET"
+       ],
+       [
+        2.0,
+        "Chaetocercus heliodor",
+        "AVONET"
+       ],
+       [
+        2.0,
+        "Chaetocercus astreans",
+        "AVONET, inferred"
+       ],
+       [
+        2.2,
+        "Tilmatura dupontii",
+        "AVONET"
+       ],
+       [
+        2.2,
+        "Selasphorus heloisa",
+        "AVONET"
+       ],
+       [
+        2.2,
+        "Selasphorus scintilla",
+        "AVONET"
+       ],
+       [
+        2.2,
+        "Mellisuga helenae",
+        "AVONET"
+       ],
+       [
+        2.3,
+        "Myrtis fanny",
+        "AVONET"
+       ],
+       [
+        2.3,
+        "Myrmia micrura",
+        "AVONET"
+       ],
+       [
+        2.3,
+        "Lophornis ornatus",
+        "AVONET"
+       ],
+       [
+        2.3,
+        "Phaethornis griseogularis",
+        "AVONET"
+       ],
+       [
+        2.4,
+        "Mellisuga minima",
+        "AVONET"
+       ],
+       [
+        2.4,
+        "Nesophlox lyrura",
+        "AVONET, from before a split"
+       ],
+       [
+        2.4,
+        "Nesophlox evelynae",
+        "AVONET"
+       ],
+       [
+        2.4,
+        "Doricha enicura",
+        "AVONET"
+       ],
+       [
+        2.4,
+        "Lophornis gouldii",
+        "AVONET"
+       ],
+       [
+        2.4,
+        "Phaethornis ruber",
+        "AVONET"
+       ],
+       [
+        2.5,
+        "Microstilbon burmeisteri",
+        "AVONET"
+       ],
+       [
+        2.5,
+        "Eulidia yarrellii",
+        "AVONET"
+       ]
+      ]
+     },
+     "crocodilians": {
+      "largest": [
+       [
+        883398.0,
+        "Melanosuchus niger",
+        "ReptTraits maximum"
+       ],
+       [
+        806101.0,
+        "Gavialis gangeticus",
+        "ReptTraits maximum"
+       ],
+       [
+        750000.0,
+        "Crocodylus niloticus",
+        "ReptTraits maximum"
+       ],
+       [
+        667000.0,
+        "Mecistops cataphractus",
+        "ReptTraits maximum"
+       ],
+       [
+        652672.0,
+        "Crocodylus intermedius",
+        "ReptTraits maximum"
+       ],
+       [
+        590000.0,
+        "Tomistoma schlegelii",
+        "ReptTraits maximum"
+       ],
+       [
+        539586.0,
+        "Crocodylus acutus",
+        "ReptTraits maximum"
+       ],
+       [
+        490475.0,
+        "Crocodylus suchus",
+        "ReptTraits maximum"
+       ],
+       [
+        450000.0,
+        "Crocodylus palustris",
+        "ReptTraits maximum"
+       ],
+       [
+        350000.0,
+        "Crocodylus siamensis",
+        "ReptTraits maximum"
+       ],
+       [
+        320273.0,
+        "Crocodylus rhombifer",
+        "ReptTraits maximum"
+       ],
+       [
+        208352.0,
+        "Crocodylus moreletii",
+        "ReptTraits maximum"
+       ],
+       [
+        200000.0,
+        "Crocodylus novaeguineae",
+        "ReptTraits maximum"
+       ],
+       [
+        195000.0,
+        "Crocodylus johnstoni",
+        "ReptTraits maximum"
+       ],
+       [
+        175003.0,
+        "Caiman latirostris",
+        "ReptTraits maximum"
+       ],
+       [
+        150000.0,
+        "Crocodylus porosus",
+        "ReptTraits maximum"
+       ],
+       [
+        104763.0,
+        "Crocodylus mindorensis",
+        "ReptTraits maximum"
+       ],
+       [
+        99426.0,
+        "Caiman yacare",
+        "ReptTraits maximum"
+       ],
+       [
+        84000.0,
+        "Alligator sinensis",
+        "ReptTraits maximum"
+       ],
+       [
+        80000.0,
+        "Osteolaemus tetraspis",
+        "ReptTraits maximum"
+       ]
+      ],
+      "smallest": [
+       [
+        19999.0,
+        "Paleosuchus palpebrosus",
+        "ReptTraits maximum"
+       ],
+       [
+        46220.0,
+        "Paleosuchus trigonatus",
+        "ReptTraits maximum"
+       ],
+       [
+        62000.0,
+        "Alligator mississippiensis",
+        "ReptTraits maximum"
+       ],
+       [
+        73381.0,
+        "Caiman crocodilus",
+        "ReptTraits maximum"
+       ],
+       [
+        80000.0,
+        "Osteolaemus tetraspis",
+        "ReptTraits maximum"
+       ],
+       [
+        84000.0,
+        "Alligator sinensis",
+        "ReptTraits maximum"
+       ],
+       [
+        99426.0,
+        "Caiman yacare",
+        "ReptTraits maximum"
+       ],
+       [
+        104763.0,
+        "Crocodylus mindorensis",
+        "ReptTraits maximum"
+       ],
+       [
+        150000.0,
+        "Crocodylus porosus",
+        "ReptTraits maximum"
+       ],
+       [
+        175003.0,
+        "Caiman latirostris",
+        "ReptTraits maximum"
+       ],
+       [
+        195000.0,
+        "Crocodylus johnstoni",
+        "ReptTraits maximum"
+       ],
+       [
+        200000.0,
+        "Crocodylus novaeguineae",
+        "ReptTraits maximum"
+       ],
+       [
+        208352.0,
+        "Crocodylus moreletii",
+        "ReptTraits maximum"
+       ],
+       [
+        320273.0,
+        "Crocodylus rhombifer",
+        "ReptTraits maximum"
+       ],
+       [
+        350000.0,
+        "Crocodylus siamensis",
+        "ReptTraits maximum"
+       ],
+       [
+        450000.0,
+        "Crocodylus palustris",
+        "ReptTraits maximum"
+       ],
+       [
+        490475.0,
+        "Crocodylus suchus",
+        "ReptTraits maximum"
+       ],
+       [
+        539586.0,
+        "Crocodylus acutus",
+        "ReptTraits maximum"
+       ],
+       [
+        590000.0,
+        "Tomistoma schlegelii",
+        "ReptTraits maximum"
+       ],
+       [
+        652672.0,
+        "Crocodylus intermedius",
+        "ReptTraits maximum"
+       ]
+      ]
+     },
+     "lizards": {
+      "largest": [
+       [
+        109647.8,
+        "Varanus komodoensis",
+        "ReptTraits maximum"
+       ],
+       [
+        41686.94,
+        "Varanus salvator",
+        "ReptTraits maximum"
+       ],
+       [
+        23988.33,
+        "Varanus niloticus",
+        "ReptTraits maximum"
+       ],
+       [
+        21379.62,
+        "Varanus giganteus",
+        "ReptTraits maximum"
+       ],
+       [
+        18197.01,
+        "Varanus bengalensis",
+        "ReptTraits maximum"
+       ],
+       [
+        17782.7941,
+        "Cyclura nubila",
+        "ReptTraits maximum"
+       ],
+       [
+        15135.61,
+        "Varanus salvadorii",
+        "ReptTraits maximum"
+       ],
+       [
+        15135.61,
+        "Varanus albigularis",
+        "ReptTraits maximum"
+       ],
+       [
+        14125.38,
+        "Varanus doreanus",
+        "ReptTraits maximum"
+       ],
+       [
+        11748.98,
+        "Varanus marmoratus",
+        "ReptTraits maximum"
+       ],
+       [
+        11748.98,
+        "Varanus palawanensis",
+        "ReptTraits maximum"
+       ],
+       [
+        11748.97555,
+        "Cyclura cychlura",
+        "ReptTraits maximum"
+       ],
+       [
+        10964.78196,
+        "Cyclura cornuta",
+        "ReptTraits maximum"
+       ],
+       [
+        10715.19,
+        "Varanus varius",
+        "ReptTraits maximum"
+       ],
+       [
+        10715.19,
+        "Varanus bitatawa",
+        "ReptTraits maximum"
+       ],
+       [
+        10000.0,
+        "Varanus exanthematicus",
+        "ReptTraits maximum"
+       ],
+       [
+        10000.0,
+        "Varanus nebulosus",
+        "ReptTraits maximum"
+       ],
+       [
+        9549.926,
+        "Varanus panoptes",
+        "ReptTraits maximum"
+       ],
+       [
+        9120.108,
+        "Varanus olivaceus",
+        "ReptTraits maximum"
+       ],
+       [
+        9000.0,
+        "Varanus bennetti",
+        "ReptTraits maximum"
+       ]
+      ],
+      "smallest": [
+       [
+        0.1258925,
+        "Sphaerodactylus elasmorhynchus",
+        "ReptTraits maximum"
+       ],
+       [
+        0.144544,
+        "Sphaerodactylus ariasae",
+        "ReptTraits maximum"
+       ],
+       [
+        0.1479108,
+        "Sphaerodactylus parthenopion",
+        "ReptTraits maximum"
+       ],
+       [
+        0.2011779312926012,
+        "Paracontias fasika",
+        "ReptTraits maximum"
+       ],
+       [
+        0.2041738,
+        "Sphaerodactylus schwartzi",
+        "ReptTraits maximum"
+       ],
+       [
+        0.2041738,
+        "Sphaerodactylus omoglaux",
+        "ReptTraits maximum"
+       ],
+       [
+        0.21463576937220394,
+        "Scincella macrotis",
+        "ReptTraits maximum"
+       ],
+       [
+        0.2344229,
+        "Lepidoblepharis montecanoensis",
+        "ReptTraits maximum"
+       ],
+       [
+        0.2344229,
+        "Sphaerodactylus nycteropus",
+        "ReptTraits maximum"
+       ],
+       [
+        0.2398833,
+        "Pseudogonatodes barbouri",
+        "ReptTraits maximum"
+       ],
+       [
+        0.2511886,
+        "Pristurus masirahensis",
+        "ReptTraits maximum"
+       ],
+       [
+        0.2691535,
+        "Sphaerodactylus cryphius",
+        "ReptTraits maximum"
+       ],
+       [
+        0.2691535,
+        "Sphaerodactylus plummeri",
+        "ReptTraits maximum"
+       ],
+       [
+        0.2691535,
+        "Sphaerodactylus williamsi",
+        "ReptTraits maximum"
+       ],
+       [
+        0.301995172,
+        "Brookesia micra",
+        "ReptTraits maximum"
+       ],
+       [
+        0.3090295,
+        "Lepidoblepharis miyatai",
+        "ReptTraits maximum"
+       ],
+       [
+        0.3090295,
+        "Sphaerodactylus perissodactylius",
+        "ReptTraits maximum"
+       ],
+       [
+        0.323593657,
+        "Lerista separanda",
+        "ReptTraits maximum"
+       ],
+       [
+        0.331131121,
+        "Lygodactylus broadleyi",
+        "ReptTraits maximum"
+       ],
+       [
+        0.3361037576448425,
+        "Paracontias milloti",
+        "ReptTraits maximum"
+       ]
+      ]
+     },
+     "snakes": {
+      "largest": [
+       [
+        345143.7393,
+        "Eunectes murinus",
+        "ReptTraits maximum"
+       ],
+       [
+        246603.9337,
+        "Malayopython reticulatus",
+        "ReptTraits maximum"
+       ],
+       [
+        197681.1769,
+        "Python bivittatus",
+        "ReptTraits maximum"
+       ],
+       [
+        160257.7349,
+        "Simalia amethistina",
+        "ReptTraits maximum"
+       ],
+       [
+        119934.6257,
+        "Python molurus",
+        "ReptTraits maximum"
+       ],
+       [
+        63629.29568,
+        "Python natalensis",
+        "ReptTraits maximum"
+       ],
+       [
+        50517.50033,
+        "Python sebae",
+        "ReptTraits maximum"
+       ],
+       [
+        44784.47341,
+        "Calamophis jobiensis",
+        "ReptTraits maximum"
+       ],
+       [
+        39234.48894,
+        "Simalia kinghorni",
+        "ReptTraits maximum"
+       ],
+       [
+        35283.76647,
+        "Boa constrictor",
+        "ReptTraits maximum"
+       ],
+       [
+        31573.1953,
+        "Chilabothrus angulifer",
+        "ReptTraits maximum"
+       ],
+       [
+        27352.56168,
+        "Lachesis melanocephala",
+        "ReptTraits maximum"
+       ],
+       [
+        27352.56168,
+        "Lachesis stenophrys",
+        "ReptTraits maximum"
+       ],
+       [
+        26300.13635,
+        "Nyctophilopython oenpelliensis",
+        "ReptTraits maximum"
+       ],
+       [
+        25816.3,
+        "Apodora papuana",
+        "ReptTraits maximum"
+       ],
+       [
+        25204.8046,
+        "Eunectes notaeus",
+        "ReptTraits maximum"
+       ],
+       [
+        25204.8046,
+        "Eunectes beniensis",
+        "ReptTraits maximum"
+       ],
+       [
+        21710.16364,
+        "Liasis olivaceus",
+        "ReptTraits maximum"
+       ],
+       [
+        21710.16364,
+        "Morelia spilota",
+        "ReptTraits maximum"
+       ],
+       [
+        21669.07022,
+        "Lachesis muta",
+        "ReptTraits maximum"
+       ]
+      ],
+      "smallest": [
+       [
+        0.167008995,
+        "Indotyphlops veddae",
+        "ReptTraits maximum"
+       ],
+       [
+        0.245447624,
+        "Amerotyphlops yonenagae",
+        "ReptTraits maximum"
+       ],
+       [
+        0.3,
+        "Antillotyphlops annae",
+        "ReptTraits maximum"
+       ],
+       [
+        0.303748604,
+        "Indotyphlops malcolmi",
+        "ReptTraits maximum"
+       ],
+       [
+        0.3219015042715048,
+        "Pseudorabdion sirambense",
+        "ReptTraits maximum"
+       ],
+       [
+        0.347838589,
+        "Indotyphlops violaceus",
+        "ReptTraits maximum"
+       ],
+       [
+        0.359552372,
+        "Indotyphlops tenebrarum",
+        "ReptTraits maximum"
+       ],
+       [
+        0.403244983,
+        "Leptotyphlops pungwensis",
+        "ReptTraits maximum"
+       ],
+       [
+        0.4130445969486819,
+        "Myriopholis yemenica",
+        "ReptTraits maximum"
+       ],
+       [
+        0.431614502,
+        "Calamorhabdium acuticeps",
+        "ReptTraits maximum"
+       ],
+       [
+        0.493090749,
+        "Ramphotyphlops tovelli",
+        "ReptTraits maximum"
+       ],
+       [
+        0.493090749,
+        "Malayotyphlops canlaonensis",
+        "ReptTraits maximum"
+       ],
+       [
+        0.518072267,
+        "Myriopholis wilsoni",
+        "ReptTraits maximum"
+       ],
+       [
+        0.5180722677155462,
+        "Myriopholis tanae",
+        "ReptTraits maximum"
+       ],
+       [
+        0.529283278,
+        "Epictia tesselata",
+        "ReptTraits maximum"
+       ],
+       [
+        0.537031796,
+        "Tricheilostoma kongoensis",
+        "ReptTraits maximum"
+       ],
+       [
+        0.538320829,
+        "Calamaria boesemani",
+        "ReptTraits maximum"
+       ],
+       [
+        0.539050434,
+        "Tropidonophis dolasii",
+        "ReptTraits maximum"
+       ],
+       [
+        0.539372348,
+        "Afrotyphlops nanus",
+        "ReptTraits maximum"
+       ],
+       [
+        0.552094474,
+        "Tetracheilostoma carlae",
+        "ReptTraits maximum"
+       ]
+      ]
+     },
+     "tuatara": {
+      "largest": [
+       [
+        1020.0,
+        "Sphenodon punctatus",
+        "ReptTraits maximum"
+       ]
+      ],
+      "smallest": [
+       [
+        1020.0,
+        "Sphenodon punctatus",
+        "ReptTraits maximum"
+       ]
+      ]
+     },
+     "turtles": {
+      "largest": [
+       [
+        950000.0,
+        "Dermochelys coriacea",
+        "ReptTraits maximum"
+       ],
+       [
+        431240.0,
+        "Pelochelys cantorii",
+        "ReptTraits maximum"
+       ],
+       [
+        417000.0,
+        "Chelonoidis niger",
+        "ReptTraits maximum"
+       ],
+       [
+        250000.0,
+        "Caretta caretta",
+        "ReptTraits maximum"
+       ],
+       [
+        230000.0,
+        "Chelonia mydas",
+        "ReptTraits maximum"
+       ],
+       [
+        201781.0,
+        "Chitra indica",
+        "ReptTraits maximum"
+       ],
+       [
+        168181.0,
+        "Chitra chitra",
+        "ReptTraits maximum"
+       ],
+       [
+        140000.0,
+        "Eretmochelys imbricata",
+        "ReptTraits maximum"
+       ],
+       [
+        117200.0,
+        "Aldabrachelys gigantea",
+        "ReptTraits maximum"
+       ],
+       [
+        113000.0,
+        "Macrochelys temminckii",
+        "ReptTraits maximum"
+       ],
+       [
+        111954.0,
+        "Chitra vandijki",
+        "ReptTraits maximum"
+       ],
+       [
+        111954.0,
+        "Trionyx triunguis",
+        "ReptTraits maximum"
+       ],
+       [
+        92400.0,
+        "Lepidochelys kempii",
+        "ReptTraits maximum"
+       ],
+       [
+        81000.0,
+        "Centrochelys sulcata",
+        "ReptTraits maximum"
+       ],
+       [
+        78694.0,
+        "Rafetus swinhoei",
+        "ReptTraits maximum"
+       ],
+       [
+        78316.0,
+        "Chelonoidis denticulatus",
+        "ReptTraits maximum"
+       ],
+       [
+        74400.0,
+        "Natator depressus",
+        "ReptTraits maximum"
+       ],
+       [
+        72896.0,
+        "Pelochelys bibroni",
+        "ReptTraits maximum"
+       ],
+       [
+        64845.0,
+        "Podocnemis expansa",
+        "ReptTraits maximum"
+       ],
+       [
+        58757.0,
+        "Nilssonia gangetica",
+        "ReptTraits maximum"
+       ]
+      ],
+      "smallest": [
+       [
+        93.0,
+        "Pelusios nanus",
+        "ReptTraits maximum"
+       ],
+       [
+        237.0,
+        "Pelusios broadleyi",
+        "ReptTraits maximum"
+       ],
+       [
+        243.0,
+        "Glyptemys muhlenbergii",
+        "ReptTraits maximum"
+       ],
+       [
+        256.0,
+        "Pelodiscus parviformis",
+        "ReptTraits maximum"
+       ],
+       [
+        269.0,
+        "Kinosternon acutum",
+        "ReptTraits maximum"
+       ],
+       [
+        269.0,
+        "Kinosternon baurii",
+        "ReptTraits maximum"
+       ],
+       [
+        271.3,
+        "Kinosternon angustipons",
+        "ReptTraits maximum"
+       ],
+       [
+        305.0,
+        "Clemmys guttata",
+        "ReptTraits maximum"
+       ],
+       [
+        306.0,
+        "Kinosternon creaseri",
+        "ReptTraits maximum"
+       ],
+       [
+        306.0,
+        "Kinosternon subrubrum",
+        "ReptTraits maximum"
+       ],
+       [
+        319.0,
+        "Chersobius signatus",
+        "ReptTraits maximum"
+       ],
+       [
+        346.0,
+        "Sternotherus depressus",
+        "ReptTraits maximum"
+       ],
+       [
+        351.0,
+        "Chersobius solus",
+        "ReptTraits maximum"
+       ],
+       [
+        362.0,
+        "Geoemyda spengleri",
+        "ReptTraits maximum"
+       ],
+       [
+        370.0,
+        "Vijayachelys silvatica",
+        "ReptTraits maximum"
+       ],
+       [
+        372.0,
+        "Terrapene mexicana",
+        "ReptTraits maximum"
+       ],
+       [
+        390.0,
+        "Sternotherus minor",
+        "ReptTraits maximum"
+       ],
+       [
+        399.0,
+        "Sternotherus odoratus",
+        "ReptTraits maximum"
+       ],
+       [
+        399.0,
+        "Kinosternon alamosae",
+        "ReptTraits maximum"
+       ],
+       [
+        414.0,
+        "Terrapene ornata",
+        "ReptTraits maximum"
+       ]
+      ]
+     }
+    }
+   },
+   "redlist_generation": {
+    "joined": 390,
+    "rows": 406,
+    "table": "pipeline/generation_length_redlist.toml (rlgen.py)",
+    "unmatched": [
+     "Chelonoidis becki",
+     "Chelonoidis chathamensis",
+     "Chelonoidis darwini",
+     "Chelonoidis donfaustoi",
+     "Chelonoidis duncanensis",
+     "Chelonoidis guntheri",
+     "Chelonoidis hoodensis",
+     "Chelonoidis microphyes",
+     "Chelonoidis phantasticus",
+     "Chelonoidis porteri",
+     "Chelonoidis vandenburghi",
+     "Chelonoidis vicina",
+     "Cnemaspis anaikattiensis",
+     "Nactus durrellorum",
+     "Phrynocephalus sogdianus",
+     "Stegonotus aruensis"
+    ]
+   },
+   "repttraits": {
+    "by": {
+     "Open Tree synonym": 73,
+     "already taken": 7,
+     "name": 10224,
+     "no match": 160,
+     "two or more of ours": 5
+    },
+    "joined": 10297,
+    "rows": 10469
+   }
   }
  },
  "output": {
-  "brotli_bytes": 1791816,
-  "dated_sidecar_raw": 5268170,
+  "brotli_bytes": 1793306,
+  "dated_sidecar_raw": 5638898,
   "files": 39,
-  "raw_bytes": 9343032,
-  "skeleton_brotli": 112094,
+  "raw_bytes": 9343888,
+  "skeleton_brotli": 112354,
   "skeleton_nodes": 1904,
-  "skeleton_raw": 1754256,
+  "skeleton_raw": 1755112,
   "tiles": 38
  }
 }
