@@ -6,7 +6,7 @@ import { approxMa, formatCount, formatMass } from '../data/count';
 import { HistorySpark } from './HistorySpark';
 import { type Measure } from './layout';
 import { drawOutline, drawStub, outlineRec, picLook, setPicLook, wikiOf, type Outline, type PicLook, type WikiRec } from './wiki';
-import { RangeGlobe } from './Globe';
+import { RangeGlobe, isMammal } from './Globe';
 import { Alone, AloneImg, useAlone } from './Alone';
 import { mammaliaClade, NATURAL_META, type HistEvent, type LostBy, type SeenRec, type SpeciesRec } from './panthera';
 import { mammaliaTree } from './splits';
@@ -666,6 +666,8 @@ export const RANGE_EX_PE_WORDS = 'whole range coded extinct or possibly extinct 
 
 /** A species nobody knows the number of (FLAG bit 11, ToLaD#507): why, in the card's few words. */
 export const UNKNOWN_WHY = 'no range map, never counted';
+/** The same for a bird or reptile: its count never stood on a range map, and it may well have one (ToLaD#635). */
+export const UNKNOWN_WHY_COUNT = 'never counted';
 
 /** Years before present, written out: "25,000". */
 const fmtYa = (ya: number) => Math.round(ya).toLocaleString('en-US');
@@ -1166,7 +1168,7 @@ export function SpeciesCard({ sp, onClose, onUp, onBox, open, ageMa, startMa, ev
   const unknown = sp.countUnknown && !sp.extinct;
   const why = (
     <MethodLink to={METHOD_IDS.unknown} className="src">
-      {UNKNOWN_WHY}
+      {isMammal(sp.sci) ? UNKNOWN_WHY : UNKNOWN_WHY_COUNT}
     </MethodLink>
   );
   const st = statusOf(sp);

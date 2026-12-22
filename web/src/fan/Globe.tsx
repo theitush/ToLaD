@@ -76,7 +76,7 @@ let mammals: Set<string> | false | null = null;
  * reptiles' file at once). True when that cannot be told (the tree not in, or no Mammalia in it): the card then asks
  * only if globe.json has no range for it, as a mammal's does.
  */
-function isMammal(sci: string): boolean {
+export function isMammal(sci: string): boolean {
   if (!mammalsLoaded()) return true;
   if (mammals === null) {
     // (Mammalia is a few splits below the root: breadth first finds it at once.)
