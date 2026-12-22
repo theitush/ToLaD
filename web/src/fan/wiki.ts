@@ -148,14 +148,14 @@ interface Pic {
  * The pictures' loader (ToLaD#351): one image per stored URL for the page's life; at most `cap` loading at once, the
  * ones on screen (`want`) before the ones fetched ahead (`ahead`, the last list given replacing the one before);
  * decoded off the main thread (`img.decode()`) before they count as loaded; a URL that fails falls back to the next,
- * the last failing for good (its disc turns to the stub). `onChange` is called when one is ready or has failed for good.
+ * the last failing for good (its disc turns to the stub). `onChange` is called when one is ready or has `failed` for good.
  */
 export class PicLoader {
   private readonly pics = new Map<string, Pic>();
   private readonly now: Pic[] = [];
   private later: Pic[] = [];
   private loading = 0;
-  onChange: (() => void) | null = null;
+  onChange: ((failed: boolean) => void) | null = null;
   constructor(
     private readonly make: () => HTMLImageElement,
     private readonly clock: () => number,
@@ -243,7 +243,7 @@ export class PicLoader {
       if (ok) Object.assign(p, { state: 'ready', img, at: this.clock() });
       else p.state = 'failed';
       this.pump();
-      this.onChange?.();
+      this.onChange?.(!ok);
     };
     img.src = p.srcs[k];
     // (Decoded off the main thread before it counts as loaded, so its first draw does not stall a frame.)
@@ -336,7 +336,7 @@ export function drawStub(ctx: CanvasRenderingContext2D, cx: number, cy: number, 
  * never while one may yet come, and the wiki's rows are in by then (the carnivores' are in the page, the rest arrive
  * with the data any other species is drawn from). Thumbnails off, the placeholder alone. `L` for tests.
  */
-export function drawPic(ctx: CanvasRenderingContext2D, sci: string, cx: number, cy: number, d: number, request: () => void, L = picLoader()): void {
+export function drawPic(ctx: CanvasRenderingContext2D, sci: string, cx: number, cy: number, d: number, request: (failed: boolean) => void, L = picLoader()): void {
   const photo = thumbsOn ? wikiOf(sci)?.img : undefined;
   // No photo: its PhyloPic outline (ToLaD#577), loaded like a photo, tinted light; with none, or once it fails, the stub.
   const ol = photo ? undefined : outlineOf(sci);
@@ -383,7 +383,7 @@ export function drawPic(ctx: CanvasRenderingContext2D, sci: string, cx: number, 
     ctx.clip();
     ctx.globalAlpha *= fade;
     ctx.drawImage(img, sx, sy, s, s, cx - d / 2 + 1.5, cy - d / 2 + 1.5, d - 3, d - 3);
-    if (fade < 1) request();
+    if (fade < 1) request(false);
   }
   ctx.restore();
 }
@@ -414,7 +414,7 @@ function tintOf(img: HTMLImageElement): CanvasImageSource | null {
  * An outline in its disc (ToLaD#577): on the photo's placeholder (its quiet fill and whole ring, kept under it), the
  * silhouette tinted and fitted inside (OUTLINE_FIT of the disc), fading in like a photo. Inside drawPic's save.
  */
-function drawOutlineDisc(ctx: CanvasRenderingContext2D, got: { img: HTMLImageElement; fade: number } | null, cx: number, cy: number, d: number, request: () => void): void {
+function drawOutlineDisc(ctx: CanvasRenderingContext2D, got: { img: HTMLImageElement; fade: number } | null, cx: number, cy: number, d: number, request: (failed: boolean) => void): void {
   ctx.beginPath();
   ctx.arc(cx, cy, d / 2 - 1.5, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(125,142,132,0.16)';
@@ -428,7 +428,7 @@ function drawOutlineDisc(ctx: CanvasRenderingContext2D, got: { img: HTMLImageEle
   const s = (d - 3) * OUTLINE_FIT;
   ctx.globalAlpha *= fade;
   ctx.drawImage(src, cx - s / 2, cy - s / 2, s, s);
-  if (fade < 1) request();
+  if (fade < 1) request(false);
 }
 
 /** An outline drawn into a canvas box (the card, ToLaD#577): the same tint, fitted to the box. */

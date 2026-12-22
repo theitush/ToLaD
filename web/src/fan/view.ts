@@ -3205,15 +3205,29 @@ export class FanView implements InputHandlers {
 
   // ---- drawing ----------------------------------------------------------------
 
+  /** The next frame, drawn whole (draw). However many ask before it, one frame. */
   request(): void {
+    this.whole = true;
+    this.frame();
+  }
+  /**
+   * The next frame for a picture that loaded or is fading in (ToLaD#502): only the 2D layer drawn again (repaint), where nothing
+   * else asked for a frame and the last one left nothing to do; else that frame draws it, whole.
+   */
+  private requestPics(): void {
+    this.frame();
+  }
+  private frame(): void {
     if (this.raf) return;
     this.raf = requestAnimationFrame((t) => {
       this.raf = 0;
       if (this.anim && !this.anim(t)) this.anim = null;
-      this.draw();
+      if (this.whole || !this.repaint()) this.draw();
       if (this.anim) this.request();
     });
   }
+  /** Whether the next frame is drawn whole: something other than a picture asked for it (request), or none was drawn yet. */
+  private whole = true;
 
   /** A flat rectangle under everything else (the GPU layer, or the 2D canvas without it). */
   under(x0: number, y0: number, x1: number, y1: number, rgb: [number, number, number], a = 1): void {
@@ -3225,8 +3239,52 @@ export class FanView implements InputHandlers {
     this.ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
   }
 
+  /**
+   * The last frame's 2D layer drawn again, its pictures as they are now (ToLaD#502): the tree under it (the GPU layer, its canvas
+   * left as it stands), the fold, and the labels' places are that frame's, for a picture's loading moves none of them. The same
+   * 2D calls draw() makes. False, nothing drawn, unless that frame was at rest, whole and at this camera: draw() then.
+   */
+  private repaint(): boolean {
+    const c = this.cam;
+    const L = this.stillCam;
+    if (!this.gl || this.contextLost || !this.cutLast || this.anim || this.gesturing || this.settling || this.foldMoving || pathFrame.inexact > 0) return false;
+    if (L[0] !== c.cx || L[1] !== c.cy || L[2] !== c.sx || L[3] !== c.sy || L[4] !== this.w || L[5] !== this.h) return false;
+    this.clear2D();
+    this.drawTimeAxis(false);
+    this.drawOver();
+    this.drawTop(this.cutLast, this.brLast);
+    return true;
+  }
+  /** The 2D layer cleared, its transform set. */
+  private clear2D(): void {
+    const ctx = this.ctx;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    if (this.gl) ctx.clearRect(0, 0, this.stageW, this.h);
+    else {
+      ctx.fillStyle = BG;
+      ctx.fillRect(0, 0, this.stageW, this.h);
+    }
+  }
+  /** Over the tree, under the labels. */
+  private drawOver(): void {
+    this.drawStemFade();
+    this.drawGutter();
+    this.drawTouch();
+  }
+  /** The labels and all over them. */
+  private drawTop(cut: CutLabels, br: Brackets | null): void {
+    this.drawLabels(cut, br);
+    br?.drawPins(this.ctx, FAMILY_INK, INK3, BG);
+    this.drawWidthScale();
+    if (this.debug) this.drawDebug();
+    this.drawTrunkLabel();
+    this.drawTimeAxis(true);
+    drawWorldOver(this);
+  }
+
   draw(): void {
     const t0 = (this.frameT0 = performance.now());
+    this.whole = false;
     // (The columns' paths made again a few a frame while the view moves, all at once at rest: ToLaD#313. Once it holds
     // still, the paths drawn that were chosen for another view are made again for this one, a share of each frame,
     // ToLaD#591.)
@@ -3239,14 +3297,8 @@ export class FanView implements InputHandlers {
     const still = held && !this.foldMoving;
     pathFrame.start(moving, still);
     this.chainFrame();
-    const ctx = this.ctx;
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     this.gl?.begin();
-    if (this.gl) ctx.clearRect(0, 0, this.stageW, this.h);
-    else {
-      ctx.fillStyle = BG;
-      ctx.fillRect(0, 0, this.stageW, this.h);
-    }
+    this.clear2D();
     drawWorldUnder(this);
     this.drawTimeAxis(false);
     // (The mammal level, lod.ts: a closed clade of hairline strands drawn as its one branch, its columns inside it not drawn.)
@@ -3259,22 +3311,15 @@ export class FanView implements InputHandlers {
       this.drawCorners(lod);
     }
     this.drawHeld();
-    this.drawStemFade();
-    this.drawGutter();
-    this.drawTouch();
+    this.drawOver();
     const tl = performance.now();
     // (The labels on the same frame as the tree, the first one too: the cut decides them each frame, ToLaD#333.)
     const { br, cut } = this.labelsNow();
+    this.brLast = br;
     this.unmarkKinds();
-    this.drawLabels(cut, br);
-    br?.drawPins(this.ctx, FAMILY_INK, INK3, BG);
+    this.drawTop(cut, br);
     this.labelAllMs.push(performance.now() - tl);
     if (this.labelAllMs.length > 600) this.labelAllMs.shift();
-    this.drawWidthScale();
-    if (this.debug) this.drawDebug();
-    this.drawTrunkLabel();
-    this.drawTimeAxis(true);
-    drawWorldOver(this);
     if (this.gl) {
       this.gl.laneW = this.w;
       this.gl.end(this.stageW, this.h, this.dpr);
@@ -3410,6 +3455,8 @@ export class FanView implements InputHandlers {
   }
   /** The last labels from the cut (tests read it). */
   cutLast: CutLabels | null = null;
+  /** ...and the brackets drawn with them. */
+  private brLast: Brackets | null = null;
   /** ...and the row it held the pictures on (screen y, labelBand; tests read it). */
   rowLast = 0;
   /** The labels over the whole tree at this camera, nothing culled for the screen (ToLaD#358's invariants, tests). */
@@ -6093,17 +6140,20 @@ export class FanView implements InputHandlers {
   /** This frame's pictures (cutLabels), each with the level or species it opens. */
   picSpots: (PicSpot & { lv: Level; face: FanBranch; run?: Run })[] = [];
 
+  /** A picture on screen changed (drawPic): loaded or fading in, its disc alone; failed, the frame whole (its group's face may be another's, livePic). */
+  private readonly picsChanged = (failed: boolean): void => (failed ? this.request() : this.requestPics());
+
   /** One picture, standing upright on the phone when the canvas is turned. */
   private drawDisc(sci: Parameters<typeof drawPic>[1], x: number, y: number, d = PIC_D): void {
     const ctx = this.ctx;
     if (!this.flip) {
-      drawPic(ctx, sci, x, y, d, () => this.request());
+      drawPic(ctx, sci, x, y, d, this.picsChanged);
       return;
     }
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(-Math.PI / 2);
-    drawPic(ctx, sci, 0, 0, d, () => this.request());
+    drawPic(ctx, sci, 0, 0, d, this.picsChanged);
     ctx.restore();
   }
 
