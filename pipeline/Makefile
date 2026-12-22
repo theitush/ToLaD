@@ -85,7 +85,8 @@ globe:
 
 # The reptiles' cells for the same globe (ToLaD#601): GARD 1.7's range polygons (data/raw/amniotes/gard17/, the 855 MB
 # .shp pinned in the lock: `make fetch-amniotes`) on the mammals' grid, today's range only, matched to the amniotes'
-# reptiles by name or an established synonym. Its own step over data/amniotes (read, not rebuilt); writes
+# reptiles by name or an established synonym; a reptile GARD lacks from the sea turtles' ranges of Wallace et al. or the
+# Red List's 2022 maps (rasterSp), ToLaD#635. Its own step over data/amniotes (read, not rebuilt); writes
 # data/amniotes/ranges.json and nothing else there (~6 min).
 globe-amniotes:
 	uv run python -I -m tolad_pipeline.globe --tree amniotes

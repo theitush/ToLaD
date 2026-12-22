@@ -13,7 +13,9 @@
 // The reptiles (ToLaD#601) are a sibling file of their own (globe-reptiles.json: data/amniotes/ranges.json, pipeline
 // `make globe-amniotes`), fetched on the amniotes' page only, so a mammal's card never waits on them. Their cells are
 // GARD 1.7's polygons on the same grid, and only today's: no map of where a reptile would live without people exists,
-// so a reptile's range is one element, `[current]`, and nothing of it is drawn as lost.
+// so a reptile's range is one element, `[current]`, and nothing of it is drawn as lost. A reptile GARD does not map (the
+// sea turtles and sea snakes among them) has another published map of today, the same form (ToLaD#635): the file's
+// `source` names it, and the card credits it (RANGE_MAPS).
 //
 // The page makes the requests and hands them in (Globe.tsx, ToLaD#605: a reptile's card asks for both files and this
 // code at once).
@@ -25,7 +27,18 @@ export interface GlobeData {
   /** Natural Earth land: polygons of rings of flat [lon, lat, lon, lat, ...]. */
   land: number[][][];
   ranges: Record<string, GlobeRange>;
+  /** The map a reptile's range is from, where not GARD's (ToLaD#635). */
+  source?: Record<string, RangeMapKey>;
 }
+
+/** The maps of a reptile's range today, as the card credits them (pipeline globe.py OTHER_MAPS, ToLaD#635). */
+export const RANGE_MAPS = {
+  gard17: { name: 'GARD\u00a01.7', url: 'https://doi.org/10.1038/s41559-017-0332-2' },
+  wallace2023: { name: 'Wallace et al.\u00a02023', url: 'https://doi.org/10.3354/esr01243' },
+  wallace2010: { name: 'Wallace et al.\u00a02010', url: 'https://doi.org/10.1371/journal.pone.0015465' },
+  iucn2022: { name: 'IUCN Red List\u00a02022', url: 'https://www.iucnredlist.org/resources/spatial-data-download' },
+} as const;
+export type RangeMapKey = keyof typeof RANGE_MAPS;
 
 /**
  * One species' cells: `[current, present_natural]` (PHYLACINE), with the borrowed range's species third (ToLaD#486); or
@@ -46,7 +59,7 @@ export function globeData(): GlobeData | null {
 export function loadGlobe(get: () => Promise<GlobeData>): Promise<GlobeData> {
   if (data) return Promise.resolve(data);
   pending ??= get().then(
-    (d) => (data = reptiles ? { ...d, ranges: { ...reptiles, ...d.ranges } } : d),
+    (d) => (data = reptiles ? withReptiles(d, reptiles) : d),
     (e) => {
       pending = null;
       throw e;
@@ -55,9 +68,13 @@ export function loadGlobe(get: () => Promise<GlobeData>): Promise<GlobeData> {
   return pending;
 }
 
-type Ranges = GlobeData['ranges'];
-let reptiles: Ranges | null = null;
+/** globe-reptiles.json. */
+export type Reptiles = Pick<GlobeData, 'ranges' | 'source'>;
+let reptiles: Reptiles | null = null;
 let pendingReptiles: Promise<void> | null = null;
+
+/** (A name both had would stay the mammal's: globe.json's ranges are never changed.) */
+const withReptiles = (d: GlobeData, r: Reptiles): GlobeData => ({ ...d, ranges: { ...r.ranges, ...d.ranges }, source: r.source });
 
 /** Whether the reptiles' cells are in (loadReptiles has resolved). */
 export function reptilesIn(): boolean {
@@ -69,13 +86,12 @@ export function reptilesIn(): boolean {
  * the next try again): once in, globeData() is a new object holding them beside the mammals', so a card that had no
  * range looks again.
  */
-export function loadReptiles(get: () => Promise<{ ranges: Ranges }>): Promise<void> {
+export function loadReptiles(get: () => Promise<Reptiles>): Promise<void> {
   if (reptiles) return Promise.resolve();
   pendingReptiles ??= get().then(
     (f) => {
-      reptiles = f.ranges;
-      // (A name both had would stay the mammal's: globe.json's ranges are never changed.)
-      if (data) data = { ...data, ranges: { ...reptiles, ...data.ranges } };
+      reptiles = f;
+      if (data) data = withReptiles(data, f);
     },
     (e) => {
       pendingReptiles = null;
@@ -111,6 +127,8 @@ export interface SpeciesRange {
   from?: string;
   /** Today's range alone (ToLaD#601: GARD 1.7's reptiles): no map of where it would live without people, none drawn. */
   today?: true;
+  /** The map a range of today alone is from (ToLaD#635). */
+  map?: RangeMapKey;
 }
 
 const STEP = 3; // degrees between vertices along a parallel (d3 joins vertices by great circles)
@@ -144,7 +162,7 @@ function shape(cells: Iterable<number>, g: GlobeData['grid']): MultiPolygon {
   return { type: 'MultiPolygon', coordinates: polys };
 }
 
-/** The species' range for the globe, or null when neither PHYLACINE nor GARD has a map of it (or the data is not loaded). */
+/** The species' range for the globe, or null when no source has a map of it (or the data is not loaded). */
 export function speciesRange(sci: string, d: GlobeData | null = data): SpeciesRange | null {
   const r = d?.ranges[sci];
   if (!d || !r) return null;
@@ -175,7 +193,10 @@ export function speciesRange(sci: string, d: GlobeData | null = data): SpeciesRa
   const out: SpeciesRange = { cur: cur.length, lost: lost.length, curShape: shape(cur, d.grid), lostShape: shape(lost, d.grid), centre };
   if (r.length === 3) out.from = r[2];
   if (typeof r[1] === 'string') out.from = r[1];
-  if (today) out.today = true;
+  if (today) {
+    out.today = true;
+    out.map = d.source?.[sci] ?? 'gard17';
+  }
   return out;
 }
 

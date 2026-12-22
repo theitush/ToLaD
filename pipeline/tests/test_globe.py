@@ -1,6 +1,7 @@
 """The globe's range cells (ToLaD#267): the packing, and a few ranges as the sidecar has them."""
 import bisect
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -236,6 +237,23 @@ class ReptileCells(unittest.TestCase):
         two = shapely.MultiPolygon([shapely.box(10.2, 10.4, 10.3, 10.5), shapely.box(10.6, 10.4, 10.7, 10.5)])
         self.assertEqual(globe.polygon_cells(two, self.lat).tolist(), [r * 360 + 190])
 
+    def test_a_hole_written_as_a_polygon_of_its_own(self):
+        # ToLaD#635: ArcGIS's GeoJSON of an ocean range: the island's ring is a second polygon, and still a hole
+        ring = lambda a, b: [[[a, a], [b, a], [b, b], [a, b], [a, a]]]  # noqa: E731
+        f = {"features": [{"geometry": {"type": "MultiPolygon", "coordinates": [ring(0, 20), ring(5, 15)]}}]}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "r.geojson"
+            p.write_text(json.dumps(f))
+            c = set(globe.geojson_cells(p, self.lat).tolist())
+        self.assertIn(self.row(2.5) * globe.COLS + 182, c)
+        self.assertNotIn(self.row(10.0) * globe.COLS + 190, c)
+
+    def test_a_finer_grids_cells(self):
+        # ToLaD#635: half-degree cell centres go to the cell they are in, each once; none off the grid
+        x, y = np.array([179.75, -179.75, -179.25, 0.25]), np.array([0.25, 0.25, 0.25, -89.75])
+        r = self.row(0.25)
+        self.assertEqual(globe.point_cells(x, y, self.lat).tolist()[:2], [r * globe.COLS, r * globe.COLS + 359])
+
     def test_an_invalid_ring_is_made_valid(self):
         import shapely
         # a bow tie (a ring crossing itself), as GARD has some: its two halves' cells
@@ -303,7 +321,7 @@ class KnownReptileRanges(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         d = json.loads(REPTILES.read_text())
-        cls.grid, cls.r = d["grid"], d["ranges"]
+        cls.grid, cls.r, cls.source = d["grid"], d["ranges"], d["source"]
         cls.lat = cls.grid["lat"]
 
     def at(self, sci: str, lat: float, lon: float, pad: int = 0) -> bool:
@@ -325,7 +343,25 @@ class KnownReptileRanges(unittest.TestCase):
         self.assertLessEqual(sum(self.r["Varanus komodoensis"][0][1::2]), 6)
         self.assertTrue(self.at("Aldabrachelys gigantea", -9.4, 46.4, pad=1))   # Aldabra
         self.assertTrue(self.at("Sphenodon punctatus", -36.0, 175.5, pad=1))    # New Zealand's northern islands
-        self.assertNotIn("Lepidochelys olivacea", self.r)                       # GARD maps no sea turtle
+
+    def test_reptiles_gard_does_not_map(self):
+        # ToLaD#635: the sea turtles (Wallace et al.), the sea snakes (the Red List's maps), each naming its source
+        for sp, src in (("Dermochelys coriacea", "wallace2023"), ("Lepidochelys olivacea", "wallace2023"),
+                        ("Natator depressus", "wallace2010"), ("Hydrophis platurus", "iucn2022"),
+                        ("Laticauda semifasciata", "iucn2022")):
+            self.assertEqual(self.source[sp], src)
+        self.assertNotIn("Crocodylus niloticus", self.source)                   # GARD's
+        self.assertLessEqual(set(self.source), set(self.r))
+        self.assertLessEqual(set(self.source.values()), set(globe.OTHER_MAPS))
+        for sp in ("Dermochelys coriacea", "Hydrophis platurus"):
+            for lat, lon in ((-17.0, 179.5), (-17.0, -179.5)):                  # Fiji: both sides of the antimeridian
+                self.assertTrue(self.at(sp, lat, lon), (sp, lat, lon))
+            for lat, lon in ((23.0, 10.0), (-5.0, -60.0), (-25.0, 134.0), (60.0, 90.0)):  # no land
+                self.assertFalse(self.at(sp, lat, lon, pad=2), (sp, lat, lon))
+        self.assertTrue(self.at("Dermochelys coriacea", 30.0, -40.0))           # the Atlantic
+        self.assertFalse(self.at("Hydrophis platurus", 30.0, -40.0, pad=5))     # no sea snake lives there
+        self.assertTrue(self.at("Hydrophis platurus", 8.0, -84.0, pad=1))       # Costa Rica's Pacific
+        self.assertTrue(self.at("Lepidochelys kempii", 25.0, -93.0))            # the Gulf of Mexico
 
     def test_lumped_galapagos_tortoises(self):
         # ToLaD#606: our one Chelonoidis niger is GARD's Galapagos tortoises together: Isabela's volcanoes (C. vicina,

@@ -62,6 +62,8 @@ export const SOURCES: readonly Source[] = [
   { name: 'ReptTraits', by: 'Oskyrko et al.', when: 'v1.2, 2024', use: 'reptile maximum body mass', url: 'https://doi.org/10.1038/s41597-024-03079-5' },
   { name: 'Reptile generation lengths', by: 'IUCN Red List assessments', when: '2026-1', use: 'each assessment’s own', url: `${REPO}/pipeline/generation_length_redlist.toml` },
   { name: 'GARD', by: 'Roll et al.; Caetano et al.', when: '1.7, 2022', use: 'reptile range maps', url: 'https://doi.org/10.1038/s41559-017-0332-2' },
+  { name: 'Marine turtle regional management units', by: 'Wallace et al.', when: '2.0, 2023; the flatback 2010', use: 'sea turtle range maps', url: 'https://doi.org/10.3354/esr01243' },
+  { name: 'IUCN Red List range maps', by: 'IUCN, gridded by RS-eco’s rasterSp', when: '6.3, 2022', use: 'sea snake range maps, and other reptiles GARD lacks', url: 'https://github.com/RS-eco/rasterSp' },
   { name: 'TimeTree 5', by: 'Kumar et al.', when: '2022', use: 'five deep amniote splits', url: 'https://doi.org/10.1093/molbev/msac174' },
 ];
 

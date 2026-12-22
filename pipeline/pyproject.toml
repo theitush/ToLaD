@@ -11,6 +11,8 @@ dependencies = [
     "imagecodecs>=2026.3.6",
     "shapely>=2.2.0",
     "pyogrio>=0.13.0",
+    "pyreadr>=0.5.9",
+    "pandas>=3.1.2",
 ]
 
 [project.scripts]
