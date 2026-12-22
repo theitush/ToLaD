@@ -34,9 +34,9 @@ export interface GlobeData {
 /** The maps of a reptile's range today, as the card credits them (pipeline globe.py OTHER_MAPS, ToLaD#635). */
 export const RANGE_MAPS = {
   gard17: { name: 'GARD\u00a01.7', url: 'https://doi.org/10.1038/s41559-017-0332-2' },
-  wallace2023: { name: 'Wallace et al.\u00a02023', url: 'https://doi.org/10.3354/esr01243' },
-  wallace2010: { name: 'Wallace et al.\u00a02010', url: 'https://doi.org/10.1371/journal.pone.0015465' },
+  fao: { name: 'FAO', url: 'https://www.fao.org/fishery/geoserver/factsheets/species.html' },
   iucn2022: { name: 'IUCN Red List\u00a02022', url: 'https://www.iucnredlist.org/resources/spatial-data-download' },
+  shinde2026: { name: 'Shinde et al.\u00a02026', url: 'https://doi.org/10.5281/zenodo.19173224' },
 } as const;
 export type RangeMapKey = keyof typeof RANGE_MAPS;
 

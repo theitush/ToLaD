@@ -53,6 +53,16 @@ class Cuts(unittest.TestCase):
             fetch.normalize("amniotes/avonet/x.json", p)
             self.assertIn(b"0.652", p.read_bytes())
 
+    def test_fao_request_marks_stripped(self):
+        # ToLaD#643: the ids and the time stamp FAO's map server makes up on every request; the rest stays
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "x.geojson"
+            p.write_bytes(b'{"features":[{"type":"Feature","id":"SPECIES_DIST_FBT.fid-690e266_1a2995fc597_-5528","properties":'
+                          b'{"ID":"species:fbt","PRESENCE":1}}],"timeStamp":"2026-12-22T15:46:51.531Z","totalFeatures":1}')
+            fetch.normalize("amniotes/fao/SPECIES_DIST_FBT.geojson", p)
+            self.assertEqual(p.read_bytes(), b'{"features":[{"type":"Feature","properties":{"ID":"species:fbt","PRESENCE":1}}],'
+                                             b'"totalFeatures":1}')
+
     def test_remote_zip_member_by_ranges(self):
         line = b"(" + b",".join(b"t%d:1" % i for i in range(5000)) + b");\r\n"
         buf = io.BytesIO()

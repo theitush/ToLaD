@@ -359,8 +359,9 @@ with the land). JSON, `{grid, ranges}` (the mammals' also `before_1500`, the rep
     that GARD maps as several (the Galapagos tortoises, our one *Chelonoidis niger*) is their maps together (ToLaD#606).
   - `[current, "Pseudemys concinna"]`: a reptile GARD does not map, split from one it does (ToLaD#606): that species'
     cells, today's alone, credited as its range before the split (the reptiles' form of ToLaD#486's).
-- `source[name]` (reptiles, ToLaD#635): whose map it is, for a species GARD does not map: `wallace2023`, `wallace2010`
-  (the sea turtles) or `iucn2022` (the Red List's maps: the sea snakes and others). A species not in it is GARD's; a
+- `source[name]` (reptiles, ToLaD#635): whose map it is, for a species GARD does not map: `fao`
+  (four sea turtles, ToLaD#643), `iucn2022` (the Red List's maps: the sea snakes, three sea turtles and others) or `shinde2026` (three
+  shieldtail snakes). A species not in it is GARD's; a
   borrowed range is under its parent's.
 - `before_1500[name]` (mammals): the lost cells the evidence dates before 1500, left out of `present_natural`
   ("Loss dates" above).

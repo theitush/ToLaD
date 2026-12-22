@@ -83,8 +83,9 @@ Step 1 of the amniote build order in [`research/amniote-sources.md`](../research
 | ReptTraits **1.2** (Oskyrko, Mi, Meiri & Du 2024, *Sci Data* 11:243), figshare 24572683 v4 | Reptile maximum mass and longevity (12,060 species) | https://ndownloader.figshare.com/files/45408133 → `amniotes/repttraits/ReptTraits_v1-2.xlsx` (18.5 MB) | `74eb6fd0e2626c75bdbeacb50a08b1762eee42e2b3cfda4a0f1134b84971718a` | CC BY 4.0 |
 | TetraDENSITY **2.5** (Santini et al. 2024, *Glob Ecol Biogeogr* 33:e13929) | Site population densities of terrestrial vertebrates, the reptiles' density data | `https://raw.githubusercontent.com/andrewzamp/TetraDENSITY/cfa9c059009ca5433d863b1a74d67bd1db1c047d/data/TetraDENSITY_v2.5_Database.csv` (commit pinned; the repo now also has 2.6) → `amniotes/tetradensity/` | `3db53165034774f4bf62c1fe39a9e4cc4c9bf4721f132d05969f3966e72ad93a` | CC BY-NC 4.0 |
 | GARD **1.7** (Roll et al. 2017, *Nat Ecol Evol* 1:1677; Caetano et al. 2022, *PLoS Biol* 20:e3001544), Zenodo 6499637 | Reptile ranges for 10,914 species: the range polygons (`.shp`, 854,546,856 B, md5 `47785536b2910edd03fac2ece9d1eead` as Zenodo lists it), the attribute table (`binomial`, `group`, `family`, `area`), its index and projection. The reptiles' globe (ToLaD#601, `make globe-amniotes`): each species' cells today on the mammals' grid, below. The `.shp` is ~30 min from Zenodo, so a fresh copy is best fetched with the resumable line below before `make fetch-amniotes` verifies it | `https://zenodo.org/api/records/6499637/files/Gard_1_7_ranges.{shp,dbf,shx,prj,cpg}/content` → `amniotes/gard17/`; the `.shp` resumably: `curl -C - --retry 20 --retry-delay 10 --retry-all-errors -L -o data/raw/amniotes/gard17/Gard_1_7_ranges.shp https://zenodo.org/api/records/6499637/files/Gard_1_7_ranges.shp/content` | .shp `2b795b9a1cc8d07ebce999511efba3020dd1010bfb5b0cb87c2837d61cba4411`, .dbf `463edcf27b1a4a86635171051445e617f67e33e4c006e1f3c20800780c0dbb92`, .shx `07ea1d25fdf86aa28ec4bcdce0940fba5834e5025676bff43cdd847c7676f159`, .prj `a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4`, .cpg `3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824` | CC0 (Dryad doi:10.5061/dryad.9cnp5hqmb): the derived cells are published (`data/amniotes/ranges.json`) |
-| Marine turtle regional management units **2.0** (Wallace et al. 2023, *Endang Species Res* 52:209, doi:10.3354/esr01243; CC BY), and the 2010 units (Wallace et al. 2010, *PLoS ONE* 5:e15465, doi:10.1371/journal.pone.0015465) | The sea turtles' ranges (ToLaD#635): the 2023 paper's global distribution of six species ("maximum extents of sightings and tracking data"), as GCOOS serves them; the flatback, which it gives none, from its two 2010 units, as the paper's GIS author serves SWOT's layers. (Their home, OBIS-SEAMAP, is offline.) Pinned as whole-layer GeoJSON, the same bytes on every request | ArcGIS feature layers, `fetch.py` `wallace2023`, `wallace2010` → `amniotes/wallace2023/`, `amniotes/wallace2010/` |
+| FAO aquatic species distribution maps (FAO Fisheries and Aquaculture, FIGIS), as served 2026-12-22 | The ranges of four sea turtles (ToLaD#643): the loggerhead, hawksbill and flatback where the layer marks presence as certain (`PRESENCE` 1 in FAO's own legend), the green turtle's whole map (1 and 2, "not certain"). Pinned as GeoJSON without the feature ids and time stamp FAO's server makes up on each request (`fetch.normalize`). Viewer: https://www.fao.org/fishery/geoserver/factsheets/species.html | FAO's map server (WFS), layers `species:SPECIES_DIST_{FBT,TTH,TTL,TUG}`, `fetch.py` `fao` → `amniotes/fao/` |
 | IUCN Red List reptile ranges, version **6.3** (2022), gridded by the R package rasterSp (RS-eco, commit `8c007900`) | The ranges of 9,889 reptiles on a 0.5° grid: the cells a native, extant (or probably extant) range polygon touches. Used only for the reptiles GARD does not map, nearly every sea snake among them (ToLaD#635). Credit: IUCN 2022, *The IUCN Red List of Threatened Species*, version 6.3 | `https://raw.githubusercontent.com/RS-eco/rasterSp/8c007900…/data/reptiles_v6.3_dist.rda` → `amniotes/rastersp/` |
+| Shieldtail range maps (Shinde et al. 2026, *Animal Conservation*; Zenodo 19173224, doi:10.5281/zenodo.19173224; CC BY 4.0) | Minimum convex polygons of the authors' own records (KML folder "SMP rangemaps"), used for the three shieldtail snakes neither GARD nor the Red List's 2022 maps have (ToLaD#643) | `https://zenodo.org/api/records/19173224/files/Shieldtail%20Range%20Maps.kml/content` → `amniotes/shinde2026/` |
 
 ### Downloads left to Ita
 
@@ -151,18 +152,25 @@ globe, green, credited "Range today · GARD 1.7".
   map two of ours would take (a lump) goes to neither (none in GARD 1.7). No hand map. 10,615 (84%) of the 12,686 have a range;
   2,071 have none: the sea turtles and nearly every sea snake (GARD maps land reptiles; 2 of the ~70 sea snakes),
   and species described or split since GARD's taxonomy. Lumps and splits (ToLaD#606, `gard_parts`) and the other maps
-  (ToLaD#635, next) bring the drawn to 10,953. 299 GARD maps no species of ours takes: species the Reptile Database now
+  (ToLaD#635, #643, next) bring the drawn to 10,956. 299 GARD maps no species of ours takes: species the Reptile Database now
   lumps into one of ours under another epithet (the thirteen Galápagos tortoises GARD keeps apart from its *Chelonoidis niger*,
   which ours takes and which spans the archipelago), so not the same species by the rule above, and two extinct Malagasy giant
   tortoises (*Aldabrachelys abrupta*, *A. grandidieri*). Each match by a synonym, and the counts, are in
   `data/build/globe_amniotes.json`.
-- **What GARD lacks (ToLaD#635):** a reptile GARD maps under none of its names takes the first of these that has it, by
-  the same name rule: Wallace et al. 2023 (6 sea turtles), Wallace et al. 2010 (the flatback), the Red List's 2022 maps
-  through rasterSp (170: 66 sea snakes and sea kraits, and 104 others). The turtles' polygons go to cells by the
+- **What GARD lacks (ToLaD#635, #643):** a reptile GARD maps under none of its names takes the first of these that has it, by
+  the same name rule: FAO's distribution maps (4 sea turtles), the Red List's 2022 maps through rasterSp (173: 3 sea
+  turtles, 66 sea snakes and sea kraits, and 104 others), Shinde et al. 2026 (3 shieldtail snakes). The turtles' polygons go to cells by the
   rule above, each layer made valid whole first (ArcGIS writes the holes, Australia among them, as polygons beside the ocean's); each half-degree cell of rasterSp's goes to the cell its centre is in. Where both map a species (2,808 with
   30 cells or more in each), the Red List's cells and GARD's agree at a median Jaccard index of 0.81. `ranges.json`'s `source` names the map of each,
   and the card credits it. A species with a map of its own borrows none; one split from it may borrow it.
-- **Still none: 1,733.** 1,433 were described in 2015 or later, after or as GARD's maps were drawn; the other 300 are
+- **Which map a sea turtle gets (ToLaD#643):** each candidate was held against the species' best-known nesting beaches and
+  looked at on the globe. The regional management units of Wallace et al. 2023 and 2010 (#635) fill ocean basins (the green
+  turtle to the Bering Sea). The Red List's maps fill them too for the loggerhead and hawksbill, leave the green turtle out of
+  Arabia and Pakistan, and have no flatback, so those four are FAO's: where presence is certain, but for the green turtle its
+  whole map, as the certain part leaves out Mexico's Pacific beaches and the Galápagos. FAO's certain leatherback is a strip
+  along the coasts, and that animal lives in the open ocean, so it and the two ridleys are the Red List's. AquaMaps (2019) hugs
+  the shelf for all but the leatherback, and maps no flatback.
+- **Still none: 1,730.** 1,431 were described in 2015 or later, after or as GARD's maps were drawn; the other 299 are
   mostly old names the Reptile Database has raised again to species. By family: Gekkonidae 501, Colubridae 273, Scincidae
   154, Agamidae 109, Viperidae 68, and 55 more under 50 each; four are sea snakes (*Emydocephalus orarius*, *Hydrophis
   hendersoni*, *H. inornatus*, *H. jerdonii*). The list is `undrawn` in `data/build/globe_amniotes.json`.
