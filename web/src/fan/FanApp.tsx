@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { approxMa, formatCount, formatMass } from '../data/count';
-import { HistorySpark } from './HistorySpark';
+import { HistorySpark, initialSpan } from './HistorySpark';
 import { type Measure } from './layout';
 import { drawOutline, drawStub, outlineRec, picLook, setPicLook, wikiOf, type Outline, type PicLook, type WikiRec } from './wiki';
 import { RangeGlobe } from './Globe';
@@ -13,7 +13,7 @@ import { mammaliaTree } from './splits';
 import { fossilsAll, loadMammalCard, loadMammals, mammalCardLoaded, mammalsLoaded, treeName, type TreeName } from './mammals-data';
 import { synthLoader } from './synthetic-level';
 import { stamp } from '../stamp';
-import { population } from './population';
+import { deepPast, population } from './population';
 import { WorldToggle } from './WorldToggle';
 import { ChoiceChip, chosenIn, type Choice } from './ChoiceChip';
 import { setUnknownLook, unknownLook, type UnknownLook } from './dashed';
@@ -90,7 +90,7 @@ function initialUnknown(): UnknownLook {
  * colour, named where it is drawn; or off, the old look (the chart's dots by grade, the branches unmarked).
  */
 export const EST_CHOICES: Choice<EstLook>[] = [
-  { value: 'marked', short: 'marked', label: 'marked: counts, genetic, habitat loss, guess, each in its colour' },
+  { value: 'marked', short: 'marked', label: 'marked: counts, genetic, habitat loss, modelled, each in its colour' },
   { value: 'off', short: 'off', label: 'off: the old look' },
 ];
 function initialEst(): EstLook {
@@ -195,6 +195,7 @@ export function FanApp() {
   const [forkLook, setForkLook] = useState<ForkMode>(initialForks);
   const [unknown, setUnknown] = useState<UnknownLook>(initialUnknown);
   const [est, setEst] = useState<EstLook>(initialEst);
+  useState(initialSpan);
   const [pics, setPics] = useState<PicLook>(initialPics);
   // What the widths count (ToLaD#276): individuals, or their mass (`?width=mass`).
   const [measure, setMeasure] = useState<Measure>(initialMeasure);
@@ -374,7 +375,7 @@ export function FanApp() {
               viewRef.current?.request();
             }}
           />
-          {/* ToLaD#615: what each stretch's numbers rest on (counts, genetic, habitat loss, guess), marked on the card's chart and the branches; off, the old look. */}
+          {/* ToLaD#615: what each stretch's numbers rest on (counts, genetic, habitat loss, modelled), marked on the card's chart and the branches; off, the old look. */}
           <ChoiceChip
             name="estimates"
             title="Estimates: each stretch of the chart and of a branch in its kind's colour, named where it is drawn; or off (the old look)"
@@ -1272,7 +1273,7 @@ export function SpeciesCard({ sp, onClose, onUp, onBox, open, ageMa, startMa, ev
           </p>
         )}
       </div>
-      {spark && <HistorySpark key={sp.gid} h={sp.history!} open={open} natural={sp.natural} naturalMeta={NATURAL_META} loss={sp.loss} activeEvent={ev ? event : undefined} />}
+      {spark && <HistorySpark key={sp.gid} h={sp.history!} open={open} natural={sp.natural} naturalMeta={NATURAL_META} loss={sp.loss} activeEvent={ev ? event : undefined} originAgo={domestic || sp.t0 * 1e6} endAgo={sp.extinct ? sp.t1 * 1e6 : 0} past={deepPast(sp)} />}
       {/* What dates the change since 1500 (ToLaD#507), under it: a source's year, a bound, or not known. */}
       <LossLine sp={sp} />
       {regional.map(({ e, k }) => (
