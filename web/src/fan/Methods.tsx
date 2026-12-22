@@ -416,6 +416,10 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             mammoth) have a PHYLACINE map without people: their level is drawn from it, as in step 2. Where no species is known,
             “ghost” lines fill in, so that all mammals together match a top-down total.
           </p>
+          <p>
+            A species lost since 1500 ends the year it was last seen (the Red List; birds: Cooke et al. 2023). With no year, one
+            known only from fossils ends in 1500; any other, a century ago.
+          </p>
         </Step>
 
         <Step id={METHOD_IDS.unknown} n={8} title="What we don’t know">
