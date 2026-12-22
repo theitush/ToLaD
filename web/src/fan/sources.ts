@@ -60,6 +60,7 @@ export const SOURCES: readonly Source[] = [
   { name: 'Reptile counts', use: 'sea turtles, crocodilians, …; each card names its own', url: `${REPO}/pipeline/reptile_counts.toml` },
   { name: 'AVONET', by: 'Tobias et al.', when: '2022', use: 'bird body mass', url: 'https://doi.org/10.1111/ele.13898' },
   { name: 'ReptTraits', by: 'Oskyrko et al.', when: 'v1.2, 2024', use: 'reptile maximum body mass', url: 'https://doi.org/10.1038/s41597-024-03079-5' },
+  { name: 'Bird generation lengths', by: 'Bird et al.', when: '2020, read from the squiggles copy', use: 'modelled, every bird BirdLife listed', url: 'https://doi.org/10.1111/cobi.13486' },
   { name: 'Reptile generation lengths', by: 'IUCN Red List assessments', when: '2026-1', use: 'each assessment’s own', url: `${REPO}/pipeline/generation_length_redlist.toml` },
   { name: 'GARD', by: 'Roll et al.; Caetano et al.', when: '1.7, 2022', use: 'reptile range maps', url: 'https://doi.org/10.1038/s41559-017-0332-2' },
   { name: 'Species distribution maps', by: 'FAO', use: 'range maps of four sea turtles', url: 'https://www.fao.org/fishery/geoserver/factsheets/species.html' },

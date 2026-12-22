@@ -1389,7 +1389,7 @@ export function SpeciesCard({ sp, onClose, onUp, onBox, open, ageMa, startMa, ev
   );
 }
 
-/** The data's generation sources in the methods page's words (step 4: COMBINE, else from body size; a reptile's Red List assessment, else assumed). */
+/** The data's generation sources in the methods page's words (step 4: COMBINE, else from body size; a bird's Bird et al. 2020, a reptile's Red List assessment, else assumed). */
 const GEN_HOW: Record<string, string> = {
   allometric: 'from body size',
   // (a bird's or reptile's with no source, ToLaD#630: the page's fallback, amniotes.ASSUMED_GEN_YR)
@@ -1397,6 +1397,9 @@ const GEN_HOW: Record<string, string> = {
   'IUCN Red List assessment': 'its IUCN Red List assessment',
   // (a species the Red List splits: every part's assessment gives the same, ToLaD#630 with #606's lump rule)
   'IUCN Red List, its parts': 'the IUCN Red List assessments of the species it lumps',
+  // (a bird's, ToLaD#644; "before a split": BirdLife's list then held it inside another species, whose figure it is)
+  'Bird et al. 2020': 'Bird et al. 2020, modelled',
+  'Bird et al. 2020, from before a split': 'Bird et al. 2020, modelled; from the species it was split from',
 };
 
 /**

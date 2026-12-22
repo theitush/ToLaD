@@ -14,7 +14,7 @@ Checked 2026-11-17 by opening the files. #419 ([tree-sources-2026.md](tree-sourc
 | **Lost since 1500** | Red List 2026-1: 164 EX + 5 EW (149 already on the tree). No present-natural ranges | Red List: 31 EX + 2 EW across all reptiles (24 in RDB). No present-natural ranges | ← | ← | ← | n/a |
 | **Ranges today** | BirdLife BOTW: by request only, not fetched | GARD 1.7: **80%** (lizards 81%, snakes 78%, amphisbaenians 91%); CC0. Range areas are in the 3.4 MB .dbf; the shapes need an 855 MB download | GARD: 89% | GARD: 24 of 27 | GARD: 1 of 1 | none |
 | **Mass** | AVONET: **90%**; CC BY | ReptTraits 1.2: 80% lizards, 80% snakes, 76% amphisbaenians, mostly derived from length; CC BY | 85% | 24 of 27 | 1 of 1 | n/c |
-| **Generation length** | Bird et al. 2020: all species, mostly modelled; not fetched | **none.** Only maximum longevity (ReptTraits): 10% lizards, 13% snakes | longevity: 63% | longevity: 25 of 27 | longevity: 1 of 1 | none |
+| **Generation length** | Bird et al. 2020: all species, modelled; from an open copy (ToLaD#644) | **none.** Only maximum longevity (ReptTraits): 10% lizards, 13% snakes | longevity: 63% | longevity: 25 of 27 | longevity: 1 of 1 | none |
 | **Names / pictures** (Wikidata, 200-species sample) | names 95%, pictures 89% | names 33%, pictures 32% (any reptile) | ← | ← | ← | n/c |
 
 **The real size is about 50,100 tips: 30,870 living and 19,231 fossil** (§10). That is the speed target for #502, against the yardstick's 31k.
@@ -130,7 +130,7 @@ This is a recommendation; each step is checkable on its own.
    - PBDB Amniota through `graft_pbdb`, with the OTT-taxonomy path for missing nodes (bucket 33% → 2%);
    - drop the synthesis's extinct tips;
    - AVOTREX for the 610 recently extinct birds once downloaded.
-7. **Traits:** AVONET mass (birds), ReptTraits mass (reptiles), Bird 2020 generation length (birds, once its SI is fetched). Reptiles have no generation length: show it as missing. *Done in ToLaD#630 (`traits.py`), with the reptiles' generation length from their own Red List assessments (390 species); Bird 2020 still waits for Ita's download (SOURCES.md).*
+7. **Traits:** AVONET mass (birds), ReptTraits mass (reptiles), Bird 2020 generation length (birds, from an open copy: ToLaD#644). Reptiles have no generation length: show it as missing. *Done in ToLaD#630 (`traits.py`), with the reptiles' generation length from their own Red List assessments (390 species); Bird 2020 still waits for Ita's download (SOURCES.md).*
 8. **Ranges:** GARD `.dbf` areas now; GARD shapes onto the globe grid after Ita's download; birds wait for BirdLife.
 9. **Counts:**
    - Birds: Callaghan totals, graded as model except its 684 training species.
@@ -309,7 +309,7 @@ About 38% of the tips are fossils.
 - Thomson 2021's tree and Hellert's dated metatree (both need a browser).
 - Zheng & Wiens 2016, Lloyd 2016, the pterosaur and marine-reptile matrices.
 - BirdLife's population and range data (request only).
-- Bird et al. 2020's values.
+- (Bird et al. 2020's values: read from an open copy since, ToLaD#644.)
 - Turtle checklist ranges (TTWG 2021).
 - Sea-turtle nesting counts.
 - Tuatara census.

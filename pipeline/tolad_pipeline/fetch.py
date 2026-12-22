@@ -33,6 +33,7 @@ from pathlib import Path
 UPHAM_SHA = "740b70189c77fc168be17bd6ade204c755bcb19b"
 PHYLACINE_SHA = "2fb87f0b994ee82daa6691931f15971535322a2e"
 ALVAREZ_SHA = "4c564448c0a99f84aa78f34f05dc24b926cdcbf6"
+SQUIGGLES_SHA = "21282c4fcee2ec39cde49fbe2d161c69f44e2b05"
 UPHAM = f"https://raw.githubusercontent.com/n8upham/MamPhy_v1/{UPHAM_SHA}/_DATA"
 ALVAREZ = (f"https://raw.githubusercontent.com/sabifo4/mammals_dating/{ALVAREZ_SHA}"
            "/02_SeqBayes_S2/03_Generate_final_mammal_tree")
@@ -275,6 +276,13 @@ AMNIOTES: dict[str, list[tuple[str, str, dict | None]]] = {
     "avonet": [
         ("amniotes/avonet/AVONET_Supplementary_dataset_1.xlsx", "https://ndownloader.figshare.com/files/34480856",
          None),
+    ],
+    # Bird et al. 2020's generation lengths (its Appendix S4, which the publisher does not serve to scripts), in the copy
+    # nick33333/squiggles ships, commit pinned (ToLaD#644; SOURCES.md has how it was checked).
+    "bird2020": [
+        ("amniotes/bird2020/generation_times.txt",
+         f"https://raw.githubusercontent.com/nick33333/squiggles/{SQUIGGLES_SHA}/data/generation_lengths/"
+         "generation_times.txt", None),
     ],
     # ReptTraits 1.2 (Oskyrko et al. 2024; figshare 24572683 v4).
     "repttraits": [

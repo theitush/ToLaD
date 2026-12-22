@@ -37,8 +37,8 @@ each figure as its source gives it, anchored as a mammal's census is. Every othe
 thinnest a living species is (the smallest count of any other living species); there is no reptile model.
 
 **Traits (step 7, ToLaD#630, traits.py).** Mass: a bird's AVONET mean adult mass, a reptile's ReptTraits 1.2 maximum.
-Generation length: a reptile's own IUCN Red List assessment's, where it gives one; every other bird and reptile, and
-every fossil, an assumed one (`ASSUMED_GEN_YR`, the page's own fallback), said so. Births follow from it.
+Generation length: a bird's Bird et al. 2020's (ToLaD#644), a reptile's own IUCN Red List assessment's, where they give
+one; every other bird and reptile, and every fossil, an assumed one (`ASSUMED_GEN_YR`, the page's own fallback), said so. Births follow from it.
 
 **Red List status (ToLaD#600).** Every bird and reptile its IUCN Red List 2026-1 category by the mammals' rule and
 code (redlist.match_all): its list name, alt names, Open Tree synonyms, the Red List's own synonyms, a gender ending;
@@ -81,7 +81,7 @@ RDB_GROUP = {"Sauria": "Squamata", "Serpentes": "Squamata", "Testudines": "Testu
 EXTINCT_FLAGS = {"extinct", "extinct_inherited"}
 
 # A bird's or reptile's generation length where no source gives one (step 7, ToLaD#630, traits.py: a reptile's Red List
-# assessment; Bird et al. 2020 for birds, once on disk; no reptile model): the page's own fallback for a species with
+# assessment; Bird et al. 2020 for birds, ToLaD#644; no reptile model): the page's own fallback for a species with
 # none (web/src/fan/panthera.ts speciesRec, "assumed"). Births = alive / (G / 2), as the mammal model's lifespan.
 ASSUMED_GEN_YR = 7.0
 ASSUMED_GEN_NOTE = (f"births: alive / (G/2), G = {ASSUMED_GEN_YR:g} yr assumed (no source gives this species' "
@@ -94,6 +94,11 @@ def gen_note(D: dict) -> str:
     g = D.get("gen_src")
     if not g:
         return ASSUMED_GEN_NOTE
+    if g.get("how") == traits.GEN_BIRD:
+        return "births: alive / (G/2), G its generation length in Bird et al. 2020 (modelled: doi:10.1111/cobi.13486)"
+    if g.get("how") == traits.GEN_BIRD_SPLIT:
+        return ("births: alive / (G/2), G the generation length Bird et al. 2020 (modelled: doi:10.1111/cobi.13486) gives "
+                "the species it was split from")
     if g.get("parts"):
         return ("births: alive / (G/2), G the generation length every IUCN Red List assessment of the species it lumps "
                 "gives (GenerationLength; the Red List splits it, ToLaD#606's rule)")
@@ -180,7 +185,9 @@ def load_clements(raw: Path) -> dict[str, dict]:
             out[r["SCI_NAME"].strip()] = {"ott": int(r["ott_id"]) if r["ott_id"].isdigit() else None, "group": "Aves",
                                           "order": r["ORDER"], "family": _family(r["FAMILY"]),
                                           "common": r["PRIMARY_COM_NAME"].strip() or None, "list": "clements",
-                                          "avibase": r["TAXON_CONCEPT_ID"].strip().lower()}
+                                          "avibase": r["TAXON_CONCEPT_ID"].strip().lower(),
+                                          "birdlife": r["Birdlife_name"].strip(),
+                                          "birdlife_match": r["Birdlife_match_type"].strip()}
     return out
 
 
@@ -1375,7 +1382,8 @@ def build_amniotes(raw: Path, work: Path, log: dict, alog: dict, t_start: float)
     rl_syn, former = globe.red_list_synonyms(rl_rept), globe.rdb_former(raw)
     rgen, tlog["redlist_generation"] = traits.gen_redlist(
         rl_names, set(reptiles), lambda b: globe.part_names(b, tax, syn, uids, rl_syn, former))
-    traits.apply(stop, {**rmass, **bmass}, rgen, tlog)
+    bgen, tlog["bird2020"] = traits.gen_birds(traits.load_bird2020(raw), birds, lists, traits.avonet_birdlife(raw))
+    traits.apply(stop, {**rmass, **bmass}, {**rgen, **bgen}, tlog)
     log_step(t_start, f"traits: {tlog['coverage']}")
     # counts
     thin = thinnest(mroot, cal, rept)

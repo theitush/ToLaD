@@ -43,10 +43,11 @@ S_UPHAM, S_IMPUTED, S_FOSSIL, S_INTERP, S_OVERRIDE, S_ALVAREZ, S_ENSEMBLE, S_UPI
 # The ages rule the build applies (research/dated-tree-sources.md §5): "alvarez" (candidate A: Álvarez-Carretero
 # ages on the clades both trees share) or "ensemble" (candidate B: their geometric mean). The build scores both.
 AGES = "ensemble"
-# (A reptile's own IUCN Red List assessment, or its parts' where the Red List splits it, ToLaD#630: traits.py.
+# (A reptile's own IUCN Red List assessment, or its parts' where the Red List splits it, ToLaD#630; a bird's Bird et
+# al. 2020, its own or that of the species it was split from, ToLaD#644: traits.py.
 # Appended: the indices above stay.)
 GEN_HOW = ["COMBINE reported", "COMBINE imputed", "allometric", "cited (overrides.toml)", "IUCN Red List assessment",
-           "IUCN Red List, its parts"]
+           "IUCN Red List, its parts", "Bird et al. 2020", "Bird et al. 2020, from before a split"]
 # Where a species' adult body mass comes from (model.py: PHYLACINE 1.2 first, then COMBINE, PanTHERIA, COMBINE's
 # imputed value; a species none of them has takes the geometric mean of its nearest clade with data). ToLaD#276.
 # A leaf carrying a domestic stock (ToLaD#328) weighs the mean of who is alive on it now: the stock at its herd's mean

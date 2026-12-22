@@ -45,6 +45,26 @@ class Rule(unittest.TestCase):
         self.assertEqual({k: v["g"] for k, v in out.items()}, {"A b": 1.0, "New name": 2.0, "Lumped": 3.0})
         self.assertEqual(log["by"], {"name": 1, "Avibase id": 1, "Open Tree synonym": 1, "two or more of ours": 1})
 
+    def test_bird_joins(self):
+        # by name, by BirdLife concept, then the species BirdLife held it in: AvesData's "child_of", else AVONET's
+        class Lists:
+            uids, name_of_uid = {}, {}
+        def b(birdlife, kind):
+            return {"birdlife": birdlife, "birdlife_match": kind}
+        ours = {"A a": b("A a", "concepts_match"), "New b": b("Old b", "concepts_match"), "C part": b("C c", "child_of"),
+                "D part": b("NA", "NA"), "E e": b("E e", "concepts_match"), "F f": b("NA", "NA"), "G g": b("NA", "NA")}
+        table = {n: {"years": y, "how": traits.GEN_BIRD, "field": n, "birdlife": n}
+                 for n, y in [("A a", 1.5), ("Old b", 2.0), ("C c", 3.0), ("D d", 4.0), ("E old", 5.0), ("F one", 6.0),
+                              ("F two", 7.0)]}
+        older = {"D part": {"D d": "1BL to many eBird"}, "E e": {"E old": "1BL to 1eBird"},
+                 "F f": {"F one": "Many BL to 1eBird", "F two": "Many BL to 1eBird"}}
+        out, log = traits.gen_birds(table, ours, Lists, older)
+        own, split = traits.GEN_BIRD, traits.GEN_BIRD_SPLIT
+        self.assertEqual({k: (v["years"], v["how"]) for k, v in out.items()},
+                         {"A a": (1.5, own), "New b": (2.0, own), "C part": (3.0, split), "D part": (4.0, split),
+                          "E e": (5.0, own)})
+        self.assertEqual(log["without"], ["F f", "G g"])
+
     def test_lump_takes_its_parts_when_they_agree(self):
         # globe.gard_parts over Red List names: "Pa qua" and "Pa ros" are subspecies of our "Pa niger" (nigra/niger: a
         # gender ending); they agree, so ours takes 60; "Xa yon" and "Xa zed", parts of "Xa wex", disagree: none
@@ -104,7 +124,10 @@ class Output(unittest.TestCase):
         self.assertEqual(c["birds"]["species"], 11167)
         birds_mass = sum(v for k, v in c["birds"].items() if k.startswith("mass: AVONET"))
         self.assertGreater(birds_mass / 11167, 0.9)
-        self.assertEqual(c["birds"]["generation: assumed"], 11167)  # (Bird et al. 2020 not on disk)
+        own, split = (c["birds"]["generation: " + h] for h in (traits.GEN_BIRD, traits.GEN_BIRD_SPLIT))  # (ToLaD#644)
+        self.assertEqual(own + split + c["birds"]["generation: assumed"], 11167)
+        self.assertGreater((own + split) / 11167, 0.97)
+        self.assertGreater(own / 11167, 0.95)
         for g, n in [("lizards", 0.75), ("snakes", 0.75), ("turtles", 0.8)]:
             self.assertGreater(c[g]["mass: ReptTraits maximum"] / c[g]["species"], n, g)
         self.assertEqual(sum(c[g].get("generation: IUCN Red List assessment", 0) for g in c),
@@ -123,7 +146,11 @@ class Output(unittest.TestCase):
         self.assertTrue(50 < kg("Varanus komodoensis")[0] < 200)
         g = self.by["Crocodylus niloticus"][1]
         self.assertEqual((g[0], self.gen_how[g[1]]), (25.0, traits.GEN_REDLIST))
-        self.assertIsNone(self.by["Passer domesticus"][1])
+        for sp, lo, hi in [("Passer domesticus", 2, 5), ("Struthio camelus", 12, 17), ("Diomedea exulans", 18, 28),
+                           ("Strigops habroptilus", 20, 28)]:
+            g = self.by[sp][1]
+            self.assertEqual(self.gen_how[g[1]], traits.GEN_BIRD, sp)
+            self.assertTrue(lo < g[0] < hi, (sp, g))
 
     def test_held_masses(self):
         # a ReptTraits value its own row contradicts: logged with why, no mass on the card
@@ -146,6 +173,12 @@ class Output(unittest.TestCase):
         for sp, (m, _) in self.by.items():
             if m and self.mass_how[m[1]].startswith("AVONET"):
                 self.assertTrue(1.5 <= m[0] <= 150_000, sp)
+
+    def test_bird_generations_in_the_papers_range(self):
+        # Bird et al. 2020's abstract: 1.42 to 27.87 years, median 2.99
+        gs = sorted(g[0] for _, g in self.by.values() if g and self.gen_how[g[1]].startswith("Bird et al. 2020"))
+        self.assertTrue(1.42 <= gs[0] and gs[-1] <= 27.88, (gs[0], gs[-1]))
+        self.assertAlmostEqual(gs[len(gs) // 2], 2.99, delta=0.05)
 
     def test_generation_how_counts(self):
         hows = Counter(self.gen_how[g[1]] for _, g in self.by.values() if g)
