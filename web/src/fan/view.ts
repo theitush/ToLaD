@@ -3855,18 +3855,58 @@ export class FanView implements InputHandlers {
    * whatever its time, against the column's labels as laid in the world (`world`, gapLabels: on 100 kya) and "now" where it is, so a pan only moves them. The screen decides where
    * they are drawn (see below): each held at its top edge till its fork takes it along (Ita, option 1, as #469 for the column's pictures), never on a picture or a name.
    */
-  private tipChoice(tips: readonly number[], world: number[][], missed = this.tipMissed): TipNamed[] {
-    const g = this.tipSteps(tips, world, missed);
-    for (;;) {
-      const r = g.next();
-      if (r.done) return r.value;
-    }
+  private tipChoice(tips: readonly number[], world: number[][]): TipNamed[] {
+    const { named, name, pic } = this.tipTries(tips, world, this.tipMissed);
+    for (let t = 0; t < tips.length; t++) if (!name(t)) break;
+    for (const n of named) pic(n);
+    return named;
   }
   /**
-   * tipChoice, resumable (ToLaD#631): each fossil's try is plain code (tipOne, picOne); where a choice is worked out over frames (tipLabels: scanUntil) it yields between them past
-   * the frame's time, and inside one long scan (clearScan's SCAN_PAUSE), at the camera it began at. At once (scanUntil Infinity) it never yields.
+   * tipChoice over frames (ToLaD#631; tipLabels: scanUntil): the same tries, at the camera it began at, yielding between them past the frame's time, and inside one long scan
+   * (clearScan's SCAN_PAUSE), that fossil's try then made again.
    */
   private *tipSteps(tips: readonly number[], world: number[][], missed: Map<number, 'crossed' | 'meets'>): Generator<void, TipNamed[], void> {
+    // (None of a choice given up midway: its scans were another zoom's or layout's.)
+    this.scanSaves.clear();
+    const { named, name, pic, undo } = this.tipTries(tips, world, missed);
+    for (let t = 0; t < tips.length; t++) {
+      const w0 = this.tipWork;
+      let go = true;
+      for (;;)
+        try {
+          go = name(t);
+          break;
+        } catch (e) {
+          if (e !== SCAN_PAUSE) throw e;
+          this.tipWork = w0;
+          undo();
+          yield;
+        }
+      if (this.scanSaves.size) this.scanSaves.clear();
+      if (!go) break;
+      if (performance.now() >= this.scanUntil) yield;
+    }
+    for (const n of named) {
+      const w0 = this.tipWork;
+      for (;;)
+        try {
+          pic(n);
+          break;
+        } catch (e) {
+          if (e !== SCAN_PAUSE) throw e;
+          this.tipWork = w0;
+          yield;
+        }
+      if (this.scanSaves.size) this.scanSaves.clear();
+      if (performance.now() >= this.scanUntil) yield;
+    }
+    return named;
+  }
+  /**
+   * A choice's tries, each plain code: `name` a fossil's (tips[t]; false where the frame's budget stops them), then `pic` its picture, in the same order; `named` those named so
+   * far. `undo`: the last `name`, stopped by SCAN_PAUSE, as if not begun.
+   */
+  private tipTries(tips: readonly number[], world: number[][], missed: Map<number, 'crossed' | 'meets'>): { named: TipNamed[]; name: (t: number) => boolean; pic: (n: TipNamed) => void; undo: () => void } {
     const f = this.fan.tess.fold as Steady;
     const { C, R } = f.rooms();
     const { sx } = this.cam;
@@ -3939,6 +3979,7 @@ export class FanView implements InputHandlers {
     // (One fossil's try (its name), plain code: false where the frame's budget stops the tries. `added`: the group it marked done, unmarked where a pause makes it try again.)
     let added: TipGroup | null = null;
     const tipOne = (t: number): boolean => {
+      added = null;
       // (A fossil group with a rank name (a fossil genus, tipGroupsOf) is named as one, at its youngest tip, over its band, with a picture of its own, until the zoom
       // gives each of its fossils a name's room across (its `open`): as the column's groups open into their parts, ToLaD#279.)
       let one = groups.get(tips[t]) ?? null;
@@ -4013,25 +4054,6 @@ export class FanView implements InputHandlers {
       named.push({ k, s, top: pt, start, under: box[1] > pt, one, d: 0, px: NaN });
       return true;
     };
-    // (Each a try, made again where a long scan pauses it (SCAN_PAUSE: a choice over frames, this frame's time out); a pause between them too, there.)
-    for (let t = 0; t < tips.length; t++) {
-      const w0 = this.tipWork;
-      let go = true;
-      for (;;)
-        try {
-          added = null;
-          go = tipOne(t);
-          break;
-        } catch (e) {
-          if (e !== SCAN_PAUSE) throw e;
-          this.tipWork = w0;
-          if (added) done.delete(added);
-          yield;
-        }
-      this.scanSaves.clear();
-      if (!go) break;
-      if (this.scanUntil < Infinity && performance.now() >= this.scanUntil) yield;
-    }
     // (Then their pictures, in the same order: every fossil's name before any fossil's picture, as a label's name comes before its picture.)
     const picOne = (n: TipNamed): void => {
       const { k, one } = n;
@@ -4054,19 +4076,11 @@ export class FanView implements InputHandlers {
         break;
       }
     };
-    for (const n of named) {
-      for (;;)
-        try {
-          picOne(n);
-          break;
-        } catch (e) {
-          if (e !== SCAN_PAUSE) throw e;
-          yield;
-        }
-      this.scanSaves.clear();
-      if (this.scanUntil < Infinity && performance.now() >= this.scanUntil) yield;
-    }
-    return named;
+    const undo = () => {
+      if (added) done.delete(added);
+      added = null;
+    };
+    return { named, name: tipOne, pic: picOne, undo };
   }
   /**
    * The fossils at their own tip, drawn (ToLaD#279): tipChoice's choice, worked out once at a zoom and place across and kept, so a pan along time only moves it (as
@@ -4550,10 +4564,12 @@ export class FanView implements InputHandlers {
     const open = C.open;
     const yTop = (p0 + r1 + 1) / sy;
     // (A choice over frames (tipLabels, ToLaD#631: scanUntil): every SCAN_STEP strands past its time the scan stops, its state kept under its call (scanSaves), and throws
-    // SCAN_PAUSE; the fossil's try is made again next frame, and this scan, asked again the same, goes on from there (one done is answered from its end). At once: none of it.)
+    // SCAN_PAUSE; the fossil's try is made again next frame, and this scan, asked again the same, goes on from there (a long one done is answered from its end, a short one read again). At once: none of it.)
     const P = this.scanUntil < Infinity ? this.scanSaves : null;
-    const key = P ? `${k},${kHi},${p0},${r0},${r1},${min},${scr},${out.join(',')}` : '';
-    const sv = P?.get(key);
+    const was = P ? out.slice() : out;
+    const key = () => `${k},${kHi},${p0},${r0},${r1},${min},${scr},${was.join(',')}`;
+    const sv = P?.size ? P.get(key()) : undefined;
+    let read = 0;
     const w0 = this.tipWork;
     if (sv) {
       out.length = 0;
@@ -4569,9 +4585,9 @@ export class FanView implements InputHandlers {
       // (Only strands not gone before every row: the next one each way from a min tree on their tips, not a strand at a time, ToLaD#279: at home with every fossil a name's
       // neighbours in drawn order are mostly fossils gone long before.)
       let rlo = on ? sv.rlo : r0;
-      for (let i = on ? sv.i : this.liveFrom((dir < 0 ? k : kHi) + dir, dir, yTop), n = 0; i >= 0 && rows && out.length; i = this.liveFrom(i + dir, dir, yTop)) {
-        if (P && ++n % SCAN_STEP === 0 && performance.now() >= this.scanUntil) {
-          P.set(key, { done: false, dir, i, rows, rlo, out: out.slice(), open: open.slice(r0, r1 + 1), work: this.tipWork - w0 });
+      for (let i = on ? sv.i : this.liveFrom((dir < 0 ? k : kHi) + dir, dir, yTop); i >= 0 && rows && out.length; i = this.liveFrom(i + dir, dir, yTop)) {
+        if (P && ++read % SCAN_STEP === 0 && performance.now() >= this.scanUntil) {
+          P.set(key(), { done: false, dir, i, rows, rlo, out: out.slice(), open: open.slice(r0, r1 + 1), work: this.tipWork - w0 });
           throw SCAN_PAUSE;
         }
         const b = S[i];
@@ -4603,7 +4619,7 @@ export class FanView implements InputHandlers {
         }
       }
     }
-    if (P) P.set(key, { done: true, dir: 2, i: -1, rows: 0, rlo: 0, out: out.slice(), open: open.subarray(0, 0), work: this.tipWork - w0 });
+    if (P && (sv || read >= SCAN_STEP)) P.set(key(), { done: true, dir: 2, i: -1, rows: 0, rlo: 0, out: out.slice(), open: open.subarray(0, 0), work: this.tipWork - w0 });
   }
   /** clearScan's paused and finished scans in the fossil's try under way, by call (a choice over frames, ToLaD#631); emptied at each fossil's end. */
   private readonly scanSaves = new Map<string, { done: boolean; dir: number; i: number; rows: number; rlo: number; out: number[]; open: Uint8Array; work: number }>();
