@@ -4566,9 +4566,9 @@ export class FanView implements InputHandlers {
     // (A choice over frames (tipLabels, ToLaD#631: scanUntil): every SCAN_STEP strands past its time the scan stops, its state kept under its call (scanSaves), and throws
     // SCAN_PAUSE; the fossil's try is made again next frame, and this scan, asked again the same, goes on from there (a long one done is answered from its end, a short one read again). At once: none of it.)
     const P = this.scanUntil < Infinity ? this.scanSaves : null;
-    const was = P ? out.slice() : out;
-    const key = () => `${k},${kHi},${p0},${r0},${r1},${min},${scr},${was.join(',')}`;
-    const sv = P?.size ? P.get(key()) : undefined;
+    // (Its call, as the key's text only where a scan is kept or looked for; no closure over the rows' numbers, which the loop below reads for each strand.)
+    const call = P ? [k, kHi, p0, r0, r1, min, scr, ...out] : null;
+    const sv = P?.size ? P.get(call!.join()) : undefined;
     let read = 0;
     const w0 = this.tipWork;
     if (sv) {
@@ -4587,7 +4587,7 @@ export class FanView implements InputHandlers {
       let rlo = on ? sv.rlo : r0;
       for (let i = on ? sv.i : this.liveFrom((dir < 0 ? k : kHi) + dir, dir, yTop); i >= 0 && rows && out.length; i = this.liveFrom(i + dir, dir, yTop)) {
         if (P && ++read % SCAN_STEP === 0 && performance.now() >= this.scanUntil) {
-          P.set(key(), { done: false, dir, i, rows, rlo, out: out.slice(), open: open.slice(r0, r1 + 1), work: this.tipWork - w0 });
+          P.set(call!.join(), { done: false, dir, i, rows, rlo, out: out.slice(), open: open.slice(r0, r1 + 1), work: this.tipWork - w0 });
           throw SCAN_PAUSE;
         }
         const b = S[i];
@@ -4619,7 +4619,7 @@ export class FanView implements InputHandlers {
         }
       }
     }
-    if (P && (sv || read >= SCAN_STEP)) P.set(key(), { done: true, dir: 2, i: -1, rows: 0, rlo: 0, out: out.slice(), open: open.subarray(0, 0), work: this.tipWork - w0 });
+    if (P && (sv || read >= SCAN_STEP)) P.set(call!.join(), { done: true, dir: 2, i: -1, rows: 0, rlo: 0, out: out.slice(), open: open.subarray(0, 0), work: this.tipWork - w0 });
   }
   /** clearScan's paused and finished scans in the fossil's try under way, by call (a choice over frames, ToLaD#631); emptied at each fossil's end. */
   private readonly scanSaves = new Map<string, { done: boolean; dir: number; i: number; rows: number; rlo: number; out: number[]; open: Uint8Array; work: number }>();
