@@ -20,8 +20,11 @@ step 7 and §8), in the fields the mammals' come in (dated.MASS_HOW / GEN_HOW, t
   nothing guessed from longevity or mass (Ita).
   A species of ours the Red List splits takes its parts' figure when they all agree (gen_redlist: ToLaD#606's
   lump rule).
-- Birds: Bird et al. 2020 (Conservation Biology 34: 1252-1261), not yet on disk (the publisher refuses automated
-  downloads; SOURCES.md): until it is, every bird keeps the assumed figure.
+- Birds (ToLaD#644): Bird et al. 2020 (Conservation Biology 34: 1252-1261), Appendix S4's G for BirdLife's 11,126
+  species, each worked out from modelled age at first breeding, survival and longevity (the table marks none as
+  observed), read from an open copy (SOURCES.md). Joined by name, by the BirdLife name AvesData's crosswalk gives the
+  same concept, then by one Open Tree synonym (`match`). A species of ours BirdLife then kept inside another takes that
+  one's figure (gen_birds, two published crosswalks), and the card says so. The rest keep the assumed figure.
 
 Fossils (PBDB grafts) get neither: they keep the assumed generation and no mass.
 """
@@ -49,6 +52,8 @@ REPT_HELD = {
 }
 GEN_REDLIST = "IUCN Red List assessment"
 GEN_LUMP = "IUCN Red List, its parts"
+GEN_BIRD = "Bird et al. 2020"
+GEN_BIRD_SPLIT = "Bird et al. 2020, from before a split"
 CITES = {
     "avonet": "Tobias, J.A., Sheard, C., Pigot, A.L. et al. (2022). AVONET: morphological, ecological and geographical "
               "data for all birds. Ecology Letters 25: 581-597. Supplementary dataset 1, eBird sheet, `Mass` "
@@ -56,6 +61,9 @@ CITES = {
     "repttraits": "Oskyrko, O., Mi, C., Meiri, S. & Du, W. (2024). ReptTraits: a comprehensive dataset of ecological "
                   "traits in reptiles. Scientific Data 11: 243. v1.2, `Maximum body mass (g)`, mostly computed from "
                   "maximum length (figshare 24572683 v4); CC BY 4.0",
+    "bird2020": "Bird, J.P., Martin, R., Akçakaya, H.R. et al. (2020). Generation lengths of the world's birds and their "
+                "implications for extinction risk. Conservation Biology 34: 1252-1261 (doi:10.1111/cobi.13486), Appendix "
+                "S4, `GenLength`; read from the copy in github.com/nick33333/squiggles",
     "redlist_gen": "IUCN (2026). The IUCN Red List of Threatened Species, version 2026-1: each assessment's "
                    "GenerationLength (search download for Reptilia, 2026-12-01; pipeline/generation_length_redlist.toml)",
 }
@@ -116,10 +124,70 @@ def load_repttraits(raw: Path, held: dict | None = None) -> dict[str, dict]:
     return out
 
 
-def match(table: dict[str, dict], ours: dict[str, dict], lists, avibase: dict[str, str] | None = None
-          ) -> tuple[dict[str, dict], dict]:
-    """A source's rows -> our list species: the same name; else (birds) the same Avibase concept; else one species of
-    ours through Open Tree synonyms (amniotes.match_callaghan's rule), not one another row took."""
+def load_bird2020(raw: Path) -> dict[str, dict]:
+    """Bird et al. 2020's Appendix S4: BirdLife name -> {years, how, field, birdlife}."""
+    lines = (raw / "amniotes" / "bird2020" / "generation_times.txt").read_text(encoding="utf-8").splitlines()
+    if lines[0].split("\t") != ["taxa", "GenLength"]:
+        raise ValueError(f"bird2020: unexpected header {lines[0]!r}")
+    out = {}
+    for ln in lines[1:]:
+        nm, g = ln.split("\t")
+        nm = nm.replace("_", " ")
+        out[nm] = {"years": float(g), "how": GEN_BIRD, "field": nm, "birdlife": nm}
+    return out
+
+
+def avonet_birdlife(raw: Path) -> dict[str, dict[str, str]]:
+    """AVONET's own BirdLife-eBird crosswalk: eBird name -> {BirdLife name: its match type ("1BL to many eBird", ...)}."""
+    import openpyxl
+    ws = openpyxl.load_workbook(raw / "amniotes" / "avonet" / "AVONET_Supplementary_dataset_1.xlsx",
+                                read_only=True)["BirdLife-eBird crosswalk"]
+    out: dict[str, dict[str, str]] = {}
+    for r in ws.iter_rows(min_row=2, values_only=True):
+        if r[0] and r[1]:
+            out.setdefault(" ".join(str(r[1]).split()), {})[" ".join(str(r[0]).split())] = str(r[2] or "")
+    return out
+
+
+def gen_birds(table: dict[str, dict], birds: dict[str, dict], lists, older: dict[str, dict[str, str]]
+              ) -> tuple[dict[str, dict], dict]:
+    """Bird et al.'s rows (BirdLife's species) -> our birds: `match`, by name, BirdLife concept or synonym; then, for a
+    bird still without one, the one BirdLife species that holds it: AvesData's crosswalk (`birdlife_match` "child_of"),
+    else AVONET's (`older`), whose BirdLife list is nearer the paper's. That one's figure is taken as the bird's own
+    where the crosswalk pairs the two alone ("1BL to 1eBird"), else as from before the split (GEN_BIRD_SPLIT)."""
+    out, log = match(table, birds, lists, {r["birdlife"]: n for n, r in birds.items()
+                                           if r.get("birdlife_match") == "concepts_match"}, "birdlife")
+    by = Counter()
+    for nm, r in birds.items():
+        if nm in out:
+            continue
+        if r.get("birdlife_match") == "child_of" and r["birdlife"] in table:
+            out[nm] = {**table[r["birdlife"]], "how": GEN_BIRD_SPLIT}
+            by["split since (AvesData's crosswalk)"] += 1
+            continue
+        old = older.get(nm, {})
+        if len(old) != 1:
+            continue
+        (bl, kind), = old.items()
+        if bl not in table:
+            continue
+        if kind == "1BL to 1eBird":
+            out[nm] = table[bl]
+            by["AVONET's crosswalk, one to one"] += 1
+        elif kind == "1BL to many eBird":
+            out[nm] = {**table[bl], "how": GEN_BIRD_SPLIT}
+            by["split since (AVONET's crosswalk)"] += 1
+    log["by"].update(by)
+    log["with_a_figure"] = len(out)
+    log["without"] = sorted(n for n in birds if n not in out)
+    return out, log
+
+
+def match(table: dict[str, dict], ours: dict[str, dict], lists, concepts: dict[str, str] | None = None,
+          key: str = "avibase") -> tuple[dict[str, dict], dict]:
+    """A source's rows -> our list species: the same name; else (birds) the same concept, by the row's `key` (AVONET's
+    Avibase id, Bird et al.'s BirdLife name) in `concepts`; else one species of ours through Open Tree synonyms
+    (amniotes.match_callaghan's rule), not one another row took."""
     out, how = {}, Counter()
     rest = []
     for nm, e in table.items():
@@ -130,10 +198,10 @@ def match(table: dict[str, dict], ours: dict[str, dict], lists, avibase: dict[st
             rest.append(nm)
     later = []
     for nm in rest:
-        sp = (avibase or {}).get(table[nm].get("avibase", ""))
+        sp = (concepts or {}).get(table[nm].get(key, ""))
         if sp and sp in ours and sp not in out:
             out[sp] = table[nm]
-            how["Avibase id"] += 1
+            how["Avibase id" if key == "avibase" else "BirdLife concept"] += 1
         else:
             later.append(nm)
     for nm in later:

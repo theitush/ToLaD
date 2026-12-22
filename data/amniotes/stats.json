@@ -3903,11 +3903,15 @@
      3.0
     ],
     [
+     "Hypsirhynchus melanichnus",
+     7.0
+    ],
+    [
      "Mabuya hispaniolae",
      7.0
     ],
     [
-     "Hypsirhynchus melanichnus",
+     "Tropidophis bucculentus",
      7.0
     ],
     [
@@ -3919,8 +3923,8 @@
      7.0
     ],
     [
-     "Tropidophis bucculentus",
-     7.0
+     "Borikenophis sanctaecrucis",
+     7.0710678118654755
     ],
     [
      "Spondylurus lineolatus",
@@ -3928,10 +3932,6 @@
     ],
     [
      "Anolis roosevelti",
-     7.0710678118654755
-    ],
-    [
-     "Borikenophis sanctaecrucis",
      7.0710678118654755
     ],
     [
@@ -4468,14 +4468,238 @@
     "joined": 10563,
     "rows": 10661
    },
+   "bird2020": {
+    "by": {
+     "AVONET's crosswalk, one to one": 50,
+     "BirdLife concept": 448,
+     "Open Tree synonym": 252,
+     "already taken": 2,
+     "name": 9947,
+     "no match": 477,
+     "split since (AVONET's crosswalk)": 48,
+     "split since (AvesData's crosswalk)": 218
+    },
+    "joined": 10647,
+    "rows": 11126,
+    "with_a_figure": 10963,
+    "without": [
+     "Aegotheles terborghi",
+     "Amaurospiza concolor",
+     "Amytornis oweni",
+     "Anarhynchus atrifrons",
+     "Anthocephala berlepschi",
+     "Anthus brevirostris",
+     "Anthus japonicus",
+     "Apalis stronachi",
+     "Aramides albiventris",
+     "Arizelocichla kikuyuensis",
+     "Arremon dorbignii",
+     "Automolus cervinigularis",
+     "Basileuterus punctipectus",
+     "Butorides atricapilla",
+     "Butorides sundevalli",
+     "Cacatua citrinocristata",
+     "Cacomantis addendus",
+     "Cacomantis blandus",
+     "Cacomantis sepulcralis",
+     "Cacomantis virescens",
+     "Caprimulgus ritae",
+     "Catharus maculatus",
+     "Cecropis melanocrissus",
+     "Cecropis rufula",
+     "Celeus galeatus",
+     "Centropus burchellii",
+     "Chaetura andrei",
+     "Chionomesa fimbriata",
+     "Chlorestes julie",
+     "Cincloramphus turipavae",
+     "Cincloramphus whitneyi",
+     "Cinnyris frenatus",
+     "Cinnyris ornatus",
+     "Cisticola anderseni",
+     "Cisticola bakerorum",
+     "Cisticola distinctus",
+     "Copsychus barbouri",
+     "Copsychus leggei",
+     "Copsychus nigricauda",
+     "Copsychus omissus",
+     "Copsychus stricklandii",
+     "Coracina guillemardi",
+     "Coracina kochii",
+     "Coracina larutensis",
+     "Coracina mindorensis",
+     "Corvus celebensis",
+     "Corvus philippinus",
+     "Corvus samarensis",
+     "Corvus sierramadrensis",
+     "Corypha africana",
+     "Corypha athi",
+     "Corypha hypermetra",
+     "Corypha kabalii",
+     "Corypha kidepoensis",
+     "Corypha kurrae",
+     "Corypha nigrescens",
+     "Cossyphicula isabellae",
+     "Cyornis kadayangensis",
+     "Cyornis ocularis",
+     "Cyornis ruficrissa",
+     "Cypsiurus gracilis",
+     "Dicaeum dayakorum",
+     "Dicaeum rhodopygiale",
+     "Dicrurus palawanensis",
+     "Eclectus cornelia",
+     "Eclectus polychloros",
+     "Eclectus riedeli",
+     "Edolisoma amboinense",
+     "Edolisoma erythropygium",
+     "Edolisoma pelingi",
+     "Edolisoma salvadorii",
+     "Edolisoma timoriense",
+     "Edolisoma tricolor",
+     "Erythrogenys imberbis",
+     "Eudyptes filholi",
+     "Eumyias oscillans",
+     "Eumyias stresemanni",
+     "Formicarius destructus",
+     "Fregetta lineata",
+     "Gallirallus woodfordi",
+     "Gracupica floweri",
+     "Gygis candida",
+     "Haematopus finschi",
+     "Heliothraupis oneilli",
+     "Hypsipetes aureus",
+     "Hypsipetes chloris",
+     "Hypsipetes harterti",
+     "Hypsipetes longirostris",
+     "Hypsipetes lucasi",
+     "Hypsipetes mysticalis",
+     "Hypsipetes platenae",
+     "Lagopus scotica",
+     "Larus mongolicus",
+     "Larus vegae",
+     "Locustella portenta",
+     "Lophorina latipennis",
+     "Lophorina minor",
+     "Machaeropterus eckelberryi",
+     "Macropygia macassariensis",
+     "Macropygia timorlaoensis",
+     "Malurus assimilis",
+     "Megascops gilesi",
+     "Melanocharis citreola",
+     "Meliphaga analoga",
+     "Meliphaga imitatrix",
+     "Meliphaga mimikae",
+     "Melopyrrha nigra",
+     "Melopyrrha taylori",
+     "Montecincla meridionalis",
+     "Myiarchus flavidior",
+     "Myiomela sumatrana",
+     "Myrmoderus eowilsoni",
+     "Myzomela prawiradilagae",
+     "Myzomela wahe",
+     "Nannopsittacus nigrifrons",
+     "Numenius hudsonicus",
+     "Nycticorax olsoni",
+     "Oreotrochilus cyanolaemus",
+     "Oriolus consobrinus",
+     "Otus bikegila",
+     "Otus cyprius",
+     "Pachycephala graeffii",
+     "Pachycephala macrorhyncha",
+     "Pachycephala ornata",
+     "Pachycephala sharpei",
+     "Pachycephala utupuae",
+     "Pampusana canifrons",
+     "Pampusana hoedtii",
+     "Pampusana jobiensis",
+     "Pampusana kubaryi",
+     "Pampusana norfolkensis",
+     "Pampusana sanctaecrucis",
+     "Pampusana xanthonura",
+     "Paradoxornis paradoxus",
+     "Paragallinula angulata",
+     "Petroica polymorpha",
+     "Phylloscopus nesophilus",
+     "Phylloscopus rotiensis",
+     "Ploceus holoxanthus",
+     "Poecile weigoldicus",
+     "Pogoniulus uropygialis",
+     "Pomatorhinus bornensis",
+     "Pterorhinus chinensis",
+     "Pycnonotus pseudosimplex",
+     "Rallus aequatorialis",
+     "Ramphocinclus sanctaeluciae",
+     "Rhipidura habibiei",
+     "Riccordia bracei",
+     "Saucerottia cupreicauda",
+     "Saucerottia viridigaster",
+     "Scytalopus alvarezlopezi",
+     "Scytalopus frankeae",
+     "Scytalopus whitneyi",
+     "Setophaga aestiva",
+     "Stilpnia cyanoptera",
+     "Stilpnia whitelyi",
+     "Sula brewsteri",
+     "Suthora brunnea",
+     "Suthora ricketti",
+     "Symposiachrus bimaculatus",
+     "Symposiachrus melanopterus",
+     "Symposiachrus nigrotectus",
+     "Tanygnathus everetti",
+     "Tarsiger albocoeruleus",
+     "Tarsiger formosanus",
+     "Troglodytes grenadensis",
+     "Troglodytes martinicensis",
+     "Troglodytes mesoleucus",
+     "Troglodytes musculus",
+     "Troglodytes musicus",
+     "Tropicoperdix graydoni",
+     "Tunchiornis ferrugineifrons",
+     "Tunchiornis rubrifrons",
+     "Turacoena sulaensis",
+     "Turdoides atripennis",
+     "Turdus bougainvillei",
+     "Turdus daguae",
+     "Turdus deningeri",
+     "Turdus erythropleurus",
+     "Turdus heinrothi",
+     "Turdus javanicus",
+     "Turdus kulambangrae",
+     "Turdus mindorensis",
+     "Turdus nigrorum",
+     "Turdus papuensis",
+     "Turdus pritzbueri",
+     "Turdus ruficeps",
+     "Turdus samoensis",
+     "Turdus schlegelii",
+     "Turdus thomassoni",
+     "Turdus vanikorensis",
+     "Turdus xanthopus",
+     "Tyto furcata",
+     "Tyto javanica",
+     "Vireo chivi",
+     "Vireo swainsoni",
+     "Xenops mexicanus",
+     "Zosterops auriventer",
+     "Zosterops dehaani",
+     "Zosterops kasaicus",
+     "Zosterops melanurus",
+     "Zosterops meratusensis",
+     "Zosterops paruhbesar",
+     "Zosterops simplex"
+    ]
+   },
    "cites": {
     "avonet": "Tobias, J.A., Sheard, C., Pigot, A.L. et al. (2022). AVONET: morphological, ecological and geographical data for all birds. Ecology Letters 25: 581-597. Supplementary dataset 1, eBird sheet, `Mass` (figshare 16586228 v7); CC BY 4.0",
+    "bird2020": "Bird, J.P., Martin, R., Ak\u00e7akaya, H.R. et al. (2020). Generation lengths of the world's birds and their implications for extinction risk. Conservation Biology 34: 1252-1261 (doi:10.1111/cobi.13486), Appendix S4, `GenLength`; read from the copy in github.com/nick33333/squiggles",
     "redlist_gen": "IUCN (2026). The IUCN Red List of Threatened Species, version 2026-1: each assessment's GenerationLength (search download for Reptilia, 2026-12-01; pipeline/generation_length_redlist.toml)",
     "repttraits": "Oskyrko, O., Mi, C., Meiri, S. & Du, W. (2024). ReptTraits: a comprehensive dataset of ecological traits in reptiles. Scientific Data 11: 243. v1.2, `Maximum body mass (g)`, mostly computed from maximum length (figshare 24572683 v4); CC BY 4.0"
    },
    "coverage": {
     "birds": {
-     "generation: assumed": 11167,
+     "generation: Bird et al. 2020": 10697,
+     "generation: Bird et al. 2020, from before a split": 266,
+     "generation: assumed": 204,
      "mass: AVONET": 9211,
      "mass: AVONET, from before a split": 471,
      "mass: AVONET, inferred": 881,
@@ -4515,6 +4739,212 @@
    },
    "extremes": {
     "gen": {
+     "birds": {
+      "largest": [
+       [
+        27.87156628,
+        "Diomedea epomophora",
+        "Diomedea epomophora"
+       ],
+       [
+        27.24825208,
+        "Vultur gryphus",
+        "Vultur gryphus"
+       ],
+       [
+        27.20694847,
+        "Cacatua galerita",
+        "Cacatua galerita"
+       ],
+       [
+        26.69999309,
+        "Phoebastria immutabilis",
+        "Phoebastria immutabilis"
+       ],
+       [
+        25.97218081,
+        "Diomedea sanfordi",
+        "Diomedea sanfordi"
+       ],
+       [
+        25.86119531,
+        "Diomedea antipodensis",
+        "Diomedea antipodensis"
+       ],
+       [
+        25.82233791,
+        "Strigops habroptilus",
+        "Strigops habroptila"
+       ],
+       [
+        25.34141952,
+        "Fulmarus glacialis",
+        "Fulmarus glacialis"
+       ],
+       [
+        24.19221276,
+        "Cacatua moluccensis",
+        "Cacatua moluccensis"
+       ],
+       [
+        23.61042962,
+        "Thalassarche melanophris",
+        "Thalassarche melanophris"
+       ],
+       [
+        23.293908,
+        "Fulmarus glacialoides",
+        "Fulmarus glacialoides"
+       ],
+       [
+        22.94958613,
+        "Diomedea exulans",
+        "Diomedea exulans"
+       ],
+       [
+        22.69051854,
+        "Thalassarche chrysostoma",
+        "Thalassarche chrysostoma"
+       ],
+       [
+        22.52409868,
+        "Procellaria westlandica",
+        "Procellaria westlandica"
+       ],
+       [
+        22.2713669,
+        "Diomedea amsterdamensis",
+        "Diomedea amsterdamensis"
+       ],
+       [
+        22.21159599,
+        "Phoebastria nigripes",
+        "Phoebastria nigripes"
+       ],
+       [
+        21.85279211,
+        "Cacatua leadbeateri",
+        "Cacatua leadbeateri"
+       ],
+       [
+        21.39949708,
+        "Phoebetria palpebrata",
+        "Phoebetria palpebrata"
+       ],
+       [
+        21.21272184,
+        "Diomedea dabbenena",
+        "Diomedea dabbenena"
+       ],
+       [
+        21.05983445,
+        "Phoebetria fusca",
+        "Phoebetria fusca"
+       ]
+      ],
+      "smallest": [
+       [
+        1.4239326,
+        "Stizoptera bichenovii",
+        "Taeniopygia bichenovii"
+       ],
+       [
+        1.438345538,
+        "Rhipidura albicollis",
+        "Rhipidura albicollis"
+       ],
+       [
+        1.460779736,
+        "Sublegatus obscurior",
+        "Sublegatus obscurior"
+       ],
+       [
+        1.488669934,
+        "Perdix dauurica",
+        "Perdix dauurica"
+       ],
+       [
+        1.503332926,
+        "Glaucestrilda perreini",
+        "Estrilda perreini"
+       ],
+       [
+        1.532298122,
+        "Colinus cristatus",
+        "Colinus cristatus"
+       ],
+       [
+        1.533761887,
+        "Margaroperdix madagarensis",
+        "Margaroperdix madagarensis"
+       ],
+       [
+        1.570515365,
+        "Taeniopygia guttata",
+        "Taeniopygia guttata"
+       ],
+       [
+        1.572751602,
+        "Lonchura caniceps",
+        "Lonchura caniceps"
+       ],
+       [
+        1.58706353,
+        "Selasphorus heloisa",
+        "Atthis heloisa"
+       ],
+       [
+        1.593265304,
+        "Sylviparus modestus",
+        "Sylviparus modestus"
+       ],
+       [
+        1.599725719,
+        "Tilmatura dupontii",
+        "Tilmatura dupontii"
+       ],
+       [
+        1.607010708,
+        "Abroscopus schisticeps",
+        "Abroscopus schisticeps"
+       ],
+       [
+        1.620036376,
+        "Microchera albocoronata",
+        "Microchera albocoronata"
+       ],
+       [
+        1.627754899,
+        "Thaumastura cora",
+        "Thaumastura cora"
+       ],
+       [
+        1.630920927,
+        "Amandava subflava",
+        "Amandava subflava"
+       ],
+       [
+        1.632044465,
+        "Periparus venustulus",
+        "Pardaliparus venustulus"
+       ],
+       [
+        1.638419054,
+        "Doricha enicura",
+        "Doricha enicura"
+       ],
+       [
+        1.647109709,
+        "Anthoscopus caroli",
+        "Anthoscopus caroli"
+       ],
+       [
+        1.649702338,
+        "Neochmia phaeton",
+        "Neochmia phaeton"
+       ]
+      ]
+     },
      "crocodilians": {
       "largest": [
        [
@@ -6443,13 +6873,13 @@
   }
  },
  "output": {
-  "brotli_bytes": 1794558,
-  "dated_sidecar_raw": 5654795,
+  "brotli_bytes": 1796953,
+  "dated_sidecar_raw": 5845015,
   "files": 39,
-  "raw_bytes": 9344464,
-  "skeleton_brotli": 112297,
+  "raw_bytes": 9347408,
+  "skeleton_brotli": 112628,
   "skeleton_nodes": 1904,
-  "skeleton_raw": 1755688,
+  "skeleton_raw": 1758600,
   "tiles": 38
  }
 }

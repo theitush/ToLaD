@@ -34,6 +34,13 @@
   "sha256": "eb645e83dddb40f1654a3e8d721998dbca76eff540231b7b809267c1e96f8d3e",
   "url": "https://ndownloader.figshare.com/files/34480856"
  },
+ "amniotes/bird2020/generation_times.txt": {
+  "bytes": 357292,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "08823473db184089c68336b84a3d9541fe4ef4c4862dd602e72d8bf8ea0cd32c",
+  "url": "https://raw.githubusercontent.com/nick33333/squiggles/21282c4fcee2ec39cde49fbe2d161c69f44e2b05/data/generation_lengths/generation_times.txt"
+ },
  "amniotes/calfface_synapsid_metatree/mpt1.tre": {
   "bytes": 35300,
   "cut": [

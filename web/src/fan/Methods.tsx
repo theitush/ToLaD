@@ -355,8 +355,9 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
 
         <Step id={METHOD_IDS.ever} n={4} title="Births, generation, ever lived">
           <p>
-            <b>Generation:</b> the average age of parents (Pacifici et al. 2013, via COMBINE; else from body size). A reptile’s:
-            its IUCN Red List assessment’s, where it gives one; every bird’s and every other reptile’s is assumed, 7 years.
+            <b>Generation:</b> the average age of parents (Pacifici et al. 2013, via COMBINE; else from body size). A bird’s:
+            Bird et al. 2020, modelled from its survival, first breeding and longevity. A reptile’s: its IUCN Red List
+            assessment’s, where it gives one. The few birds and the many reptiles with neither: assumed, 7 years.
           </p>
           <p>
             Each animal is counted for <b>half a generation</b>, so:
@@ -437,7 +438,7 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             <li>The share of its range a species fills is the weakest step.</li>
             <li>Before 1500 the 1500 level is held flat for millions of years; real numbers rose and fell (ice ages, droughts).</li>
             <li>The maps are 1° squares (about 100 km): small ranges are rough.</li>
-            <li>Many generation lengths are modelled from body size; most birds’ and reptiles’ are assumed (7 years).</li>
+            <li>Many generation lengths are modelled; most reptiles’ are assumed (7 years).</li>
             <li>“Ever lived” carries all of these: read it as a size (thousands? trillions?), not a figure.</li>
           </ul>
         </Step>
@@ -470,8 +471,8 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             </dd>
             <dt id={WORD_IDS.generation}>Generation</dt>
             <dd>
-              The average age of parents, and its source in brackets (COMBINE, from body size, a reptile’s Red List
-              assessment, or assumed):{' '}
+              The average age of parents, and its source in brackets (COMBINE, from body size, a bird’s Bird et al. 2020,
+              a reptile’s Red List assessment, or assumed):{' '}
               <Jump to={METHOD_IDS.ever}>step 4</Jump>.
             </dd>
             <dt id={WORD_IDS.range}>Range</dt>
