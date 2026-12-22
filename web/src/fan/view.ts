@@ -11,7 +11,7 @@ import { CLADE_FONT, CLADE_PX, GapNames, SPECIES_FONT, SPECIES_PX, type WrittenN
 import { columnGaps, gapCut, gapHands, gapOpens, ownLanes, picAt, picRanges, tier, tipOrder, type Guest, type Member, type PicCand, type PicRange, type Tier } from './gaplabels';
 import { GROUP_D, LABEL_AXIS_X, labelMode, PIC_D, PIC_LIFT, PIC_ROOM, PIC_S, picBox, type PicSpot } from './pics';
 import { coverLadder, keepOnScreen, placeSlots } from './slide';
-import { bandMeets, labelIndexOn, laneSlack, runsOver, slideWindow, TipIndex, tipRoomsKept, WIN_PX } from './labelindex';
+import { bandMeets, labelIndexOn, laneSlack, runsOver, slideWindow, TipIndex, tipHeld, tipRoomsKept, WIN_PX } from './labelindex';
 import { formatCount, formatMass } from '../data/count';
 import { stamp } from '../stamp';
 import { DOUBLE_TAP_MS, Input, type InputHandlers } from '../engine/input';
@@ -140,6 +140,10 @@ const LABEL_UNDER = 4;
  * 8,000, "as if crossed") is gone: it ran out in 65 and 45 of them, each a name the rule gives (a pan, reading the kept rooms, found it).
  */
 export const TIP_WORK = 150_000;
+/** clearScan looks at the clock every so many strands it reads across, so a choice over frames (tipLabels) can stop inside one long scan. */
+const SCAN_STEP = 64;
+/** What clearScan throws where a choice over frames has run out of this frame's time (tipLabels, ToLaD#631). */
+const SCAN_PAUSE = { pause: true };
 /** How far (px) a frame's stretches may stand past the ones clearAt kept, and be read from them: a pan's rounding of screen x (ToLaD#502); and of screen y, where two labels touch (ToLaD#279). */
 const TIP_HAIR = 1e-6;
 /** A fossil group tipLabels names as one (FanView.tipGroupsOf, ToLaD#279). */
@@ -3222,7 +3226,7 @@ export class FanView implements InputHandlers {
   }
 
   draw(): void {
-    const t0 = performance.now();
+    const t0 = (this.frameT0 = performance.now());
     // (The columns' paths made again a few a frame while the view moves, all at once at rest: ToLaD#313. Once it holds
     // still, the paths drawn that were chosen for another view are made again for this one, a share of each frame,
     // ToLaD#591.)
@@ -3282,6 +3286,8 @@ export class FanView implements InputHandlers {
     if (this.frameMs.length <= 2) stamp(this.frameMs.length === 1 ? 'first' : 'second');
   }
 
+  /** When this frame's draw began (performance.now(); a choice over frames takes a share of it, tipLabels). */
+  private frameT0 = 0;
   /** The camera of the last frame drawn (draw: whether the view holds still), and w, h. */
   private readonly stillCam = [NaN, NaN, NaN, NaN, NaN, NaN];
   /** Whether frames are asked for while paths drawn are still chosen for another view (ColumnPath's settle), and one was asked for by a frame that did not hold still. */
@@ -3304,6 +3310,11 @@ export class FanView implements InputHandlers {
     L[5] = this.h;
     this.settling = !moving && pathFrame.inexact > 0 && (still ? pathFrame.settled > 0 : !this.settleAsked);
     this.settleAsked = this.settling && !still;
+    // (A fossils' choice under way at rest (tipLabels): each frame takes it further, the next one asked for till it is done.)
+    // (Only while this frame drew them: a view whose labels no longer read the fossils owes nothing.)
+    if (!this.tipDrawn) this.tipOwed = false;
+    this.tipDrawn = false;
+    if (!moving && this.tipOwed && tipHeld()) this.settling = true;
     if (this.settling) this.request();
   }
 
@@ -3845,6 +3856,57 @@ export class FanView implements InputHandlers {
    * they are drawn (see below): each held at its top edge till its fork takes it along (Ita, option 1, as #469 for the column's pictures), never on a picture or a name.
    */
   private tipChoice(tips: readonly number[], world: number[][]): TipNamed[] {
+    const { named, name, pic } = this.tipTries(tips, world, this.tipMissed);
+    for (let t = 0; t < tips.length; t++) if (!name(t)) break;
+    for (const n of named) pic(n);
+    return named;
+  }
+  /**
+   * tipChoice over frames (ToLaD#631; tipLabels: scanUntil): the same tries, at the camera it began at, yielding between them past the frame's time, and inside one long scan
+   * (clearScan's SCAN_PAUSE), that fossil's try then made again.
+   */
+  private *tipSteps(tips: readonly number[], world: number[][], missed: Map<number, 'crossed' | 'meets'>): Generator<void, TipNamed[], void> {
+    // (None of a choice given up midway: its scans were another zoom's or layout's.)
+    this.scanSaves.clear();
+    const { named, name, pic, undo } = this.tipTries(tips, world, missed);
+    for (let t = 0; t < tips.length; t++) {
+      const w0 = this.tipWork;
+      let go = true;
+      for (;;)
+        try {
+          go = name(t);
+          break;
+        } catch (e) {
+          if (e !== SCAN_PAUSE) throw e;
+          this.tipWork = w0;
+          undo();
+          yield;
+        }
+      if (this.scanSaves.size) this.scanSaves.clear();
+      if (!go) break;
+      if (performance.now() >= this.scanUntil) yield;
+    }
+    for (const n of named) {
+      const w0 = this.tipWork;
+      for (;;)
+        try {
+          pic(n);
+          break;
+        } catch (e) {
+          if (e !== SCAN_PAUSE) throw e;
+          this.tipWork = w0;
+          yield;
+        }
+      if (this.scanSaves.size) this.scanSaves.clear();
+      if (performance.now() >= this.scanUntil) yield;
+    }
+    return named;
+  }
+  /**
+   * A choice's tries, each plain code: `name` a fossil's (tips[t]; false where the frame's budget stops them), then `pic` its picture, in the same order; `named` those named so
+   * far. `undo`: the last `name`, stopped by SCAN_PAUSE, as if not begun.
+   */
+  private tipTries(tips: readonly number[], world: number[][], missed: Map<number, 'crossed' | 'meets'>): { named: TipNamed[]; name: (t: number) => boolean; pic: (n: TipNamed) => void; undo: () => void } {
     const f = this.fan.tess.fold as Steady;
     const { C, R } = f.rooms();
     const { sx } = this.cam;
@@ -3914,14 +3976,17 @@ export class FanView implements InputHandlers {
     this.tipCut = 0;
     // (The names never past "now", where it is, on screen or above it: the screen's top is no margin to the choice, ToLaD#279.)
     const nowY = Y(this.yNow);
-    for (let t = 0; t < tips.length; t++) {
+    // (One fossil's try (its name), plain code: false where the frame's budget stops the tries. `added`: the group it marked done, unmarked where a pause makes it try again.)
+    let added: TipGroup | null = null;
+    const tipOne = (t: number): boolean => {
+      added = null;
       // (A fossil group with a rank name (a fossil genus, tipGroupsOf) is named as one, at its youngest tip, over its band, with a picture of its own, until the zoom
       // gives each of its fossils a name's room across (its `open`): as the column's groups open into their parts, ToLaD#279.)
       let one = groups.get(tips[t]) ?? null;
       while (one && sx >= one.open) one = one.sub.find((q) => q.f <= tips[t] && tips[t] <= q.l) ?? null;
       if (one) {
-        if (done.has(one)) continue;
-        done.add(one);
+        if (done.has(one)) return true;
+        done.add((added = one));
       }
       const k = one ? one.young : tips[t];
       const b = f.strands[k];
@@ -3929,14 +3994,14 @@ export class FanView implements InputHandlers {
       const splitY = one ? one.v.yBot : b.splitY;
       // (Its tip across the screen, at any time: one off the screen's top or foot is judged too, so that a pan, which brings it on or takes it off, changes no one's
       // choice, ToLaD#279.)
-      if (cx < x0 || cx > x1) continue;
+      if (cx < x0 || cx > x1) return true;
       kLo = one ? one.f : k;
       kHi = one ? one.l : k;
       // (A frame's budget, in strands read on a row (clearIn): past it the rest wait for a closer view, the narrower rooms last in tipOrder. Every
       // tip is still tried where few are on screen; at home, with every fossil, ~8,000 are and a frame would read millions, ToLaD#279.)
       if (this.tipWork > TIP_WORK) {
         this.tipCut = tips.length - t;
-        break;
+        return false;
       }
       const c = X(cx);
       const line = Y(b.tipY);
@@ -3979,17 +4044,18 @@ export class FanView implements InputHandlers {
         break;
       }
       if (!box) {
-        this.tipMissed.set(k, why);
-        continue;
+        missed.set(k, why);
+        return true;
       }
       const y1 = box[3];
       const key = one ? `tg${k}` : `t${k}`;
       const s: LabelSpot = { key, id: key, place: 'tip', text, rank: [0, 0, k], x, y1, box, fit: 1, plus: 0, pic: b, ...(one ? { v: one.v, fam: one.v } : { b }), plain: SPECIES_FONT };
       taken.push(box);
       named.push({ k, s, top: pt, start, under: box[1] > pt, one, d: 0, px: NaN });
-    }
+      return true;
+    };
     // (Then their pictures, in the same order: every fossil's name before any fossil's picture, as a label's name comes before its picture.)
-    for (const n of named) {
+    const picOne = (n: TipNamed): void => {
       const { k, one } = n;
       const [x, y0] = [n.s.x, n.top];
       [kLo, kHi] = one ? [one.f, one.l] : [k, k];
@@ -4009,8 +4075,12 @@ export class FanView implements InputHandlers {
         taken.push(picBox({ x: px, y: y0 + d / 2, d }));
         break;
       }
-    }
-    return named;
+    };
+    const undo = () => {
+      if (added) done.delete(added);
+      added = null;
+    };
+    return { named, name: tipOne, pic: picOne, undo };
   }
   /**
    * The fossils at their own tip, drawn (ToLaD#279): tipChoice's choice, worked out once at a zoom and place across and kept, so a pan along time only moves it (as
@@ -4023,16 +4093,104 @@ export class FanView implements InputHandlers {
     const cam = this.camera;
     const at0 = cam.screenY(0);
     const key = [this.fan, C, R, this.cam.sx, this.cam.sy, cam.screenX(0), this.w, this.h, this.labelBand().cap, this.gapLadder, labelIndexOn(), tipRoomsKept()];
-    const S = this.tipSel;
-    let named: TipNamed[];
-    if (S && S.key.every((q, i) => q === key[i])) {
-      const dy = at0 - S.at0;
-      named = S.named.map((n) => ({ ...n, top: n.top + dy, start: n.start + dy, s: { ...n.s, box: [n.s.box[0], n.s.box[1] + dy, n.s.box[2], n.s.box[3] + dy], y1: n.s.y1 + dy } }));
+    // (The layout as last frame's: a choice worked out over frames reads one layout throughout.)
+    const steady = this.tipLayLast === C;
+    // (And the zoom as last frame's too: no zoom moving, so nothing to hold (below).)
+    const still = steady && this.tipZoomLast[0] === this.cam.sx && this.tipZoomLast[1] === this.cam.sy;
+    this.tipLayLast = C;
+    [this.tipZoomLast[0], this.tipZoomLast[1]] = [this.cam.sx, this.cam.sy];
+    const moving = this.gesturing || !!this.anim;
+    if (moving) this.tipOwed = true;
+    // (A choice under way at this zoom and layout (a rest's, cut short by a pan): the pan goes on holding while it is worked out, not all of it in its first frame.)
+    const runHere = !!this.tipRun && this.tipRun.C === C && this.tipRun.cam.sx === this.cam.sx && this.tipRun.cam.sy === this.cam.sy;
+    this.tipDrawn = true;
+    const kept = (S: NonNullable<typeof this.tipSel>, named: TipNamed[]) => {
       for (const [k, w] of S.missed) this.tipMissed.set(k, w);
       [this.tipWork, this.tipCut] = [S.work, S.cut];
-    } else {
+      return named;
+    };
+    let S = this.tipSel;
+    let named: TipNamed[];
+    // (Whether they are a choice held from another camera (below), not this frame's own.)
+    let held = false;
+    if (S && S.key.every((q, i) => q === key[i])) {
+      const dy = at0 - S.at0;
+      this.tipOwed = false;
+      this.tipRun = null;
+      named = kept(S, S.named.map((n) => ({ ...n, top: n.top + dy, start: n.start + dy, s: { ...n.s, box: [n.s.box[0], n.s.box[1] + dy, n.s.box[2], n.s.box[3] + dy], y1: n.s.y1 + dy } })));
+    } else if (!this.tipOwed || !tipHeld() || !S || ![0, 6, 7, 8, 9, 10, 11].every((i) => S!.key[i] === key[i]) || (still && moving && !runHere)) {
+      // (At rest and owing nothing to a move, or nothing to hold: worked out at once, as every frame did before ToLaD#631. So too in a move that keeps last frame's zoom
+      // and layout (a pan): only a zoom or a layout moving frame to frame is held, as a map's labels through a zoom; a pan at one zoom reads its rooms kept (clearAt) and
+      // costs what it did before, the same names as before. At rest after a zoom, the rest's choice is worked out over the next frames (below), not in one long frame.)
+      this.tipRun = null;
+      this.tipOwed = false;
       named = this.tipChoice(tips, world);
-      this.tipSel = { key, at0, named: named.map((n) => ({ ...n, s: { ...n.s, box: [...n.s.box] } })), missed: [...this.tipMissed], work: this.tipWork, cut: this.tipCut };
+      this.tipSel = { key, at0, cam: { ...this.cam }, named: named.map((n) => ({ ...n, s: { ...n.s, box: [...n.s.box] } })), missed: [...this.tipMissed], work: this.tipWork, cut: this.tipCut };
+    } else {
+      // (Moving, or at rest just after (ToLaD#631): a choice is a few hundred ms in node at the birds, the lizards and the mammals with every fossil, and a pinch or a flight asked for one every
+      // frame. So, as the columns' paths (twigs.ts pathFrame) and as a map's labels through a zoom (Been, Daiches & Yap 2006: chosen per scale, held between), the last choice
+      // is held, each name and picture moved with its strand (its tip and its column's centre), while the next one is worked out for the camera it begins at, a fossil at a
+      // time, a share of each frame: no more time than the frame took till now, one fossil at least. Done, it is held in turn. A layout that moves (a flight's fold) voids
+      // the one under way; a new one begins once the layout holds a frame. Once the view rests after a zoom, the choice for its camera is worked out so over the
+      // next frames, the frames asked for (as the paths' settle, ToLaD#591); then it is the camera's own, as before.)
+      let P = this.tipRun;
+      // (At rest after a move the camera holds: the one under way for another camera gives way to one for this one, the frames asked for till it is done (settleNext).)
+      if (P && (P.C !== C || (!moving && ![3, 4, 5].every((i) => P!.key[i] === key[i])))) P = this.tipRun = null;
+      if (!P && steady) {
+        const missed = new Map<number, 'crossed' | 'meets'>();
+        P = this.tipRun = { key, at0, C, cam: { ...this.cam }, g: this.tipSteps(tips, world, missed), missed, work: 0, cut: 0 };
+      }
+      if (P) {
+        const live = this.camera.cam;
+        const [w0, c0] = [this.tipWork, this.tipCut];
+        // (Its share: the time the frame took till now, but no more than a usual frame's (the median of the last few): a frame long for another reason (a merged clade
+        // parting, its parts' ribbons made at once, ribbons.ts) is not made longer still.)
+        const now = performance.now();
+        const R0 = this.preTipMs;
+        R0.push(now - this.frameT0);
+        if (R0.length > 9) R0.shift();
+        const until = now + Math.max(0, Math.min(now - this.frameT0, [...R0].sort((p, q) => p - q)[R0.length >> 1]));
+        for (;;) {
+          let r: IteratorResult<void, TipNamed[]>;
+          this.camera.cam = P.cam;
+          this.clearRows.now = C;
+          [this.tipWork, this.tipCut] = [P.work, P.cut];
+          this.scanUntil = until;
+          try {
+            do r = P.g.next();
+            while (!r.done && performance.now() < until);
+          } finally {
+            this.scanUntil = Infinity;
+            [P.work, P.cut] = [this.tipWork, this.tipCut];
+            [this.tipWork, this.tipCut] = [w0, c0];
+            this.camera.cam = live;
+          }
+          if (!r.done) break;
+          this.tipRun = null;
+          S = this.tipSel = { key: P.key, at0: P.at0, cam: P.cam, named: r.value.map((n) => ({ ...n, s: { ...n.s, box: [...n.s.box] } })), missed: [...P.missed], work: P.work, cut: P.cut };
+          // (Done with its share not spent: the next begins at once, at this frame's camera, so a choice that fits in a frame's share is the frame's own, as before (no name a
+          // frame behind its camera's), and only a long one is held.)
+          // (Not where the zoom holds (a pan, a rest): the next frame works this camera's out at once, or reads it.)
+          if (still || P.key.every((q, i) => q === key[i]) || performance.now() >= until) break;
+          const missed = new Map<number, 'crossed' | 'meets'>();
+          P = this.tipRun = { key, at0, C, cam: { ...this.cam }, g: this.tipSteps(tips, world, missed), missed, work: 0, cut: 0 };
+        }
+      }
+      // (Each held one where its strand now stands: across by its column's centre, along time by its tip; its fork's row the camera's.)
+      const was = S.cam;
+      const Cw = S.key[1] as Float64Array;
+      const [hw, hh] = [this.w / 2, this.h / 2];
+      held = S.key !== key;
+      named = kept(
+        S,
+        S.named.map((n) => {
+          const b = f.strands[n.k];
+          const dx = cam.screenX(C[n.k]) - ((Cw[n.k] - was.cx) * was.sx + hw);
+          const dy = cam.screenY(b.tipY) - ((b.tipY - was.cy) * was.sy + hh);
+          const box: [number, number, number, number] = [n.s.box[0] + dx, n.s.box[1] + dy, n.s.box[2] + dx, n.s.box[3] + dy];
+          return { ...n, top: n.top + dy, start: cam.screenY(n.one ? n.one.v.yBot : b.splitY), px: n.px + dx, s: { ...n.s, x: n.s.x + dx, box, y1: n.s.y1 + dy } };
+        }),
+      );
     }
     // (Where they are drawn: as laid, moved only by the screen, ToLaD#279 (Ita, option 1, as #469 for the column's pictures: "pics shouldnt dispapper from the left! just stop at
     // the fork"). A fossil's picture is held at the screen's top edge, till its fork takes it along: never older than its fork (#464), a sticky header in its branch (a
@@ -4069,7 +4227,9 @@ export class FanView implements InputHandlers {
             moved = true;
           }
       }
-      if (y0 + d <= 0 || stand.some(on)) {
+      // (A held one's picture (another camera's choice, moved with its strand) that now stands as laid on one of the column's labels gives way to it, not it to the picture: the
+      // column's are this frame's own, ToLaD#631; a picture held at the edge still takes the column's names' place, as ever.)
+      if (y0 + d <= 0 || stand.some(on) || (held && y0 === n.top && [...out.spots, ...out.names].some((s) => on(s.box)))) {
         this.tipMissed.set(n.k, 'meets');
         continue;
       }
@@ -4171,7 +4331,19 @@ export class FanView implements InputHandlers {
   /** (Tests.) The last frame's fossils with a tip on screen that went unnamed (tipLabels): another species' column across every place for the name, or a label in the way. */
   readonly tipMissed = new Map<number, 'crossed' | 'meets'>();
   /** tipChoice's last choice, at the zoom and place across it was worked out for (its key), with the screen's row of world 0 then (`at0`), ToLaD#279. */
-  private tipSel: { key: unknown[]; at0: number; named: TipNamed[]; missed: [number, 'crossed' | 'meets'][]; work: number; cut: number } | null = null;
+  private tipSel: { key: unknown[]; at0: number; cam: Camera; named: TipNamed[]; missed: [number, 'crossed' | 'meets'][]; work: number; cut: number } | null = null;
+  /** The choice being worked out over frames while the view moves (tipLabels, ToLaD#631): at its camera and layout (C), a fossil a step. */
+  private tipRun: { key: unknown[]; at0: number; C: Float64Array; cam: Camera; g: Generator<void, TipNamed[], void>; missed: Map<number, 'crossed' | 'meets'>; work: number; cut: number } | null = null;
+  /** The time (ms) the last frames that worked on a choice over frames took before it (tipLabels: its share). */
+  private readonly preTipMs: number[] = [];
+  /** Whether the view has moved since the fossils' choice drawn was its camera's own (tipLabels: at rest, it is then worked out over frames). */
+  private tipOwed = false;
+  /** Whether this frame drew the fossils at their tips (tipLabels; settleNext). */
+  private tipDrawn = false;
+  /** The layout (its rooms' centres) the last frame's fossils read (tipLabels). */
+  private tipLayLast: Float64Array | null = null;
+  /** The zoom (sx, sy) the last frame's fossils read (tipLabels). */
+  private readonly tipZoomLast = [NaN, NaN];
 
   /**
    * Of the stretches of screen x in `out` ([from, to] pairs, in order), what stays clear over world y [ya, yb], strand k's aside (ToLaD#279: where a fossil's name and picture may stand):
@@ -4391,13 +4563,33 @@ export class FanView implements InputHandlers {
     const C = this.clearRows;
     const open = C.open;
     const yTop = (p0 + r1 + 1) / sy;
-    for (let dir = -1; dir <= 1 && out.length; dir += 2) {
-      open.fill(1, r0, r1 + 1);
-      let rows = r1 - r0 + 1;
+    // (A choice over frames (tipLabels, ToLaD#631: scanUntil): every SCAN_STEP strands past its time the scan stops, its state kept under its call (scanSaves), and throws
+    // SCAN_PAUSE; the fossil's try is made again next frame, and this scan, asked again the same, goes on from there (a long one done is answered from its end, a short one read again). At once: none of it.)
+    const P = this.scanUntil < Infinity ? this.scanSaves : null;
+    // (Its call, as the key's text only where a scan is kept or looked for; no closure over the rows' numbers, which the loop below reads for each strand.)
+    const call = P ? [k, kHi, p0, r0, r1, min, scr, ...out] : null;
+    const sv = P?.size ? P.get(call!.join()) : undefined;
+    let read = 0;
+    const w0 = this.tipWork;
+    if (sv) {
+      out.length = 0;
+      out.push(...sv.out);
+      this.tipWork += sv.work;
+      if (sv.done) return;
+      open.set(sv.open, r0);
+    }
+    for (let dir = sv ? sv.dir : -1; dir <= 1 && out.length; dir += 2) {
+      const on = sv && dir === sv.dir;
+      if (!on) open.fill(1, r0, r1 + 1);
+      let rows = on ? sv.rows : r1 - r0 + 1;
       // (Only strands not gone before every row: the next one each way from a min tree on their tips, not a strand at a time, ToLaD#279: at home with every fossil a name's
       // neighbours in drawn order are mostly fossils gone long before.)
-      let rlo = r0;
-      for (let i = this.liveFrom((dir < 0 ? k : kHi) + dir, dir, yTop); i >= 0 && rows && out.length; i = this.liveFrom(i + dir, dir, yTop)) {
+      let rlo = on ? sv.rlo : r0;
+      for (let i = on ? sv.i : this.liveFrom((dir < 0 ? k : kHi) + dir, dir, yTop); i >= 0 && rows && out.length; i = this.liveFrom(i + dir, dir, yTop)) {
+        if (P && ++read % SCAN_STEP === 0 && performance.now() >= this.scanUntil) {
+          P.set(call!.join(), { done: false, dir, i, rows, rlo, out: out.slice(), open: open.slice(r0, r1 + 1), work: this.tipWork - w0 });
+          throw SCAN_PAUSE;
+        }
         const b = S[i];
         // (A run of strands whose own columns all end above the first open row (split there or before): on every open row each is there and in a parent's
         // column, never its own, so it takes nothing out and only a column past what is left closes a row. In drawn order they never cross, so on each row
@@ -4427,7 +4619,12 @@ export class FanView implements InputHandlers {
         }
       }
     }
+    if (P && (sv || read >= SCAN_STEP)) P.set(call!.join(), { done: true, dir: 2, i: -1, rows: 0, rlo: 0, out: out.slice(), open: open.subarray(0, 0), work: this.tipWork - w0 });
   }
+  /** clearScan's paused and finished scans in the fossil's try under way, by call (a choice over frames, ToLaD#631); emptied at each fossil's end. */
+  private readonly scanSaves = new Map<string, { done: boolean; dir: number; i: number; rows: number; rlo: number; out: number[]; open: Uint8Array; work: number }>();
+  /** When (performance.now()) a choice over frames stops for this frame (tipLabels; clearScan reads it), Infinity at once. */
+  private scanUntil = Infinity;
   /**
    * clearScan's run of strands from..to (to not included; drawn order, that way: dir), none an own column on rows rlo..r1: on each open row, the first of them
    * past what is left in `out` (all are there, in their parents' columns, in drawn order) closes it, bisected; tipWork counts the rows' reads up to it, or the
