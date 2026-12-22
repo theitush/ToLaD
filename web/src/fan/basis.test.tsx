@@ -92,7 +92,7 @@ describe('the card (ToLaD#164)', () => {
     expect(html).toContain('data-basis-note=""');
     expect(html).toContain(`Where these numbers come from: ${rows.join('; ')}.`);
     expect(html.replace(/<[^>]*>/g, ' ')).not.toMatch(/solid|dashed/i); // (the text; data-style attributes aside)
-    expect(html).toContain('data-key="reconstructed"'); // the sparkline's key as before #164
+    expect(html).toContain('data-kind="genetic"'); // (the chart's stretches by kind; its key went with #615)
     for (const r of rows) expect(html).toContain(r);
     expect(basisRows(sp('Sand cat').history!)).toEqual([expect.stringMatching(/^model .* – now$/)]);
   });
