@@ -235,7 +235,7 @@ describe('the reptiles: GARD 1.7, today only (ToLaD#601)', () => {
   it("once in: a reptile's range is today's alone, drawn green with nothing grey, its credit GARD's", async () => {
     const lion = speciesRange('Panthera leo');
     const lionCells = globeData()!.ranges['Panthera leo'];
-    await loadReptiles(async () => ({ ranges: JSON.parse(readFileSync(join(AMNIOTES, 'ranges.json'), 'utf8')).ranges }));
+    await loadReptiles(async () => JSON.parse(readFileSync(join(AMNIOTES, 'ranges.json'), 'utf8')));
     expect(reptilesIn()).toBe(true);
     // The mammals' ranges as they were.
     expect(globeData()!.ranges['Panthera leo']).toBe(lionCells);
@@ -256,10 +256,26 @@ describe('the reptiles: GARD 1.7, today only (ToLaD#601)', () => {
     expect(html).toMatch(/^<figure class="globe"><canvas><\/canvas><a href="https:\/\/doi.org\/10.1038\/s41559-017-0332-2"[^>]*>Range today · GARD\u00a01.7<\/a><\/figure>$/);
     // A mammal's card on the amniotes' page: PHYLACINE's, as on the mammals'.
     expect(renderToStaticMarkup(<RangeGlobe sci="Panthera leo" tree="amniotes" />)).toBe(renderToStaticMarkup(<RangeGlobe sci="Panthera leo" />));
-    // A species neither maps (a bird, a sea turtle) falls back once the file is in.
-    const turtle = renderToStaticMarkup(<RangeGlobe sci="Lepidochelys olivacea" tree="amniotes" fallback={(none) => <RangeMap w={w} none={none} />} />);
-    expect(turtle).toContain('class="range loading"');
+    // A species no source maps (a bird) falls back once the file is in.
+    const bird = renderToStaticMarkup(<RangeGlobe sci="Struthio camelus" tree="amniotes" fallback={(none) => <RangeMap w={w} none={none} />} />);
+    expect(bird).toContain('class="range loading"');
     for (const sci of ['Aldabrachelys gigantea', 'Varanus komodoensis', 'Sphenodon punctatus']) expect(speciesRange(sci)?.today, sci).toBe(true);
+  });
+
+  it('a reptile GARD does not map: another published map, today only, credited as its own (ToLaD#635)', () => {
+    for (const [sci, name, url, least] of [
+      ['Dermochelys coriacea', 'Wallace et al.\u00a02023', 'https://doi.org/10.3354/esr01243', 10000],
+      ['Natator depressus', 'Wallace et al.\u00a02010', 'https://doi.org/10.1371/journal.pone.0015465', 100],
+      ['Hydrophis platurus', 'IUCN Red List\u00a02022', 'https://www.iucnredlist.org/resources/spatial-data-download', 1000],
+    ] as const) {
+      const r = speciesRange(sci)!;
+      expect(r.today, sci).toBe(true);
+      expect(r.lost, sci).toBe(0);
+      expect(r.cur, sci).toBeGreaterThan(least);
+      const html = renderToStaticMarkup(<RangeGlobe sci={sci} tree="amniotes" />);
+      expect(html, sci).toContain(`href="${url}"`);
+      expect(html, sci).toContain(`>Range today · ${name}</a>`);
+    }
   });
 
   it("a reptile split from one GARD maps: that one's range today, credited as its range before the split (ToLaD#606)", () => {
@@ -286,7 +302,7 @@ describe('a range too small to find is ringed (ToLaD#605)', () => {
   };
 
   it('one rule from the size drawn: the specks ringed on the card, the big ranges never', async () => {
-    await loadReptiles(async () => ({ ranges: JSON.parse(readFileSync(join(AMNIOTES, 'ranges.json'), 'utf8')).ranges }));
+    await loadReptiles(async () => JSON.parse(readFileSync(join(AMNIOTES, 'ranges.json'), 'utf8')));
     // On the card's globe (120 CSS px): the Aldabra tortoise (one cell), the Komodo dragon (two), the pygmy sloth (one).
     for (const sci of ['Aldabrachelys gigantea', 'Varanus komodoensis', 'Bradypus pygmaeus']) {
       const at = ringsOf(sci, 120);

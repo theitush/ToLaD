@@ -451,7 +451,7 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
               <Jump to={METHOD_IDS.past}>2</Jump>–<Jump to={METHOD_IDS.histories}>3</Jump>. The small word after it says where
               it came from: <b>counted</b> (a census), <b>published estimate</b> (the latest figure of its history),{' '}
               <b>modelled</b> (no count: the two models, or ours), <b>from its history</b> (the chart). “Counted or modelled”:
-              the data does not say which. <b>Unknown</b>: no range map, never counted (<Jump to={METHOD_IDS.unknown}>step 8</Jump>).
+              the data does not say which. <b>Unknown</b>: never counted, and nothing to estimate it from (<Jump to={METHOD_IDS.unknown}>step 8</Jump>).
             </dd>
             <dt id={WORD_IDS.weighing}>Weighing</dt>
             <dd>
@@ -478,8 +478,8 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             <dd data-range-word="">
               The globe: green where the species lives today, grey the part of its range it has lost (a mammal’s two maps,
               PHYLACINE 1.2: <Jump to={METHOD_IDS.past}>step 2</Jump>). A reptile’s map is today’s alone (GARD 1.7, “Range
-              today”): nobody has mapped where reptiles would live without people, so none of it is grey. Sea turtles and
-              most sea snakes are not in it.
+              today”; the sea turtles’ from Wallace et al. 2023 and 2010, the sea snakes’ and some others’ from the IUCN Red
+              List, 2022): nobody has mapped where reptiles would live without people, so none of it is grey.
             </dd>
             <dt id={WORD_IDS.grade}>Data grade</dt>
             <dd>

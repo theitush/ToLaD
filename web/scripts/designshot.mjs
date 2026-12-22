@@ -327,6 +327,12 @@ const scenes = [
         ['amn-card-reptile', 'card', ['Varanus komodoensis']],
         // Their Red List status (ToLaD#600): a sea turtle's, a tortoise's (its Red List name a synonym of ours), a crocodile's.
         ['amn-card-ridley', 'card', ['Lepidochelys olivacea']],
+        // The reptiles GARD does not map (ToLaD#635): sea turtles, a sea snake, a sea krait, credited to their own maps.
+        ['amn-card-leatherback', 'card', ['Dermochelys coriacea']],
+        ['amn-card-green', 'card', ['Chelonia mydas']],
+        ['amn-card-flatback', 'card', ['Natator depressus']],
+        ['amn-card-seasnake', 'card', ['Hydrophis platurus']],
+        ['amn-card-krait', 'card', ['Laticauda laticaudata']],
         ['amn-card-aldabra', 'card', ['Aldabrachelys gigantea']],
         ['amn-card-croc', 'card', ['Crocodylus niloticus']],
         // The fossils (ToLaD#539 step 6): the bird line's deep time (its dinosaurs and pterosaurs), the synapsids round the

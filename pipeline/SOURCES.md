@@ -83,6 +83,8 @@ Step 1 of the amniote build order in [`research/amniote-sources.md`](../research
 | ReptTraits **1.2** (Oskyrko, Mi, Meiri & Du 2024, *Sci Data* 11:243), figshare 24572683 v4 | Reptile maximum mass and longevity (12,060 species) | https://ndownloader.figshare.com/files/45408133 → `amniotes/repttraits/ReptTraits_v1-2.xlsx` (18.5 MB) | `74eb6fd0e2626c75bdbeacb50a08b1762eee42e2b3cfda4a0f1134b84971718a` | CC BY 4.0 |
 | TetraDENSITY **2.5** (Santini et al. 2024, *Glob Ecol Biogeogr* 33:e13929) | Site population densities of terrestrial vertebrates, the reptiles' density data | `https://raw.githubusercontent.com/andrewzamp/TetraDENSITY/cfa9c059009ca5433d863b1a74d67bd1db1c047d/data/TetraDENSITY_v2.5_Database.csv` (commit pinned; the repo now also has 2.6) → `amniotes/tetradensity/` | `3db53165034774f4bf62c1fe39a9e4cc4c9bf4721f132d05969f3966e72ad93a` | CC BY-NC 4.0 |
 | GARD **1.7** (Roll et al. 2017, *Nat Ecol Evol* 1:1677; Caetano et al. 2022, *PLoS Biol* 20:e3001544), Zenodo 6499637 | Reptile ranges for 10,914 species: the range polygons (`.shp`, 854,546,856 B, md5 `47785536b2910edd03fac2ece9d1eead` as Zenodo lists it), the attribute table (`binomial`, `group`, `family`, `area`), its index and projection. The reptiles' globe (ToLaD#601, `make globe-amniotes`): each species' cells today on the mammals' grid, below. The `.shp` is ~30 min from Zenodo, so a fresh copy is best fetched with the resumable line below before `make fetch-amniotes` verifies it | `https://zenodo.org/api/records/6499637/files/Gard_1_7_ranges.{shp,dbf,shx,prj,cpg}/content` → `amniotes/gard17/`; the `.shp` resumably: `curl -C - --retry 20 --retry-delay 10 --retry-all-errors -L -o data/raw/amniotes/gard17/Gard_1_7_ranges.shp https://zenodo.org/api/records/6499637/files/Gard_1_7_ranges.shp/content` | .shp `2b795b9a1cc8d07ebce999511efba3020dd1010bfb5b0cb87c2837d61cba4411`, .dbf `463edcf27b1a4a86635171051445e617f67e33e4c006e1f3c20800780c0dbb92`, .shx `07ea1d25fdf86aa28ec4bcdce0940fba5834e5025676bff43cdd847c7676f159`, .prj `a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4`, .cpg `3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824` | CC0 (Dryad doi:10.5061/dryad.9cnp5hqmb): the derived cells are published (`data/amniotes/ranges.json`) |
+| Marine turtle regional management units **2.0** (Wallace et al. 2023, *Endang Species Res* 52:209, doi:10.3354/esr01243; CC BY), and the 2010 units (Wallace et al. 2010, *PLoS ONE* 5:e15465, doi:10.1371/journal.pone.0015465) | The sea turtles' ranges (ToLaD#635): the 2023 paper's global distribution of six species ("maximum extents of sightings and tracking data"), as GCOOS serves them; the flatback, which it gives none, from its two 2010 units, as the paper's GIS author serves SWOT's layers. (Their home, OBIS-SEAMAP, is offline.) Pinned as whole-layer GeoJSON, the same bytes on every request | ArcGIS feature layers, `fetch.py` `wallace2023`, `wallace2010` → `amniotes/wallace2023/`, `amniotes/wallace2010/` |
+| IUCN Red List reptile ranges, version **6.3** (2022), gridded by the R package rasterSp (RS-eco, commit `8c007900`) | The ranges of 9,889 reptiles on a 0.5° grid: the cells a native, extant (or probably extant) range polygon touches. Used only for the reptiles GARD does not map, nearly every sea snake among them (ToLaD#635). Credit: IUCN 2022, *The IUCN Red List of Threatened Species*, version 6.3 | `https://raw.githubusercontent.com/RS-eco/rasterSp/8c007900…/data/reptiles_v6.3_dist.rda` → `amniotes/rastersp/` |
 
 ### Downloads left to Ita
 
@@ -95,7 +97,7 @@ These sites refuse scripts (Dryad answers 401 from its API and 403 from its web 
 | Tonini 2016 methods (`Squamata_Tree_Methods_Data.zip`: which tips had DNA), CC0 | 6.5 MB | Browser: https://datadryad.org/dataset/doi:10.5061/dryad.db005 → `data/raw/amniotes/tonini2016/` |
 | AVOTREX (Sayol et al. 2024: 610 extinct birds, with placements), CC0 | small | Browser: https://datadryad.org/dataset/doi:10.5061/dryad.zgmsbcckk → `data/raw/amniotes/avotrex/` |
 | BirdLife bird range maps (BOTW) | several GB | A data request: datazone.birdlife.org. Non-commercial, no redistribution of the polygons |
-| IUCN reptile range maps (optional; GARD maps 84% of our reptiles, below) | n/c | An account: iucnredlist.org → Spatial data download, "Reptiles" |
+| IUCN reptile range maps, today's (optional: the 2022 ones are in, above; of the 1,733 reptiles still with no map, 102 have a Red List assessment under their own name) | n/c | An account: iucnredlist.org → Resources → Spatial data download, "Reptiles" → `data/raw/redlist/` |
 
 ## The amniote build (ToLaD#539)
 
@@ -148,12 +150,22 @@ globe, green, credited "Range today · GARD 1.7".
   column, "new genus (was: …)": 106), Open Tree 3.7.3's synonyms (64), the Red List 2026-1's (199). A GARD
   map two of ours would take (a lump) goes to neither (none in GARD 1.7). No hand map. 10,615 (84%) of the 12,686 have a range;
   2,071 have none: the sea turtles and nearly every sea snake (GARD maps land reptiles; 2 of the ~70 sea snakes),
-  and species described or split since GARD's taxonomy (a split species does not borrow its parent's map, as a mammal
-  does, ToLaD#486). 299 GARD maps no species of ours takes: species the Reptile Database now
+  and species described or split since GARD's taxonomy. Lumps and splits (ToLaD#606, `gard_parts`) and the other maps
+  (ToLaD#635, next) bring the drawn to 10,953. 299 GARD maps no species of ours takes: species the Reptile Database now
   lumps into one of ours under another epithet (the thirteen Galápagos tortoises GARD keeps apart from its *Chelonoidis niger*,
   which ours takes and which spans the archipelago), so not the same species by the rule above, and two extinct Malagasy giant
   tortoises (*Aldabrachelys abrupta*, *A. grandidieri*). Each match by a synonym, and the counts, are in
   `data/build/globe_amniotes.json`.
+- **What GARD lacks (ToLaD#635):** a reptile GARD maps under none of its names takes the first of these that has it, by
+  the same name rule: Wallace et al. 2023 (6 sea turtles), Wallace et al. 2010 (the flatback), the Red List's 2022 maps
+  through rasterSp (170: 66 sea snakes and sea kraits, and 104 others). The turtles' polygons go to cells by the
+  rule above, each layer made valid whole first (ArcGIS writes the holes, Australia among them, as polygons beside the ocean's); each half-degree cell of rasterSp's goes to the cell its centre is in. Where both map a species (2,808 with
+  30 cells or more in each), the Red List's cells and GARD's agree at a median Jaccard index of 0.81. `ranges.json`'s `source` names the map of each,
+  and the card credits it. A species with a map of its own borrows none; one split from it may borrow it.
+- **Still none: 1,733.** 1,433 were described in 2015 or later, after or as GARD's maps were drawn; the other 300 are
+  mostly old names the Reptile Database has raised again to species. By family: Gekkonidae 501, Colubridae 273, Scincidae
+  154, Agamidae 109, Viperidae 68, and 55 more under 50 each; four are sea snakes (*Emydocephalus orarius*, *Hydrophis
+  hendersoni*, *H. inornatus*, *H. jerdonii*). The list is `undrawn` in `data/build/globe_amniotes.json`.
 
 ## Manual overrides
 

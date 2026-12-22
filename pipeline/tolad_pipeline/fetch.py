@@ -188,6 +188,9 @@ AVESDATA_SHA = "4af84f14f8f3df26bd4480202689b08ea0fc2c48"
 TITLE_SHA = "cff10111854513d2405144e40bee95476e84a8b7"
 CALFFACE_SHA = "693779ca6d12dd197edbf5109884cbef8fcd0b2e"
 TETRADENSITY_SHA = "cfa9c059009ca5433d863b1a74d67bd1db1c047d"
+RASTERSP_SHA = "8c007900ceb2679f8aee04aec4d936648df5191b"
+# An ArcGIS feature layer, whole, as GeoJSON (lon/lat, 5 decimals): the same bytes on every request.
+ARCGIS_ALL = "query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
 AVESDATA = f"https://raw.githubusercontent.com/McTavishLab/AvesData/{AVESDATA_SHA}"
 AMNIOTA_OTT = "ott229560"
 ZENODO = "https://zenodo.org/api/records"
@@ -291,6 +294,25 @@ AMNIOTES: dict[str, list[tuple[str, str, dict | None]]] = {
     "gard17": [
         (f"amniotes/gard17/Gard_1_7_ranges.{ext}", f"{ZENODO}/6499637/files/Gard_1_7_ranges.{ext}/content", None)
         for ext in ("shp", "dbf", "shx", "prj", "cpg")
+    ],
+    # The sea turtles' ranges (ToLaD#635): the global distributions of Wallace et al. 2023 (CC BY), served by GCOOS's
+    # ArcGIS account; and, for the flatback, which that paper gives no layer, its 2010 regional management units
+    # (Wallace et al. 2010), in the SWOT layers its GIS author serves. (OBIS-SEAMAP, their home, is offline.)
+    "wallace2023": [
+        (f"amniotes/wallace2023/Global_Distribution_{k}.geojson",
+         "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/"
+         f"Global_Distribution_{k}/FeatureServer/0/{ARCGIS_ALL}", None) for k in ("CC", "CM", "DC", "EI", "LK", "LO")
+    ],
+    "wallace2010": [
+        ("amniotes/wallace2010/ND_RMU_20101013.geojson",
+         "https://services5.arcgis.com/eWfoLt45Pxgl2X6V/arcgis/rest/services/SWOT_DB_gdb/FeatureServer/26/"
+         f"{ARCGIS_ALL}", None),
+    ],
+    # The IUCN Red List's reptile range maps (version 6.3, 2022) on a 0.5 degree grid, as the R package rasterSp
+    # carries them (its commit pinned; ToLaD#635): the reptiles GARD does not map, the sea snakes among them.
+    "rastersp": [
+        ("amniotes/rastersp/reptiles_v6.3_dist.rda",
+         f"https://raw.githubusercontent.com/RS-eco/rasterSp/{RASTERSP_SHA}/data/reptiles_v6.3_dist.rda", None),
     ],
 }
 

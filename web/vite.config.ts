@@ -160,18 +160,18 @@ function globeJson(): string {
 }
 
 /**
- * globe-reptiles.json (ToLaD#601): data/amniotes/ranges.json's ranges alone (pipeline `make globe-amniotes`: GARD 1.7's
+ * globe-reptiles.json (ToLaD#601): data/amniotes/ranges.json's ranges, and whose map each not GARD's is (ToLaD#635) (pipeline `make globe-amniotes`: GARD 1.7's
  * reptiles, each `[current]`, today's range only, or `[current, "Parent"]` borrowed, ToLaD#606), on globe.json's grid
  * (checked: a different grid is an error). Without the file, no ranges: a reptile's card falls back to the Wikimedia map.
  */
 function reptilesJson(): string {
   const p = join(dataOf('amniotes'), 'ranges.json');
   if (!existsSync(p)) return JSON.stringify({ ranges: {} });
-  const r = JSON.parse(readFileSync(p, 'utf8')) as { grid: unknown; ranges: unknown };
+  const r = JSON.parse(readFileSync(p, 'utf8')) as { grid: unknown; ranges: unknown; source?: unknown };
   const m = join(DATA, 'ranges.json');
   if (existsSync(m) && JSON.stringify((JSON.parse(readFileSync(m, 'utf8')) as { grid: unknown }).grid) !== JSON.stringify(r.grid))
     throw new Error(`${p}: its grid is not data/mammals/ranges.json's`);
-  return JSON.stringify({ ranges: r.ranges });
+  return JSON.stringify({ ranges: r.ranges, source: r.source });
 }
 
 /**
