@@ -47,7 +47,7 @@ niger) is their maps together, and a reptile GARD does not map that was split fr
 `[current, "Parent"]`, as a mammal does (ToLaD#486).
 
 A reptile GARD maps under none of its names takes the first other published map that has it (OTHER_MAPS, ToLaD#635), on
-the same cells: the sea turtles' ranges of Wallace et al. 2023 (the flatback's of Wallace et al. 2010), then the IUCN Red
+the same cells: for four sea turtles FAO's distribution maps (ToLaD#643), then the IUCN Red
 List's (2022) as the rasterSp package grids them, with every sea snake GARD leaves out. `source[name]` names the map of
 each such species; a species not in it is GARD's.
 """
@@ -458,21 +458,27 @@ def gard_ranges(raw: Path, want: set[str] | None = None, batch: int = 64, log=No
 
 # ---- the reptiles GARD does not map (ToLaD#635): the sea turtles, the sea snakes, others the Red List maps ---------
 
-WALLACE_2023 = Path("amniotes") / "wallace2023"
-WALLACE_FILES = {"Caretta caretta": "CC", "Chelonia mydas": "CM", "Dermochelys coriacea": "DC",
-                 "Eretmochelys imbricata": "EI", "Lepidochelys kempii": "LK", "Lepidochelys olivacea": "LO"}
-WALLACE_2010 = Path("amniotes") / "wallace2010" / "ND_RMU_20101013.geojson"
+# FAO's aquatic species distribution layers (ToLaD#643), by FAO's 3-alpha species code, each with the PRESENCE drawn, as
+# FAO's own map legend reads it: 1 certain, 2 not certain. The green turtle's is its whole map: its nesting beaches in
+# the eastern Pacific (Mexico, the Galapagos) are in the "not certain" part. The leatherback and the two ridleys are not
+# here: the Red List's maps (iucn_ranges, next in OTHER_MAPS) are the better ones (SOURCES.md says how each was chosen).
+FAO_FILES = {"Caretta caretta": ("TTL", {1}), "Chelonia mydas": ("TUG", {1, 2}), "Eretmochelys imbricata": ("TTH", {1}),
+             "Natator depressus": ("FBT", {1})}
+SHIELDTAILS = Path("amniotes") / "shinde2026" / "Shieldtail Range Maps.kml"
 RASTERSP = Path("amniotes") / "rastersp" / "reptiles_v6.3_dist.rda"
 
 
-def geojson_cells(path: Path, lat: np.ndarray) -> np.ndarray:
-    """The flat cells the polygons of a GeoJSON file's features overlap, together (polygon_cells). ArcGIS writes a
+def geojson_cells(path: Path, lat: np.ndarray, keep: Callable[[dict], bool] = lambda p: True) -> np.ndarray:
+    """The flat cells the polygons of a GeoJSON file's features overlap, together (polygon_cells), of the features whose
+    properties `keep` takes. ArcGIS writes a
     range's holes (Australia, in the leatherback's ocean) as polygons of their own beside the one they are cut from, so
     each feature is made valid whole (even-odd: a ring inside a ring is a hole), not polygon by polygon."""
     import shapely
 
     cells = []
     for f in json.loads(path.read_text())["features"]:
+        if not keep(f.get("properties") or {}):
+            continue
         g = shapely.get_parts(shapely.make_valid(shapely.from_geojson(json.dumps(f["geometry"]))))
         g = shapely.get_parts(g[np.isin(shapely.get_type_id(g), (3, 6))])
         cells.append(polygon_cells(shapely.multipolygons(g), lat))
@@ -487,16 +493,12 @@ def point_cells(x: np.ndarray, y: np.ndarray, lat: np.ndarray) -> np.ndarray:
     return np.unique(row[ok] * COLS + col[ok])
 
 
-def wallace2023_ranges(raw: Path) -> dict[str, np.ndarray]:
-    """Six sea turtles -> the cells of their global distribution (Wallace et al. 2023)."""
+def fao_ranges(raw: Path) -> dict[str, np.ndarray]:
+    """Four sea turtles -> the cells of FAO's distribution map of each (FAO_FILES, ToLaD#643)."""
     lat = geodetic_row_edges()
-    return {sp: geojson_cells(raw / WALLACE_2023 / f"Global_Distribution_{k}.geojson", lat)
-            for sp, k in WALLACE_FILES.items()}
-
-
-def wallace2010_ranges(raw: Path) -> dict[str, np.ndarray]:
-    """The flatback -> the cells of its two regional management units (Wallace et al. 2010)."""
-    return {"Natator depressus": geojson_cells(raw / WALLACE_2010, geodetic_row_edges())}
+    return {sp: geojson_cells(raw / "amniotes" / "fao" / f"SPECIES_DIST_{k}.geojson", lat,
+                              lambda p, presence=presence: p["PRESENCE"] in presence)
+            for sp, (k, presence) in FAO_FILES.items()}
 
 
 def iucn_ranges(raw: Path) -> dict[str, np.ndarray]:
@@ -512,8 +514,34 @@ def iucn_ranges(raw: Path) -> dict[str, np.ndarray]:
             for sp, g in d.groupby("species", observed=True) if _BI.fullmatch(sp)}
 
 
+def shieldtail_ranges(raw: Path) -> dict[str, np.ndarray]:
+    """The shieldtail snakes Shinde et al. 2026 mapped themselves (ToLaD#643) -> their cells: the polygons of its KML's
+    folder "SMP rangemaps" (the Shieldtail Mapping Project; the file's other folders repeat GARD's and the Red List's),
+    each naming its species in its description."""
+    import xml.etree.ElementTree as ET
+
+    import shapely
+
+    k = "{http://www.opengis.net/kml/2.2}"
+
+    def ring(e) -> list[tuple[float, ...]]:
+        return [tuple(map(float, p.split(",")[:2])) for p in e.findtext(f".//{k}coordinates").split()]
+
+    lat = geodetic_row_edges()
+    out = {}
+    for f in ET.parse(raw / SHIELDTAILS).iter(f"{k}Folder"):
+        if f.findtext(f"{k}name") != "SMP rangemaps":
+            continue
+        for pm in f.iter(f"{k}Placemark"):
+            sp = re.search(r"species: ([A-Z][a-z]+ [a-z]+)", pm.findtext(f"{k}description"))[1]
+            polys = [shapely.Polygon(ring(p.find(f"{k}outerBoundaryIs")), [ring(h) for h in p.findall(f"{k}innerBoundaryIs")])
+                     for p in pm.iter(f"{k}Polygon")]
+            out[sp] = polygon_cells(shapely.multipolygons(polys), lat)
+    return out
+
+
 # In order: a species takes the first that maps it. The key is the page's (web/src/fan/globe-data.ts RANGE_MAPS).
-OTHER_MAPS = {"wallace2023": wallace2023_ranges, "wallace2010": wallace2010_ranges, "iucn2022": iucn_ranges}
+OTHER_MAPS = {"fao": fao_ranges, "iucn2022": iucn_ranges, "shinde2026": shieldtail_ranges}
 
 
 def gard_names(raw: Path) -> list[str]:

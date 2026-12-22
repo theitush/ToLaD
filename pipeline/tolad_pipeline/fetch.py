@@ -190,8 +190,6 @@ TITLE_SHA = "cff10111854513d2405144e40bee95476e84a8b7"
 CALFFACE_SHA = "693779ca6d12dd197edbf5109884cbef8fcd0b2e"
 TETRADENSITY_SHA = "cfa9c059009ca5433d863b1a74d67bd1db1c047d"
 RASTERSP_SHA = "8c007900ceb2679f8aee04aec4d936648df5191b"
-# An ArcGIS feature layer, whole, as GeoJSON (lon/lat, 5 decimals): the same bytes on every request.
-ARCGIS_ALL = "query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
 AVESDATA = f"https://raw.githubusercontent.com/McTavishLab/AvesData/{AVESDATA_SHA}"
 AMNIOTA_OTT = "ott229560"
 ZENODO = "https://zenodo.org/api/records"
@@ -303,24 +301,26 @@ AMNIOTES: dict[str, list[tuple[str, str, dict | None]]] = {
         (f"amniotes/gard17/Gard_1_7_ranges.{ext}", f"{ZENODO}/6499637/files/Gard_1_7_ranges.{ext}/content", None)
         for ext in ("shp", "dbf", "shx", "prj", "cpg")
     ],
-    # The sea turtles' ranges (ToLaD#635): the global distributions of Wallace et al. 2023 (CC BY), served by GCOOS's
-    # ArcGIS account; and, for the flatback, which that paper gives no layer, its 2010 regional management units
-    # (Wallace et al. 2010), in the SWOT layers its GIS author serves. (OBIS-SEAMAP, their home, is offline.)
-    "wallace2023": [
-        (f"amniotes/wallace2023/Global_Distribution_{k}.geojson",
-         "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/"
-         f"Global_Distribution_{k}/FeatureServer/0/{ARCGIS_ALL}", None) for k in ("CC", "CM", "DC", "EI", "LK", "LO")
-    ],
-    "wallace2010": [
-        ("amniotes/wallace2010/ND_RMU_20101013.geojson",
-         "https://services5.arcgis.com/eWfoLt45Pxgl2X6V/arcgis/rest/services/SWOT_DB_gdb/FeatureServer/26/"
-         f"{ARCGIS_ALL}", None),
+    # Four sea turtles' ranges (ToLaD#643): FAO's aquatic species distribution maps, one layer a species by its FAO
+    # 3-alpha code, from FAO's own map server (a feature's PRESENCE: 1 certain, 2 not certain).
+    "fao": [
+        (f"amniotes/fao/SPECIES_DIST_{k}.geojson",
+         "https://www.fao.org/fishery/geoserver/species/ows?service=WFS&version=1.0.0&request=GetFeature"
+         f"&typeName=species:SPECIES_DIST_{k}&outputFormat=application%2Fjson", None)
+        for k in ("FBT", "TTH", "TTL", "TUG")
     ],
     # The IUCN Red List's reptile range maps (version 6.3, 2022) on a 0.5 degree grid, as the R package rasterSp
-    # carries them (its commit pinned; ToLaD#635): the reptiles GARD does not map, the sea snakes among them.
+    # carries them (its commit pinned; ToLaD#635): the reptiles GARD does not map, the sea snakes and three sea turtles
+    # among them.
     "rastersp": [
         ("amniotes/rastersp/reptiles_v6.3_dist.rda",
          f"https://raw.githubusercontent.com/RS-eco/rasterSp/{RASTERSP_SHA}/data/reptiles_v6.3_dist.rda", None),
+    ],
+    # The shieldtail snakes' ranges of Shinde et al. 2026 (Zenodo 19173224, CC BY; ToLaD#643): three neither GARD nor
+    # the Red List's maps have.
+    "shinde2026": [
+        ("amniotes/shinde2026/Shieldtail Range Maps.kml",
+         f"{ZENODO}/19173224/files/Shieldtail%20Range%20Maps.kml/content", None),
     ],
 }
 
@@ -352,6 +352,8 @@ RANGE_CUTS = {
 
 
 PBDB_TIMER = re.compile(rb'^\{\s*"elapsed_time"\s*:\s*[0-9.eE+-]+\s*,')
+# FAO's GeoServer (ToLaD#643) makes up a feature id, and stamps the time, on every request.
+WFS_VOLATILE = re.compile(rb'"id":"[A-Z_]+\.fid-[0-9a-f_-]+",|"timeStamp":"[^"]*",')
 
 
 def normalize(rel: str, dest: Path) -> None:
@@ -359,11 +361,16 @@ def normalize(rel: str, dest: Path) -> None:
 
     PBDB JSON responses start with `"elapsed_time":<server seconds>`, which
     changes on every request (same records, different bytes). We rewrite it to
-    0 before hashing. The records themselves are untouched."""
-    if "/pbdb/" not in "/" + rel:
+    0 before hashing. The records themselves are untouched. FAO's layers lose
+    their made-up feature ids and time stamp (WFS_VOLATILE)."""
+    if "/pbdb/" in "/" + rel:
+        b = dest.read_bytes()
+        nb = PBDB_TIMER.sub(b'{\n"elapsed_time":0,', b, count=1)
+    elif "/fao/" in "/" + rel:
+        b = dest.read_bytes()
+        nb = WFS_VOLATILE.sub(b"", b)
+    else:
         return
-    b = dest.read_bytes()
-    nb = PBDB_TIMER.sub(b'{\n"elapsed_time":0,', b, count=1)
     if nb != b:
         tmp = dest.with_suffix(dest.suffix + ".part")
         tmp.write_bytes(nb)

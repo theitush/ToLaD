@@ -75,6 +75,34 @@
   "sha256": "8318e447e65086b51095060383bf9078407631ae7d514ee1d7356b0c33691c5f",
   "url": "https://zenodo.org/api/records/10014585/files/03rcooke/ext_birds-v.1.1.2.zip/content"
  },
+ "amniotes/fao/SPECIES_DIST_FBT.geojson": {
+  "bytes": 93306,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "82ad6031a9662267e83584e45ed337f844dc630459288e6a9d93d5bf2c2ce81e",
+  "url": "https://www.fao.org/fishery/geoserver/species/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=species:SPECIES_DIST_FBT&outputFormat=application%2Fjson"
+ },
+ "amniotes/fao/SPECIES_DIST_TTH.geojson": {
+  "bytes": 911436,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "5b14a287e552197cae00cec724b2006e2633c0c092cd2a9f698215fd1ea91c68",
+  "url": "https://www.fao.org/fishery/geoserver/species/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=species:SPECIES_DIST_TTH&outputFormat=application%2Fjson"
+ },
+ "amniotes/fao/SPECIES_DIST_TTL.geojson": {
+  "bytes": 1616961,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "fad33fbcf5db3c6d9aaac29c0a11ab06b2278a2e25a1ab2e7a463bd77064da63",
+  "url": "https://www.fao.org/fishery/geoserver/species/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=species:SPECIES_DIST_TTL&outputFormat=application%2Fjson"
+ },
+ "amniotes/fao/SPECIES_DIST_TUG.geojson": {
+  "bytes": 1117130,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "e5798e9ed003228dc46e44ca877437a7d1ff04af2c3a32a4e448f58282418559",
+  "url": "https://www.fao.org/fishery/geoserver/species/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=species:SPECIES_DIST_TUG&outputFormat=application%2Fjson"
+ },
  "amniotes/gard17/Gard_1_7_ranges.cpg": {
   "bytes": 5,
   "post_body": null,
@@ -192,6 +220,13 @@
   "sha256": "74eb6fd0e2626c75bdbeacb50a08b1762eee42e2b3cfda4a0f1134b84971718a",
   "url": "https://ndownloader.figshare.com/files/45408133"
  },
+ "amniotes/shinde2026/Shieldtail Range Maps.kml": {
+  "bytes": 1050535,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "62a11af8c98fa0fac8a5a4d2f3ad56ce18b5f52b4d224374544cacc0f7df924f",
+  "url": "https://zenodo.org/api/records/19173224/files/Shieldtail%20Range%20Maps.kml/content"
+ },
  "amniotes/tetradensity/TetraDENSITY_v2.5_Database.csv": {
   "bytes": 15160428,
   "post_body": null,
@@ -216,55 +251,6 @@
   "retrieved": "2026-11-17",
   "sha256": "e0723d10a3b4d5eb0d084ab30fc94658ac662ea33b0ecf6fda7349e72cabd525",
   "url": "https://data.vertlife.org/squamatetree/squam_shl_new_Posterior_9755.1000-10000.trees.zip"
- },
- "amniotes/wallace2010/ND_RMU_20101013.geojson": {
-  "bytes": 14612,
-  "post_body": null,
-  "retrieved": "2026-12-22",
-  "sha256": "6f8befe2466556ed037bf8a89a3c28ca3b6b08af409138d5eb7f6ca33cb580ee",
-  "url": "https://services5.arcgis.com/eWfoLt45Pxgl2X6V/arcgis/rest/services/SWOT_DB_gdb/FeatureServer/26/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
- },
- "amniotes/wallace2023/Global_Distribution_CC.geojson": {
-  "bytes": 162964,
-  "post_body": null,
-  "retrieved": "2026-12-22",
-  "sha256": "ab013ee6914052685c8ee95bf654ab82fc2ddaae0bd049f9b12b3e6dadd72810",
-  "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/Global_Distribution_CC/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
- },
- "amniotes/wallace2023/Global_Distribution_CM.geojson": {
-  "bytes": 157396,
-  "post_body": null,
-  "retrieved": "2026-12-22",
-  "sha256": "9623251cab279871d528d9df041ed1156eda392d4527f9a76df8bc05a0d13f6d",
-  "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/Global_Distribution_CM/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
- },
- "amniotes/wallace2023/Global_Distribution_DC.geojson": {
-  "bytes": 222639,
-  "post_body": null,
-  "retrieved": "2026-12-22",
-  "sha256": "19358fd87938c92ad318f34c88f76abf5227113bd3ab3011f10164ed6fc05969",
-  "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/Global_Distribution_DC/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
- },
- "amniotes/wallace2023/Global_Distribution_EI.geojson": {
-  "bytes": 114344,
-  "post_body": null,
-  "retrieved": "2026-12-22",
-  "sha256": "8552885d311fb9661396a49f78fc2d584e39726d0666ac84e2d134a257db7b70",
-  "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/Global_Distribution_EI/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
- },
- "amniotes/wallace2023/Global_Distribution_LK.geojson": {
-  "bytes": 11605,
-  "post_body": null,
-  "retrieved": "2026-12-22",
-  "sha256": "023230eaa8c940aaaf139b80131606577a7ab537afe0ae72e99aae2a2c53ee1b",
-  "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/Global_Distribution_LK/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
- },
- "amniotes/wallace2023/Global_Distribution_LO.geojson": {
-  "bytes": 4198823,
-  "post_body": null,
-  "retrieved": "2026-12-22",
-  "sha256": "e8693494f5d7af04e88ad182e9926df1b26fccaca76fe2ff4aa36112c21c96b6",
-  "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/Global_Distribution_LO/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
  },
  "bergeron/Bergeron2023_SupplementaryTables.xlsx": {
   "bytes": 885604,

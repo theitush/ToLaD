@@ -248,6 +248,17 @@ class ReptileCells(unittest.TestCase):
         self.assertIn(self.row(2.5) * globe.COLS + 182, c)
         self.assertNotIn(self.row(10.0) * globe.COLS + 190, c)
 
+    def test_only_the_features_asked_for(self):
+        # ToLaD#643: FAO's layers hold the areas of certain and of uncertain presence, told apart by a property
+        box = lambda a, b: [[[a, a], [b, a], [b, b], [a, b], [a, a]]]  # noqa: E731
+        f = {"features": [{"properties": {"PRESENCE": i}, "geometry": {"type": "Polygon", "coordinates": box(a, a + .5)}}
+                          for i, a in ((1, 10.2), (2, 30.2))]}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "r.geojson"
+            p.write_text(json.dumps(f))
+            self.assertEqual({c % globe.COLS for c in globe.geojson_cells(p, self.lat, lambda q: q["PRESENCE"] == 1).tolist()}, {190})
+            self.assertEqual({c % globe.COLS for c in globe.geojson_cells(p, self.lat).tolist()}, {190, 210})
+
     def test_a_finer_grids_cells(self):
         # ToLaD#635: half-degree cell centres go to the cell they are in, each once; none off the grid
         x, y = np.array([179.75, -179.75, -179.25, 0.25]), np.array([0.25, 0.25, 0.25, -89.75])
@@ -345,10 +356,13 @@ class KnownReptileRanges(unittest.TestCase):
         self.assertTrue(self.at("Sphenodon punctatus", -36.0, 175.5, pad=1))    # New Zealand's northern islands
 
     def test_reptiles_gard_does_not_map(self):
-        # ToLaD#635: the sea turtles (Wallace et al.), the sea snakes (the Red List's maps), each naming its source
-        for sp, src in (("Dermochelys coriacea", "wallace2023"), ("Lepidochelys olivacea", "wallace2023"),
-                        ("Natator depressus", "wallace2010"), ("Hydrophis platurus", "iucn2022"),
-                        ("Laticauda semifasciata", "iucn2022")):
+        # ToLaD#635, #643: the sea turtles (FAO's maps or the Red List's), the sea snakes (the Red List's), three
+        # shieldtails (Shinde et al.), each naming its source
+        for sp, src in (("Dermochelys coriacea", "iucn2022"), ("Lepidochelys olivacea", "iucn2022"),
+                        ("Lepidochelys kempii", "iucn2022"), ("Chelonia mydas", "fao"), ("Caretta caretta", "fao"),
+                        ("Eretmochelys imbricata", "fao"), ("Natator depressus", "fao"),
+                        ("Hydrophis platurus", "iucn2022"), ("Laticauda semifasciata", "iucn2022"),
+                        ("Rhinophis melanoleucus", "shinde2026")):
             self.assertEqual(self.source[sp], src)
         self.assertNotIn("Crocodylus niloticus", self.source)                   # GARD's
         self.assertLessEqual(set(self.source), set(self.r))
@@ -362,6 +376,22 @@ class KnownReptileRanges(unittest.TestCase):
         self.assertFalse(self.at("Hydrophis platurus", 30.0, -40.0, pad=5))     # no sea snake lives there
         self.assertTrue(self.at("Hydrophis platurus", 8.0, -84.0, pad=1))       # Costa Rica's Pacific
         self.assertTrue(self.at("Lepidochelys kempii", 25.0, -93.0))            # the Gulf of Mexico
+
+    def test_sea_turtles_where_they_live(self):
+        # ToLaD#643: nesting beaches each map must hold, and cold seas it must not
+        for sp, places in {
+            "Chelonia mydas": ((10.5, -83.4), (-11.6, 144.0), (22.5, 59.9), (-8.0, -14.4), (-0.7, -90.8), (18.3, -103.5)),
+            "Caretta caretta": ((28.0, -80.4), (20.4, 58.8), (37.7, 20.9), (30.4, 130.4), (-24.8, 152.5)),
+            "Dermochelys coriacea": ((5.8, -53.9), (-3.5, 10.6), (-0.35, 132.5), (10.3, -85.9), (44.0, -60.0)),
+            "Eretmochelys imbricata": ((18.1, -67.9), (-11.2, 143.0), (-4.6, 55.6), (13.1, -88.0)),
+            "Lepidochelys olivacea": ((10.0, -85.8), (15.7, -96.8), (20.7, 87.1), (5.9, -54.0)),
+            "Lepidochelys kempii": ((23.2, -97.7), (27.0, -97.3)),
+            "Natator depressus": ((-11.0, 142.1), (-24.8, 152.5), (-20.3, 118.6)),
+        }.items():
+            for lat, lon in places:
+                self.assertTrue(self.at(sp, lat, lon, pad=1), (sp, lat, lon))
+            for lat, lon in ((57.0, -178.0), (-58.0, 0.0), (-58.0, 150.0)):     # the Bering Sea, the Southern Ocean
+                self.assertFalse(self.at(sp, lat, lon, pad=2), (sp, lat, lon))
 
     def test_lumped_galapagos_tortoises(self):
         # ToLaD#606: our one Chelonoidis niger is GARD's Galapagos tortoises together: Isabela's volcanoes (C. vicina,
