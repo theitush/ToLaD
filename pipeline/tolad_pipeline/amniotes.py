@@ -65,7 +65,7 @@ import numpy as np
 
 from . import build, dated, fossils, lastseen, redlist, reptcounts, tiles, traits
 from .dated import EPS, SRC_NAMES, S_INTERP, DNode
-from .merge import EX_WINDOW_MA, LAD_RECENT_EX, _mrca, assign_bands, date_tree
+from .merge import LAD_RECENT_EX, _mrca, assign_bands, date_tree
 from .model import SRC, grade_from_sd, lognormal_sum, profile_edges
 from .newick import NNode, parse_comment, parse_newick, parse_nexus_tree
 from .overrides import Overrides
@@ -202,17 +202,20 @@ def load_rdb(raw: Path) -> tuple[dict[str, dict], list[str]]:
     return out, no_order
 
 
+def load_ioc_extinct(raw: Path) -> dict[str, str]:
+    """IOC 15.2's extinct species -> its mark: a dagger, described from a specimen alive when collected, or a double one,
+    from subfossil remains (worldbirdnames.org, Extinct Birds)."""
+    import openpyxl
+    ws = openpyxl.load_workbook(raw / "amniotes" / "ioc" / "IOC_Names_File_Plus-15.2.xlsx", read_only=True).worksheets[0]
+    return {" ".join(str(r[7]).split()): str(r[5]).strip() for r in ws.iter_rows(min_row=4, values_only=True)
+            if r[4] == "Species" and r[5] and "\u2020" in str(r[5]) and r[7]}
+
+
 def load_lost(raw: Path, rl: dict[str, dict]) -> dict[str, set[str]]:
     """The birds and reptiles lost since 1500 CE: IOC 15.2's species marked extinct (a dagger, or two: known from
     subfossils), and the Red List 2026-1's Extinct (`rl`: its birds and reptiles, redlist.load_redlist, the GBIF copy
     the mammal build pins; Extinct in the Wild lives on, in captivity). Neither gives a year."""
-    import openpyxl
-    ioc = set()
-    ws = openpyxl.load_workbook(raw / "amniotes" / "ioc" / "IOC_Names_File_Plus-15.2.xlsx", read_only=True).worksheets[0]
-    for r in ws.iter_rows(min_row=4, values_only=True):
-        if r[4] == "Species" and r[5] and "\u2020" in str(r[5]) and r[7]:
-            ioc.add(" ".join(str(r[7]).split()))
-    return {"IOC 15.2 dagger": ioc, "Red List 2026-1 EX": {n for n, r in rl.items() if r["category"] == "EX"}}
+    return {"IOC 15.2 dagger": set(load_ioc_extinct(raw)), "Red List 2026-1 EX": {n for n, r in rl.items() if r["category"] == "EX"}}
 
 
 def name_reptiles(reptiles: dict[str, dict], rl: dict[str, dict], tax: dict[int, dict], syn: dict[int, list[str]],
@@ -476,9 +479,8 @@ def sauropsid_rows(nroot: NNode, tax: dict, lists: Lists, log: dict, counted: se
 def _mark_lost(n: Node, sp: str, lost: dict[str, set[str]]) -> bool:
     """A list species IOC 15.2 marks extinct (a dagger) or the Red List 2026-1 assesses Extinct (`lost`, load_lost), by
     its list name or its Open Tree name: lost since 1500 CE (Raphus cucullatus, Aplonis fusca, the great auk). Its band
-    ends when its Red List assessment says it was last seen (a reptile's yearLastSeen), else a century ago (no bird
-    download: every bird; merge.lost_end, ToLaD#624): its PBDB last appearance, if any, is not its own end here (the
-    loop after fossils.graft keeps the list's, `lad_default`). The caller
+    ends when it was last seen, else at its last fossil brought forward to 1500 CE, else a century ago (merge.lost_end,
+    ToLaD#624, #636; lost_fossil_ends gives it its PBDB last appearance after the graft). The caller
     leaves out a species a count today has (it lives). Returns whether it was lost."""
     by = [w for w, names in lost.items() if sp in names or n.name in names]
     if by:
@@ -487,6 +489,37 @@ def _mark_lost(n: Node, sp: str, lost: dict[str, set[str]]) -> bool:
         n.data.update(lad_default=True, red_list_ex=True, lost_since_1500=by,
                       lost_src=sorted(LOST_KEYS.index(w) for w in by))
     return bool(by)
+
+
+def lost_fossil_ends(srows: Node, ioc: dict[str, str]) -> None:
+    """After the fossils' graft: a listed species PBDB also has keeps the list's end (graft_pbdb gave it PBDB's), but a
+    lost one with a PBDB last appearance takes that, for merge.lost_end's rule 2, the mammals' (ToLaD#636). One IOC
+    marks with a single dagger (`ioc`, load_ioc_extinct: described from a living bird) is marked `from_live`: with no
+    year last seen it ends a century ago, not at a fossil."""
+    for n in srows.preorder():
+        if not (n.is_leaf and n.extinct and n.data.get("list")):
+            continue
+        n.lad = LAD_RECENT_EX
+        if n.data.get("lost_src") and "pbdb_lad" in n.data:
+            n.lad = n.data["pbdb_lad"]
+            n.data["lad_default"] = False
+        if "\u2020" in {ioc.get(x) for x in (n.name, *n.alt)}:
+            n.data["from_live"] = True
+
+
+def lost_ends(srows: Node) -> dict:
+    """The stats' list of every lost bird and reptile, by where its band ends (merge.lost_end), after the bands. A bird
+    Cooke et al. 2023 give no year says so on its card: `last_seen` names them, with no date."""
+    out: dict = {"seen": {}, "fossil": {}, "century": {}}
+    for n in srows.preorder():
+        if n.is_leaf and n.data.get("lost_src"):
+            if n.data.get("group") == "Aves":
+                n.data.setdefault("last_seen", {"cite": lastseen.CITE_BIRDS, "url": lastseen.URL_BIRDS})
+            row = n.data.get("last_seen") or {}
+            out[n.data["lost_end"]][n.name] = {
+                "group": n.data.get("group"), "end_ma": round(n.t1, 6), "pbdb_lad_ma": n.data.get("pbdb_lad"),
+                "year": row.get("year"), **({"described_from_a_living_one": True} if n.data.get("from_live") else {})}
+    return {k: {"n": len(v), "names": dict(sorted(v.items()))} for k, v in out.items()}
 
 
 def _tight(m: Node, k: int) -> bool:
@@ -1263,19 +1296,7 @@ def build_amniotes(raw: Path, work: Path, log: dict, alog: dict, t_start: float)
     root.add(srows)
     ttop, stop = fossils.graft(root, mroot, srows, lists, raw, Overrides(version=1),
                                list(GROUPS) + [e["name"] for e in backbone] + ["Mammalia"], alog, rl=rl)
-    pbdb_end = {}  # (the lost ones whose PBDB last appearance merge.lost_end's rule 2 would take: listed, not moved)
-    for n in srows.preorder():  # a listed species PBDB also has keeps the list's end (graft_pbdb gave it PBDB's)
-        if n.is_leaf and n.extinct and n.data.get("list"):
-            row = lastseen.find([n.name, *n.alt])
-            if n.data.get("lost_src") and "pbdb_lad" in n.data and not (row and "year" in row):
-                pbdb_end[n.name] = {"group": n.data.get("group"), "pbdb_lad_ma": n.data["pbdb_lad"],
-                                    "rule_2_end_ma": round(min(n.data["pbdb_lad"], EX_WINDOW_MA)
-                                                           if n.data["pbdb_lad"] > 0 else EX_WINDOW_MA, 6)}
-            n.lad = LAD_RECENT_EX
-    alog["lost_with_a_pbdb_last_appearance"] = {
-        "note": "ToLaD#624: lost birds and reptiles PBDB dates: they keep the list's end (its year last seen, else a "
-                "century ago), not merge.lost_end's rule 2 (a mammal's own last appearance, brought forward to 1500)",
-        "n": len(pbdb_end), "names": dict(sorted(pbdb_end.items()))}
+    lost_fossil_ends(srows, load_ioc_extinct(raw))
     log_step(t_start, f"fossils grafted: {alog['fossils']['grafted_by_group']}")
     # dates and bands, each side on its own (a holder stands for Amniota, so each side's top is dated as any node)
     mt0, mt1 = mroot.t0, mroot.t1
@@ -1302,6 +1323,9 @@ def build_amniotes(raw: Path, work: Path, log: dict, alog: dict, t_start: float)
                 hide.children, hide.fad = kids, None
                 hide.t0, hide.t1 = mt0, mt1
     ttop, stop, *extra = root.children
+    alog["lost_ends"] = {"note": "ToLaD#636: every bird and reptile lost since 1500 CE, by where its band ends "
+                                 "(merge.lost_end): last seen, its last fossil brought forward to 1500, a century ago",
+                         **lost_ends(srows)}
     graft_dated(srows, sdroot, lists, alog)
     alog["dated"]["named_by_open_tree"] = name_dated(srows, sdroot)
     # the backbone: each split no younger than the fossils inside it (the rows' ages after date_tree)

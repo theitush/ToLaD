@@ -340,7 +340,7 @@ def graft(root: Node, mroot: Node, srows: Node, lists, raw: Path, ov, anchors: l
         L.pbdb = int(r["taxon_no"]) if r.get("taxon_no") else None
         if first:
             L.fad = first[0][0]
-            # (its PBDB last appearance, the youngest: recorded only, its end stays the list's; ToLaD#624's log)
+            # (its PBDB last appearance, the youngest: a lost one's end where no year is known, amniotes.lost_fossil_ends)
             L.data["pbdb_lad"] = min(g[1] for g, _ in dated_rs)
     exact, syn = build_leaf_index(srows, lists.syn, {})
     hook = Path_(pb, [srows], mroot, root, anchors, log)
