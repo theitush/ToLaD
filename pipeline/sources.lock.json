@@ -157,6 +157,13 @@
   "sha256": "6d1a5fecc2cd4db2a7e6c76ad96edf2ad08ae7628e9f758f6ac05076d82d1a74",
   "url": "https://paleobiodb.org/data1.2/taxa/list.json?base_name=Amniota&rank=species&taxon_status=accepted&pres=regular&show=app,parent,class&vocab=pbdb"
  },
+ "amniotes/rastersp/reptiles_v6.3_dist.rda": {
+  "bytes": 736536,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "168badc8df0861b99267f66a4cc0d9b6184873c2b66d05cecdbb1820c4293693",
+  "url": "https://raw.githubusercontent.com/RS-eco/rasterSp/8c007900ceb2679f8aee04aec4d936648df5191b/data/reptiles_v6.3_dist.rda"
+ },
  "amniotes/reptiledb/reptile_checklist_2026_10.xlsx": {
   "bytes": 733456,
   "post_body": null,
@@ -195,6 +202,55 @@
   "retrieved": "2026-11-17",
   "sha256": "e0723d10a3b4d5eb0d084ab30fc94658ac662ea33b0ecf6fda7349e72cabd525",
   "url": "https://data.vertlife.org/squamatetree/squam_shl_new_Posterior_9755.1000-10000.trees.zip"
+ },
+ "amniotes/wallace2010/ND_RMU_20101013.geojson": {
+  "bytes": 14612,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "6f8befe2466556ed037bf8a89a3c28ca3b6b08af409138d5eb7f6ca33cb580ee",
+  "url": "https://services5.arcgis.com/eWfoLt45Pxgl2X6V/arcgis/rest/services/SWOT_DB_gdb/FeatureServer/26/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
+ },
+ "amniotes/wallace2023/Global_Distribution_CC.geojson": {
+  "bytes": 162964,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "ab013ee6914052685c8ee95bf654ab82fc2ddaae0bd049f9b12b3e6dadd72810",
+  "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/Global_Distribution_CC/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
+ },
+ "amniotes/wallace2023/Global_Distribution_CM.geojson": {
+  "bytes": 157396,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "9623251cab279871d528d9df041ed1156eda392d4527f9a76df8bc05a0d13f6d",
+  "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/Global_Distribution_CM/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
+ },
+ "amniotes/wallace2023/Global_Distribution_DC.geojson": {
+  "bytes": 222639,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "19358fd87938c92ad318f34c88f76abf5227113bd3ab3011f10164ed6fc05969",
+  "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/Global_Distribution_DC/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
+ },
+ "amniotes/wallace2023/Global_Distribution_EI.geojson": {
+  "bytes": 114344,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "8552885d311fb9661396a49f78fc2d584e39726d0666ac84e2d134a257db7b70",
+  "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/Global_Distribution_EI/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
+ },
+ "amniotes/wallace2023/Global_Distribution_LK.geojson": {
+  "bytes": 11605,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "023230eaa8c940aaaf139b80131606577a7ab537afe0ae72e99aae2a2c53ee1b",
+  "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/Global_Distribution_LK/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
+ },
+ "amniotes/wallace2023/Global_Distribution_LO.geojson": {
+  "bytes": 4198823,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "e8693494f5d7af04e88ad182e9926df1b26fccaca76fe2ff4aa36112c21c96b6",
+  "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/Global_Distribution_LO/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson&geometryPrecision=5"
  },
  "bergeron/Bergeron2023_SupplementaryTables.xlsx": {
   "bytes": 885604,

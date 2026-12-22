@@ -474,8 +474,8 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             <dd data-range-word="">
               The globe: green where the species lives today, grey the part of its range it has lost (a mammal’s two maps,
               PHYLACINE 1.2: <Jump to={METHOD_IDS.past}>step 2</Jump>). A reptile’s map is today’s alone (GARD 1.7, “Range
-              today”): nobody has mapped where reptiles would live without people, so none of it is grey. Sea turtles and
-              most sea snakes are not in it.
+              today”; the sea turtles’ from Wallace et al. 2023 and 2010, the sea snakes’ and some others’ from the IUCN Red
+              List, 2022): nobody has mapped where reptiles would live without people, so none of it is grey.
             </dd>
             <dt id={WORD_IDS.grade}>Data grade</dt>
             <dd>

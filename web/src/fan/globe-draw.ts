@@ -6,7 +6,7 @@ import { geoDistance, geoGraticule10, geoOrthographic, geoPath, type GeoPermissi
 import type { MultiPolygon } from 'geojson';
 import { landShape, type GlobeData, type SpeciesRange } from './globe-data';
 
-export { globeData, loadGlobe, loadReptiles, reptilesIn, speciesRange } from './globe-data';
+export { RANGE_MAPS, globeData, loadGlobe, loadReptiles, reptilesIn, speciesRange } from './globe-data';
 
 export const GLOBE_COLORS = {
   ocean: '#0b1a24',

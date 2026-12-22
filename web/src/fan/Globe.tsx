@@ -6,14 +6,14 @@
 // (ToLaD#196), and so does every card when the drawing code or globe.json cannot load (the artifact link, no network).
 // With neither, or the map failing, the globe bare, captioned 'Range not known' (ToLaD#492), and so for a species PHYLACINE
 // lists with no cells to draw (ToLaD#507: its present-natural map a placeholder). A reptile (ToLaD#601, the amniotes' page)
-// draws GARD 1.7's map of where it lives today, green alone: no map of its range without people exists, so nothing is
+// draws GARD 1.7's map of where it lives today (or, where GARD has none, another's: RANGE_MAPS, ToLaD#635), green alone: no map of its range without people exists, so nothing is
 // grey. Its cells are a file of their own (globe-reptiles.json), only ever asked for on the amniotes' page: a card whose
 // species is not a mammal asks for it at once, beside globe.json and the drawing code (ToLaD#605: the three in one round
 // trip, not three in a row); a mammal's card only if globe.json has no range for it, so a mammal's card never waits on
 // it. A range too small to find at the globe's size is ringed (globe-draw.ts rangeRings, ToLaD#605).
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import type { GlobeData, SpeciesRange } from './globe-data';
+import type { GlobeData, Reptiles, SpeciesRange } from './globe-data';
 import { GLOBE_FILE, REPTILES_FILE } from './globe-files';
 import { Alone, useAlone } from './Alone';
 import { mammalsLoaded, treeName, type TreeName } from './mammals-data';
@@ -55,7 +55,6 @@ export function loadGlobeCode(): Promise<Draw> {
   return pendingDraw;
 }
 
-type Reptiles = { ranges: GlobeData['ranges'] };
 let reptileRequest: Promise<Reptiles> | null = null;
 
 /** globe-reptiles.json (ToLaD#601): asked for once, the request kept for its reader; after a failure the next asks again. */
@@ -222,17 +221,18 @@ export function RangeGlobe({ sci, fallback, tree = treeName }: { sci: string; fa
   // PHYLACINE's for a range with its present-natural map (the mammals: PHYLACINE maps no other class). Before a range is
   // in (the drawing code, globe.json or the reptiles' file still loading), no source, so no bird or reptile is ever
   // credited to a mammal map: the line says "Range", the same height.
+  const map = ok && r?.map ? ok.RANGE_MAPS[r.map] : null;
   const credit = !r ? (
     <span className="cap">Range</span>
-  ) : r.today ? (
-    // GARD 1.7 (Roll et al. 2017, Caetano et al. 2022): where it lives today, nothing drawn lost.
-    <a href="https://doi.org/10.1038/s41559-017-0332-2" target="_blank" rel="noopener">
+  ) : map ? (
+    // Its map (RANGE_MAPS: GARD 1.7's, or another where GARD has none, ToLaD#635): where it lives today, nothing drawn lost.
+    <a href={map.url} target="_blank" rel="noopener">
       {r.from ? (
         <>
-          Range of <i>{r.from}</i> before the split · GARD{'\u00a0'}1.7
+          Range of <i>{r.from}</i> before the split · {map.name}
         </>
       ) : (
-        <>Range today · GARD{'\u00a0'}1.7</>
+        <>Range today · {map.name}</>
       )}
     </a>
   ) : (

@@ -342,7 +342,7 @@ Report: `stats.json` → `dated_tree`.
 ## The globe's range cells (`ranges.json`)
 
 A sidecar of its own step (ToLaD#267), not a tile: the card's globe reads it (the page fetches it as `globe.json`,
-with the land). JSON, `{grid, ranges}` (the mammals' also `before_1500`):
+with the land). JSON, `{grid, ranges}` (the mammals' also `before_1500`, the reptiles' also `source`):
 
 - `grid`: `{rows: 142, cols: 360, lon0: -180, lat}`, PHYLACINE 1.2.1's Behrmann grid: columns of 1 degree from
   -180, rows north to south between the latitudes `lat` (143 values).
@@ -352,11 +352,14 @@ with the land). JSON, `{grid, ranges}` (the mammals' also `before_1500`):
     extinct species has only its present-natural range; `[[], []]` is a species PHYLACINE lists with no range to draw.
   - `[current, present_natural, "Loxodonta africana"]`: the range of the older species it was split from (ToLaD#486).
   - `[current]`: today's range alone, no present-natural map (ToLaD#601): `data/amniotes/ranges.json`, GARD 1.7's
-    reptiles, on the same grid (the page fetches it as `globe-reptiles.json`, `{ranges}` alone). Nothing of it is
+    reptiles, on the same grid (the page fetches it as `globe-reptiles.json`, `{ranges, source}` alone). Nothing of it is
     lost: no map of where a reptile would live without people exists, so none is implied. A species we take as one
     that GARD maps as several (the Galapagos tortoises, our one *Chelonoidis niger*) is their maps together (ToLaD#606).
   - `[current, "Pseudemys concinna"]`: a reptile GARD does not map, split from one it does (ToLaD#606): that species'
     cells, today's alone, credited as its range before the split (the reptiles' form of ToLaD#486's).
+- `source[name]` (reptiles, ToLaD#635): whose map it is, for a species GARD does not map: `wallace2023`, `wallace2010`
+  (the sea turtles) or `iucn2022` (the Red List's maps: the sea snakes and others). A species not in it is GARD's; a
+  borrowed range is under its parent's.
 - `before_1500[name]` (mammals): the lost cells the evidence dates before 1500, left out of `present_natural`
   ("Loss dates" above).
 

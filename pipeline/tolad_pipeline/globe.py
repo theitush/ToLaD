@@ -45,6 +45,11 @@ species is matched by its Reptile Database name, else an established synonym (ga
 (gard_parts, ToLaD#606), a species we take as one that GARD maps as several (the Galapagos tortoises, our one Chelonoidis
 niger) is their maps together, and a reptile GARD does not map that was split from one it does borrows that one's map,
 `[current, "Parent"]`, as a mammal does (ToLaD#486).
+
+A reptile GARD maps under none of its names takes the first other published map that has it (OTHER_MAPS, ToLaD#635), on
+the same cells: the sea turtles' ranges of Wallace et al. 2023 (the flatback's of Wallace et al. 2010), then the IUCN Red
+List's (2022) as the rasterSp package grids them, with every sea snake GARD leaves out. `source[name]` names the map of
+each such species; a species not in it is GARD's.
 """
 from __future__ import annotations
 
@@ -57,6 +62,7 @@ import re
 import sys
 import zipfile
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
@@ -450,6 +456,66 @@ def gard_ranges(raw: Path, want: set[str] | None = None, batch: int = 64, log=No
     return out
 
 
+# ---- the reptiles GARD does not map (ToLaD#635): the sea turtles, the sea snakes, others the Red List maps ---------
+
+WALLACE_2023 = Path("amniotes") / "wallace2023"
+WALLACE_FILES = {"Caretta caretta": "CC", "Chelonia mydas": "CM", "Dermochelys coriacea": "DC",
+                 "Eretmochelys imbricata": "EI", "Lepidochelys kempii": "LK", "Lepidochelys olivacea": "LO"}
+WALLACE_2010 = Path("amniotes") / "wallace2010" / "ND_RMU_20101013.geojson"
+RASTERSP = Path("amniotes") / "rastersp" / "reptiles_v6.3_dist.rda"
+
+
+def geojson_cells(path: Path, lat: np.ndarray) -> np.ndarray:
+    """The flat cells the polygons of a GeoJSON file's features overlap, together (polygon_cells). ArcGIS writes a
+    range's holes (Australia, in the leatherback's ocean) as polygons of their own beside the one they are cut from, so
+    each feature is made valid whole (even-odd: a ring inside a ring is a hole), not polygon by polygon."""
+    import shapely
+
+    cells = []
+    for f in json.loads(path.read_text())["features"]:
+        g = shapely.get_parts(shapely.make_valid(shapely.from_geojson(json.dumps(f["geometry"]))))
+        g = shapely.get_parts(g[np.isin(shapely.get_type_id(g), (3, 6))])
+        cells.append(polygon_cells(shapely.multipolygons(g), lat))
+    return np.unique(np.concatenate(cells))
+
+
+def point_cells(x: np.ndarray, y: np.ndarray, lat: np.ndarray) -> np.ndarray:
+    """The flat cells (sorted, each once) that hold the points: the centres of a finer grid's occupied cells."""
+    row = np.searchsorted(-lat, -np.asarray(y, dtype=float), side="right") - 1
+    col = np.floor(np.asarray(x, dtype=float) + 180).astype(int)
+    ok = (row >= 0) & (row < ROWS) & (col >= 0) & (col < COLS)
+    return np.unique(row[ok] * COLS + col[ok])
+
+
+def wallace2023_ranges(raw: Path) -> dict[str, np.ndarray]:
+    """Six sea turtles -> the cells of their global distribution (Wallace et al. 2023)."""
+    lat = geodetic_row_edges()
+    return {sp: geojson_cells(raw / WALLACE_2023 / f"Global_Distribution_{k}.geojson", lat)
+            for sp, k in WALLACE_FILES.items()}
+
+
+def wallace2010_ranges(raw: Path) -> dict[str, np.ndarray]:
+    """The flatback -> the cells of its two regional management units (Wallace et al. 2010)."""
+    return {"Natator depressus": geojson_cells(raw / WALLACE_2010, geodetic_row_edges())}
+
+
+def iucn_ranges(raw: Path) -> dict[str, np.ndarray]:
+    """Every reptile the Red List maps (version 6.3, 2022) -> its cells, from rasterSp's 0.5 degree grid: that grid's
+    cells any part of a native, extant polygon touches (rasterSp's README), each put in the cell of ours its centre is
+    in (two of them side by side make one of our columns; a row of ours is 0.8 degrees tall or more, so none is
+    skipped)."""
+    import pyreadr
+
+    d = pyreadr.read_r(str(raw / RASTERSP))["reptiles_v6.3_dist"]
+    lat = geodetic_row_edges()
+    return {sp: point_cells(g["x"].to_numpy(), g["y"].to_numpy(), lat)
+            for sp, g in d.groupby("species", observed=True) if _BI.fullmatch(sp)}
+
+
+# In order: a species takes the first that maps it. The key is the page's (web/src/fan/globe-data.ts RANGE_MAPS).
+OTHER_MAPS = {"wallace2023": wallace2023_ranges, "wallace2010": wallace2010_ranges, "iucn2022": iucn_ranges}
+
+
 def gard_names(raw: Path) -> list[str]:
     """GARD 1.7's binomials (the attribute table alone)."""
     import pyogrio.raw
@@ -504,7 +570,7 @@ def gard_match(reptiles: set[str], gard: set[str], former: dict[str, str], ott_n
         found: dict[str, str] = {}
         for label, names in sources:
             for n in names:
-                for g in by_key.get(key(n), ()):
+                for g in by_key.get(key(n), ()) if " " in n else ():
                     if g not in reptiles and key(g)[1] == k[1]:
                         found.setdefault(g, label)
         if len(found) == 1:
@@ -529,8 +595,8 @@ def _gender(e: str) -> str:
     return e[:-2] + "r" if e.endswith("er") else _stem(e)
 
 
-def gard_parts(reptiles: set[str], gard: set[str], m: dict[str, str], names: dict[str, set[str]]
-               ) -> tuple[dict[str, tuple[str, str]], dict[str, tuple[str, str]]]:
+def gard_parts(reptiles: set[str], gard: set[str], m: dict[str, str], names: dict[str, set[str]],
+               other: Callable[[set[str]], set[str]] = lambda todo: set()) -> tuple[dict[str, tuple[str, str]], dict[str, tuple[str, str]]]:
     """ToLaD#606: the GARD maps a species of ours is made of beyond its own, and the species a reptile with no map was
     split from, both by the established synonyms (`names`: a binomial -> the names its synonym sources give it: the Open
     Tree taxa of that name with their synonyms, trinomials included; the Red List's; the Reptile Database's former
@@ -546,7 +612,8 @@ def gard_parts(reptiles: set[str], gard: set[str], m: dict[str, str], names: dic
     Splits: a reptile of ours with no map, own or lumped, that is part of exactly one other of ours that has one, in its
     own genus (a split leaves the new species in its parent's genus; a synonym across genera is a homonym or a
     misfiled name: Myriopholis blanfordii is no Afrotyphlops blanfordii): it was in that species until the split, so it
-    borrows that species' map, as a mammal does (ToLaD#486).
+    borrows that species' map, as a mammal does (ToLaD#486). `other` (ToLaD#635) says which of the species with no GARD
+    map have a map of their own elsewhere: those borrow none, and may lend theirs.
 
     Returns ({GARD name: (ours, the synonym)}, {ours with no map: (the ours it was split from, the synonym)})."""
     key = lambda b: (b.split(" ", 1)[0], _gender(b.split(" ", 1)[1]))  # noqa: E731
@@ -577,6 +644,7 @@ def gard_parts(reptiles: set[str], gard: set[str], m: dict[str, str], names: dic
         if len(p) == 1:
             lumps[g] = next(iter(p.items()))
     mapped = set(m) | {sp for sp, _ in lumps.values()}
+    mapped |= other(reptiles - mapped)
     splits = {}
     for sp in sorted(reptiles - mapped):
         p = {s: v for s, v in part_of(sp).items() if s in mapped and s.split(" ")[0] == sp.split(" ")[0]}
@@ -615,7 +683,7 @@ def part_names(binomials: set[str], tax: dict, syn: dict, uids: dict, rl_syn: di
 
 
 def build_reptiles(raw: Path, amniotes: Path, log=None) -> tuple[dict, dict]:
-    """data/amniotes/ranges.json: every reptile of the amniotes' tree GARD 1.7 maps, `[current]`."""
+    """data/amniotes/ranges.json: every reptile of the amniotes' tree GARD 1.7, or else OTHER_MAPS, maps: `[current]`."""
     from .amniotes import load_ott_cut, load_rdb
     from .redlist import load_redlist
 
@@ -629,7 +697,16 @@ def build_reptiles(raw: Path, amniotes: Path, log=None) -> tuple[dict, dict]:
     former = rdb_former(raw)
     m, how = gard_match(reptiles, set(gard), former, ott_names, rl_syn)
     names = part_names(reptiles | set(gard), tax, syn, uids, rl_syn, former)
-    lumps, splits = gard_parts(reptiles, set(gard), m, names)
+    others: dict[str, tuple[str, str, np.ndarray]] = {}  # ours -> (the map's key, its name there, its cells)
+
+    def other(todo: set[str]) -> set[str]:
+        for k, read in OTHER_MAPS.items():
+            maps = {n: c for n, c in read(raw).items() if len(c)}
+            by, _ = gard_match(reptiles, set(maps), former, ott_names, rl_syn)
+            others.update({sp: (k, n, maps[n]) for sp, n in by.items() if sp in todo and sp not in others})
+        return set(others)
+
+    lumps, splits = gard_parts(reptiles, set(gard), m, names, other)
     tally: Counter = Counter()
     cells = gard_ranges(raw, set(m.values()) | set(lumps), log=log, tally=tally)
     parts: dict[str, list[str]] = defaultdict(list)
@@ -638,7 +715,7 @@ def build_reptiles(raw: Path, amniotes: Path, log=None) -> tuple[dict, dict]:
     own = {sp: cells[g] for sp, g in m.items()}
     union = {sp: np.union1d(own.get(sp, np.zeros(0, dtype=np.int64)), np.concatenate([cells[g] for g in gs]))
              for sp, gs in parts.items()}
-    mine = own | union
+    mine = own | union | {sp: c for sp, (_, _, c) in others.items()}
     flat = np.zeros(ROWS * COLS, dtype=bool)
 
     def packed(c: np.ndarray) -> list[int]:
@@ -650,6 +727,11 @@ def build_reptiles(raw: Path, amniotes: Path, log=None) -> tuple[dict, dict]:
     ranges_ = {sp: [packed(c)] for sp, c in mine.items() if len(c)}
     ranges_ |= {sp: [packed(mine[p]), p] for sp, (p, _) in splits.items() if len(mine[p])}
     out = {"grid": {"rows": ROWS, "cols": COLS, "lon0": -180, "lat": row_edges()}, "ranges": dict(sorted(ranges_.items()))}
+    # Whose map it is, where not GARD's (a borrowed one's: its parent's).
+    source = {sp: k for sp, (k, _, _) in others.items()}
+    source |= {sp: source[p] for sp, (p, _) in splits.items() if p in source}
+    out["source"] = {sp: source[sp] for sp in out["ranges"] if sp in source}
+    undrawn = sorted(reptiles - set(out["ranges"]))
     gained = {sp: int(len(union[sp]) - len(own.get(sp, ()))) for sp in union}
     stats = {"reptiles": len(reptiles), "gard": len(gard), "matched": len(m), "drawn": len(out["ranges"]),
              "lumped_maps": len(lumps), "lump_species": len(parts), "lump_species_new": sum(sp not in m for sp in parts),
@@ -663,6 +745,11 @@ def build_reptiles(raw: Path, amniotes: Path, log=None) -> tuple[dict, dict]:
              "touch_only_cells": tally["touch_only"], "cells": int(sum(len(c) for c in cells.values())),
              "unmatched_by_group": dict(Counter(rdb[sp]["group"] for sp in reptiles if sp not in m).most_common()),
              "undrawn_by_group": dict(Counter(rdb[sp]["group"] for sp in reptiles if sp not in out["ranges"]).most_common()),
+             "others": dict(Counter(k for k, _, _ in others.values()).most_common()),
+             "others_by_family": dict(Counter(f"{rdb[sp]['family']} ({k})" for sp, (k, _, _) in others.items()).most_common()),
+             "others_by_synonym": {sp: [n, k] for sp, (k, n, _) in sorted(others.items()) if n != sp},
+             "undrawn_by_family": dict(Counter(rdb[sp]["family"] for sp in undrawn).most_common()),
+             "undrawn": undrawn,
              "by_synonym": {sp: [g, how[sp]] for sp, g in sorted(m.items()) if g != sp}}
     return out, stats
 
@@ -673,7 +760,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--raw", type=Path, default=root / "data" / "raw")
     ap.add_argument("--mammals", type=Path, default=root / "data" / "mammals")
     ap.add_argument("--tree", choices=("mammals", "amniotes"), default="mammals",
-                    help="amniotes: the reptiles' GARD 1.7 cells into data/amniotes/ranges.json (ToLaD#601)")
+                    help="amniotes: the reptiles' cells (GARD 1.7, OTHER_MAPS) into data/amniotes/ranges.json (ToLaD#601)")
     ap.add_argument("--amniotes", type=Path, default=root / "data" / "amniotes")
     a = ap.parse_args(argv)
     if a.tree == "amniotes":
@@ -710,7 +797,8 @@ def main_reptiles(raw: Path, amniotes: Path) -> int:
           f"{stats['gard']} maps ({', '.join(f'{v} {k}' for k, v in stats['how'].items())}); ToLaD#606: "
           f"{stats['lumped_maps']} more GARD maps lumped into {stats['lump_species']} of ours ({stats['lump_species_new']} "
           f"had none; {stats['lump_species_gaining_cells']} gain {stats['lump_cells_gained']} cells), "
-          f"{stats['split_borrowers']} split reptiles borrow their parent's map; {stats['drawn']} drawn; "
+          f"{stats['split_borrowers']} split reptiles borrow their parent's map; ToLaD#635: "
+          f"{', '.join(f'{v} from {k}' for k, v in stats['others'].items())}; {stats['drawn']} drawn; "
           f"{stats['gard_unused']} GARD maps no species of ours takes; {stats['invalid_maps']} maps with an invalid "
           f"polygon made valid, {stats['touch_only_cells']} cells only touched left out; ranges.json "
           f"{n / 1e6:.2f} MB, gzip {gz / 1e6:.2f} MB ({time.time() - t0:.0f}s)", file=sys.stderr)
