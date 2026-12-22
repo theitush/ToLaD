@@ -181,7 +181,8 @@ export interface LostBy {
  * `seen`, the year its IUCN Red List assessment says it was last seen (`yearLastSeen`, read from `field` by
  * pipeline/tolad_pipeline/lastseen.py's rule: the latest year the field's first date allows); with no year there,
  * `fossil`, its own last fossil brought forward to 1500 CE where older; with no date of its own either, `century`, a
- * century ago. `field`, `assessed`, `url`: the Red List's assessment, where it has the field.
+ * century ago. `field`, `assessed`, `url`: the Red List's assessment, where it has the field. A bird's (ToLaD#636) is
+ * Cooke et al. 2023 instead: `cite`, `url` on every bird, `field` its date as given where it has one.
  */
 export interface SeenRec {
   end: 'seen' | 'fossil' | 'century';
@@ -190,6 +191,8 @@ export interface SeenRec {
   field?: string;
   /** The assessment's year. */
   assessed?: number;
+  /** Who gives the year, or was asked and gives none, where that is not the Red List ("Cooke et al. 2023"). */
+  cite?: string;
   url?: string;
 }
 

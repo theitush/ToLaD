@@ -53,6 +53,7 @@ export const SOURCES: readonly Source[] = [
   { name: 'AvesData', by: 'McTavish et al.', when: '1.7, 2025', use: 'the dated bird tree', url: 'https://doi.org/10.1073/pnas.2409658122' },
   { name: 'eBird/Clements Checklist', by: 'Clements et al.', when: 'v2025', use: 'bird species, English names', url: 'https://www.birds.cornell.edu/clementschecklist/' },
   { name: 'Global bird abundance', by: 'Callaghan, Nakagawa & Cornwell', when: '2021', use: 'bird counts', url: 'https://doi.org/10.1073/pnas.2023170118' },
+  { name: 'Lost birds, last seen', by: 'Cooke et al.', when: '2023', use: 'the year each lost bird was last seen', url: 'https://doi.org/10.1038/s41467-023-43445-2' },
   { name: 'The Reptile Database', by: 'Uetz et al.', when: 'October 2026', use: 'the reptile species list', url: 'https://www.reptile-database.org/' },
   { name: 'Squamate timetree', by: 'Title et al.', when: '2024', use: 'lizard and snake split dates', url: 'https://doi.org/10.5061/dryad.p5hqbzkvb' },
   { name: 'Turtle & crocodilian trees', by: 'Colston et al.', when: '2020', use: 'their split dates', url: 'https://doi.org/10.5281/zenodo.4986456' },

@@ -61,6 +61,13 @@
   "sha256": "746c893ae3b12130eb6d5b949bf0da190ac8c5f71014d2df13fce0602c7b879c",
   "url": "https://zenodo.org/api/records/4986456/files/archosauromorpha_PASTIS_386_10000.trees/content"
  },
+ "amniotes/cooke2023/bird.csv": {
+  "bytes": 58256,
+  "post_body": null,
+  "retrieved": "2026-12-22",
+  "sha256": "8318e447e65086b51095060383bf9078407631ae7d514ee1d7356b0c33691c5f",
+  "url": "https://zenodo.org/api/records/10014585/files/03rcooke/ext_birds-v.1.1.2.zip/content"
+ },
  "amniotes/gard17/Gard_1_7_ranges.cpg": {
   "bytes": 5,
   "post_body": null,

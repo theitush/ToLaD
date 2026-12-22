@@ -269,6 +269,10 @@ AMNIOTES: dict[str, list[tuple[str, str, dict | None]]] = {
         ("amniotes/callaghan2021/all_species_summary_table.csv", f"{ZENODO}/4723365/files/Tables.zip/content",
          None),
     ],
+    # Cooke et al. 2023 (Zenodo 10014585, ext_birds v1.1.2): when each lost bird was last seen, one member of the zip.
+    "cooke2023": [
+        ("amniotes/cooke2023/bird.csv", f"{ZENODO}/10014585/files/03rcooke/ext_birds-v.1.1.2.zip/content", None),
+    ],
     # AVONET (Tobias et al. 2022; figshare 16586228 v7): Supplementary dataset 1 (the trait sheets).
     "avonet": [
         ("amniotes/avonet/AVONET_Supplementary_dataset_1.xlsx", "https://ndownloader.figshare.com/files/34480856",
@@ -324,7 +328,8 @@ OTT_MEMBERS = {"taxonomy.tsv", "synonyms.tsv", "version.txt"}
 # lock pins the member's bytes.
 ZIP_MEMBERS = {"zoonomia/Wilder2023_Table_S1.xlsx": "NIHMS1893031-supplement-Table_S1.xlsx",
                # Callaghan's Tables.zip: only the per-species table is kept.
-               "amniotes/callaghan2021/all_species_summary_table.csv": "Tables/all_species_summary_table.csv"}
+               "amniotes/callaghan2021/all_species_summary_table.csv": "Tables/all_species_summary_table.csv",
+               "amniotes/cooke2023/bird.csv": "03rcooke-ext_birds-f20b583/data/bird.csv"}
 
 # Sources that are one piece of a large remote file, read with HTTP range requests only (the file itself is
 # never downloaded): rel path -> how. The lock pins the kept bytes.

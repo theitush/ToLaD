@@ -309,15 +309,17 @@ The sidecars are JSON, one per data file, read at build time by the fan (they ar
   PHYLACINE 1.2's EX (the Red List 2016-3's), the Mammal Diversity Database v2.5's extinct flag). These lists hold only
   species alive since 1500, so the card calls such a species "Extinct", never a prehistoric extinction, whatever its
   `RLST` (`CR`, or none). Its `T1` is `seen`'s, never a last fossil older than 1500 CE (ToLaD#624).
-- `seen` (every `lost` row; ToLaD#624): `{row: {end, year, field?, assessed?, url?}}`, where a lost species' band ends
+- `seen` (every `lost` row; ToLaD#624): `{row: {end, year, field?, assessed?, cite?, url?}}`, where a lost species' band ends
   and why (`merge.lost_end`), one rule in every tree. `end`: `seen`, `T1` is `year`, the year its IUCN Red List
   assessment says it was last seen (`yearLastSeen`, `pipeline/last_seen_redlist.toml`, read from `field` by one rule,
   `tolad_pipeline/lastseen.py`: the latest year the field's first date allows); `fossil`, no year there (`year` null),
   but a last appearance of its own (PBDB, an override; not a default, not its genus's): `T1` is that last appearance
   brought forward to 1500 CE where older (a PBDB 0, a Holocene end rounded to the present, is 1500 CE too); `century`,
-  no year and no date of its own (every bird and reptile with no year, which keep the list's end): a century ago.
+  no year and no date of its own, or a bird IOC says was described from a living one (its single dagger): a century ago.
   `field` as written ("1933 (confirmed)", "known only from recent fossil deposits"), `assessed` the assessment's year,
-  `url` its Red List page: only where the Red List has the field.
+  `url` its Red List page: only where the Red List has the field. A bird's year is Cooke et al. 2023's instead
+  (`pipeline/last_seen_birds.toml`, ToLaD#636): `cite` and `url` on every lost bird, `field` ("1662", "1726-1761")
+  where they give one, no `assessed`.
 - `count` (only in `data/amniotes`, only in files that hold one; ToLaD#578): `{row: {counts, year, kind, cite, short,
   url}}`, a reptile's published count (`pipeline/reptile_counts.toml`): its `ALIV` is the source's own figure, not
   converted to all ages, so the card says what it counts (`counts`: "mature individuals", "adult females", "all

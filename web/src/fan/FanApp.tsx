@@ -618,11 +618,21 @@ function LostStatus({ by, status }: { by: LostBy[]; status: RedListStatus | null
 
 /**
  * Where the band of a species lost since 1500 CE ends, and why (ToLaD#624, merge.lost_end): the year its IUCN Red List
- * assessment says it was last seen (`yearLastSeen`, with the field as written); with no year there, its own last
- * fossil brought forward to 1500 CE; with no date of its own either, a century ago.
+ * assessment says it was last seen (`yearLastSeen`, with the field as written), for a bird Cooke et al. 2023 (`cite`,
+ * ToLaD#636); with no year there, its own last fossil brought forward to 1500 CE; with no date of its own either, a century ago.
  */
 function LastSeen({ seen, t1 }: { seen: SeenRec | null; t1: number }) {
-  const src = seen?.field ? (
+  const src = seen?.cite ? (
+    // (a bird's: Cooke et al. 2023's date, ToLaD#636; the field only where it says more than the year)
+    <>
+      {' '}
+      (
+      <a href={seen.url} target="_blank" rel="noopener noreferrer">
+        {seen.cite}
+      </a>
+      {seen.field && seen.field !== String(seen.year) ? `: “${seen.field}”` : ''})
+    </>
+  ) : seen?.field ? (
     <>
       {' '}
       (IUCN Red List, {seen.assessed} assessment:{' '}
@@ -647,7 +657,8 @@ function LastSeen({ seen, t1 }: { seen: SeenRec | null; t1: number }) {
         No year{src}: its band ends {t1 * 1e6 > 500 ? 'in 1500 CE' : plainAgo(t1 * 1e6)}, at its last fossil brought forward to when a list says it still lived.
       </>
     );
-  return <>No year{src}, and no fossil date of its own: its band ends a century ago, as for every species lost since 1500 CE with neither.</>;
+  // (a bird described from a living one may have fossils, never its end: merge.lost_end, ToLaD#636)
+  return <>No year{src}, and no fossil that dates its end: its band ends a century ago, as for every species lost since 1500 CE with neither.</>;
 }
 
 /** FLAG bit 12 (ToLaD#507) on the status line: IUCN's map codes every part of its range as gone or perhaps gone. */

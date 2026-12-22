@@ -1,0 +1,1691 @@
+# The year each lost bird was last seen (ToLaD#636), from Cooke, R., Sayol, F., Andermann, T. et al. (2023).
+# Undiscovered bird extinctions obscure the true magnitude of human-driven extinction waves. Nature Communications 14:
+# 8116, doi:10.1038/s41467-023-43445-2; data doi:10.5281/zenodo.10014585 (CC BY 4.0). WRITTEN BY `make last-seen-birds`
+# (tolad_pipeline/lastseen.py, whose docstring has the rule). Do not edit by hand.
+#
+# Read by the build beside last_seen_redlist.toml (merge.lost_end): a bird a list marks lost since 1500 CE ends at `year`.
+#
+# 228 species.
+
+[[seen]]
+species = "Acrocephalus astrolabii"
+year = 1839
+field = "1839"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Acrocephalus longirostris"
+year = 1981
+field = "1981"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Acrocephalus luscinius"
+year = 1969
+field = "1969"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Acrocephalus luscinia"]
+
+[[seen]]
+species = "Acrocephalus musae"
+year = 1900
+field = "1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Acrocephalus nijoi"
+year = 1995
+field = "1995"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Acrocephalus yamashinae"
+year = 1969
+field = "1969"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Aegolius gradyi"
+year = 1600
+field = "1600"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Aegotheles savesi"
+year = 1998
+field = "1998"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Akialoa ellisiana"
+year = 1937
+field = "1937"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Hemignathus ellisianus"]
+
+[[seen]]
+species = "Akialoa lanaiensis"
+year = 1892
+field = "1892"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Hemignathus lanaiensis"]
+
+[[seen]]
+species = "Akialoa obscura"
+year = 1940
+field = "1940"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Hemignathus obscurus"]
+
+[[seen]]
+species = "Akialoa stejnegeri"
+year = 1969
+field = "1969"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Hemignathus stejnegeri"]
+
+[[seen]]
+species = "Alectroenas nitidissimus"
+year = 1840
+field = "1840"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Alectroenas nitidissima"]
+
+[[seen]]
+species = "Alectroenas payandeei"
+year = 1690
+field = "1690"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Alectroenas sp./Reunion"
+year = 1674
+field = "1674"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Alopecoenas ferrugineus"
+year = 1800
+field = "1800"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Gallicolumba ferruginea", "Pampusana ferruginea"]
+
+[[seen]]
+species = "Alopecoenas salamonis"
+year = 1927
+field = "1927"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Gallicolumba salamonis", "Pampusana salamonis"]
+
+[[seen]]
+species = "Alopochen kervazoi"
+year = 1690
+field = "1690"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Alopochen mauritiana"
+year = 1698
+field = "1698"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Amazilia alfaroana"
+year = 1895
+field = "1895"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Saucerottia alfaroana"]
+
+[[seen]]
+species = "Amazona martinicana"
+year = 1800
+field = "1800"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Amazona violacea"
+year = 1800
+field = "1800"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Anas marecula"
+year = 1800
+field = "1800"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Mareca marecula"]
+
+[[seen]]
+species = "Anas sp./StPaul"
+year = 1793
+field = "1793"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Anas theodori"
+year = 1690
+field = "1690"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Anatidae sp./Rodrigues"
+year = 1610
+field = "1610"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Anodorhynchus glaucus"
+year = 2001
+field = "2001"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Anthornis melanocephala"
+year = 1906
+field = "1906"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Aphanapteryx bonasia"
+year = 1700
+field = "1700"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Aplonis corvina"
+year = 1880
+field = "1880"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Aplonis fusca"
+year = 1923
+field = "1923"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Aplonis mavornata"
+year = 1825
+field = "1825"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Aplonis pelzelni"
+year = 1995
+field = "1995"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Aplonis ulietensis"
+year = 1812
+field = "1812"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Turdus ulietensis"]
+
+[[seen]]
+species = "Ara tricolor"
+year = 1850
+field = "1850"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Atlantisia podarces"
+year = 1550
+field = "1550"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Aphanocrex podarces", "Laterallus podarces"]
+
+[[seen]]
+species = "Atlantisia sp./FernandoNoronha"
+year = 1503
+field = "1503"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Atlapetes blancae"
+year = 2018
+field = "2018"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Aythya sp./Reunion"
+year = 1710
+field = "1710"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Bermuteo avivorus"
+year = 1610
+field = "1603-1610"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Bulweria bifax"
+year = 1502
+field = "1502"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Cabalus modestus"
+year = 1900
+field = "1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Aphanapteryx modesta", "Gallirallus modestus"]
+
+[[seen]]
+species = "Callaeas cinereus"
+year = 2007
+field = "2007"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Callaeas cinerea"]
+
+[[seen]]
+species = "Caloenas maculata"
+year = 1928
+field = "1928"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Calyptura cristata"
+year = 1996
+field = "1996"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Campephilus imperialis"
+year = 1956
+field = "1956"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Campephilus principalis"
+year = 1987
+field = "1987"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Camptorhynchus labradorius"
+year = 1875
+field = "1875"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Caracara lutosa"
+year = 1900
+field = "1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Polyborus lutosus"]
+
+[[seen]]
+species = "Carpodacus ferreorostris"
+year = 1900
+field = "1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Chaunoproctus ferreorostris"]
+
+[[seen]]
+species = "Chaetoptila angustipluma"
+year = 1900
+field = "1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Charmosyna diadema"
+year = 1913
+field = "1913"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Coriphilus diadema", "Vini diadema"]
+
+[[seen]]
+species = "Chenonetta finschi"
+year = 1600
+field = "1500-1600"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Chloridops kona"
+year = 1894
+field = "1894"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Loxioides kona"]
+
+[[seen]]
+species = "Chlorostilbon bracei"
+year = 1900
+field = "1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Cynanthus bracei", "Riccordia bracei"]
+
+[[seen]]
+species = "Chlorostilbon elegans"
+year = 1840
+field = "1840"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Cynanthus elegans", "Riccordia elegans"]
+
+[[seen]]
+species = "Cichlocolaptes mazarbarnetti"
+year = 2007
+field = "2007"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Ciridops anna"
+year = 1937
+field = "1937"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Claravis geoffroyi"
+year = 2007
+field = "2007"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Claravis godefrida", "Metriopelia geoffroyi", "Paraclaravis geoffroyi"]
+
+[[seen]]
+species = "Coenocorypha barrierensis"
+year = 1870
+field = "1870"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Coenocorypha iredalei"
+year = 1964
+field = "1964"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Colaptes oceanicus"
+year = 1623
+field = "1623"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Columba jouyi"
+year = 1936
+field = "1936"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Columba thiriouxi"
+year = 1730
+field = "1730"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Columba versicolor"
+year = 1889
+field = "1889"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Conuropsis carolinensis"
+year = 1918
+field = "1918"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Corvus hawaiiensis"
+year = 2002
+field = "2002"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Corvus tropicus"]
+
+[[seen]]
+species = "Coturnix novaezelandiae"
+year = 1875
+field = "1875"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Coturnix novae-zelandiae", "Maroturnia novaezelandiae"]
+
+[[seen]]
+species = "Coua delalandei"
+year = 1834
+field = "1834"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Cyanopsitta spixii"
+year = 2000
+field = "2000"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Ara spixii"]
+
+[[seen]]
+species = "Cyanoramphus ulietanus"
+year = 1773
+field = "1773"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Cyanoramphus zealandicus"
+year = 1850
+field = "1850"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Cygnus sumnerensis"
+year = 1650
+field = "1650"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Cyornis ruckii"
+year = 1918
+field = "1918"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Niltava ruecki"]
+
+[[seen]]
+species = "Diaphorapteryx hawkinsi"
+year = 1895
+field = "1895"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Drepanis funerea"
+year = 1907
+field = "1907"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Drepanis pacifica"
+year = 1898
+field = "1898"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Dromaius baudinianus"
+year = 1827
+field = "1827"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Dromaius diemenianus"]
+
+[[seen]]
+species = "Dromaius minor"
+year = 1850
+field = "1850"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Dryolimnas augusti"
+year = 1670
+field = "1670"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Dryolimnas chekei"
+year = 1683
+field = "1683"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Ducula sp./Gambier"
+year = 1900
+field = "1800-1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Dysmorodrepanis munroi"
+year = 1920
+field = "1920"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Eclectus infectus"
+year = 1793
+field = "1793"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Ectopistes migratorius"
+year = 1914
+field = "1914"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Ectopistes migratoria"]
+
+[[seen]]
+species = "Eriocnemis godini"
+year = 1850
+field = "1850"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Erythromachus leguati"
+year = 1761
+field = "1726-1761"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Aphanapteryx leguati"]
+
+[[seen]]
+species = "Eurochelidon sirintarae"
+year = 1978
+field = "1978"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Pseudochelidon sirintarae"]
+
+[[seen]]
+species = "Eurostopodus exul"
+year = 1939
+field = "1939"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Falco duboisi"
+year = 1672
+field = "1672"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Foudia delloni"
+year = 1672
+field = "1672"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Fregilupus varius"
+year = 1860
+field = "1860"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Fulica newtonii"
+year = 1700
+field = "1700"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Gallicolumba menagei"
+year = 1891
+field = "1891"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Gallicolumba sp./Rota"
+year = 1610
+field = "1490-1610"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Gallicolumba sp./Rurutu2"
+year = 1823
+field = "1700-1823"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Gallinula nesiotis"
+year = 1900
+field = "1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Porphyriornis nesiotis"]
+
+[[seen]]
+species = "Gallirallus lafresnayanus"
+year = 1890
+field = "1890"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Cabalus lafresnayanus", "Tricholimnas lafresnayanus"]
+
+[[seen]]
+species = "Gallirallus sp./Vavau"
+year = 1793
+field = "1793"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Gerygone insularis"
+year = 1936
+field = "1936"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Glaucidium mooreorum"
+year = 2001
+field = "2001"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Haematopus meadewaldoi"
+year = 1950
+field = "1950"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Hemignathus affinis"
+year = 1896
+field = "1896"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Hemignathus hanapepe"
+year = 1899
+field = "1899"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Hemignathus lucidus"
+year = 1899
+field = "1899"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Heteralocha acutirostris"
+year = 1907
+field = "1907"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Himatione fraithii"
+year = 1923
+field = "1923"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Drepanis fraithii"]
+
+[[seen]]
+species = "Hydrobates macrodactylus"
+year = 1912
+field = "1912"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Cymochorea macrodactyla", "Oceanodroma macrodactyla"]
+
+[[seen]]
+species = "Hypotaenidia dieffenbachii"
+year = 1872
+field = "1872"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Gallirallus dieffenbachii", "Nesolimnas dieffenbachii"]
+
+[[seen]]
+species = "Hypotaenidia owstoni"
+year = 1987
+field = "1987"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Gallirallus owstoni", "Rallus owstoni"]
+
+[[seen]]
+species = "Hypotaenidia pacifica"
+year = 1940
+field = "1940"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Gallirallus pacificus", "Hypotaenidia pacificus", "Rallus ecaudata"]
+
+[[seen]]
+species = "Hypotaenidia poeciloptera"
+year = 1973
+field = "1973"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Gallirallus poecilopterus", "Nesoclopeus poeciloptera", "Nesoclopeus poecilopterus"]
+
+[[seen]]
+species = "Hypotaenidia sp./Norfolk"
+year = 1788
+field = "1788"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Hypotaenidia wakensis"
+year = 1945
+field = "1945"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Gallirallus wakensis", "Rallus wakensis"]
+
+[[seen]]
+species = "Ixobrychus novaezelandiae"
+year = 1900
+field = "1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Botaurus novaezelandiae"]
+
+[[seen]]
+species = "Leucopeza semperi"
+year = 1961
+field = "1961"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Lophopsittacus bensoni"
+year = 1800
+field = "1800"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Psittacula bensoni"]
+
+[[seen]]
+species = "Lophopsittacus mauritianus"
+year = 1693
+field = "1693"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Loxops ochraceus"
+year = 1988
+field = "1988"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Loxops wolstenholmei"
+year = 1930
+field = "1930"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Mascarenotus grucheti"
+year = 1650
+field = "1650"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Otus grucheti"]
+
+[[seen]]
+species = "Mascarenotus murivorus"
+year = 1726
+field = "1726"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Athene murivora", "Otus murivorus"]
+
+[[seen]]
+species = "Mascarenotus sauzieri"
+year = 1840
+field = "1840"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Otus sauzieri"]
+
+[[seen]]
+species = "Mascarinus mascarin"
+year = 1834
+field = "1834"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Mascarinus mascarinus"]
+
+[[seen]]
+species = "Melamprosops phaeosoma"
+year = 2004
+field = "2004"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Mergus australis"
+year = 1902
+field = "1902"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Microgoura meeki"
+year = 1904
+field = "1904"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Mitu mitu"
+year = 1988
+field = "1988"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Pauxi mitu"]
+
+[[seen]]
+species = "Moho apicalis"
+year = 1850
+field = "1850"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Moho bishopi"
+year = 1981
+field = "1981"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Moho braccatus"
+year = 1987
+field = "1987"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Moho nobilis"
+year = 1934
+field = "1934"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Mundia elpenor"
+year = 1815
+field = "1700-1815"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Atlantisea elpenor", "Creciscus elpenor"]
+
+[[seen]]
+species = "Myadestes lanaiensis"
+year = 1994
+field = "1994"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Myadestes myadestinus"
+year = 1989
+field = "1989"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Myadestes woahensis"
+year = 1825
+field = "1825"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Myadestes oahensis"]
+
+[[seen]]
+species = "Myiagra freycineti"
+year = 1983
+field = "1983"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Nannococcyx psix"
+year = 1800
+field = "1800"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Necropsar rodericanus"
+year = 1726
+field = "1726"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Necropsittacus rodricanus"
+year = 1761
+field = "1761"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Necropsittacus rodericanus"]
+
+[[seen]]
+species = "Nesillas aldabrana"
+year = 1983
+field = "1983"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Nesillas aldabranus"]
+
+[[seen]]
+species = "Nesoenas cicur"
+year = 1730
+field = "1730"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Streptopelia cicur"]
+
+[[seen]]
+species = "Nesoenas duboisi"
+year = 1750
+field = "1750"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Streptopelia duboisi"]
+
+[[seen]]
+species = "Nesoenas rodericanus"
+year = 1761
+field = "1726-1761"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Alectroenas rodericana", "Nesoenas rodericana", "Streptopelia rodericanus"]
+
+[[seen]]
+species = "Nestor chathamensis"
+year = 1700
+field = "1550-1700"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Nestor productus"
+year = 1851
+field = "1851"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Numenius borealis"
+year = 1963
+field = "1963"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Nyctanassa carcinocatactes"
+year = 1600
+field = "1600"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Nycticorax duboisi"
+year = 1674
+field = "1674"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Nycticorax mauritianus"
+year = 1700
+field = "1700"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Nycticorax megacephalus"
+year = 1761
+field = "1761"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Ophrysia superciliosa"
+year = 1876
+field = "1876"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Otus siaoensis"
+year = 1866
+field = "1866"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Papasula sp./Mascarenes"
+year = 1832
+field = "1832"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Pareudiastes pacificus"
+year = 1873
+field = "1873"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Gallinula pacifica"]
+
+[[seen]]
+species = "Pareudiastes silvestris"
+year = 1953
+field = "1953"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Gallinula silvestris"]
+
+[[seen]]
+species = "Paroreomyza flammea"
+year = 1963
+field = "1963"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Paroreomyza maculata"
+year = 1985
+field = "1985"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Pezophaps solitaria"
+year = 1770
+field = "1770"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Philydor novaesi"
+year = 2011
+field = "2011"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Pinguinus impennis"
+year = 1852
+field = "1852"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Pipilo naufragus"
+year = 1612
+field = "1612"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Podiceps andinus"
+year = 1977
+field = "1977"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Calipareus andinus"]
+
+[[seen]]
+species = "Podilymbus gigas"
+year = 1986
+field = "1986"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Pomarea fluxa"
+year = 1982
+field = "1982"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Monarcha fluxus"]
+
+[[seen]]
+species = "Pomarea mira"
+year = 2010
+field = "2010"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Monarcha mirus"]
+
+[[seen]]
+species = "Pomarea nukuhivae"
+year = 1951
+field = "1951"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Monarcha nukuhivae"]
+
+[[seen]]
+species = "Pomarea pomarea"
+year = 1850
+field = "1850"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Monarcha maupitiensis", "Pomarea maupitiensis"]
+
+[[seen]]
+species = "Poodytes rufescens"
+year = 1900
+field = "1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Megalurus rufescens"]
+
+[[seen]]
+species = "Porphyrio albus"
+year = 1834
+field = "1834"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Porphyrio caerulescens"
+year = 1730
+field = "1730"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Porphyrio coerulescens"]
+
+[[seen]]
+species = "Porphyrio kukwiedei"
+year = 1860
+field = "1860"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Porphyrio mantelli"
+year = 1850
+field = "1850"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Notornis mantelli"]
+
+[[seen]]
+species = "Porphyrio paepae"
+year = 1937
+field = "1937"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Prosobonia cancellata"
+year = 1850
+field = "1850"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Aechmorhynchus cancellatus"]
+
+[[seen]]
+species = "Prosobonia ellisi"
+year = 1800
+field = "1800"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Prosobonia leucoptera"
+year = 1800
+field = "1800"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Psephotellus pulcherrimus"
+year = 1927
+field = "1927"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Psephotus pulcherrimus"]
+
+[[seen]]
+species = "Psittacara labati"
+year = 1800
+field = "1800"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Psittacidae sp./Reunion"
+year = 1674
+field = "1674"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Psittacula exsul"
+year = 1875
+field = "1875"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Alexandrinus exsul", "Mascarinus exsul"]
+
+[[seen]]
+species = "Psittacula wardi"
+year = 1900
+field = "1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Mascarinus wardi", "Palaeornis wardi"]
+
+[[seen]]
+species = "Psittirostra psittacea"
+year = 1989
+field = "1989"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Pterodroma caribbaea"
+year = 1879
+field = "1879"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Pterodroma rupinarum"
+year = 1502
+field = "1502"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Pseudobulweria rupinarum"]
+
+[[seen]]
+species = "Pterodroma sp./Rodrigues"
+year = 1725
+field = "1725"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Ptilinopus arcanus"
+year = 1953
+field = "1953"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Spilotreron arcanus"]
+
+[[seen]]
+species = "Ptilinopus mercierii"
+year = 1950
+field = "1950"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Pyrocephalus dubius"
+year = 1987
+field = "1987"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Pyrrhura subandina"
+year = 1949
+field = "1949"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Quiscalus palustris"
+year = 1910
+field = "1910"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Raphus cucullatus"
+year = 1662
+field = "1662"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Rhinoptilus bitorquatus"
+year = 2009
+field = "2009"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Rhodacanthis flaviceps"
+year = 1891
+field = "1891"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Loxioides flaviceps"]
+
+[[seen]]
+species = "Rhodacanthis palmeri"
+year = 1896
+field = "1896"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Loxioides palmeri"]
+
+[[seen]]
+species = "Rhodonessa caryophyllacea"
+year = 1949
+field = "1949"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Sceloglaux albifacies"
+year = 1970
+field = "1970"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Ninox albifacies"]
+
+[[seen]]
+species = "Siphonorhis americana"
+year = 1860
+field = "1860"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Siphonorhis americanus"]
+
+[[seen]]
+species = "Sylvietta chapini"
+year = 1942
+field = "1942"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Tachybaptus rufolavatus"
+year = 1985
+field = "1985"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Tadorna cristata"
+year = 1964
+field = "1964"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Threskiornis solitarius"
+year = 1708
+field = "1708"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Raphus solitarius"]
+
+[[seen]]
+species = "Todiramphus cinnamominus"
+year = 1986
+field = "1986"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Halcyon cinnamomina", "Todirhamphus cinnamominus"]
+
+[[seen]]
+species = "Toxostoma guttatum"
+year = 2004
+field = "2004"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Traversia lyalli"
+year = 1900
+field = "1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Xenicus lyalli"]
+
+[[seen]]
+species = "Tribonyx hodgenorum"
+year = 1600
+field = "1600"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Turdus ravidus"
+year = 1916
+field = "1916"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Merula ravida"]
+
+[[seen]]
+species = "Turnagra capensis"
+year = 1905
+field = "1905"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Turnagra tanagra"
+year = 1955
+field = "1955"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Turnix novaecaledoniae"
+year = 1911
+field = "1911"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Upupa antaios"
+year = 1640
+field = "1640"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Urile perspicillatus"
+year = 1850
+field = "1850"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Pallasicarbo perspicillatus", "Phalacrocorax perspicillatus"]
+
+[[seen]]
+species = "Vanellus macropterus"
+year = 1939
+field = "1939"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Hoplopterus macropterus", "Lobivanellus macropterus", "Rogibyx tricolor"]
+
+[[seen]]
+species = "Vermivora bachmanii"
+year = 1988
+field = "1988"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Viridonia sagittirostris"
+year = 1901
+field = "1901"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Hemignathus sagittirostris"]
+
+[[seen]]
+species = "Xenicus longipes"
+year = 1972
+field = "1972"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Zapornia astrictocarpus"
+year = 1502
+field = "1502"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Creciscus astrictocarpus", "Zapornia astrictocarpa"]
+
+[[seen]]
+species = "Zapornia monasa"
+year = 1875
+field = "1875"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Aphanolimnas monasa", "Pennula monasa", "Porzana monasa"]
+
+[[seen]]
+species = "Zapornia nigra"
+year = 1800
+field = "1800"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Pennula nigra"]
+
+[[seen]]
+species = "Zapornia palmeri"
+year = 1944
+field = "1944"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Porzana palmeri", "Porzanula palmeri"]
+
+[[seen]]
+species = "Zapornia sandwichensis"
+year = 1884
+field = "1884"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Pennula sandwichensis", "Porzana sandwichensis"]
+
+[[seen]]
+species = "Zenaida graysoni"
+year = 1972
+field = "1972"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Zenaidura graysoni"]
+
+[[seen]]
+species = "Zoothera terrestris"
+year = 1889
+field = "1889"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Zosterops albogularis"
+year = 2000
+field = "2000"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Zosterops conspicillatus"
+year = 1983
+field = "1983"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Zosterops conspicillata"]
+
+[[seen]]
+species = "Zosterops semiflavus"
+year = 1892
+field = "1892"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+
+[[seen]]
+species = "Zosterops strenuus"
+year = 1928
+field = "1928"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
+synonyms = ["Zosterops strenua"]
+
+[[seen]]
+species = "cf.Ptilinopus sp./Mangavera"
+year = 1900
+field = "1800-1900"
+cite = "Cooke et al. 2023"
+url = "https://doi.org/10.1038/s41467-023-43445-2"
