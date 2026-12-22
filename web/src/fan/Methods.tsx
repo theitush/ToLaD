@@ -10,7 +10,7 @@ import { createPortal } from 'react-dom';
 import { formatCount } from '../data/count';
 import type { GlobeData } from './globe-data';
 import { loadGlobeCode } from './Globe';
-import { EST_KIND, estLook, GRADE_COLOR, GRADE_WORD } from './history';
+import { DOT_WORD, EST_KIND, estLook, GRADE_COLOR, GRADE_WORD } from './history';
 import './methods.css';
 
 /** The steps' anchor ids, in page order. Stable: the species card links to them. */
@@ -416,6 +416,10 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             mammoth) have a PHYLACINE map without people: their level is drawn from it, as in step 2. Where no species is known,
             “ghost” lines fill in, so that all mammals together match a top-down total.
           </p>
+          <p>
+            A species lost since 1500 ends the year it was last seen (the Red List; birds: Cooke et al. 2023). With no year, one
+            known only from fossils ends in 1500; any other, a century ago.
+          </p>
         </Step>
 
         <Step id={METHOD_IDS.unknown} n={8} title="What we don’t know">
@@ -433,7 +437,7 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             <li>The share of its range a species fills is the weakest step.</li>
             <li>Before 1500 the 1500 level is held flat for millions of years; real numbers rose and fell (ice ages, droughts).</li>
             <li>The maps are 1° squares (about 100 km): small ranges are rough.</li>
-            <li>Many generation lengths are guessed from body size; most birds’ and reptiles’ are assumed (7 years).</li>
+            <li>Many generation lengths are modelled from body size; most birds’ and reptiles’ are assumed (7 years).</li>
             <li>“Ever lived” carries all of these: read it as a size (thousands? trillions?), not a figure.</li>
           </ul>
         </Step>
@@ -447,7 +451,7 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
               <Jump to={METHOD_IDS.past}>2</Jump>–<Jump to={METHOD_IDS.histories}>3</Jump>. The small word after it says where
               it came from: <b>counted</b> (a census), <b>published estimate</b> (the latest figure of its history),{' '}
               <b>modelled</b> (no count: the two models, or ours), <b>from its history</b> (the chart). “Counted or modelled”:
-              the data does not say which. <b>Unknown</b>: no range map, never counted (<Jump to={METHOD_IDS.unknown}>step 8</Jump>).
+              the data does not say which. <b>Unknown</b>: never counted, and nothing to estimate it from (<Jump to={METHOD_IDS.unknown}>step 8</Jump>).
             </dd>
             <dt id={WORD_IDS.weighing}>Weighing</dt>
             <dd>
@@ -474,8 +478,8 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             <dd data-range-word="">
               The globe: green where the species lives today, grey the part of its range it has lost (a mammal’s two maps,
               PHYLACINE 1.2: <Jump to={METHOD_IDS.past}>step 2</Jump>). A reptile’s map is today’s alone (GARD 1.7, “Range
-              today”): nobody has mapped where reptiles would live without people, so none of it is grey. Sea turtles and
-              most sea snakes are not in it.
+              today”; the sea turtles’ from Wallace et al. 2023 and 2010, the sea snakes’ and some others’ from the IUCN Red
+              List, 2022): nobody has mapped where reptiles would live without people, so none of it is grey.
             </dd>
             <dt id={WORD_IDS.grade}>Data grade</dt>
             <dd>
@@ -500,7 +504,8 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             {estLook() === 'marked' ? (
               // (ToLaD#615: each stretch in its kind's colour, named on the chart; the tree's branches marked the same.)
               <dd data-kinds="">
-                The species’ number through time. Cited counts are the solid line and its dots; every estimate is a soft gray
+                The species’ number from its origin to now, each mark ten times longer ago than the one to its right (“data only”:
+                since its first figure). Cited counts are the solid line and its dots; every estimate is a soft gray
                 dashed line, named on the chart where it starts:{' '}
                 {(['counts', 'genetic', 'habitat', 'model', 'held'] as const).map((k) => (
                   <span key={k} className="m-chip">
@@ -508,7 +513,7 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
                   </span>
                 ))}
                 . Counts: cited figures (a census, an agency’s estimate), their grades in the sources list. Genetic: the genome’s
-                curve. Habitat loss: the 1500 level lowered as the range shrank. Guess: our model’s figure (the species’ density
+                curve. Habitat loss: the 1500 level lowered as the range shrank. Modelled: our own figure (the species’ density
                 times its range), where nobody has counted it. No data: held flat. “Natural”: the 1500 level.
               </dd>
             ) : (
@@ -516,10 +521,10 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
                 The species’ number through time. Dot colours are grades:{' '}
                 {['A', 'B', 'C', 'D'].map((g) => (
                   <span key={g} className="m-chip">
-                    <span className="gdot" style={{ background: GRADE_COLOR[g] }} /> {GRADE_WORD[g]}
+                    <span className="gdot" style={{ background: GRADE_COLOR[g] }} /> {DOT_WORD[g]}
                   </span>
                 ))}
-                . Dashed: a reconstructed guess (from a genome, or our model). Faint “no data”: held flat where there are no figures.
+                . Dashed: modelled (from a genome, or our own figure). Faint “no data”: held flat where there are no figures.
                 “Natural”: the 1500 level.
               </dd>
             )}

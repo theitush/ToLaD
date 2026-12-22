@@ -1,5 +1,5 @@
 # ToLaD data pipeline v0 (mammals). `make` = fetch (verify pinned checksums) + build + test.
-.PHONY: all fetch fetch-amniotes build build-amniotes reptile-counts-redlist last-seen-redlist generation-length-redlist test audit wiki wiki-amniotes phylopic phylopic-amniotes globe globe-amniotes
+.PHONY: all fetch fetch-amniotes build build-amniotes reptile-counts-redlist last-seen-redlist last-seen-birds generation-length-redlist test audit wiki wiki-amniotes phylopic phylopic-amniotes globe globe-amniotes
 
 all: fetch build test
 
@@ -33,6 +33,10 @@ reptile-counts-redlist:
 # table (a species lost since 1500 CE ends there), never the downloads. Not part of `make`.
 last-seen-redlist:
 	uv run python -I -m tolad_pipeline.lastseen
+
+# The same for the birds (ToLaD#636): pipeline/last_seen_birds.toml from Cooke et al. 2023's table (`make fetch-amniotes`).
+last-seen-birds:
+	uv run python -I -m tolad_pipeline.lastseen --birds
 
 # The reptiles' generation lengths in their Red List assessments (ToLaD#630): pipeline/generation_length_redlist.toml from
 # Ita's Red List search download for Reptilia (not fetched, not in the lock). The amniote build reads the table, never
@@ -81,7 +85,8 @@ globe:
 
 # The reptiles' cells for the same globe (ToLaD#601): GARD 1.7's range polygons (data/raw/amniotes/gard17/, the 855 MB
 # .shp pinned in the lock: `make fetch-amniotes`) on the mammals' grid, today's range only, matched to the amniotes'
-# reptiles by name or an established synonym. Its own step over data/amniotes (read, not rebuilt); writes
+# reptiles by name or an established synonym; a reptile GARD lacks from the sea turtles' ranges of Wallace et al. or the
+# Red List's 2022 maps (rasterSp), ToLaD#635. Its own step over data/amniotes (read, not rebuilt); writes
 # data/amniotes/ranges.json and nothing else there (~6 min).
 globe-amniotes:
 	uv run python -I -m tolad_pipeline.globe --tree amniotes

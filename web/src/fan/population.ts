@@ -60,7 +60,7 @@
 // green the layout works out on the summed column (layout.ts FanNode); here
 // they keep the species' own settled value (Q_STAR for an extinct one's).
 
-import type { SpeciesRec } from './panthera';
+import type { HistPoint, SpeciesRec } from './panthera';
 
 /**
  * Time axis offset (years): the fan's height is log10(years before present + TIME_C)
@@ -294,6 +294,13 @@ export const DEEP_PAST: Record<string, { ya: number; n: number; lo: number; hi: 
     },
   ],
 };
+
+/** The same as points of its history's chart (the card's, ToLaD#637): cited reconstructions, rough (grade C: ranges of 3x and more between methods). */
+export function deepPast(sp: SpeciesRec): HistPoint[] {
+  const h = sp.history;
+  if (!h || !shapes(sp)) return [];
+  return (DEEP_PAST[sp.sci] ?? []).map((d) => ({ year: h.nowYear - d.ya, n: d.n, lo: d.lo, hi: d.hi, grade: 'C', kind: 'reconstruction', baseline: false, cite: d.cite, url: d.url, note: d.note }));
+}
 
 /** Whether a species' width follows its display-only history: a history of the whole species (component "total", humans) that does not drive the counts. */
 export function shapes(sp: SpeciesRec): boolean {

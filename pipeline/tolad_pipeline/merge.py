@@ -832,22 +832,26 @@ def _end_floor(nd: Node) -> float:
 def lost_end(nd: Node) -> float:
     """ToLaD#624: the band end of a leaf a list marks lost since 1500 CE (`lost_src`, redlist.mark_lost and
     amniotes._mark_lost), one rule in every tree; which part applied is `lost_end` (the card says it):
-    1. `seen`: the year its IUCN Red List assessment says it was last seen (`yearLastSeen`, lastseen.py's one rule),
+    1. `seen`: the year its IUCN Red List assessment says it was last seen (`yearLastSeen`, lastseen.py's one rule), or
+       for a bird Cooke et al. 2023 (ToLaD#636),
        found by its name or an alternative name, whatever its last fossil (Steller's sea cow's PBDB Holocene ended it
        5,850 years ago);
-    2. `fossil`: no year, but a last appearance of its own (PBDB, an override; not a default, not its genus's range):
+    2. `fossil`: no year, but a last appearance of its own (PBDB, an override; not a default, not its genus's range),
+       and no list that says it was described from a living bird (`from_live`, IOC's single dagger: people saw it after
+       1500, so its last fossil is not its end):
        that last appearance, brought forward to 1500 CE where older (EX_WINDOW_MA), the closest date to its last
        fossil that agrees with a list saying it lived past 1500. PBDB's 0 (a Holocene last appearance rounded to the
        present) is no end: it is 1500 CE too (the Malagasy hippos);
-    3. `century`: neither: a century ago (LAD_RECENT_EX, the birds' rule, ToLaD#607).
-    The Red List row, with or without a year, goes to the card too (`last_seen`)."""
+    3. `century`: neither: a century ago (LAD_RECENT_EX, ToLaD#607).
+    The table's row, with or without a year, goes to the card too (`last_seen`)."""
     row = lastseen.find([nd.name, *nd.alt])
     if row is not None:
         nd.data["last_seen"] = row
     if row is not None and "year" in row:
         nd.data["lost_end"] = "seen"
         return year_to_ma(row["year"])
-    if nd.lad is not None and not nd.data.get("lad_default") and nd.data.get("date_from") != "PBDB genus":
+    if (nd.lad is not None and not nd.data.get("lad_default") and nd.data.get("date_from") != "PBDB genus"
+            and not nd.data.get("from_live")):
         nd.data["lost_end"] = "fossil"
         return min(nd.lad, EX_WINDOW_MA) if nd.lad > 0 else EX_WINDOW_MA
     nd.data["lost_end"] = "century"

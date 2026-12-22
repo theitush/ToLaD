@@ -3,17 +3,17 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { approxMa, formatCount, formatMass } from '../data/count';
-import { HistorySpark } from './HistorySpark';
+import { HistorySpark, initialSpan } from './HistorySpark';
 import { type Measure } from './layout';
 import { drawOutline, drawStub, outlineRec, picLook, setPicLook, wikiOf, type Outline, type PicLook, type WikiRec } from './wiki';
-import { RangeGlobe } from './Globe';
+import { RangeGlobe, isMammal } from './Globe';
 import { Alone, AloneImg, useAlone } from './Alone';
 import { mammaliaClade, NATURAL_META, type HistEvent, type LostBy, type SeenRec, type SpeciesRec } from './panthera';
 import { mammaliaTree } from './splits';
 import { fossilsAll, loadMammalCard, loadMammals, mammalCardLoaded, mammalsLoaded, treeName, type TreeName } from './mammals-data';
 import { synthLoader } from './synthetic-level';
 import { stamp } from '../stamp';
-import { population } from './population';
+import { deepPast, population } from './population';
 import { WorldToggle } from './WorldToggle';
 import { ChoiceChip, chosenIn, type Choice } from './ChoiceChip';
 import { setUnknownLook, unknownLook, type UnknownLook } from './dashed';
@@ -90,7 +90,7 @@ function initialUnknown(): UnknownLook {
  * colour, named where it is drawn; or off, the old look (the chart's dots by grade, the branches unmarked).
  */
 export const EST_CHOICES: Choice<EstLook>[] = [
-  { value: 'marked', short: 'marked', label: 'marked: counts, genetic, habitat loss, guess, each in its colour' },
+  { value: 'marked', short: 'marked', label: 'marked: counts, genetic, habitat loss, modelled, each in its colour' },
   { value: 'off', short: 'off', label: 'off: the old look' },
 ];
 function initialEst(): EstLook {
@@ -195,6 +195,7 @@ export function FanApp() {
   const [forkLook, setForkLook] = useState<ForkMode>(initialForks);
   const [unknown, setUnknown] = useState<UnknownLook>(initialUnknown);
   const [est, setEst] = useState<EstLook>(initialEst);
+  useState(initialSpan);
   const [pics, setPics] = useState<PicLook>(initialPics);
   // What the widths count (ToLaD#276): individuals, or their mass (`?width=mass`).
   const [measure, setMeasure] = useState<Measure>(initialMeasure);
@@ -374,7 +375,7 @@ export function FanApp() {
               viewRef.current?.request();
             }}
           />
-          {/* ToLaD#615: what each stretch's numbers rest on (counts, genetic, habitat loss, guess), marked on the card's chart and the branches; off, the old look. */}
+          {/* ToLaD#615: what each stretch's numbers rest on (counts, genetic, habitat loss, modelled), marked on the card's chart and the branches; off, the old look. */}
           <ChoiceChip
             name="estimates"
             title="Estimates: each stretch of the chart and of a branch in its kind's colour, named where it is drawn; or off (the old look)"
@@ -618,11 +619,21 @@ function LostStatus({ by, status }: { by: LostBy[]; status: RedListStatus | null
 
 /**
  * Where the band of a species lost since 1500 CE ends, and why (ToLaD#624, merge.lost_end): the year its IUCN Red List
- * assessment says it was last seen (`yearLastSeen`, with the field as written); with no year there, its own last
- * fossil brought forward to 1500 CE; with no date of its own either, a century ago.
+ * assessment says it was last seen (`yearLastSeen`, with the field as written), for a bird Cooke et al. 2023 (`cite`,
+ * ToLaD#636); with no year there, its own last fossil brought forward to 1500 CE; with no date of its own either, a century ago.
  */
 function LastSeen({ seen, t1 }: { seen: SeenRec | null; t1: number }) {
-  const src = seen?.field ? (
+  const src = seen?.cite ? (
+    // (a bird's: Cooke et al. 2023's date, ToLaD#636; the field only where it says more than the year)
+    <>
+      {' '}
+      (
+      <a href={seen.url} target="_blank" rel="noopener noreferrer">
+        {seen.cite}
+      </a>
+      {seen.field && seen.field !== String(seen.year) ? `: “${seen.field}”` : ''})
+    </>
+  ) : seen?.field ? (
     <>
       {' '}
       (IUCN Red List, {seen.assessed} assessment:{' '}
@@ -647,7 +658,8 @@ function LastSeen({ seen, t1 }: { seen: SeenRec | null; t1: number }) {
         No year{src}: its band ends {t1 * 1e6 > 500 ? 'in 1500 CE' : plainAgo(t1 * 1e6)}, at its last fossil brought forward to when a list says it still lived.
       </>
     );
-  return <>No year{src}, and no fossil date of its own: its band ends a century ago, as for every species lost since 1500 CE with neither.</>;
+  // (a bird described from a living one may have fossils, never its end: merge.lost_end, ToLaD#636)
+  return <>No year{src}, and no fossil that dates its end: its band ends a century ago, as for every species lost since 1500 CE with neither.</>;
 }
 
 /** FLAG bit 12 (ToLaD#507) on the status line: IUCN's map codes every part of its range as gone or perhaps gone. */
@@ -655,6 +667,8 @@ export const RANGE_EX_PE_WORDS = 'whole range coded extinct or possibly extinct 
 
 /** A species nobody knows the number of (FLAG bit 11, ToLaD#507): why, in the card's few words. */
 export const UNKNOWN_WHY = 'no range map, never counted';
+/** The same for a bird or reptile: its count never stood on a range map, and it may well have one (ToLaD#635). */
+export const UNKNOWN_WHY_COUNT = 'never counted';
 
 /** Years before present, written out: "25,000". */
 const fmtYa = (ya: number) => Math.round(ya).toLocaleString('en-US');
@@ -1155,7 +1169,7 @@ export function SpeciesCard({ sp, onClose, onUp, onBox, open, ageMa, startMa, ev
   const unknown = sp.countUnknown && !sp.extinct;
   const why = (
     <MethodLink to={METHOD_IDS.unknown} className="src">
-      {UNKNOWN_WHY}
+      {isMammal(sp.sci) ? UNKNOWN_WHY : UNKNOWN_WHY_COUNT}
     </MethodLink>
   );
   const st = statusOf(sp);
@@ -1272,7 +1286,7 @@ export function SpeciesCard({ sp, onClose, onUp, onBox, open, ageMa, startMa, ev
           </p>
         )}
       </div>
-      {spark && <HistorySpark key={sp.gid} h={sp.history!} open={open} natural={sp.natural} naturalMeta={NATURAL_META} loss={sp.loss} activeEvent={ev ? event : undefined} />}
+      {spark && <HistorySpark key={sp.gid} h={sp.history!} open={open} natural={sp.natural} naturalMeta={NATURAL_META} loss={sp.loss} activeEvent={ev ? event : undefined} originAgo={domestic || sp.t0 * 1e6} endAgo={sp.extinct ? sp.t1 * 1e6 : 0} past={deepPast(sp)} />}
       {/* What dates the change since 1500 (ToLaD#507), under it: a source's year, a bound, or not known. */}
       <LossLine sp={sp} />
       {regional.map(({ e, k }) => (

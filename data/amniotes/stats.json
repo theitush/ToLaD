@@ -1765,381 +1765,1336 @@
     "Testudines: unnamed: the Red List's is an extinct taxon, ours is counted alive": 1
    }
   },
-  "lost_with_a_pbdb_last_appearance": {
-   "n": 74,
-   "names": {
-    "Acrocephalus luscinius": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Aegolius gradyi": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0117,
-     "rule_2_end_ma": 0.000527
-    },
-    "Akialoa obscura": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.29584999999999995,
-     "rule_2_end_ma": 0.000527
-    },
-    "Alectroenas nitidissimus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Alectroenas payandeei": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Alopochen kervazoi": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Alopochen mauritiana": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Anas theodori": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Anthornis melanocephala": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Aphanapteryx bonasia": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Aphanocrex podarces": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Ara tricolor": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Bermuteo avivorus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Bulweria bifax": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Callaeas cinereus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Chaetoptila angustipluma": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.29584999999999995,
-     "rule_2_end_ma": 0.000527
-    },
-    "Chenonetta finschi": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Coenocorypha iredalei": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0117,
-     "rule_2_end_ma": 0.000527
-    },
-    "Colaptes oceanicus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Columba thiriouxi": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Conuropsis carolinensis": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Coturnix novaezelandiae": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Diaphorapteryx hawkinsi": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Dryolimnas augusti": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Eclectus infectus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Ectopistes migratorius": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Erythromachus leguati": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Falco duboisi": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Fregilupus varius": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Fulica newtonii": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Gallirallus dieffenbachii": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Gallirallus modestus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Gallirallus poecilopterus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Lophopsittacus mauritianus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Mascarinus mascarinus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Mergus australis": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Moho braccatus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Mundia elpenor": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Myiagra freycineti": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Nannococcyx psix": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Necropsar rodericanus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Necropsittacus rodricanus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Nesoenas cicur": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Nestor productus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Ninox albifacies": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Nyctanassa carcinocatactes": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Nycticorax duboisi": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Nycticorax mauritianus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Nycticorax megacephalus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Nycticorax olsoni": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Otus grucheti": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Otus murivorus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Otus sauzieri": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Pampusana norfolkensis": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Pezophaps solitaria": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Pinguinus impennis": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Pipilo naufragus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Poodytes rufescens": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Porphyrio kukwiedei": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Porphyrio paepae": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Psittacara maugei": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Psittacula bensoni": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Psittacula exsul": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Pterodroma rupinarum": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Raphus cucullatus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Siphonorhis americana": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Threskiornis solitarius": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Traversia lyalli": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Tribonyx hodgenorum": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Turnagra capensis": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.00585,
-     "rule_2_end_ma": 0.000527
-    },
-    "Upupa antaios": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Urile perspicillatus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.042425,
-     "rule_2_end_ma": 0.000527
-    },
-    "Vini diadema": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
-    },
-    "Zapornia astrictocarpus": {
-     "group": "Aves",
-     "pbdb_lad_ma": 0.0,
-     "rule_2_end_ma": 0.000527
+  "lost_ends": {
+   "century": {
+    "n": 8,
+    "names": {
+     "Leiolopisma ceciliae": {
+      "end_ma": 0.0001,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": null
+     },
+     "Melopyrrha grandis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.0001,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": null
+     },
+     "Nactus soniae": {
+      "end_ma": 0.0001,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": null
+     },
+     "Numenius tenuirostris": {
+      "end_ma": 0.0001,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": null
+     },
+     "Pampusana norfolkensis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.0001,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": null
+     },
+     "Psittacara maugei": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.0001,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": null
+     },
+     "Tachygyia microlepis": {
+      "end_ma": 0.0001,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": null
+     },
+     "Todiramphus gambieri": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.0001,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": null
+     }
     }
    },
-   "note": "ToLaD#624: lost birds and reptiles PBDB dates: they keep the list's end (its year last seen, else a century ago), not merge.lost_end's rule 2 (a mammal's own last appearance, brought forward to 1500)"
+   "fossil": {
+    "n": 1,
+    "names": {
+     "Nycticorax olsoni": {
+      "end_ma": 0.000527,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": null
+     }
+    }
+   },
+   "note": "ToLaD#636: every bird and reptile lost since 1500 CE, by where its band ends (merge.lost_end): last seen, its last fossil brought forward to 1500, a century ago",
+   "seen": {
+    "n": 189,
+    "names": {
+     "Acrocephalus astrolabii": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000188,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1839
+     },
+     "Acrocephalus longirostris": {
+      "described_from_a_living_one": true,
+      "end_ma": 4.6e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1981
+     },
+     "Acrocephalus luscinius": {
+      "described_from_a_living_one": true,
+      "end_ma": 5.8e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1969
+     },
+     "Acrocephalus musae": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000127,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1900
+     },
+     "Acrocephalus nijoi": {
+      "described_from_a_living_one": true,
+      "end_ma": 3.2e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1995
+     },
+     "Acrocephalus yamashinae": {
+      "described_from_a_living_one": true,
+      "end_ma": 5.8e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1969
+     },
+     "Aegolius gradyi": {
+      "end_ma": 0.000427,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0117,
+      "year": 1600
+     },
+     "Akialoa ellisiana": {
+      "described_from_a_living_one": true,
+      "end_ma": 9e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1937
+     },
+     "Akialoa lanaiensis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000135,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1892
+     },
+     "Akialoa obscura": {
+      "described_from_a_living_one": true,
+      "end_ma": 8.7e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.29584999999999995,
+      "year": 1940
+     },
+     "Akialoa stejnegeri": {
+      "described_from_a_living_one": true,
+      "end_ma": 5.8e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1969
+     },
+     "Alectroenas nitidissimus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000187,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1840
+     },
+     "Alectroenas payandeei": {
+      "end_ma": 0.000337,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1690
+     },
+     "Alinea luciae": {
+      "end_ma": 0.000138,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1889
+     },
+     "Alopochen kervazoi": {
+      "end_ma": 0.000337,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1690
+     },
+     "Alopochen mauritiana": {
+      "end_ma": 0.000329,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1698
+     },
+     "Amazona martinicana": {
+      "end_ma": 0.000227,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1800
+     },
+     "Amazona violacea": {
+      "end_ma": 0.000227,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1800
+     },
+     "Anas theodori": {
+      "end_ma": 0.000337,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1690
+     },
+     "Anodorhynchus glaucus": {
+      "described_from_a_living_one": true,
+      "end_ma": 2.6e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 2001
+     },
+     "Anthornis melanocephala": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000121,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1906
+     },
+     "Aphanapteryx bonasia": {
+      "end_ma": 0.000327,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1700
+     },
+     "Aphanocrex podarces": {
+      "end_ma": 0.000477,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1550
+     },
+     "Aplonis corvina": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000147,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1880
+     },
+     "Aplonis fusca": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000104,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1923
+     },
+     "Aplonis mavornata": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000202,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1825
+     },
+     "Aplonis ulietensis": {
+      "end_ma": 0.000215,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1812
+     },
+     "Ara tricolor": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000177,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1850
+     },
+     "Bermuteo avivorus": {
+      "end_ma": 0.000417,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1610
+     },
+     "Bolyeria multocarinata": {
+      "end_ma": 5.2e-05,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1975
+     },
+     "Botaurus novaezelandiae": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000127,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1900
+     },
+     "Bulweria bifax": {
+      "end_ma": 0.000525,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1502
+     },
+     "Callaeas cinereus": {
+      "described_from_a_living_one": true,
+      "end_ma": 2e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 2007
+     },
+     "Caloenas maculata": {
+      "described_from_a_living_one": true,
+      "end_ma": 9.9e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1928
+     },
+     "Camptorhynchus labradorius": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000152,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1875
+     },
+     "Caracara lutosa": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000127,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1900
+     },
+     "Carpodacus ferreorostris": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000127,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1900
+     },
+     "Chaetoptila angustipluma": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000127,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.29584999999999995,
+      "year": 1900
+     },
+     "Chenonetta finschi": {
+      "end_ma": 0.000427,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1600
+     },
+     "Chioninia coctei": {
+      "end_ma": 0.000115,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1912
+     },
+     "Chloridops kona": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000133,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1894
+     },
+     "Cichlocolaptes mazarbarnetti": {
+      "described_from_a_living_one": true,
+      "end_ma": 2e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 2007
+     },
+     "Ciridops anna": {
+      "described_from_a_living_one": true,
+      "end_ma": 9e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1937
+     },
+     "Clelia errabunda": {
+      "end_ma": 0.000128,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1899
+     },
+     "Coenocorypha barrierensis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000157,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1870
+     },
+     "Coenocorypha iredalei": {
+      "described_from_a_living_one": true,
+      "end_ma": 6.3e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0117,
+      "year": 1964
+     },
+     "Colaptes oceanicus": {
+      "end_ma": 0.000404,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1623
+     },
+     "Columba jouyi": {
+      "described_from_a_living_one": true,
+      "end_ma": 9.1e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1936
+     },
+     "Columba thiriouxi": {
+      "end_ma": 0.000297,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1730
+     },
+     "Columba versicolor": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000138,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1889
+     },
+     "Conuropsis carolinensis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000109,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1918
+     },
+     "Copeoglossum redondae": {
+      "end_ma": 0.000154,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1873
+     },
+     "Coturnix novaezelandiae": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000152,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1875
+     },
+     "Coua delalandei": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000193,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1834
+     },
+     "Cyanoramphus ulietanus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000254,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1773
+     },
+     "Cyanoramphus zealandicus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000177,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1850
+     },
+     "Cyclura onchiopsis": {
+      "end_ma": 0.000149,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1878
+     },
+     "Diaphorapteryx hawkinsi": {
+      "end_ma": 0.000132,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1895
+     },
+     "Drepanis funerea": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.00012,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1907
+     },
+     "Drepanis pacifica": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000129,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1898
+     },
+     "Dryolimnas augusti": {
+      "end_ma": 0.000357,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1670
+     },
+     "Dysmorodrepanis munroi": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000107,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1920
+     },
+     "Eclectus infectus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000234,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1793
+     },
+     "Ectopistes migratorius": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000113,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1914
+     },
+     "Emoia nativitatis": {
+      "end_ma": 1.7e-05,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 2010
+     },
+     "Erythrolamprus perfuscus": {
+      "end_ma": 6.4e-05,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1963
+     },
+     "Erythromachus leguati": {
+      "end_ma": 0.000266,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1761
+     },
+     "Falco duboisi": {
+      "end_ma": 0.000355,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1672
+     },
+     "Foudia delloni": {
+      "end_ma": 0.000355,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1672
+     },
+     "Fregilupus varius": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000167,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1860
+     },
+     "Fulica newtonii": {
+      "end_ma": 0.000327,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1700
+     },
+     "Gallinula nesiotis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000127,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1900
+     },
+     "Gallinula pacifica": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000154,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1873
+     },
+     "Gallirallus dieffenbachii": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000155,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1872
+     },
+     "Gallirallus modestus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000127,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1900
+     },
+     "Gallirallus pacificus": {
+      "described_from_a_living_one": true,
+      "end_ma": 8.7e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1940
+     },
+     "Gallirallus poecilopterus": {
+      "described_from_a_living_one": true,
+      "end_ma": 5.4e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1973
+     },
+     "Gallirallus wakensis": {
+      "described_from_a_living_one": true,
+      "end_ma": 8.2e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1945
+     },
+     "Gerygone insularis": {
+      "described_from_a_living_one": true,
+      "end_ma": 9.1e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1936
+     },
+     "Gigarcanum delcourti": {
+      "end_ma": 0.000161,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1866
+     },
+     "Gongylomorphus borbonicus": {
+      "end_ma": 0.000188,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1839
+     },
+     "Haematopus meadewaldoi": {
+      "described_from_a_living_one": true,
+      "end_ma": 7.7e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1950
+     },
+     "Hemignathus affinis": {
+      "end_ma": 0.000131,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1896
+     },
+     "Hemignathus hanapepe": {
+      "end_ma": 0.000128,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1899
+     },
+     "Hemignathus lucidus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000128,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1899
+     },
+     "Heteralocha acutirostris": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.00012,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1907
+     },
+     "Himatione fraithii": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000104,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1923
+     },
+     "Hydrobates macrodactylus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000115,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1912
+     },
+     "Leiocephalus cuneus": {
+      "end_ma": 0.000328,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1699
+     },
+     "Leiocephalus eremitus": {
+      "end_ma": 0.000128,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1899
+     },
+     "Leiocephalus herminieri": {
+      "end_ma": 0.00019,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1837
+     },
+     "Lophopsittacus mauritianus": {
+      "end_ma": 0.000334,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1693
+     },
+     "Loxops ochraceus": {
+      "end_ma": 3.9e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1988
+     },
+     "Loxops wolstenholmei": {
+      "described_from_a_living_one": true,
+      "end_ma": 9.7e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1930
+     },
+     "Mareca marecula": {
+      "end_ma": 0.000227,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1800
+     },
+     "Mascarinus mascarinus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000193,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1834
+     },
+     "Melamprosops phaeosoma": {
+      "described_from_a_living_one": true,
+      "end_ma": 2.3e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 2004
+     },
+     "Mergus australis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000125,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1902
+     },
+     "Microgoura meeki": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000123,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1904
+     },
+     "Moho apicalis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000177,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1850
+     },
+     "Moho bishopi": {
+      "described_from_a_living_one": true,
+      "end_ma": 4.6e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1981
+     },
+     "Moho braccatus": {
+      "described_from_a_living_one": true,
+      "end_ma": 4e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1987
+     },
+     "Moho nobilis": {
+      "described_from_a_living_one": true,
+      "end_ma": 9.3e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1934
+     },
+     "Mundia elpenor": {
+      "end_ma": 0.000212,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1815
+     },
+     "Myadestes myadestinus": {
+      "described_from_a_living_one": true,
+      "end_ma": 3.8e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1989
+     },
+     "Myadestes woahensis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000202,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1825
+     },
+     "Myiagra freycineti": {
+      "described_from_a_living_one": true,
+      "end_ma": 4.4e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1983
+     },
+     "Nannococcyx psix": {
+      "end_ma": 0.000227,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1800
+     },
+     "Necropsar rodericanus": {
+      "end_ma": 0.000301,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1726
+     },
+     "Necropsittacus rodricanus": {
+      "end_ma": 0.000266,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1761
+     },
+     "Nesillas aldabrana": {
+      "described_from_a_living_one": true,
+      "end_ma": 4.4e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1983
+     },
+     "Nesoenas cicur": {
+      "end_ma": 0.000297,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1730
+     },
+     "Nesoenas rodericanus": {
+      "end_ma": 0.000266,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1761
+     },
+     "Nestor productus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000176,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1851
+     },
+     "Ninox albifacies": {
+      "described_from_a_living_one": true,
+      "end_ma": 5.7e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1970
+     },
+     "Nyctanassa carcinocatactes": {
+      "end_ma": 0.000427,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1600
+     },
+     "Nycticorax duboisi": {
+      "end_ma": 0.000353,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1674
+     },
+     "Nycticorax mauritianus": {
+      "end_ma": 0.000327,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1700
+     },
+     "Nycticorax megacephalus": {
+      "end_ma": 0.000266,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1761
+     },
+     "Ophrysia superciliosa": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000151,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1876
+     },
+     "Otus grucheti": {
+      "end_ma": 0.000377,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1650
+     },
+     "Otus murivorus": {
+      "end_ma": 0.000301,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1726
+     },
+     "Otus sauzieri": {
+      "end_ma": 0.000187,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1840
+     },
+     "Pampusana ferruginea": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000227,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1800
+     },
+     "Pampusana salamonis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.0001,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1927
+     },
+     "Paroreomyza flammea": {
+      "described_from_a_living_one": true,
+      "end_ma": 6.4e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1963
+     },
+     "Pezophaps solitaria": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000257,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1770
+     },
+     "Phelsuma edwardnewtonii": {
+      "end_ma": 0.00011,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1917
+     },
+     "Phelsuma gigas": {
+      "end_ma": 0.000186,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1841
+     },
+     "Philydor novaesi": {
+      "described_from_a_living_one": true,
+      "end_ma": 1.6e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 2011
+     },
+     "Pholidoscelis cineraceus": {
+      "end_ma": 0.000113,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1914
+     },
+     "Pinguinus impennis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000175,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1852
+     },
+     "Pipilo naufragus": {
+      "end_ma": 0.000415,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1612
+     },
+     "Podiceps andinus": {
+      "described_from_a_living_one": true,
+      "end_ma": 5e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1977
+     },
+     "Podilymbus gigas": {
+      "described_from_a_living_one": true,
+      "end_ma": 4.1e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1986
+     },
+     "Pomarea fluxa": {
+      "described_from_a_living_one": true,
+      "end_ma": 4.5e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1982
+     },
+     "Pomarea maupitiensis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000177,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1850
+     },
+     "Pomarea nukuhivae": {
+      "described_from_a_living_one": true,
+      "end_ma": 7.6e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1951
+     },
+     "Poodytes rufescens": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000127,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1900
+     },
+     "Porphyrio albus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000193,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1834
+     },
+     "Porphyrio caerulescens": {
+      "end_ma": 0.000297,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1730
+     },
+     "Porphyrio kukwiedei": {
+      "end_ma": 0.000167,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1860
+     },
+     "Porphyrio mantelli": {
+      "end_ma": 0.000177,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1850
+     },
+     "Porphyrio paepae": {
+      "described_from_a_living_one": true,
+      "end_ma": 9e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1937
+     },
+     "Prosobonia cancellata": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000177,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1850
+     },
+     "Prosobonia ellisi": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000227,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1800
+     },
+     "Prosobonia leucoptera": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000227,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1800
+     },
+     "Psephotellus pulcherrimus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.0001,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1927
+     },
+     "Psittacara labati": {
+      "end_ma": 0.000227,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1800
+     },
+     "Psittacula bensoni": {
+      "end_ma": 0.000227,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1800
+     },
+     "Psittacula exsul": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000152,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1875
+     },
+     "Psittacula wardi": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000127,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1900
+     },
+     "Psittirostra psittacea": {
+      "described_from_a_living_one": true,
+      "end_ma": 3.8e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1989
+     },
+     "Pterodroma caribbaea": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000148,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1879
+     },
+     "Pterodroma rupinarum": {
+      "end_ma": 0.000525,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1502
+     },
+     "Ptilinopus mercierii": {
+      "described_from_a_living_one": true,
+      "end_ma": 7.7e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1950
+     },
+     "Quiscalus palustris": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000117,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1910
+     },
+     "Raphus cucullatus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000365,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1662
+     },
+     "Rhodacanthis flaviceps": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000136,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1891
+     },
+     "Rhodacanthis palmeri": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000131,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1896
+     },
+     "Rhodonessa caryophyllacea": {
+      "described_from_a_living_one": true,
+      "end_ma": 7.8e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1949
+     },
+     "Riccordia bracei": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000127,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1900
+     },
+     "Scelotes guentheri": {
+      "end_ma": 0.00014,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1887
+     },
+     "Siphonorhis americana": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000167,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1860
+     },
+     "Tachybaptus rufolavatus": {
+      "described_from_a_living_one": true,
+      "end_ma": 4.2e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1985
+     },
+     "Tadorna cristata": {
+      "described_from_a_living_one": true,
+      "end_ma": 6.3e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1964
+     },
+     "Tetradactylus eastwoodae": {
+      "end_ma": 9.9e-05,
+      "group": "Squamata",
+      "pbdb_lad_ma": null,
+      "year": 1928
+     },
+     "Threskiornis solitarius": {
+      "end_ma": 0.000319,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1708
+     },
+     "Traversia lyalli": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000127,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1900
+     },
+     "Tribonyx hodgenorum": {
+      "end_ma": 0.000427,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1600
+     },
+     "Turdus ravidus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000111,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1916
+     },
+     "Turnagra capensis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000122,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.00585,
+      "year": 1905
+     },
+     "Turnagra tanagra": {
+      "described_from_a_living_one": true,
+      "end_ma": 7.2e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1955
+     },
+     "Turnix novaecaledoniae": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000116,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1911
+     },
+     "Upupa antaios": {
+      "end_ma": 0.000387,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1640
+     },
+     "Urile perspicillatus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000177,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.042425,
+      "year": 1850
+     },
+     "Vanellus macropterus": {
+      "described_from_a_living_one": true,
+      "end_ma": 8.8e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1939
+     },
+     "Vini diadema": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000114,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1913
+     },
+     "Viridonia sagittirostris": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000126,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1901
+     },
+     "Xenicus longipes": {
+      "described_from_a_living_one": true,
+      "end_ma": 5.5e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1972
+     },
+     "Zapornia astrictocarpus": {
+      "end_ma": 0.000525,
+      "group": "Aves",
+      "pbdb_lad_ma": 0.0,
+      "year": 1502
+     },
+     "Zapornia monasa": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000152,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1875
+     },
+     "Zapornia nigra": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000227,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1800
+     },
+     "Zapornia palmeri": {
+      "described_from_a_living_one": true,
+      "end_ma": 8.3e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1944
+     },
+     "Zapornia sandwichensis": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000143,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1884
+     },
+     "Zoothera terrestris": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000138,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1889
+     },
+     "Zosterops albogularis": {
+      "described_from_a_living_one": true,
+      "end_ma": 2.7e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 2000
+     },
+     "Zosterops semiflavus": {
+      "described_from_a_living_one": true,
+      "end_ma": 0.000135,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1892
+     },
+     "Zosterops strenuus": {
+      "described_from_a_living_one": true,
+      "end_ma": 9.9e-05,
+      "group": "Aves",
+      "pbdb_lad_ma": null,
+      "year": 1928
+     }
+    }
+   }
   },
   "opentree": {
    "opentree_dropped": {
@@ -2572,11 +3527,11 @@
      1282347.0
     ],
     [
-     "Lampropeltis triangulum",
+     "Caiman crocodilus",
      1000000.0
     ],
     [
-     "Caiman crocodilus",
+     "Lampropeltis triangulum",
      1000000.0
     ],
     [
@@ -2956,7 +3911,7 @@
      7.0
     ],
     [
-     "Tropidophis bucculentus",
+     "Oligosoma infrapunctatum",
      7.0
     ],
     [
@@ -2964,23 +3919,23 @@
      7.0
     ],
     [
-     "Oligosoma infrapunctatum",
+     "Tropidophis bucculentus",
      7.0
-    ],
-    [
-     "Borikenophis sanctaecrucis",
-     7.0710678118654755
     ],
     [
      "Spondylurus lineolatus",
      7.0710678118654755
     ],
     [
-     "Cuora yunnanensis",
+     "Anolis roosevelti",
      7.0710678118654755
     ],
     [
-     "Anolis roosevelti",
+     "Borikenophis sanctaecrucis",
+     7.0710678118654755
+    ],
+    [
+     "Cuora yunnanensis",
      7.0710678118654755
     ]
    ],
@@ -5488,8 +6443,8 @@
   }
  },
  "output": {
-  "brotli_bytes": 1793713,
-  "dated_sidecar_raw": 5638913,
+  "brotli_bytes": 1794558,
+  "dated_sidecar_raw": 5654795,
   "files": 39,
   "raw_bytes": 9344464,
   "skeleton_brotli": 112297,

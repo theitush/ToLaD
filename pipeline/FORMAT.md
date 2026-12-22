@@ -309,15 +309,17 @@ The sidecars are JSON, one per data file, read at build time by the fan (they ar
   PHYLACINE 1.2's EX (the Red List 2016-3's), the Mammal Diversity Database v2.5's extinct flag). These lists hold only
   species alive since 1500, so the card calls such a species "Extinct", never a prehistoric extinction, whatever its
   `RLST` (`CR`, or none). Its `T1` is `seen`'s, never a last fossil older than 1500 CE (ToLaD#624).
-- `seen` (every `lost` row; ToLaD#624): `{row: {end, year, field?, assessed?, url?}}`, where a lost species' band ends
+- `seen` (every `lost` row; ToLaD#624): `{row: {end, year, field?, assessed?, cite?, url?}}`, where a lost species' band ends
   and why (`merge.lost_end`), one rule in every tree. `end`: `seen`, `T1` is `year`, the year its IUCN Red List
   assessment says it was last seen (`yearLastSeen`, `pipeline/last_seen_redlist.toml`, read from `field` by one rule,
   `tolad_pipeline/lastseen.py`: the latest year the field's first date allows); `fossil`, no year there (`year` null),
   but a last appearance of its own (PBDB, an override; not a default, not its genus's): `T1` is that last appearance
   brought forward to 1500 CE where older (a PBDB 0, a Holocene end rounded to the present, is 1500 CE too); `century`,
-  no year and no date of its own (every bird and reptile with no year, which keep the list's end): a century ago.
+  no year and no date of its own, or a bird IOC says was described from a living one (its single dagger): a century ago.
   `field` as written ("1933 (confirmed)", "known only from recent fossil deposits"), `assessed` the assessment's year,
-  `url` its Red List page: only where the Red List has the field.
+  `url` its Red List page: only where the Red List has the field. A bird's year is Cooke et al. 2023's instead
+  (`pipeline/last_seen_birds.toml`, ToLaD#636): `cite` and `url` on every lost bird, `field` ("1662", "1726-1761")
+  where they give one, no `assessed`.
 - `count` (only in `data/amniotes`, only in files that hold one; ToLaD#578): `{row: {counts, year, kind, cite, short,
   url}}`, a reptile's published count (`pipeline/reptile_counts.toml`): its `ALIV` is the source's own figure, not
   converted to all ages, so the card says what it counts (`counts`: "mature individuals", "adult females", "all
@@ -342,7 +344,7 @@ Report: `stats.json` → `dated_tree`.
 ## The globe's range cells (`ranges.json`)
 
 A sidecar of its own step (ToLaD#267), not a tile: the card's globe reads it (the page fetches it as `globe.json`,
-with the land). JSON, `{grid, ranges}` (the mammals' also `before_1500`):
+with the land). JSON, `{grid, ranges}` (the mammals' also `before_1500`, the reptiles' also `source`):
 
 - `grid`: `{rows: 142, cols: 360, lon0: -180, lat}`, PHYLACINE 1.2.1's Behrmann grid: columns of 1 degree from
   -180, rows north to south between the latitudes `lat` (143 values).
@@ -352,11 +354,14 @@ with the land). JSON, `{grid, ranges}` (the mammals' also `before_1500`):
     extinct species has only its present-natural range; `[[], []]` is a species PHYLACINE lists with no range to draw.
   - `[current, present_natural, "Loxodonta africana"]`: the range of the older species it was split from (ToLaD#486).
   - `[current]`: today's range alone, no present-natural map (ToLaD#601): `data/amniotes/ranges.json`, GARD 1.7's
-    reptiles, on the same grid (the page fetches it as `globe-reptiles.json`, `{ranges}` alone). Nothing of it is
+    reptiles, on the same grid (the page fetches it as `globe-reptiles.json`, `{ranges, source}` alone). Nothing of it is
     lost: no map of where a reptile would live without people exists, so none is implied. A species we take as one
     that GARD maps as several (the Galapagos tortoises, our one *Chelonoidis niger*) is their maps together (ToLaD#606).
   - `[current, "Pseudemys concinna"]`: a reptile GARD does not map, split from one it does (ToLaD#606): that species'
     cells, today's alone, credited as its range before the split (the reptiles' form of ToLaD#486's).
+- `source[name]` (reptiles, ToLaD#635): whose map it is, for a species GARD does not map: `wallace2023`, `wallace2010`
+  (the sea turtles) or `iucn2022` (the Red List's maps: the sea snakes and others). A species not in it is GARD's; a
+  borrowed range is under its parent's.
 - `before_1500[name]` (mammals): the lost cells the evidence dates before 1500, left out of `present_natural`
   ("Loss dates" above).
 

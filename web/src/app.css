@@ -548,7 +548,7 @@
   border-radius: 50%;
   vertical-align: 0;
 }
-/* The reconstructed (guessed) curve's key: a short dashed stroke over a faint band, as on the sparkline. */
+/* The modelled curve's key: a short dashed stroke over a faint band, as on the sparkline. */
 .card-sp .gdash {
   display: inline-block;
   width: 14px;
@@ -1092,10 +1092,37 @@
   font-size: 12.5px;
   color: var(--ink-3);
 }
+.fan .card-sp .spark-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px 8px;
+  margin-bottom: 2px;
+}
 .fan .card-sp .spark-h {
-  display: block;
   color: var(--ink-3);
-  margin-bottom: 1px;
+}
+/* The chart's two time axes (ToLaD#637): two words side by side, the one shown lit. */
+.fan .card-sp .spark-span {
+  display: inline-flex;
+  border: 1px solid rgba(200, 230, 210, 0.16);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.fan .card-sp .spark-span button {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fan .card-sp .spark-span button[aria-pressed='true'] {
+  background: rgba(200, 230, 210, 0.14);
+  color: var(--ink);
 }
 .fan .card-sp .spark-foot {
   display: flex;

@@ -180,6 +180,8 @@ describe('the amniotes (ToLaD#539)', () => {
     expect(text(komodo.html)).toMatch(/all ages, 2021 \( Jessop et al\. 2021 \)/);
     const leatherback = card('Dermochelys coriacea');
     expect(text(leatherback.html)).toMatch(/alive today published estimate/);
+    // Nobody has counted it: said so, and no word of a missing range map, which its globe draws (ToLaD#635).
+    expect(text(card('Hydrophis platurus').html)).toMatch(/Unknown alive today: never counted/);
     expect(text(leatherback.html)).toMatch(/adult females, 2020 \( NMFS & USFWS 2020 \)/);
     expect(leatherback.html).toMatch(/href="https:\/\/www\.govinfo\.gov\//);
     const caiman = card('Caiman crocodilus');

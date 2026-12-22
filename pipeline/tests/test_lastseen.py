@@ -50,7 +50,8 @@ class Table(unittest.TestCase):
         self.assertEqual(L.find(["Thylacinus cynocephalus"])["year"], 1933)
         self.assertEqual(L.find(["Hydrodamalis gigas"])["year"], 1768)
         self.assertEqual(L.find(["Neovison macrodon"])["species"], "Neogale macrodon")  # the Red List's synonym
-        self.assertIsNone(L.find(["Raphus cucullatus"]))  # no bird download
+        self.assertEqual(L.find(["Raphus cucullatus"])["year"], 1662)  # Cooke et al. 2023 (ToLaD#636)
+        self.assertIsNone(L.find(["Aus bus"]))
 
 
 class LostEnds(unittest.TestCase):
@@ -90,10 +91,41 @@ class LostEnds(unittest.TestCase):
         self.assertAlmostEqual(x.t1, LAD_RECENT_EX)
         self.assertEqual(x.data["lost_end"], "century")
         self.assertNotIn("last_seen", x.data)
-        x = self.band("Raphus cucullatus", extinct=True, lad=LAD_RECENT_EX, data={"lost_src": [0], "lad_default": True})
-        self.assertAlmostEqual(x.t1, LAD_RECENT_EX)  # a bird keeps the list's end
+        x = self.band("Gonus avis", extinct=True, lad=LAD_RECENT_EX, data={"lost_src": [0], "lad_default": True})
+        self.assertAlmostEqual(x.t1, LAD_RECENT_EX)  # a bird PBDB lacks keeps the list's end
         x = self.band("Gonus generis", extinct=True, fad=3.0, lad=1.0, data={"lost_src": [3], "date_from": "PBDB genus"})
         self.assertAlmostEqual(x.t1, LAD_RECENT_EX)  # its genus's range is not a date of its own
+
+    def test_birds(self):
+        # ToLaD#636: Cooke et al.'s year first (PBDB's Pleistocene date of a bird seen in 1940 pulls nothing), by another
+        # checklist's name too; with none, the fossil at 1500; but a bird described from a living one, a century ago
+        x = self.band("Akialoa obscura", extinct=True, fad=2.58, lad=0.29585, data={"lost_src": [0]})
+        self.assertAlmostEqual(x.t1, year_to_ma(1940))
+        x = self.band("Ninox albifacies", extinct=True, lad=0.00585, data={"lost_src": [0], "from_live": True})
+        self.assertEqual(x.data["last_seen"]["species"], "Sceloglaux albifacies")
+        x = self.band("Nycticorax olsoni", extinct=True, lad=0.0, data={"lost_src": [0]})
+        self.assertAlmostEqual(x.t1, EX_WINDOW_MA)
+        self.assertEqual(x.data["lost_end"], "fossil")
+        x = self.band("Psittacara maugei", extinct=True, lad=0.00585, data={"lost_src": [0], "from_live": True})
+        self.assertAlmostEqual(x.t1, LAD_RECENT_EX)
+        self.assertEqual(x.data["lost_end"], "century")
+
+    def test_bird_field(self):
+        def f(lo, hi, last):
+            return L.bird_field({"ext_date_min": lo, "ext_date_max": hi, "year_last_recorded": last})
+        self.assertEqual(f("1662", "1662", "NA"), ("1662", 1662))
+        self.assertEqual(f("1726", "1761", "NA"), ("1726-1761", 1761))
+        self.assertEqual(f("NA", "NA", "1913"), ("1913", 1913))
+        self.assertIsNone(f("NA", "NA", "NA"))
+
+    def test_crosswalk(self):
+        head = ["seq", "IOC", "Rank", "Notes", "AviList", "Group Clements", "Clements", "Family IOC 15.2"]
+        rows = [head, [1, "Aus bus", "species", "x y", "Aus bus", "g", "Cus bus", "Fam"],
+                [2, "Dus eus", "species", None, "Dus eus", None, "Fus eus", "Fam"],
+                [3, "Gus eus", "species", None, "Gus eus", None, "Fus eus", "Fam"]]
+        xw = L.crosswalk(rows)
+        self.assertEqual(xw["Cus bus"], {"Aus bus", "Cus bus"})
+        self.assertNotIn("Fus eus", xw)  # two species' name is neither's
 
     def test_not_lost_keeps_its_fossil(self):
         x = self.band("Hydrodamalis gigas", kind="graft", extinct=True, fad=2.6, lad=0.00585)
