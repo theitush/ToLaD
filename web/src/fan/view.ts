@@ -19,7 +19,7 @@ import { clipPoly, FanCamera, LABELS_SHARE, type Camera } from './camera';
 import { ease, isNode, laneAt, laneW, layoutFan, leftAt, nearestStrand, nodeLeftAt, nodeQ, segAt, STEM_FADE_MA, typedFrom, type Fan, type FanBranch, type FanNode, type Measure, type WidthMode } from './layout';
 import type { CladeRec, SpeciesRec } from './panthera';
 import { FanGL, rgb01, SEG_F, type Batches, type ChordStyle } from './meshgl';
-import { Ribbons } from './ribbons';
+import { Ribbons, ROW_FINE } from './ribbons';
 import { Lod, lodIndexOn } from './lod';
 import type { Fold, FoldState } from './fold';
 import { forkMode, grayOn, LABEL_PILL, peelSteps, Steady } from './steady';
@@ -28,7 +28,7 @@ import { COLUMN_DIM, columnSpans, EVENT_TINT, eventAt, eventSpans, kindColSpans,
 import { EST_KIND, estLook, estOnTree, type EstKind } from './history';
 import { columnBirth, KIND_FONT, kindKey, kindShare, placeKindNames, drawKindNames, type KindName, type KindStrand } from './kindnames';
 import { allUnknown, cladeDashes, DASH_OFF, DASH_ON, DASH_PERIOD, DASH_SKIP, DASH_W, dashAt, DashRows, strandDashes, unknownLook } from './dashed';
-import { DIM_NARROW, DIM_WIDE, laneDim, LINEAGE, pathFrame, TwigModel } from './twigs';
+import { CHORD_TOL_PX, DIM_NARROW, DIM_WIDE, laneDim, LINEAGE, pathFrame, TwigModel } from './twigs';
 import type { RectBatch } from './meshgl';
 import { FAMILY_EN, familyLabel, HIGHLIGHT_STOPS, ORDER_EN, ORDER_TAXA, taxonKey, type Split } from './splits';
 import { Brackets, foldedFrame, forkLeaders, forkNames, latinOf, rankOf, STACK_MOST, TAXON_EN, type ForkLines, type StackAt } from './brackets';
@@ -2149,25 +2149,26 @@ export class FanView implements InputHandlers {
   }
 
   private foldKey = '';
-  /** The fold's grid (about 3 px of screen between rows; `coarse`, twice that) and openness at the camera's zoom. */
-  private foldTo(f: Fold, coarse = false): void {
-    f.setGrid(Math.pow(2, Math.round(Math.log2((f.ordShare.length ? GRID_PX_ORDERS * (coarse ? 2 : 1) : 3) / this.cam.sy))));
+  /**
+   * The fold's grid (about 3 px of screen between rows) and openness at the camera's zoom: functions of the zoom alone, the
+   * same moving and at rest (twice as coarse while the fold moved, till ToLaD#647: every merged clade's ribbon stepped by up
+   * to 5 px and back, several times a second in a pan).
+   */
+  private foldTo(f: Fold): void {
+    f.setGrid(Math.pow(2, Math.round(Math.log2((f.ordShare.length ? GRID_PX_ORDERS : 3) / this.cam.sy))));
     f.setScale(this.cam.sx, this.w);
   }
   /** The fold at this frame's zoom: its grid (about 3 px of screen between rows) and openness; the columns sampled anew if they moved. */
   private applyFold(): void {
     const f = this.fan.tess.fold;
     if (!f) return;
-    // (The mammal level, ~5,900 strands a row: rows further apart, GRID_PX_ORDERS, ToLaD#247; twice that while the
-    // fold moves (a pinch, a pan), each frame folding every row again, ToLaD#255.)
-    const coarse = f.ordShare.length > 0 && this.foldMoving;
-    this.foldTo(f, coarse);
+    // (The mammal level, ~5,900 strands a row: rows further apart, GRID_PX_ORDERS, ToLaD#247.)
+    this.foldTo(f);
     const key = `${f.ver}:${f.gridH}`;
     if (key === this.foldKey) {
-      // (A frame with the fold at rest after it moved: the columns' edges exact again, ColumnPath.exact; on the finer grid next frame.)
+      // (A frame with the fold at rest after it moved: the columns' edges exact again, ColumnPath.exact.)
       if (this.foldMoving) for (const m of this.models.values()) m.foldRest();
       this.foldMoving = false;
-      if (coarse) this.request();
       return;
     }
     this.foldKey = key;
@@ -2175,9 +2176,8 @@ export class FanView implements InputHandlers {
     this.foldVer = f.ver;
     for (const m of this.models.values()) m.refold();
     if (!moved && f.ordShare.length) {
-      // (Only the grid changed: finer at rest, the edges exact at once; or coarser on the frame after the fold moved. Then
-      // its rest frame, if already due (the timer fired while this frame was pending, its ask lost to it), is asked for
-      // now: a fold that stopped always comes to rest, never held on the coarse grid till the next touch, ToLaD#591.)
+      // (Only the grid changed: the edges exact at once. The fold's rest frame, if already due (the timer fired while this
+      // frame was pending, its ask lost to it), is asked for now: a fold that stopped always comes to rest, ToLaD#591.)
       for (const m of this.models.values()) m.foldRest();
       if (this.foldMoving && this.foldRestT === undefined) this.request();
       return;
@@ -5433,6 +5433,7 @@ export class FanView implements InputHandlers {
 
   /** A merged clade (lod.ts): one ribbon over the grid's rows on screen, its extent the fold's, its green its strands' share of their widths (ToLaD#389). */
   private mergedPeels: number[] = [];
+  private midRows: number[] = [];
   /** (top: its top, Lod.top, kept by the Lod: drawStrands passes it.) */
   private drawMerged(v: FanNode, top = this.lod!.topOf(v)): void {
     const f = this.fan.tess.fold!;
@@ -5475,6 +5476,8 @@ export class FanView implements InputHandlers {
     const P = this.mergedPeels;
     if (f instanceof Steady && forkMode() === 'peel') f.peelsOn(v, y0, y1, P);
     else P.length = 0;
+    const fine = !P.length;
+    const tol = CHORD_TOL_PX / this.cam.sx;
     // (Off screen to the side, known from its kept rows' hull: no points made.)
     if (!P.length) {
       const [xl, xr] = rows.hull(k0, y1 > k1 * H ? Math.min(k1 + 1, Math.ceil(y1 / H)) : k1, ext);
@@ -5498,6 +5501,18 @@ export class FanView implements InputHandlers {
       }
       if (y0 > top) at(y0);
     };
+    /** Between row k and the row under it, bottom up, the finer rows where its edges bend, under its top (Rows.between, ToLaD#647); green as row g's. */
+    const bends = (k: number, g: number) => {
+      const M = this.midRows;
+      M.length = 0;
+      rows.between(k, tol, M);
+      for (let q = M.length - 1; q >= 0; q--) {
+        const y = (k + M[q] / ROW_FINE) * H;
+        if (!(y > y0)) break;
+        const [l, r] = rows.fineRow(k, M[q], ext);
+        push(g, y, l, r, rows.green(g));
+      }
+    };
     // (The rows, each peel at and under one before it; a row inside a peel is no point of it.)
     let s = 0;
     let done = Infinity;
@@ -5509,13 +5524,23 @@ export class FanView implements InputHandlers {
         peel(s);
         done = P[s + 1];
       }
-      if (y < done) row(k, y);
+      if (y < done) {
+        if (fine && k < k1) bends(k, k);
+        row(k, y);
+      }
     }
     for (; s < P.length; s += 2) {
       peel(s);
       done = P[s + 1];
     }
-    if (y0 < k0 * H && y0 < done) row(k0, y0);
+    if (y0 < k0 * H && y0 < done) {
+      if (fine) {
+        // (Up to its top the same: the finer rows under it, and the one right under it at its top.)
+        bends(k0 - 1, k0);
+        const [l, r] = rows.fineRow(k0 - 1, Math.min(ROW_FINE, Math.ceil((y0 / H - k0 + 1) * ROW_FINE)), ext);
+        push(k0, y0, l, r, rows.green(k0));
+      } else row(k0, y0);
+    }
     if (pts.n < 2 || hi < -12 || lo > this.w + 12) return;
     let out = pts;
     if (f instanceof Steady && forkMode() !== 'peel') {

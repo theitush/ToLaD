@@ -108,9 +108,7 @@ export function inFamily(v: FanNode | null): boolean {
  */
 export const ROOM_BEND = 72;
 export const ROOM_BAND = 1.3;
-/** A gap's fork (Fold.setScale): at least FORK_MIN world tall, else its width on screen over FORK_SLOPE times SY_HOME (px per world, a phone's home time scale). */
-export const FORK_MIN = 12;
-export const FORK_SLOPE = 2;
+/** A phone's home time scale (px per world). */
 export const SY_HOME = 0.64;
 
 /** A strand's stretches (Fold.roomPlan): their ends from its split up (B[0] its split, then each bend's middle, its last height), and their rooms. */
@@ -155,13 +153,6 @@ export abstract class Fold {
   readonly pairOrd: Int32Array;
   /** Per order: its share of the fan's width at "now". */
   readonly ordShare: number[] = [];
-  /**
-   * Per pair: its fork's least top (a bend tall, or its daughters' leans), and its top at this zoom (setScale: shorter
-   * for a gap narrow on screen). Steady places nothing by them; setScale still bumps the version when they move, so the
-   * view's applyFold takes a zoom for a move (its coarse grid while it moves) as it always has.
-   */
-  private readonly forkTop0: Float64Array;
-  private readonly forkTop: Float64Array;
   /** Per pair: how open its split is. */
   readonly a: Float64Array;
   /** "Now" (world y). */
@@ -183,8 +174,6 @@ export abstract class Fold {
   ) {
     this.strands = fan.root.strands;
     const n = this.strands.length;
-    this.forkTop = new Float64Array(Math.max(0, n - 1));
-    this.forkTop0 = new Float64Array(Math.max(0, n - 1));
     this.pairNode = [];
     this.pairGap = new Float64Array(Math.max(0, n - 1));
     this.pairFam = new Uint8Array(Math.max(0, n - 1));
@@ -223,9 +212,6 @@ export abstract class Fold {
       this.pairOrd[i] = ordOf(v);
       // (Two families apart at least as far as a split FAMILY_MIN_MA old: a family is never a family's sister's seam.)
       this.pairGap[i] = (this.pairFam[i] ? gapShare(v.ageMa) : FAMILY_GAP_X * gapShare(Math.max(v.ageMa, FAMILY_MIN_MA))) * fan.trunkWidth;
-      // (At least a bend tall: a gap opens as a branch parts, never a ledge.)
-      this.forkTop0[i] = Math.min(dp.leanY, dq.leanY, v.y - ROOM_BEND);
-      this.forkTop[i] = this.forkTop0[i];
     }
     this.home = fan.root.left + fan.root.width / 2;
     this.yRef = fan.time.y(0);
@@ -547,13 +533,6 @@ export abstract class Fold {
       const a = A[i];
       if (a !== this.a[i]) changed = true;
       this.a[i] = a;
-      // (A gap opens over a height by its width on screen, at most FORK_SLOPE px across per px up at a phone's home
-      // time scale, between FORK_MIN and its least fork: a narrow one parts crisply at its split, not leaning
-      // its neighbours over a decade, ToLaD#146; a wide one never a ledge.)
-      const v = this.pairNode[i];
-      const h = Math.min(v.y - this.forkTop0[i], Math.max(FORK_MIN, (a * this.pairGap[i] * sx) / (FORK_SLOPE * SY_HOME)));
-      if (v.y - h !== this.forkTop[i]) changed = true;
-      this.forkTop[i] = v.y - h;
     }
     if (changed) this.ver++;
     return changed;
@@ -607,12 +586,12 @@ export abstract class Fold {
   /**
    * The layout as it stands (its zoom and openness), put back by the function returned: for frames computed for
    * another view (brackets.ts foldedFrame moves it to each frame's), as a double-tap's ladder (ToLaD#241).
+   * The version moves only if the openness did, there or back (setScale): the same layout again is no move to draw (ToLaD#647).
    */
   keep(): () => void {
     const [sx, w] = [this.sx, this.screenW];
     return () => {
       if (sx > 0 && w > 0) this.setScale(sx, w);
-      this.ver++;
     };
   }
 
