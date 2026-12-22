@@ -174,8 +174,11 @@ export const GRADE_WORD: Record<string, string> = {
   A: 'counted',
   B: 'estimated',
   C: 'rough',
-  D: 'guess',
+  D: 'modelled',
 };
+
+/** The same for the chart's dots, which are cited figures only: a cited D is not modelled but one nobody could check (pipeline/history/README.md). */
+export const DOT_WORD: Record<string, string> = { ...GRADE_WORD, D: 'unverified' };
 
 /** A stretch of a history held flat for want of figures, as the card's sparkline marks it. */
 export interface NoDataSpan {
@@ -310,7 +313,7 @@ export function basisSpans(h: HistoryRec): BasisSpan[] {
  * - `genetic`: the genome (PSMC) curve, its kept blind-spot steps included;
  * - `habitat`: the habitat-loss model, the range lost since 1500 (the natural level's trend to today's count);
  * - `model`: the model's count today, and a level joined to the genome curve or a modelled curve between figures (written
- *   "guess", the card's plain word for a reconstructed figure: "model" is kept off its face);
+ *   "modelled", the word the card already gives such a count beside "alive today"; ToLaD#637);
  * - `held`: held flat for want of a figure (before the first, after the last; the natural level held back to the start).
  * The curated events (bottlenecks) keep their own named band on the card; the tree carries no mark for them (ToLaD#436).
  */
@@ -326,7 +329,7 @@ export const EST_KIND: Record<EstKind, { css: string; word: string }> = {
   counts: { css: '#c9d4cd', word: 'counts' },
   genetic: { css: ESTIMATE_GRAY, word: 'genetic' },
   habitat: { css: ESTIMATE_GRAY, word: 'habitat loss' },
-  model: { css: ESTIMATE_GRAY, word: 'guess' },
+  model: { css: ESTIMATE_GRAY, word: 'modelled' },
   held: { css: '#9faba3', word: 'no data' },
 };
 /** The kinds that are estimates, not cited counts or a held level: the chart's soft gray dashed line. */
@@ -339,6 +342,29 @@ export const estLook = (): EstLook => estNow;
 export const setEstLook = (m: EstLook): void => {
   estNow = m;
 };
+/**
+ * The chart's time axis (ToLaD#637, `?chart=data`): the species' whole life, from its origin to now (an extinct one's own end),
+ * in log years before that end; or from its first figure on, the old look.
+ */
+export type ChartSpan = 'life' | 'data';
+let spanNow: ChartSpan = 'life';
+export const chartSpan = (): ChartSpan => spanNow;
+export const setChartSpan = (m: ChartSpan): void => {
+  spanNow = m;
+};
+
+/** Individuals alive in a calendar year on the compiled curve (its segments' own ramps); null outside it. */
+export function aliveOn(h: HistoryRec, year: number): number | null {
+  for (let k = h.segments.length - 1; k >= 0; k--) {
+    const s = h.segments[k];
+    if (year < s.year0 && k > 0) continue;
+    const t = (year - s.year0) / (s.generations * h.G);
+    if (t < -1e-6 || (k === h.segments.length - 1 && t > 1 + 1 / s.generations)) return null;
+    return ((s.startSize + (s.endSize - s.startSize) * Math.max(0, Math.min(1, t))) * h.L) / h.G;
+  }
+  return null;
+}
+
 /**
  * Whether the tree's branches carry the kinds too (#615's first round: each estimated stretch tinted and named). Off since
  * round 2 (Ita: "drop the colors from the diff estiamtes.. just a soft gray dashed line"): a branch is a filled ribbon, and

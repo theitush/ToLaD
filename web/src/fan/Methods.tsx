@@ -10,7 +10,7 @@ import { createPortal } from 'react-dom';
 import { formatCount } from '../data/count';
 import type { GlobeData } from './globe-data';
 import { loadGlobeCode } from './Globe';
-import { EST_KIND, estLook, GRADE_COLOR, GRADE_WORD } from './history';
+import { DOT_WORD, EST_KIND, estLook, GRADE_COLOR, GRADE_WORD } from './history';
 import './methods.css';
 
 /** The steps' anchor ids, in page order. Stable: the species card links to them. */
@@ -437,7 +437,7 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             <li>The share of its range a species fills is the weakest step.</li>
             <li>Before 1500 the 1500 level is held flat for millions of years; real numbers rose and fell (ice ages, droughts).</li>
             <li>The maps are 1° squares (about 100 km): small ranges are rough.</li>
-            <li>Many generation lengths are guessed from body size; most birds’ and reptiles’ are assumed (7 years).</li>
+            <li>Many generation lengths are modelled from body size; most birds’ and reptiles’ are assumed (7 years).</li>
             <li>“Ever lived” carries all of these: read it as a size (thousands? trillions?), not a figure.</li>
           </ul>
         </Step>
@@ -504,7 +504,8 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
             {estLook() === 'marked' ? (
               // (ToLaD#615: each stretch in its kind's colour, named on the chart; the tree's branches marked the same.)
               <dd data-kinds="">
-                The species’ number through time. Cited counts are the solid line and its dots; every estimate is a soft gray
+                The species’ number from its origin to now, each mark ten times longer ago than the one to its right (“data only”:
+                since its first figure). Cited counts are the solid line and its dots; every estimate is a soft gray
                 dashed line, named on the chart where it starts:{' '}
                 {(['counts', 'genetic', 'habitat', 'model', 'held'] as const).map((k) => (
                   <span key={k} className="m-chip">
@@ -512,7 +513,7 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
                   </span>
                 ))}
                 . Counts: cited figures (a census, an agency’s estimate), their grades in the sources list. Genetic: the genome’s
-                curve. Habitat loss: the 1500 level lowered as the range shrank. Guess: our model’s figure (the species’ density
+                curve. Habitat loss: the 1500 level lowered as the range shrank. Modelled: our own figure (the species’ density
                 times its range), where nobody has counted it. No data: held flat. “Natural”: the 1500 level.
               </dd>
             ) : (
@@ -520,10 +521,10 @@ export function MethodsView({ onClose, at }: { onClose: () => void; at?: string 
                 The species’ number through time. Dot colours are grades:{' '}
                 {['A', 'B', 'C', 'D'].map((g) => (
                   <span key={g} className="m-chip">
-                    <span className="gdot" style={{ background: GRADE_COLOR[g] }} /> {GRADE_WORD[g]}
+                    <span className="gdot" style={{ background: GRADE_COLOR[g] }} /> {DOT_WORD[g]}
                   </span>
                 ))}
-                . Dashed: a reconstructed guess (from a genome, or our model). Faint “no data”: held flat where there are no figures.
+                . Dashed: modelled (from a genome, or our own figure). Faint “no data”: held flat where there are no figures.
                 “Natural”: the 1500 level.
               </dd>
             )}

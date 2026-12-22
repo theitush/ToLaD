@@ -1,14 +1,14 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { plainAgo, plainCount, SpeciesCard } from './FanApp';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bandEdge, CURVE_KINDS, fmtWhen, HistorySpark, isNaturalStart, popTicks, sourceRows, yearTicks } from './HistorySpark';
-import { EST_KIND, GRADE_WORD, kindSpans, MODELLED_KINDS, noDataSpans, setEstLook, styleBetween } from './history';
+import { bandEdge, curveXY, CURVE_KINDS, decadeTicks, fmtWhen, HistorySpark, isNaturalStart, lifeX, popTicks, sourceRows, yearTicks } from './HistorySpark';
+import { EST_KIND, GRADE_WORD, kindSpans, MODELLED_KINDS, noDataSpans, setChartSpan, setEstLook, styleBetween } from './history';
 import { FELIDAE, NATURAL_META, type HistoryRec } from './panthera';
 import { loadClade } from './panthera-extract';
-import { population } from './population';
+import { DEEP_PAST, deepPast, population } from './population';
 import { RED_LIST, redListOf } from './status';
 import { approxCountsIn, formatCount } from '../data/count';
 
@@ -17,6 +17,9 @@ const byName = (common: string) => FELIDAE.species.find((s) => s.common === comm
 // The living cats only the Mammal Diversity Database gives (ToLaD#278: split or described since Upham 2019): COMBINE has no
 // generation length for them (allometric), PHYLACINE no range, and the Red List has assessed only Felis lybica (the rest NE).
 const MDD_CATS = ['Felis lybica', 'Prionailurus javanensis', 'Leopardus braccatus', 'Leopardus pajeros', 'Leopardus fasciatus', 'Leopardus garleppi', 'Leopardus pardinoides'];
+
+// (The old axis, ToLaD#637's `?chart=data`: for the test that asks for it.)
+afterEach(() => setChartSpan('life'));
 
 describe('species card history', () => {
   it('lists every point with its year, numbers, grade, kind, citation link and note; the genomic curve as one row', () => {
@@ -151,7 +154,10 @@ describe('species card history', () => {
       const before = nd.find((s) => s.side === 'before');
       expect(before, sp.common).toBeTruthy();
       expect(html).toContain('data-nodata="before"');
-      expect(html).toContain('>no data</text>');
+      // (Named where its name fits its stretch; on the old axis, always: ToLaD#637.)
+      setChartSpan('data');
+      expect(renderToStaticMarkup(<SpeciesCard sp={sp} onClose={() => {}} />)).toContain('>no data</text>');
+      setChartSpan('life');
       expect(html).toContain(`No data before ${fmtWhen(before!.year, h!.nowYear)}: held at `);
       // A held stretch after the last figure is drawn faint too, never as a plain line.
       expect(html.includes('data-nodata="after"')).toBe(nd.some((s) => s.side === 'after'));
@@ -169,7 +175,8 @@ describe('species card history', () => {
     }
   });
 
-  it('the sparkline has 3–5 round year ticks and one or two population ticks', () => {
+  it('the sparkline (the old axis) has 3–5 round year ticks and one or two population ticks', () => {
+    setChartSpan('data');
     for (const sp of FELIDAE.species.filter((s) => s.history && s.history.points.length > 1)) {
       const html = renderToStaticMarkup(<SpeciesCard sp={sp} onClose={() => {}} />);
       const xs = html.match(/data-tick="x"/g) ?? [];
@@ -217,6 +224,7 @@ describe('the species card: the population at the time touched', () => {
   });
 
   it('has no jargon on its face: the method, grade, range and generation length are tucked into the details', () => {
+    // ("modelled", the word for a number's source, is the chart's too: ToLaD#637.)
     // (Each number's source, a word or two after it that opens "How we count" at its step, ToLaD#508, is one of these.)
     const SOURCES = ['counted', 'published estimate', 'modelled', 'counted or modelled', 'from its history', '(rough estimate)'];
     for (const sp of FELIDAE.species) {
@@ -225,7 +233,7 @@ describe('the species card: the population at the time touched', () => {
         const tags = [...html.replace(/<details[\s\S]*<\/details>/, '').matchAll(/<a [^>]*class="mlink src"[^>]*>([^<]*)<\/a>/g)].map((m) => m[1]);
         for (const t of tags) expect(SOURCES, `${sp.common}: "${t}"`).toContain(t);
         // (The loss line's "range" is where the species lives, not a number's range: "Range lost since 1788", ToLaD#507.)
-        const f = face(html.replace(/<a [^>]*class="mlink src"[^>]*>[^<]*<\/a>/g, '').replace(/<p class="loss"[\s\S]*?<\/p>/, ''));
+        const f = face(html.replace(/<a [^>]*class="mlink src"[^>]*>[^<]*<\/a>/g, '').replace(/<p class="loss"[\s\S]*?<\/p>/, '').replace(/<text [^>]*data-kind-label="model"[^>]*>modelled<\/text>/g, ''));
         for (const jargon of ['grade', 'model', 'generation', 'range', 'Myr', 'kyr', '≈', 'lineage', 'curated', ' × 10', 'born in total', 'line ended'])
           expect(f, `${sp.common}: "${jargon}" on the face`).not.toContain(jargon);
         // A few short lines: the face stays tight.
@@ -350,7 +358,8 @@ describe('the card shows the deep past and the natural level (ToLaD#69)', () => 
   const spark = (sp: { history: HistoryRec | null; natural?: unknown }, open = true) =>
     renderToStaticMarkup(<HistorySpark h={sp.history!} open={open} natural={sp.natural as never} naturalMeta={NATURAL_META} />);
 
-  it('a genomic deep past takes a log-time axis in years ago, with round ticks and "now"', () => {
+  it('(the old axis) a genomic deep past takes a log-time axis in years ago, with round ticks and "now"', () => {
+    setChartSpan('data');
     const html = spark(byName('Lion'), false);
     expect(html).toContain('data-axis="log"');
     expect(text(html)).toContain('Population over time, years ago');
@@ -385,7 +394,6 @@ describe('the card shows the deep past and the natural level (ToLaD#69)', () => 
     expect(b).toMatch(/Flagged join: genome curve scaled ×~?[\d.,]+k? so its long-run level meets ~40 million \(the cited 1800 baseline\); its young end, from ~\d+ kya, is held there\./);
     const addax = bovids.find((s) => s.sci === 'Addax nasomaculatus')!;
     const a = spark(addax);
-    expect(a).toContain('data-axis="log"');
     expect(text(a)).toMatch(/Flagged join: genome curve scaled ×0\.00\d+ so its long-run level meets ~?[\d.,]+ \(the modelled natural level\)/);
     expect((a.match(/data-row="genomic"/g) ?? []).length).toBe(1);
   });
@@ -547,5 +555,81 @@ describe('the estimate kinds marked on the chart (ToLaD#615)', () => {
       expect(html, sp.common).not.toContain('data-key=');
     }
     expect(named).toBeGreaterThan(withHist.length);
+  });
+});
+
+describe('the chart over the whole life (ToLaD#637)', () => {
+  const ticksOf = (html: string) => [...html.matchAll(/<line x1="([\d.]+)" x2="[\d.]+" y1="74" y2="78" data-tick="x"/g)].map((m) => +m[1]);
+  const labelsOf = (html: string) => [...html.matchAll(/<text x="([\d.-]+)" y="88" text-anchor="middle">([^<]+)</g)].map((m) => ({ x: +m[1], t: m[2] }));
+  const card = (sp: (typeof FELIDAE.species)[number]) => renderToStaticMarkup(<SpeciesCard sp={sp} onClose={() => {}} />);
+  const withHist = FELIDAE.species.filter((s) => s.history && s.history.points.length > 0);
+
+  it('is the card\'s chart, the old axis one tap away on it', () => {
+    const html = card(byName('Tiger'));
+    expect(html).toContain('data-axis="life"');
+    expect(html).toMatch(/aria-pressed="true"[^>]*>whole life</);
+    expect(html).toMatch(/aria-pressed="false"[^>]*>data only</);
+    setChartSpan('data');
+    expect(card(byName('Tiger'))).toContain('data-axis="log"');
+    expect(card(byName('Eurasian lynx'))).toContain('data-axis="linear"');
+  });
+
+  it('runs from the origin to now, one tick a decade, evenly spaced, no two labels meeting, no line off the plot', () => {
+    for (const sp of withHist) {
+      const html = card(sp);
+      const xs = ticksOf(html);
+      expect(xs.length, sp.common).toBeGreaterThanOrEqual(2);
+      for (let k = 2; k < xs.length; k++) expect(xs[k] - xs[k - 1], sp.common).toBeCloseTo(xs[1] - xs[0], 3);
+      const ls = labelsOf(html).sort((a, b) => a.x - b.x);
+      expect(ls[ls.length - 1].t, sp.common).toBe('now');
+      for (let k = 1; k < ls.length; k++) expect(ls[k].x - ls[k - 1].x, sp.common).toBeGreaterThan((ls[k].t.length + ls[k - 1].t.length) * 2.9);
+      // Drawn from the left edge (the origin) on, inside the plot.
+      const v = [...html.matchAll(/<path d="(M[^"]+)"[^>]*data-(?:style|lead|nodata)=/g)].flatMap((m) => [...m[1].matchAll(/([\d.-]+) ([\d.-]+)/g)].map((q) => [+q[1], +q[2]]));
+      expect(Math.min(...v.map((q) => q[0])), sp.common).toBeCloseTo(34, 0);
+      for (const [x, y] of v) expect(x >= 33.9 && x <= 326.1 && y >= 5.9 && y <= 74.1, `${sp.common} ${x} ${y}`).toBe(true);
+    }
+  });
+
+  it('reads the same for a species 20,000 years old, one 30 million, and one that died out', () => {
+    const h = byName('Eurasian lynx').history!;
+    for (const [ago, n] of [[20_000, 4], [30e6, 7]] as const) {
+      const ls = labelsOf(renderToStaticMarkup(<HistorySpark h={h} originAgo={ago} />));
+      expect(ls.length).toBe(n + 1); // (10 years, 100 … and now)
+    }
+    // Died out 28 million years ago: counted back from its own end.
+    const p = { ...h.points[0], kind: 'estimate' };
+    const G = h.G;
+    const f: HistoryRec = { ...h, modelled: null, events: [], points: [{ ...p, year: -29e6, n: 1e6 }, { ...p, year: -28.001e6, n: 1e5 }], segments: [{ year0: -30e6, generations: 2e6 / G, startSize: 1e5, endSize: 1e5, grade: 'D', kind: 'interpolated' }] };
+    const html = renderToStaticMarkup(<HistorySpark h={f} originAgo={30e6} endAgo={28e6} />);
+    expect(html).toContain('years before it died out');
+    const ls = labelsOf(html);
+    expect(ls.map((l) => l.t)).toEqual(['10', '100', '1k', '10k', '100k', 'end']);
+  });
+
+  it('draws a steady change as the curve it is on a log axis, not a straight line', () => {
+    const X = lifeX(1000, 2000, 0, 300); // 1,000 years over 300 px
+    const at = (y: number) => 1000 - (y - 1000);
+    const c = curveXY(1000, 2000, [], X, (x) => 2000 - Math.pow(10, (3 * (300 - x)) / 300), at);
+    const mid = c.find(([x]) => x >= 100)!; // 100 years before the end: nine tenths through
+    expect(mid[1]).toBeGreaterThan(90);
+    expect(mid[1]).toBeLessThan(110);
+    expect(decadeTicks(20_000)).toEqual([10, 100, 1000, 10_000]);
+  });
+
+  it('is loaded with humans\' cited deep past, each figure in the sources', () => {
+    const homo = loadClade((rel) => new Uint8Array(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../../data/mammals', rel))), 'Hominidae').species.find((s) => s.sci === 'Homo sapiens')!;
+    const past = deepPast({ ...homo, births: null } as never);
+    expect(past.length).toBe(DEEP_PAST['Homo sapiens'].length);
+    const html = renderToStaticMarkup(<HistorySpark h={homo.history!} past={past} originAgo={homo.t0 * 1e6} open />);
+    for (const d of DEEP_PAST['Homo sapiens']) expect(html).toContain(`href="${d.url}"`);
+    expect(html).toContain('No data before ~130k years ago');
+    expect((html.match(/<circle /g) ?? []).length).toBe(homo.history!.points.length + past.length);
+  });
+
+  it('nowhere says "guess"', () => {
+    for (const sp of withHist) expect(card(sp)).not.toMatch(/guess/i);
+    setEstLook('off');
+    for (const sp of withHist) expect(card(sp)).not.toMatch(/guess/i);
+    setEstLook('marked');
   });
 });

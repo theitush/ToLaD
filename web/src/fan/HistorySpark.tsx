@@ -1,7 +1,8 @@
 // The species card's population history: a tiny log(population)-vs-year chart
 // (points coloured by grade, their ranges as bars, the spans between them drawn
 // solid, dashed or dotted as on the fan's edge) and, on tap, every point with
-// its source. Stretches held flat for want of figures (before the first point,
+// its source. Its time axis is the species' whole life on log time, from its origin to
+// now (lifeX, ToLaD#637); the rest of this note on axes is the other one's, "data only". Stretches held flat for want of figures (before the first point,
 // after the last) are drawn faint and labelled "no data". A history reaching
 // into the deep past (a genomic curve, ToLaD#60/#64) takes a log-time axis in
 // years ago, as the fan's own (log10(years ago + TIME_C)), so its shape over
@@ -12,9 +13,10 @@
 
 import { useId, useState } from 'react';
 import { approxCountsIn, formatCount } from '../data/count';
-import { basisSpans, EST_KIND, ESTIMATED, estLook, GRADE_COLOR, GRADE_WORD, kindBetween, MODELLED_KINDS, NODATA, noDataSpans, styleBetween, type Basis, type EstKind, type SpanStyle } from './history';
+import { aliveOn, basisSpans, chartSpan, type ChartSpan, DOT_WORD, EST_KIND, ESTIMATED, estLook, GRADE_COLOR, kindBetween, MODELLED_KINDS, NODATA, noDataSpans, setChartSpan, styleBetween, type Basis, type EstKind, type NoDataSpan, type SpanStyle } from './history';
 import type { HistoryRec, HistPoint, LossRec, NaturalMeta, NaturalRec } from './panthera';
 import { TIME_C } from './population';
+import { addressWith, chosenIn, type Choice } from './ChoiceChip';
 import { EVENT_TINT } from './colstyle';
 import { METHOD_IDS, MethodLink, WORD_IDS } from './Methods';
 
@@ -92,7 +94,7 @@ export function fmtYear(y: number): string {
 /**
  * Kinds that are the pipeline's reconstruction, not a cited figure: the genomic (PSMC) curve, the
  * natural level, the range-loss trend and the model's count today. The sparkline draws them as one
- * guessed curve (a line over a faint lo–hi band), never as dots; dots are for cited figures only.
+ * modelled curve (a line over a faint lo–hi band), never as dots; dots are for cited figures only.
  */
 export const CURVE_KINDS = new Set(['genomic', 'natural', 'rangeloss', 'model']);
 
@@ -214,6 +216,63 @@ export function bandEdge(r: HistPoint[], side: 'hi' | 'lo', X: (year: number) =>
   return out;
 }
 
+/**
+ * The time axis over a species' whole life (ToLaD#637): a true log scale of years before its end (now, or when it died out),
+ * from 1 year (the figures' own resolution, a calendar year) at the right to its origin at the left.
+ */
+export function lifeX(origin: number, end: number, left: number, right: number): (year: number) => number {
+  const s = (year: number) => Math.log10(Math.max(1, end - year));
+  return (year) => right - ((right - left) * s(year)) / (s(origin) || 1);
+}
+
+/** The life axis' ticks: every power of ten from 10 years, up to the species' origin. */
+export function decadeTicks(agoMax: number): number[] {
+  const out: number[] = [];
+  for (let v = 10; v <= agoMax; v *= 10) out.push(v);
+  return out;
+}
+
+const STEP = 3; // px between the samples of a curve on the life axis
+
+/**
+ * The curve between two calendar years as the model has it, in [x, count] steps of a few px: a steady change through time
+ * is no straight line on a log-time axis. `at`: the count in a year.
+ */
+export function curveXY(y0: number, y1: number, breaks: number[], X: (year: number) => number, yearAt: (x: number) => number, at: (year: number) => number): [number, number][] {
+  const x0 = X(y0);
+  const x1 = X(y1);
+  const ys = [y0, ...breaks.filter((y) => y > y0 && y < y1)];
+  for (let x = x0 + STEP; x < x1; x += STEP) ys.push(Math.min(y1, Math.max(y0, yearAt(x))));
+  ys.push(y1);
+  return ys.sort((a, b) => a - b).map((y) => [X(y), at(y)]);
+}
+
+/** Piecewise-linear reading of [x, v] vertices (x ascending) at x. */
+function readAt(vs: [number, number][], x: number): number {
+  if (x <= vs[0][0]) return vs[0][1];
+  for (let k = 1; k < vs.length; k++) {
+    const [ax, av] = vs[k - 1];
+    const [bx, bv] = vs[k];
+    if (x <= bx) return bx > ax ? av + ((bv - av) * (x - ax)) / (bx - ax) : bv;
+  }
+  return vs[vs.length - 1][1];
+}
+
+/** The chart's two time axes, on the card itself; the first is the page's (`?chart=data`, the old look, kept in the address). */
+export const SPAN_CHOICES: Choice<ChartSpan>[] = [
+  { value: 'life', short: 'whole life', label: 'whole life: from its origin to now' },
+  { value: 'data', short: 'data only', label: 'data only: since its first figure, the old look' },
+];
+export function initialSpan(): ChartSpan {
+  try {
+    const m = chosenIn(window.location.search, 'chart', SPAN_CHOICES);
+    if (m) setChartSpan(m);
+  } catch {
+    /* no address */
+  }
+  return chartSpan();
+}
+
 /** A small arrowhead at the plot's top (up) or bottom edge: a range running off the chart. */
 function chevron(x: number, up: boolean): string {
   return up ? `M${x - 2.5} ${TOP + 2.5} L${x} ${TOP} L${x + 2.5} ${TOP + 2.5}` : `M${x - 2.5} ${BOT - 2.5} L${x} ${BOT} L${x + 2.5} ${BOT - 2.5}`;
@@ -297,8 +356,16 @@ export function HistorySpark({
   naturalMeta = null,
   loss = null,
   activeEvent,
+  originAgo,
+  endAgo = 0,
+  past = [],
 }: {
   h: HistoryRec;
+  /** Years before now the species began (else where its curve does), and died out (0: alive). */
+  originAgo?: number;
+  endAgo?: number;
+  /** Cited figures from before the history's own (population.ts DEEP_PAST), as the branch follows them. */
+  past?: HistPoint[];
   open?: boolean;
   /** What dates its range loss (ToLaD#507): its full citation listed with the natural level (the card's line names it short). */
   loss?: LossRec | null;
@@ -312,24 +379,67 @@ export function HistorySpark({
   // (Each stretch in its kind's colour and named where it starts, ToLaD#615; `?estimates=off` the old look, the dots by grade.)
   const marked = estLook() === 'marked';
   const clipId = `spark-clip${useId().replace(/:/g, '')}`;
-  const pts = h.points.slice().sort((a, b) => a.year - b.year);
-  if (pts.length === 0) return null;
+  const [span, setSpan] = useState(chartSpan);
+  const life = span === 'life';
+  const figs = h.points.slice().sort((a, b) => a.year - b.year);
+  if (figs.length === 0) return null;
+  const earlier = life ? past.filter((p) => p.year < figs[0].year).sort((a, b) => a.year - b.year) : [];
+  const pts = earlier.concat(figs);
   const nd = noDataSpans(h);
-  const before = nd.find((s) => s.side === 'before');
+  const before: NoDataSpan | undefined = earlier.length ? { side: 'before', year: pts[0].year, level: pts[0].n, today: false } : nd.find((s) => s.side === 'before');
   const after = nd.find((s) => s.side === 'after');
   const held = !!after;
-  const x0 = pts[0].year;
-  const deep = Math.max(pts[pts.length - 1].year, h.nowYear) - x0 > DEEP_YEARS;
+  // (The whole life, ToLaD#637: from the origin to now, or to its own end; else from the first figure.)
+  const x0 = life ? Math.min(pts[0].year, originAgo ? h.nowYear - originAgo : h.segments[0]?.year0 ?? pts[0].year) : pts[0].year;
+  const deep = Math.max(pts[pts.length - 1].year, h.nowYear) - figs[0].year > DEEP_YEARS;
   // A deep history runs to now on its log-time axis; a recent one to its last point (or now, if held to it).
-  const x1 = deep ? Math.max(pts[pts.length - 1].year, h.nowYear) : Math.max(pts[pts.length - 1].year, held ? h.nowYear : -Infinity);
-  const toNow = deep || held;
+  const x1 = life ? Math.max(pts[pts.length - 1].year, h.nowYear - endAgo) : deep ? Math.max(pts[pts.length - 1].year, h.nowYear) : Math.max(pts[pts.length - 1].year, held ? h.nowYear : -Infinity);
+  const toNow = life || deep || held;
+  const left = L + (before && !life ? STUB : 0);
+  const sAgo = (year: number) => Math.log10(Math.max(0, x1 - year) + TIME_C);
+  const X = life
+    ? lifeX(x0, x1, L, W - R)
+    : deep
+      ? (y: number) => left + ((W - left - R) * (sAgo(x0) - sAgo(y))) / (sAgo(x0) - sAgo(x1) || 1)
+      : (y: number) => left + ((W - left - R) * (y - x0)) / (x1 - x0 || 1);
+  // The curve itself between two of its figures (the life axis only: on the old one, straight lines): a steady rate of change, as
+  // the build interpolates and the branch runs; where it does not (the genome's steps, a level held to the next figure), the compiled
+  // segments' own ramps, meeting each figure.
+  const yearAt = (x: number) => x1 - Math.pow(10, (Math.log10(Math.max(1, x1 - x0)) * (W - R - x)) / (W - R - L));
+  const breaks = h.segments.map((s) => s.year0);
+  const curves: [number, number][][] = [];
+  if (life) {
+    const lg = (n: number) => Math.log10(Math.max(1, n));
+    for (let k = 1; k < pts.length; k++) {
+      const a = pts[k - 1];
+      const b = pts[k];
+      const t = (y: number) => (y - a.year) / (b.year - a.year || 1);
+      const steady = (y: number) => lg(a.n) + (lg(b.n) - lg(a.n)) * t(y);
+      const mid = (a.year + b.year) / 2;
+      const seg = h.segments.filter((s) => s.year0 <= mid).pop();
+      const own = !!seg && seg.kind !== 'interpolated' && seg.kind !== 'rangeloss';
+      const c0 = own ? aliveOn(h, a.year) : null;
+      const c1 = own ? aliveOn(h, b.year) : null;
+      const at = (y: number) => {
+        const c = c0 !== null && c1 !== null ? aliveOn(h, y) : null;
+        return Math.pow(10, c === null ? steady(y) : lg(c) + (lg(a.n) - lg(c0!)) * (1 - t(y)) + (lg(b.n) - lg(c1!)) * t(y));
+      };
+      curves.push(curveXY(a.year, b.year, breaks, X, yearAt, at));
+    }
+  }
+  // Before the first figure, what the model has where noDataSpans marks nothing: a curve of its own (the cat's growth since
+  // domestication), or a level it holds back to the origin (the 1500 level), which is no data either.
+  const c0 = Math.max(x0, h.segments[0]?.year0 ?? pts[0].year);
+  const lead = life && !before && c0 < pts[0].year - 0.5 ? curveXY(c0, pts[0].year, breaks, X, yearAt, (y) => aliveOn(h, y) ?? pts[0].n) : null;
+  const leadKind = lead ? kindBetween(h, c0, pts[0].year) : 'held';
   // The y range is the central values' (every point's n, the held and natural levels), not their
   // ranges: a 95% CI ten times the estimate would otherwise flatten a 30% fall to a few pixels
   // (ToLaD#57). Range bars and bands that run past it are clipped at the plot's edge, with a marker.
   const ns = pts
     .map((p) => p.n)
     .concat(before ? [before.level] : [])
-    .concat(natural ? [natural.n] : []);
+    .concat(natural ? [natural.n] : [])
+    .concat(curves.flat().map((v) => v[1]), (lead ?? []).map((v) => v[1]));
   const lo = Math.log10(Math.max(1, Math.min(...ns)));
   const hi = Math.log10(Math.max(1, ...ns));
   // Headroom: enough for the ranges (bars, the reconstructed band) where they run a little past
@@ -338,11 +448,6 @@ export function HistorySpark({
   const rhi = Math.log10(Math.max(1, ...pts.map((p) => p.hi)));
   const ylo = lo - Math.min(PAD_MAX, Math.max(PAD, (hi - lo) * 0.1, lo - rlo));
   const yhi = hi + Math.min(PAD_MAX, Math.max(PAD, (hi - lo) * 0.1, rhi - hi));
-  const left = L + (before ? STUB : 0);
-  const sAgo = (year: number) => Math.log10(Math.max(0, x1 - year) + TIME_C);
-  const X = deep
-    ? (y: number) => left + ((W - left - R) * (sAgo(x0) - sAgo(y))) / (sAgo(x0) - sAgo(x1) || 1)
-    : (y: number) => left + ((W - left - R) * (y - x0)) / (x1 - x0 || 1);
   const Y = (n: number) => T + ((H - T - B) * (yhi - Math.log10(Math.max(1, n)))) / (yhi - ylo);
   // Curated events (ToLaD#141): each window a labelled band over the plot, at least 3 px wide; labels
   // alternate between two rows so neighbouring windows keep both names.
@@ -364,6 +469,20 @@ export function HistorySpark({
     const ty = TOP + 9 + (activeEvent === undefined ? (k % 2) * 10 : 0);
     return [{ k, ev, xa, xb, tx, anchor, ty, on, named, lx0, lx1: lx0 + tw }];
   });
+  // (On the life axis windows of the last centuries stand close: each name in the first of two rows clear of the names before it, or
+  // none, its band alone.)
+  if (life) {
+    const put: typeof evBands = [];
+    for (const e of evBands) {
+      if (!e.named) continue;
+      const row = [0, 1].find((r) => put.every((q) => q.ty !== TOP + 9 + r * 10 || e.lx0 > q.lx1 + 4 || q.lx0 > e.lx1 + 4));
+      if (row === undefined) e.named = false;
+      else {
+        e.ty = TOP + 9 + row * 10;
+        put.push(e);
+      }
+    }
+  }
   const lines = [];
   // (The line's runs of one kind, for their names: ToLaD#615.)
   const kindRuns: KindRun[] = [];
@@ -373,42 +492,77 @@ export function HistorySpark({
     if (last && last.kind === kind && end && Math.abs(end[0] - xa) < 0.01) last.xy.push([xb, yb]);
     else kindRuns.push({ kind, xy: [[xa, ya], [xb, yb]] });
   };
-  for (let k = 1; k < pts.length; k++) {
-    const a = pts[k - 1];
-    const b = pts[k];
-    const st = styleBetween(h, a.year, b.year);
-    // Between two reconstructed points: the guessed curve, in the guess colour.
-    const curve = CURVE_KINDS.has(a.kind) && CURVE_KINDS.has(b.kind);
-    // (Marked: in its kind's colour; held flat between two figures, faint as "no data".)
-    const kd = kindBetween(h, a.year, b.year);
-    const nod = marked && kd === 'held';
-    // (An estimate, marked: the soft gray dashed line, whatever its kind; ToLaD#615 round 2.)
-    const est = marked && ESTIMATED.has(kd);
-    if (marked) runOf(kd, X(a.year), Y(a.n), X(b.year), Y(b.n));
+  // (The life axis' lines as drawn, in px: what a name must not cross.)
+  const drawn: [number, number, number, number][] = [];
+  const pathOf = (vs: [number, number][], kind: EstKind) => {
+    const xy = vs.map(([x, n]) => [x, Y(n)] as const);
+    for (let k = 1; k < xy.length; k++) {
+      runOf(kind, xy[k - 1][0], xy[k - 1][1], xy[k][0], xy[k][1]);
+      drawn.push([xy[k - 1][0], xy[k - 1][1], xy[k][0], xy[k][1]]);
+    }
+    return `M${xy.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L')}`;
+  };
+  if (life && before)
+    // Held flat from its origin to the first figure.
     lines.push(
-      <line
-        key={k}
-        x1={X(a.year)}
-        y1={Y(a.n)}
-        x2={X(b.year)}
-        y2={Y(b.n)}
-        stroke={marked ? EST_KIND[kd].css : curve ? GRADE_COLOR.D : undefined}
-        strokeDasharray={nod ? NODATA.dash : est || curve ? DASH.dashed : DASH[st]}
-        opacity={nod ? NODATA.opacity : est ? 0.9 : curve ? 0.8 : OPACITY[st]}
-        data-style={st}
-        data-curve={curve ? '' : undefined}
-        data-kind={marked ? kd : undefined}
+      <path
+        key="nodata"
+        d={pathOf([[X(x0), before.level], [X(pts[0].year), before.level], [X(pts[0].year), pts[0].n]], 'held')}
+        strokeDasharray={NODATA.dash}
+        opacity={NODATA.opacity}
+        data-nodata="before"
+        data-kind={marked ? 'held' : undefined}
+      />,
+    );
+  if (lead) {
+    const held = leadKind === 'held';
+    lines.push(
+      <path
+        key="lead"
+        d={pathOf(lead, leadKind)}
+        stroke={held ? undefined : marked ? EST_KIND[leadKind].css : GRADE_COLOR.D}
+        strokeDasharray={held ? NODATA.dash : DASH.dashed}
+        opacity={held ? NODATA.opacity : 0.9}
+        data-lead={leadKind}
+        data-kind={marked ? leadKind : undefined}
       />,
     );
   }
+  for (let k = 1; k < pts.length; k++) {
+    const a = pts[k - 1];
+    const b = pts[k];
+    const st = k <= earlier.length ? 'dashed' : styleBetween(h, a.year, b.year);
+    // Between two reconstructed points: the modelled curve, in its colour.
+    const curve = CURVE_KINDS.has(a.kind) && CURVE_KINDS.has(b.kind);
+    // (Marked: in its kind's colour; held flat between two figures, faint as "no data".)
+    const kd: EstKind = k <= earlier.length ? 'counts' : kindBetween(h, a.year, b.year);
+    const nod = marked && kd === 'held';
+    // (An estimate, marked: the soft gray dashed line, whatever its kind; ToLaD#615 round 2.)
+    const est = marked && ESTIMATED.has(kd);
+    const look = {
+      stroke: marked ? EST_KIND[kd].css : curve ? GRADE_COLOR.D : undefined,
+      strokeDasharray: nod ? NODATA.dash : est || curve ? DASH.dashed : DASH[st],
+      opacity: nod ? NODATA.opacity : est ? 0.9 : curve ? 0.8 : OPACITY[st],
+      'data-style': st,
+      'data-curve': curve ? '' : undefined,
+      'data-kind': marked ? kd : undefined,
+    };
+    if (life) {
+      lines.push(<path key={k} d={pathOf(curves[k - 1], kd)} {...look} />);
+      continue;
+    }
+    if (marked) runOf(kd, X(a.year), Y(a.n), X(b.year), Y(b.n));
+    lines.push(<line key={k} x1={X(a.year)} y1={Y(a.n)} x2={X(b.year)} y2={Y(b.n)} {...look} />);
+  }
   if (after) {
     const p = pts[pts.length - 1];
-    if (marked) runOf('held', X(p.year), Y(after.level), X(h.nowYear), Y(after.level));
+    if (marked || life) runOf('held', X(p.year), Y(after.level), X(h.nowYear), Y(after.level));
+    drawn.push([X(p.year), Y(after.level), X(h.nowYear), Y(after.level)]);
     lines.push(
       <line key="held" x1={X(p.year)} y1={Y(after.level)} x2={X(h.nowYear)} y2={Y(after.level)} strokeDasharray={NODATA.dash} opacity={NODATA.opacity} data-nodata="after" />,
     );
   }
-  if (before) {
+  if (before && !life) {
     // Held flat from the species' start to the first figure: a faint lead-in at the held level
     // (with a step if the first figure differs), labelled.
     const p = pts[0];
@@ -443,13 +597,25 @@ export function HistorySpark({
       runKind.push(kd);
     }
   });
+  // (On the life axis the band follows the curve: its edges' distance from the centre line, bandEdge's, over the curve's own steps.)
+  const edge = (r: HistPoint[], side: 'hi' | 'lo'): [number, number][] => {
+    const vs = bandEdge(r, side, X);
+    if (!life) return vs;
+    const centre = r.map((p) => [X(p.year), Math.log10(Math.max(1, p.n))] as [number, number]);
+    const off = vs.map(([x, v]) => [x, Math.log10(Math.max(1, v)) - readAt(centre, x)] as [number, number]);
+    const k0 = pts.indexOf(r[0]);
+    return curves
+      .slice(k0, k0 + r.length - 1)
+      .flat()
+      .map(([x, n]) => [x, n * Math.pow(10, readAt(off, x))]);
+  };
   const bands = runs.flatMap((r, k) =>
     r.length > 1
       ? [
           {
             fill: marked ? EST_KIND[runKind[k]].css : GRADE_COLOR.D,
-            points: bandEdge(r, 'hi', X)
-              .concat(bandEdge(r, 'lo', X).reverse())
+            points: edge(r, 'hi')
+              .concat(edge(r, 'lo').reverse())
               .map(([x, v]) => `${x.toFixed(1)},${Y(v).toFixed(1)}`)
               .join(' '),
           },
@@ -472,7 +638,9 @@ export function HistorySpark({
   const nTicks = popTicks(ylo, yhi);
   // Time ticks: round years ago on a deep (log) axis, round calendar years otherwise; "now" at the
   // right end if the history runs to it (a tick too close to it gives way).
-  const tTicks: { x: number; label: string }[] = deep
+  const tTicks: { x: number; label: string }[] = life
+    ? decadeTicks(x1 - x0).map((v) => ({ x: X(x1 - v), label: formatCount(v, { exact: true, short: true }) }))
+    : deep
     ? agoTicks(x1 - x0).map((v) => ({ x: X(x1 - v), label: formatCount(v, { exact: true, short: true }) }))
     : yearTicks(x0, x1).map((y) => ({ x: X(y), label: fmtYear(y) }));
   const ticks = tTicks.filter((t) => (!toNow || X(x1) - t.x > 30) && t.x - L > 14);
@@ -487,7 +655,7 @@ export function HistorySpark({
   // The "no data" label above its held line, or below it if that is where it clears the plot's top
   // and the natural line (ToLaD#123: on the cougar it touched the natural line).
   let noDataY = 0;
-  if (before) {
+  if (before && !life) {
     const y = Y(before.level);
     const clear = (base: number) => Math.min(base - 7 - TOP, BOT - 1 - base, natural ? Math.max(natY - base, base - 7 - natY) - 1.5 : Infinity);
     const opts = [y - 3.5, y + 10];
@@ -496,15 +664,18 @@ export function HistorySpark({
   // Each kind's name where its run starts (ToLaD#615), clear of the dots and bars, the events' names, the "no data" label,
   // the natural line and every run's line (the natural level's own name goes after, clear of these).
   let kindLabels: KindLabel[] = [];
-  if (marked) {
+  if (marked || life) {
     const segs: [number, number, number, number][] = [];
     for (const e of evBands) if (e.named) segs.push([e.lx0, e.ty - 3, e.lx1, e.ty - 3]);
     for (const p of cited) segs.push([X(p.year), Math.max(TOP, Math.min(Y(p.hi), Y(p.n) - 4)), X(p.year), Math.min(BOT, Math.max(Y(p.lo), Y(p.n) + 4))]);
     for (const p of lone) segs.push([X(p.year) - 3, Y(p.n), X(p.year) + 3, Y(p.n)]);
-    if (before) segs.push([(L + X(x0)) / 2 - 12, noDataY - 3, (L + X(x0)) / 2 + 12, noDataY - 3]);
+    if (before && !life) segs.push([(L + X(x0)) / 2 - 12, noDataY - 3, (L + X(x0)) / 2 + 12, noDataY - 3]);
     if (natural) segs.push([L, natY, W - R, natY]);
     for (const r of kindRuns) for (let k = 1; k < r.xy.length; k++) segs.push([r.xy[k - 1][0], r.xy[k - 1][1], r.xy[k][0], r.xy[k][1]]);
-    kindLabels = placeKindLabels(kindRuns, segs, L + 2, W - 2, TOP, BOT);
+    // (On the life axis a held stretch shorter than its name goes unnamed: the name would stand over the curve beside it.)
+    const long = (r: KindRun) => r.xy[r.xy.length - 1][0] - r.xy[0][0] >= EST_KIND[r.kind].word.length * CHAR_W;
+    const toName = life ? kindRuns.filter((r) => (marked || r.kind === 'held') && (r.kind !== 'held' || long(r))) : kindRuns;
+    kindLabels = placeKindLabels(toName, segs, L + 2, W - 2, TOP, BOT);
   }
   // The "natural" label: on its line at the right end, above it (or below, near the top), else
   // further left: the first place clear of the curve, the held line and the cited dots and bars.
@@ -512,9 +683,10 @@ export function HistorySpark({
   if (natural) {
     const segs: [number, number, number, number][] = [];
     for (const l of kindLabels) segs.push([l.x, l.y - 3, l.x + l.w, l.y - 3]);
-    for (let k = 1; k < pts.length; k++) segs.push([X(pts[k - 1].year), Y(pts[k - 1].n), X(pts[k].year), Y(pts[k].n)]);
+    if (life) segs.push(...drawn);
+    else for (let k = 1; k < pts.length; k++) segs.push([X(pts[k - 1].year), Y(pts[k - 1].n), X(pts[k].year), Y(pts[k].n)]);
     if (after) segs.push([X(pts[pts.length - 1].year), Y(after.level), X(h.nowYear), Y(after.level)]);
-    if (before) segs.push([L, Y(before.level), X(x0), Y(before.level)]);
+    if (before && !life) segs.push([L, Y(before.level), X(x0), Y(before.level)]);
     // The events' names (ToLaD#141).
     for (const e of evBands) if (e.named) segs.push([e.lx0, e.ty - 3, e.lx1, e.ty - 3]);
     // A cited dot (r 3.2) and its bar.
@@ -539,8 +711,28 @@ export function HistorySpark({
       }
     }
   }
+  const pickSpan = (v: ChartSpan) => {
+    setChartSpan(v);
+    setSpan(v);
+    try {
+      window.history.replaceState(window.history.state, '', addressWith(window.location.href, 'chart', SPAN_CHOICES, v));
+    } catch {
+      /* not in the address */
+    }
+  };
   return (
     <div className="hist">
+      <div className="spark-top small">
+        <span className="spark-h">Population over time{life && endAgo > 0 ? ', years before it died out' : life || deep ? ', years ago' : ''}</span>
+        {/* The two time axes, one tap apart (ToLaD#637). */}
+        <span className="spark-span" role="group" aria-label="time axis">
+          {SPAN_CHOICES.map((c) => (
+            <button key={c.value} type="button" title={c.label} aria-pressed={c.value === span} onClick={() => pickSpan(c.value)}>
+              {c.short}
+            </button>
+          ))}
+        </span>
+      </div>
       <button
         type="button"
         className="spark"
@@ -548,8 +740,7 @@ export function HistorySpark({
         aria-label={`Population history, ${pts.length} points: ${open ? 'hide' : 'show'} sources`}
         onClick={() => setOpen(!open)}
       >
-        <span className="spark-h small">Population over time{deep ? ', years ago' : ''}</span>
-        <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-hidden="true" data-axis={deep ? 'log' : 'linear'}>
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-hidden="true" data-axis={life ? 'life' : deep ? 'log' : 'linear'}>
           <defs>
             <clipPath id={clipId}>
               <rect x="0" y={TOP} width={W} height={BOT - TOP} />
@@ -622,7 +813,7 @@ export function HistorySpark({
             ))}
             {toNow && (
               <text x={X(x1)} y={H - 2} textAnchor="middle">
-                now
+                {life && endAgo > 0 ? 'end' : 'now'}
               </text>
             )}
           </g>
@@ -636,7 +827,7 @@ export function HistorySpark({
               {EST_KIND[l.kind].word}
             </text>
           ))}
-          {before && (
+          {before && !life && (
             <text
               x={(L + X(x0)) / 2}
               y={noDataY}
@@ -656,12 +847,12 @@ export function HistorySpark({
             {!marked &&
               grades.map((g) => (
                 <span key={g} data-key={g}>
-                  <span className="gdot" style={{ background: GRADE_COLOR[g] }} /> {GRADE_WORD[g]}
+                  <span className="gdot" style={{ background: GRADE_COLOR[g] }} /> {DOT_WORD[g]}
                 </span>
               ))}
             {!marked && reconstructed && (
               <span data-key="reconstructed">
-                <span className="gdash" style={{ borderColor: GRADE_COLOR.D }} /> reconstructed guess
+                <span className="gdash" style={{ borderColor: GRADE_COLOR.D }} /> modelled
               </span>
             )}
           </span>
