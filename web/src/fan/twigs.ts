@@ -169,12 +169,31 @@ export class TwigModel {
    * once for the lanes and the pitch, into out: no tuple, the same sums, ToLaD#502.)
    */
   sample(y: number, out: Float64Array, o: number): void {
+    this.lanesPitch(y, out, o);
+    out[o] = leftAt(this.b, y, out[o + 1]);
+  }
+
+  /**
+   * A height's two samples, just below and just above it (y ± 1e-9 relative), into out[o ..] and out[o + 4 ..]: sample()'s twice, their
+   * left edges leftPair's, read once. `plain`: no feature stands at y (Tess.cutsInto), so the lanes run on through it, and the one just
+   * below is both (ToLaD#502).
+   */
+  pair(y: number, plain: boolean, out: Float64Array, o: number): void {
+    const e = 1e-9 * Math.max(1, Math.abs(y));
+    this.lanesPitch(y + e, out, o);
+    if (plain) {
+      out[o + 5] = out[o + 1];
+      out[o + 6] = out[o + 2];
+      out[o + 7] = out[o + 3];
+    } else this.lanesPitch(y - e, out, o + 4);
+    this.leftPair(y, out, o);
+  }
+  /** sample() without the left edge. */
+  private lanesPitch(y: number, out: Float64Array, o: number): void {
     const b = this.b;
     const age = y < b.tipY ? NaN : b.tess.time.ageAt(y);
     lanesAtAge(b, y, age, out, o + 1);
-    const w = out[o + 1];
-    out[o] = leftAt(b, y, w);
-    out[o + 3] = this.pitchOf(y, w, age);
+    out[o + 3] = this.pitchOf(y, out[o + 1], age);
   }
 
   /** The left edge at y of a column w wide there (sample()'s first value; the fold's alone moves it). */
@@ -319,59 +338,68 @@ export class CutMemo {
   fresh = 0;
   /** Whether the kept left edges are stale (reset(): the fold moved the columns; the widths and pitch stand). */
   private stale = false;
-  constructor(private readonly m: { sample(y: number, out: Float64Array, o: number): void; leftPair?(y: number, out: Float64Array, o: number): void }) {}
+  constructor(private readonly m: Pick<TwigModel, 'pair' | 'leftPair'>) {}
   /** The fold moved the columns (fold.ts): the kept left edges are read again, the rest kept. */
   reset(): void {
-    if (this.m.leftPair) this.stale = true;
-    else this.n = 0;
+    this.stale = true;
   }
-  update(cuts: ArrayLike<number>): Float64Array {
+  /** The heights of the last update(), ascending (n of them). */
+  get heights(): Float64Array {
+    return this.ys;
+  }
+  /** The last update()'s heights again: their left edges read again if the fold moved. */
+  again(): Float64Array {
+    this.fresh = 0;
+    if (this.stale) for (let i = 0; i < this.n; i++) this.m.leftPair(this.ys[i], this.v, 8 * i);
+    this.stale = false;
+    return this.v;
+  }
+  /** The samples at `cuts` (ascending), `plain` where no feature stands (Tess.cutsInto). */
+  update(cuts: Float64Array, plain: Uint8Array): Float64Array {
     const n = cuts.length;
     const oy = this.ys;
     // (The same heights as last time (a refold's re-choice, the zoom about the same): their left edges read again in place.)
-    this.fresh = 0;
     if (n === this.n) {
       let k = 0;
       while (k < n && oy[k] === cuts[k]) k++;
-      if (k === n) {
-        if (this.stale) for (let i = 0; i < n; i++) this.m.leftPair!(oy[i], this.v, 8 * i);
-        this.stale = false;
-        return this.v;
-      }
+      if (k === n) return this.again();
     }
+    this.fresh = 0;
     // (Into the spare buffers, shared by every CutMemo (one update at a time), then copied into its own, sized to its
     // heights: no garbage a frame, and no spare per column, ToLaD#502.)
-    if (CUT_SPARE.ys.length < n) {
-      CUT_SPARE.ys = new Float64Array(n + (n >> 2));
-      CUT_SPARE.v = new Float64Array(8 * (n + (n >> 2)));
-    }
-    const ys = CUT_SPARE.ys;
-    const v = CUT_SPARE.v;
+    if (CUT_SPARE.length < 8 * n) CUT_SPARE = new Float64Array(8 * (n + (n >> 2)));
+    const v = CUT_SPARE;
     const ov = this.v;
+    const on = this.n;
     const stale = this.stale;
     let j = 0;
-    for (let k = 0; k < n; k++) {
+    for (let k = 0; k < n; ) {
       const y = cuts[k];
-      ys[k] = y;
-      while (j < this.n && oy[j] < y) j++;
-      const e = 1e-9 * Math.max(1, Math.abs(y));
-      if (j < this.n && oy[j] === y) {
-        for (let i = 0; i < 8; i++) v[8 * k + i] = ov[8 * j + i];
-        if (stale) this.m.leftPair!(y, v, 8 * k);
+      while (j < on && oy[j] < y) j++;
+      if (j < on && oy[j] === y) {
+        // (A run of the same heights in both, copied at once.)
+        const k0 = k;
+        const j0 = j;
+        do {
+          k++;
+          j++;
+        } while (k < n && j < on && oy[j] === cuts[k]);
+        if (k - k0 < 8) for (let i = 8 * k0, q = 8 * j0; i < 8 * k; ) v[i++] = ov[q++];
+        else v.set(ov.subarray(8 * j0, 8 * j), 8 * k0);
+        if (stale) for (let i = k0; i < k; i++) this.m.leftPair(cuts[i], v, 8 * i);
         continue;
       }
-      this.m.sample(y + e, v, 8 * k);
-      this.m.sample(y - e, v, 8 * k + 4);
       // (Its left edges by the rule a kept height's are read again by (leftPair): a height worked out now and one kept
       // from an earlier frame hold the same values to the bit, so what is drawn never depends on which it is, ToLaD#591.)
-      if (this.m.leftPair) this.m.leftPair(y, v, 8 * k);
+      this.m.pair(y, plain[k] === 1, v, 8 * k);
       this.fresh++;
+      k++;
     }
     if (!keeps(this.ys.length, n)) {
       this.ys = new Float64Array(n + (n >> 2));
       this.v = new Float64Array(8 * (n + (n >> 2)));
     }
-    this.ys.set(ys.subarray(0, n));
+    this.ys.set(cuts);
     this.v.set(v.subarray(0, 8 * n));
     this.n = n;
     this.stale = false;
@@ -384,7 +412,7 @@ export class CutMemo {
 }
 
 /** CutMemo.update's and ColumnPath.build's spare buffers, one for all (ToLaD#502: a pair per column held ~half their bytes). */
-const CUT_SPARE = { ys: new Float64Array(0), v: new Float64Array(0) };
+let CUT_SPARE = new Float64Array(0);
 const PATH_SPARE = { ys: new Float64Array(0), vals: new Float64Array(0), steps: new Uint8Array(0) };
 /** Whether a column's own buffer, `cap` long, keeps `n`: long enough, and not past four times as long (made again at n + n / 4). */
 function keeps(cap: number, n: number): boolean {
@@ -474,8 +502,7 @@ export class ColumnPath {
   private forLo = NaN;
   private forHi = NaN;
   constructor(private readonly m: TwigModel) {}
-  /** build()'s last cuts and the span and grid they are for. */
-  private cuts: number[] = [];
+  /** The span and grid of build()'s last cuts (their heights are cutMemo's). */
   private cutsA = NaN;
   private cutsB = NaN;
   private cutsGrid = NaN;
@@ -490,7 +517,7 @@ export class ColumnPath {
   private ticks = 0;
   /** The bytes its buffers and its cuts hold (the spare ones, PATH_SPARE, are all columns'). */
   bytes(): number {
-    return 8 * (this.ys.length + this.vals.length + this.cuts.length) + this.steps.length + 4 * this.leftGen.length;
+    return 8 * (this.ys.length + this.vals.length) + this.steps.length + 4 * this.leftGen.length;
   }
   /** The kept samples are due to be chosen afresh (reset()'s turn, exact()): at the next span() the frame's budget allows (pathFrame). */
   private redo = false;
@@ -544,12 +571,12 @@ export class ColumnPath {
     const must = this.n === 0 || lo < this.yLo || hi > this.yHi || !(z < 2 * Math.log(PATH_ZOOM)) || !(Math.abs(grid - this.grid) <= 1);
     if (must || ((this.redo || !(z < Math.log(PATH_ZOOM)) || grid !== this.grid) && pathFrame.spend())) {
       this.build(sx, sy, lo, hi, grid);
-      pathFrame.left -= this.cuts.length + PATH_FRESH * this.m.cutMemo.fresh;
+      pathFrame.left -= this.m.cutMemo.n + PATH_FRESH * this.m.cutMemo.fresh;
     } else if (!this.exactFor(sx, lo, hi, grid)) {
       // (Chosen for another view: made again for this one once the view holds still, as its share of the frame allows.)
       if (pathFrame.settle && (pathFrame.settled === 0 || pathFrame.settleWork <= pathFrame.drawn)) {
         this.build(sx, sy, lo, hi, grid);
-        pathFrame.settleWork += this.cuts.length + PATH_FRESH * this.m.cutMemo.fresh;
+        pathFrame.settleWork += this.m.cutMemo.n + PATH_FRESH * this.m.cutMemo.fresh;
         pathFrame.settled++;
       } else pathFrame.inexact++;
     }
@@ -587,15 +614,17 @@ export class ColumnPath {
     const A = Math.max(b.tipY, lo - d);
     const B = Math.min(b.tess.bottom, hi + d);
     // (The same span on the same grid as last time (a refold's re-choice at home): the same cuts.)
+    const memo = this.m.cutMemo;
+    let v: Float64Array;
     if (!(this.cutsA === A && this.cutsB === B && this.cutsGrid === grid)) {
-      this.cuts = b.tess.cuts(b, A, B, sy, 4);
+      const c = b.tess.cutsInto(b, A, B, sy, 4);
+      v = memo.update(c.ys, c.plain);
       this.cutsA = A;
       this.cutsB = B;
       this.cutsGrid = grid;
-    }
-    const cuts = this.cuts;
-    const v = this.m.cutMemo.update(cuts);
-    const n = cuts.length;
+    } else v = memo.again();
+    const cuts = memo.heights;
+    const n = memo.n;
     // (Into the spare buffers, shared by every ColumnPath (PATH_SPARE: one build at a time), then the kept samples copied
     // into its own, sized to them (~1 in 7 of the cuts), ToLaD#502. Its own are read only until the next span().)
     if (PATH_SPARE.ys.length < n) {

@@ -465,6 +465,9 @@ function greenBelow(v: FanNode, off: number, w: number, gAbove: number, age: num
   return u >= 1 ? gw : gAbove + (gw - gAbove) * u;
 }
 
+/** Tess.cutsInto's buffers, one for all. */
+const CUTS = { ys: new Float64Array(0), plain: new Uint8Array(0) };
+
 /**
  * Where a strand's shape is sampled, fixed in the world and never depending
  * on the camera: its features (Tess.bounds: the splits it passes, the fork
@@ -741,11 +744,19 @@ export class Tess {
    * world unit of height).
    */
   cuts(b: FanBranch, y0: number, y1: number, sy: number, maxPx = 6): number[] {
+    return Array.from(this.cutsInto(b, y0, y1, sy, maxPx).ys);
+  }
+
+  /**
+   * cuts(), into the shared buffers: read before the next call. `plain`: per height, 1 where no feature of the strand stands (bounds,
+   * thinned here or not), so that its edges and lanes run on through it (every step and corner of theirs is a feature): the height's
+   * own, the same in every view.
+   */
+  cutsInto(b: FanBranch, y0: number, y1: number, sy: number, maxPx = 6): { ys: Float64Array; plain: Uint8Array } {
     const lo = Math.max(y0, b.tipY);
     const hi = Math.min(y1, this.bottom);
-    if (!(hi > lo)) return [];
+    if (!(hi > lo)) return { ys: CUTS.ys.subarray(0, 0), plain: CUTS.plain.subarray(0, 0) };
     const f = this.bounds(b);
-    const feat: number[] = [];
     // Features (bisect to the first above lo).
     let a = 0;
     let z = f.length;
@@ -759,29 +770,55 @@ export class Tess {
     // every pan; the splits (the green lane steps there) are always kept.
     const cell = Math.pow(2, Math.floor(Math.log2(Math.max(1e-12, maxPx / 4 / Math.max(1e-12, sy)))));
     const keep = this.splitYs(b);
+    // The next feature kept (from f[a] on), Infinity past the last.
     let last = NaN;
-    for (let k = a; k < f.length && f[k] < hi; k++) {
-      const c = Math.floor(f[k] / cell);
-      if (c === last && !keep.has(f[k])) continue;
-      last = c;
-      feat.push(f[k]);
-    }
+    const next = (): number => {
+      while (a < f.length && f[a] < hi) {
+        const y = f[a++];
+        const c = Math.floor(y / cell);
+        if (c === last && !keep.has(y)) continue;
+        last = c;
+        return y;
+      }
+      return Infinity;
+    };
     // The grid, merged with the features (both ascending) and deduplicated.
     const step = Math.pow(2, Math.floor(Math.log2(Math.max(1e-9, maxPx / Math.max(1e-12, sy)))));
-    const u: number[] = [lo];
-    const put = (y: number) => {
-      if (y - u[u.length - 1] > 1e-9 * Math.max(1, Math.abs(y))) u.push(y);
+    const steps = (hi - lo) / step;
+    const most = Math.ceil(f.length - a + (steps < 20000 ? steps : 0)) + 4;
+    if (CUTS.ys.length < most) {
+      CUTS.ys = new Float64Array(most + (most >> 2));
+      CUTS.plain = new Uint8Array(most + (most >> 2));
+    }
+    const { ys, plain } = CUTS;
+    // (Whether no feature stands at y, nor within its two samples' reach of it, CutMemo: y ascending, f walked along.)
+    let p = Math.max(0, a - 1);
+    const free = (y: number): number => {
+      const e = 2e-9 * Math.max(1, Math.abs(y));
+      while (p < f.length && f[p] < y - e) p++;
+      return p < f.length && f[p] <= y + e ? 0 : 1;
     };
-    let j = 0;
-    if ((hi - lo) / step < 20000)
+    let n = 1;
+    let top = (ys[0] = lo);
+    plain[0] = free(lo);
+    const put = (y: number) => {
+      if (!(y - top > 1e-9 * Math.max(1, Math.abs(y)))) return;
+      plain[n] = free(y);
+      ys[n++] = top = y;
+    };
+    let q = next();
+    if (steps < 20000)
       for (let y = Math.floor(lo / step + 1) * step; y < hi; y += step) {
-        while (j < feat.length && feat[j] <= y) put(feat[j++]);
+        for (; q <= y; q = next()) put(q);
         put(y);
       }
-    while (j < feat.length) put(feat[j++]);
+    for (; q < Infinity; q = next()) put(q);
     put(hi);
-    if (u[u.length - 1] < hi) u.push(hi);
-    return u;
+    if (top < hi) {
+      plain[n] = free(hi);
+      ys[n++] = hi;
+    }
+    return { ys: ys.subarray(0, n), plain: plain.subarray(0, n) };
   }
 }
 
