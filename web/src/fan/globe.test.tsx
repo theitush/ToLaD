@@ -264,8 +264,10 @@ describe('the reptiles: GARD 1.7, today only (ToLaD#601)', () => {
 
   it('a reptile GARD does not map: another published map, today only, credited as its own (ToLaD#635)', () => {
     for (const [sci, name, url, least] of [
-      ['Dermochelys coriacea', 'Wallace et al.\u00a02023', 'https://doi.org/10.3354/esr01243', 10000],
-      ['Natator depressus', 'Wallace et al.\u00a02010', 'https://doi.org/10.1371/journal.pone.0015465', 100],
+      ['Chelonia mydas', 'FAO', 'https://www.fao.org/fishery/geoserver/factsheets/species.html', 10000],
+      ['Dermochelys coriacea', 'IUCN Red List\u00a02022', 'https://www.iucnredlist.org/resources/spatial-data-download', 10000],
+      ['Natator depressus', 'FAO', 'https://www.fao.org/fishery/geoserver/factsheets/species.html', 100],
+      ['Rhinophis melanoleucus', 'Shinde et al.\u00a02026', 'https://doi.org/10.5281/zenodo.19173224', 0],
       ['Hydrophis platurus', 'IUCN Red List\u00a02022', 'https://www.iucnredlist.org/resources/spatial-data-download', 1000],
     ] as const) {
       const r = speciesRange(sci)!;
